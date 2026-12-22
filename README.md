@@ -1,5 +1,7 @@
 # FormalDP
 
+[![Lean build status](https://github.com/Ezrnest/FormalDP/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/Ezrnest/FormalDP/actions/workflows/lean.yml)
+
 **How much accuracy does a statistical estimator lose under differential privacy?** FormalDP is a Lean 4 library for studying this question. It formalizes exact asymptotic risk constants, private estimators that attain them, and information bounds for federated experiments.
 
 [中文说明](README.zh-CN.md) · [Build and check](#build-and-check) · [Reuse the library](#reuse-the-library) · [Papers and versions](papers/README.md) · [Theorem map](notes/theorem-map.md) · [Proof explorer](tools/proof-graph/README.md) · [Axiom report](notes/axiom-audit.txt)

@@ -1,5 +1,7 @@
 # FormalDP
 
+[![Lean 构建状态](https://github.com/Ezrnest/FormalDP/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/Ezrnest/FormalDP/actions/workflows/lean.yml)
+
 差分隐私会使统计估计量损失多少精度？FormalDP 用 Lean 4 研究这一问题，涵盖精确渐近风险常数、达到这些常数的私有估计量，以及联邦估计中的信息收缩与风险下界。
 
 [English](README.md) · [构建和核验](#构建和核验) · [使用与引用](#使用与引用) · [论文与版本](papers/README.md) · [定理对照表](notes/theorem-map.md) · [证明依赖图](tools/proof-graph/README.md) · [公理报告](notes/axiom-audit.txt)
