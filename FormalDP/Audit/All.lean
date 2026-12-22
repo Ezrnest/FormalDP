@@ -1,0 +1,15055 @@
+import FormalDP
+
+#print axioms FormalDP.disclosureKernel_isMarkov
+#print axioms FormalDP.disclosureMechanism_isApproxDP
+#print axioms FormalDP.disclosureKernel_not_absolutelyContinuous
+#print axioms FormalDP.disclosureKernel_renyiDivergence
+#print axioms FormalDP.disclosureMechanism_not_isZCDP
+
+/-! Re-run with `lake env lean FormalDP/Audit/All.lean`.
+Every project theorem is audited here; the quality script verifies coverage. -/
+
+#print axioms FormalDP.pairStatistic_memLp
+#print axioms FormalDP.pairStatistic_diameter
+#print axioms FormalDP.scoreOperator_pair_apply
+#print axioms FormalDP.gram_pair
+#print axioms FormalDP.gram_mix
+#print axioms FormalDP.gram_euclidean
+#print axioms FormalDP.exists_statistic_convexCombination
+#print axioms FormalDP.zero_mem_diameterInformationGenerators
+#print axioms FormalDP.diameterInformationGenerators_positiveSemidefinite
+#print axioms FormalDP.diameterInformationGenerators_convex
+#print axioms FormalDP.diameterInformationRegion_nonempty
+#print axioms FormalDP.diameterInformationRegion_convex
+#print axioms FormalDP.diameterInformationRegion_closed
+#print axioms FormalDP.score_integrand_integrable
+#print axioms FormalDP.scoreOperator_apply
+#print axioms FormalDP.score_mean_inner
+#print axioms FormalDP.scoreOperator_const
+#print axioms FormalDP.scoreOperator_translate
+#print axioms FormalDP.scoreOperator_map
+#print axioms FormalDP.scoreOperator_adjoint_apply
+#print axioms FormalDP.gram_inner
+#print axioms FormalDP.gram_nonneg
+#print axioms FormalDP.gram_zero
+#print axioms FormalDP.constant_information_zero
+#print axioms FormalDP.gram_selfAdjoint
+#print axioms FormalDP.gram_positiveSemidefinite
+#print axioms FormalDP.gram_isometry
+#print axioms FormalDP.diameter_le_iff
+#print axioms FormalDP.diameter_translate
+#print axioms FormalDP.diameterLE_translate
+#print axioms FormalDP.diameterLE_const
+#print axioms FormalDP.DiameterLE.linear_contraction
+#print axioms FormalDP.UnitDiameterStatistic.memLp
+
+#print axioms FormalDP.positiveSemidefinite_isClosed
+#print axioms FormalDP.diameterInformationRegion_positiveSemidefinite
+#print axioms FormalDP.scoreNormMean_nonneg
+#print axioms FormalDP.scoreOperator_norm_le
+#print axioms FormalDP.diameterInformationGenerators_norm_le
+#print axioms FormalDP.diameterInformationRegion_norm_le
+#print axioms FormalDP.diameterInformationRegion_isCompact
+
+#print axioms FormalDP.exists_gram_compression
+#print axioms FormalDP.hilbert_compression
+#print axioms FormalDP.diameterInformationGenerators_fixed_dimension
+#print axioms FormalDP.diameterInformationRegion_fixed_dimension
+
+#print axioms FormalDP.operatorMatrix_apply
+#print axioms FormalDP.positiveSemidefinite_iff_isPositive
+#print axioms FormalDP.operatorMatrix_posSemidef_iff
+#print axioms FormalDP.operatorMatrix_adjoint
+#print axioms FormalDP.operatorMatrix_comp
+#print axioms FormalDP.operatorMatrix_gram
+#print axioms FormalDP.loewnerLE_iff_matrix
+
+#print axioms FormalDP.diameterMatrixInformationRegion_eq_image
+#print axioms FormalDP.diameterMatrixInformationRegion_isCompact
+#print axioms FormalDP.diameterMatrixInformationRegion_posSemidef
+#print axioms FormalDP.diameterMatrixInformationRegion_nonempty
+#print axioms FormalDP.diameterMatrixInformationRegion_convex
+
+#print axioms FormalDP.exists_contraction_factor
+#print axioms FormalDP.exists_contraction_of_gram_le
+#print axioms FormalDP.gram_mem_diameterInformationGenerators_of_le
+#print axioms FormalDP.positiveSemidefinite_exists_gram
+#print axioms FormalDP.diameterInformationGenerators_downward_closed
+
+#print axioms FormalDP.gram_continuous
+#print axioms FormalDP.scoreOperators_closure_isCompact
+#print axioms FormalDP.diameterInformationGenerators_eq_gram_image
+#print axioms FormalDP.diameterInformationRegion_eq_gram_image_closure
+#print axioms FormalDP.diameterInformationRegion_downward_closed
+#print axioms FormalDP.diameterMatrixInformationRegion_downward_closed
+#print axioms FormalDP.diameterMatrixInformationRegion_geometry
+
+#print axioms FormalDP.halfSign_abs_le
+#print axioms FormalDP.mul_halfSign
+#print axioms FormalDP.measurable_halfSign
+#print axioms FormalDP.exists_scalar_center
+#print axioms FormalDP.abs_integral_mul_le_half_diameter
+#print axioms FormalDP.sq_integral_le_integral_sq
+
+#print axioms FormalDP.directionalMoment_nonneg
+#print axioms FormalDP.scoreOperator_directional_bound
+#print axioms FormalDP.diameterInformationGenerators_directional_bound
+#print axioms FormalDP.diameterInformationRegion_directional_bound
+#print axioms FormalDP.measurable_directionalScore
+#print axioms FormalDP.directionalScore_ae_eq
+#print axioms FormalDP.scoreOperator_signStatistic
+#print axioms FormalDP.exists_informationGenerator_directional_max
+#print axioms FormalDP.directionalEnvelope_isGreatest
+#print axioms FormalDP.directionalEnvelope_eq
+#print axioms FormalDP.directionalInformationRange_eq_Icc
+
+#print axioms FormalDP.directionalMoment_one
+#print axioms FormalDP.oneDimensional_diameterInformationRegion_iff
+
+#print axioms FormalDP.operatorMatrix_mulVec
+#print axioms FormalDP.operatorMatrix_quadratic
+#print axioms FormalDP.operatorMatrix_posDef_iff
+
+#print axioms FormalDP.fisherInformation_selfAdjoint
+#print axioms FormalDP.fisherInformation_quadratic
+#print axioms FormalDP.fisherInformation_positiveSemidefinite
+#print axioms FormalDP.fisherInformation_quadratic_eq_zero_iff
+#print axioms FormalDP.directionalMoment_eq_zero_of_fisher_zero
+#print axioms FormalDP.fisherInformation_positiveDefinite_of_feasible
+#print axioms FormalDP.directionalMoment_sq_le_fisher
+#print axioms FormalDP.diameterInformationRegion_le_quarter_fisher
+#print axioms FormalDP.diameterInformationRegion_trace_le_quarter_fisher
+#print axioms FormalDP.traceInformationEnvelope_le_quarter_fisher
+
+#print axioms FormalDP.scoreWeight_pos
+#print axioms FormalDP.boundedScoreMap_norm_le
+#print axioms FormalDP.boundedScoreMap_continuous
+#print axioms FormalDP.boundedScoreStatistic_ae_eq
+#print axioms FormalDP.boundedScore_quadratic_integrand_ae
+#print axioms FormalDP.boundedScore_quadratic_integrable
+#print axioms FormalDP.boundedScoreOperator_quadratic
+#print axioms FormalDP.boundedScoreOperator_quadratic_pos
+#print axioms FormalDP.boundedScoreGram_positiveDefinite
+#print axioms FormalDP.exists_positiveDefinite_generator_iff
+#print axioms FormalDP.exists_positiveDefinite_information_iff
+#print axioms FormalDP.exists_posDef_matrixInformation_iff
+
+#print axioms FormalDP.trace_mul_nonneg
+#print axioms FormalDP.trace_mul_mono_right
+#print axioms FormalDP.inverse_difference_decomposition
+#print axioms FormalDP.inverse_antitone
+
+#print axioms FormalDP.finiteInverseLoss_nonneg
+#print axioms FormalDP.finiteInverseLoss_zero_weight
+#print axioms FormalDP.finiteInverseLoss_add_weight
+#print axioms FormalDP.finiteInverseLoss_smul_weight
+#print axioms FormalDP.finiteInverseLoss_antitone
+#print axioms FormalDP.finiteInverseLoss_weight_mono
+#print axioms FormalDP.regularizedInformation_posDef
+#print axioms FormalDP.regularizedInformation_mono
+#print axioms FormalDP.regularizedInverseLoss_nonneg
+#print axioms FormalDP.regularizedInverseLoss_antitone
+#print axioms FormalDP.regularizedInverseLoss_le_finite
+#print axioms FormalDP.finiteInverseLoss_continuousAt
+#print axioms FormalDP.regularizedInverseLoss_tendsto_zero
+
+#print axioms FormalDP.regularizedInverseLoss_le_extended
+#print axioms FormalDP.extendedInverseLoss_zero_weight
+#print axioms FormalDP.extendedInverseLoss_antitone
+#print axioms FormalDP.extendedInverseLoss_weight_mono
+#print axioms FormalDP.regularizedInverseLoss_tendsto_extended
+#print axioms FormalDP.extendedInverseLoss_eq_finite
+#print axioms FormalDP.extendedInverseLoss_ne_top
+#print axioms FormalDP.regularizedInverseLoss_continuousOn
+#print axioms FormalDP.extendedInverseLoss_lowerSemicontinuousOn
+#print axioms FormalDP.extendedInverseLoss_exists_min
+
+#print axioms FormalDP.diameterMatrixInformationRegion_exists_loss_min
+#print axioms FormalDP.diameterMatrixInformationRegion_exists_finite_loss_min
+#print axioms FormalDP.privateEfficiencyConstant_eq_of_min
+#print axioms FormalDP.privateEfficiencyConstant_zero_weight
+#print axioms FormalDP.privateEfficiencyConstant_ne_top
+
+#print axioms FormalDP.regularizedInformation_diagonal_inv
+#print axioms FormalDP.regularizedInverseLoss_diagonal
+#print axioms FormalDP.extendedInverseLoss_diagonal
+#print axioms FormalDP.extendedInverseLoss_diagonal_ne_top_iff
+#print axioms FormalDP.matrix_inv_unitary_conjugate
+#print axioms FormalDP.regularizedInverseLoss_unitary_conjugate
+#print axioms FormalDP.extendedInverseLoss_unitary_conjugate
+#print axioms FormalDP.spectralWeight_posSemidef
+#print axioms FormalDP.extendedInverseLoss_spectral
+#print axioms FormalDP.extendedInverseLoss_ne_top_iff_spectral
+
+#print axioms FormalDP.posSemidef_diag_zero_iff_column_zero
+#print axioms FormalDP.diagonal_kernel_annihilation_iff
+#print axioms FormalDP.kernel_annihilation_unitary_iff
+#print axioms FormalDP.extendedInverseLoss_ne_top_iff_kernel
+#print axioms FormalDP.extendedInverseLoss_eq_top_iff_kernel
+
+#print axioms FormalDP.self_mul_rangeInverse_mul_self
+#print axioms FormalDP.rangeInverse_mul_self_mul_rangeInverse
+#print axioms FormalDP.rangeInverse_commute
+#print axioms FormalDP.rangeInverse_posSemidef
+#print axioms FormalDP.rangeInverse_mulVec_eq_zero
+#print axioms FormalDP.self_rangeInverse_mulVec_of_mem_range
+#print axioms FormalDP.rangeInverse_self_mulVec_of_mem_range
+#print axioms FormalDP.rangeInverse_mulVec_mem_range
+#print axioms FormalDP.rangeInverse_mulVec_eq_zero_iff
+#print axioms FormalDP.rangeInverse_eq_inv
+#print axioms FormalDP.trace_mul_rangeInverse
+#print axioms FormalDP.extendedInverseLoss_eq_trace_rangeInverse
+
+#print axioms FormalDP.posDef_convexCombination
+#print axioms FormalDP.inverse_convexCombination_decomposition
+#print axioms FormalDP.inverse_convexCombination
+#print axioms FormalDP.finiteInverseLoss_convexCombination
+#print axioms FormalDP.finiteInverseLoss_convexOn
+#print axioms FormalDP.regularizedInformation_convexCombination
+#print axioms FormalDP.regularizedInverseLoss_convexCombination
+#print axioms FormalDP.extendedInverseLoss_convexCombination
+#print axioms FormalDP.extendedInverseLoss_sublevel_convex
+#print axioms FormalDP.extendedInverseLoss_finiteDomain_convex
+
+#print axioms FormalDP.rangeInverse_congr
+#print axioms FormalDP.mixedCovariance_posSemidef
+#print axioms FormalDP.mixedCovariance_posDef
+#print axioms FormalDP.mixedCovariance_zero
+#print axioms FormalDP.mixedCovariance_one
+#print axioms FormalDP.mixedCovariance_continuous
+#print axioms FormalDP.unifiedMatrixInformation_posSemidef
+#print axioms FormalDP.unifiedMatrixInformation_zero_map
+#print axioms FormalDP.unifiedMatrixInformation_eq_inverse
+#print axioms FormalDP.unifiedMatrixInformation_zero
+#print axioms FormalDP.unifiedMatrixInformation_one
+#print axioms FormalDP.samplingShare_mem_Ioo
+#print axioms FormalDP.samplingShare_eq_ratio
+#print axioms FormalDP.commonVarianceScale_pos
+#print axioms FormalDP.commonVarianceScale_mul_samplingShare
+#print axioms FormalDP.commonVarianceScale_mul_privacyShare
+#print axioms FormalDP.mixedCovariance_normalization
+
+#print axioms FormalDP.centeredStatistic_memLp
+#print axioms FormalDP.centeredStatistic_integral
+#print axioms FormalDP.statisticCovarianceOperator_apply
+#print axioms FormalDP.statisticCovarianceOperator_quadratic
+#print axioms FormalDP.statisticCovarianceOperator_positiveSemidefinite
+#print axioms FormalDP.statisticCovarianceMatrix_posSemidef
+#print axioms FormalDP.statisticScoreMatrix_gram
+#print axioms FormalDP.unifiedStatisticInformation_posSemidef
+#print axioms FormalDP.unifiedStatisticInformation_zero
+#print axioms FormalDP.centeredStatistic_translate
+#print axioms FormalDP.statisticCenteredL2_translate
+#print axioms FormalDP.statisticCovarianceMatrix_translate
+#print axioms FormalDP.statisticCovarianceOperator_const
+#print axioms FormalDP.statisticCovarianceMatrix_const
+#print axioms FormalDP.statisticCovarianceMatrix_apply
+#print axioms FormalDP.statisticScoreMatrix_translate
+#print axioms FormalDP.scoreOperator_centeredStatistic
+
+#print axioms FormalDP.matrix_posSemidef_isClosed
+#print axioms FormalDP.zero_mem_unifiedInformationGenerators
+#print axioms FormalDP.unifiedInformationGenerators_posSemidef
+#print axioms FormalDP.unifiedInformationRegion_closed
+#print axioms FormalDP.zero_mem_unifiedInformationRegion
+#print axioms FormalDP.unifiedInformationRegion_nonempty
+#print axioms FormalDP.unifiedInformationRegion_posSemidef
+#print axioms FormalDP.unifiedInformationRegion_mem_of_comap
+#print axioms FormalDP.unifiedInformationGenerators_zero
+#print axioms FormalDP.unifiedInformationRegion_zero
+#print axioms FormalDP.unifiedInformationRegion_zero_isCompact
+#print axioms FormalDP.unifiedInformationRegion_zero_convex
+#print axioms FormalDP.unifiedEfficiencyConstant_zero_weight
+#print axioms FormalDP.unifiedEfficiencyConstant_eq_of_min
+#print axioms FormalDP.unifiedInformationRegion_zero_exists_loss_min
+
+#print axioms FormalDP.finiteInverseLoss_smul_information
+#print axioms FormalDP.regularizedInformation_smul
+#print axioms FormalDP.regularizedInverseLoss_smul_information
+#print axioms FormalDP.extendedInverseLoss_smul_information
+#print axioms FormalDP.extendedInverseLoss_smul_weight
+#print axioms FormalDP.extendedInverseLoss_isMinOn_smul
+#print axioms FormalDP.private_minimizer_to_unified_zero
+#print axioms FormalDP.unifiedEfficiencyConstant_zero
+#print axioms FormalDP.unifiedEfficiencyConstant_zero_ne_top
+
+#print axioms FormalDP.statisticCovariance_quadratic_zero_iff
+#print axioms FormalDP.statisticCovariance_kernel_score_adjoint
+#print axioms FormalDP.statistic_score_cross_moment
+#print axioms FormalDP.sampling_regression_residual
+#print axioms FormalDP.sampling_regression_inequality
+#print axioms FormalDP.sampling_score_mem_covariance_range
+#print axioms FormalDP.sampling_normal_equation_bound
+#print axioms FormalDP.statisticCovariance_bilinear
+#print axioms FormalDP.sampling_normal_equation_residual_orthogonal
+
+#print axioms FormalDP.operatorRangeInverse_matrix
+#print axioms FormalDP.operatorRangeInverse_positiveSemidefinite
+#print axioms FormalDP.self_comp_operatorRangeInverse_comp_self
+#print axioms FormalDP.operatorRangeInverse_solve
+#print axioms FormalDP.samplingInformationOperator_quadratic
+#print axioms FormalDP.samplingInformationOperator_positiveSemidefinite
+#print axioms FormalDP.sampling_rangeInverse_normal_equation
+#print axioms FormalDP.samplingInformationOperator_le_fisher
+#print axioms FormalDP.samplingInformationOperator_matrix
+#print axioms FormalDP.unifiedStatisticInformation_one_le_fisher
+#print axioms FormalDP.unifiedInformationRegion_one_le_fisher
+#print axioms FormalDP.unifiedEfficiencyConstant_one_ge_fisher
+#print axioms FormalDP.unifiedEfficiencyConstant_one_ge_finite_fisher
+
+#print axioms FormalDP.truncateScoreVector_norm_le
+#print axioms FormalDP.truncateScoreVector_norm_le_original
+#print axioms FormalDP.truncateScoreVector_measurable
+#print axioms FormalDP.truncateScoreVector_eventually_eq
+#print axioms FormalDP.truncateScoreVector_tendsto
+#print axioms FormalDP.truncatedScore_measurable
+#print axioms FormalDP.truncatedScore_ae_eq
+#print axioms FormalDP.truncatedScore_norm_le_ae
+#print axioms FormalDP.truncatedScore_tendsto_ae
+#print axioms FormalDP.truncatedScore_memLp
+#print axioms FormalDP.truncatedScore_mean_tendsto_zero
+#print axioms FormalDP.truncatedScore_secondMoment_tendsto
+#print axioms FormalDP.truncatedScore_quadratic_tendsto_fisher
+#print axioms FormalDP.truncatedScore_cross_eq_secondMoment
+#print axioms FormalDP.truncatedScore_crossMoment_tendsto
+#print axioms FormalDP.truncatedScore_centeredMomentExpression_tendsto
+
+#print axioms FormalDP.integral_inner_right
+#print axioms FormalDP.coordinateCovarianceMatrix_apply
+#print axioms FormalDP.statisticCovarianceMatrix_eq_coordinate
+#print axioms FormalDP.fisherInformation_matrix_apply
+#print axioms FormalDP.truncatedSecondMomentMatrix_tendsto
+#print axioms FormalDP.truncatedCovarianceMatrix_tendsto
+#print axioms FormalDP.coordinateCovarianceMatrix_smul
+#print axioms FormalDP.statisticCovarianceMatrix_truncated
+#print axioms FormalDP.statisticScoreMatrix_apply
+#print axioms FormalDP.statisticScoreMatrix_truncated
+#print axioms FormalDP.truncatedCovarianceMatrix_posSemidef
+#print axioms FormalDP.truncatedCovarianceMatrix_eventually_posDef
+
+#print axioms FormalDP.sampling_normalization_cancel
+#print axioms FormalDP.truncated_sampling_information_eq
+#print axioms FormalDP.truncatedCovarianceMatrix_inverse_tendsto
+#print axioms FormalDP.truncated_sampling_information_tendsto
+#print axioms FormalDP.fisher_mem_unifiedInformationRegion_one
+#print axioms FormalDP.unifiedEfficiencyConstant_one_eq_fisher
+#print axioms FormalDP.unifiedEfficiencyConstant_one_eq_finite_fisher
+#print axioms FormalDP.fisher_minimizes_sampling_loss
+#print axioms FormalDP.unifiedEfficiencyConstant_one_ne_top
+
+#print axioms FormalDP.mixedCovariance_ge_scaled_covariance
+#print axioms FormalDP.mixedCovariance_antitone
+#print axioms FormalDP.unifiedMatrixInformation_mono
+#print axioms FormalDP.variance_le_quarter_diameter_sq
+#print axioms FormalDP.statisticCovarianceOperator_quadratic_le
+#print axioms FormalDP.statisticCovarianceOperator_le_quarter_id
+#print axioms FormalDP.statisticCovarianceMatrix_le_quarter_one
+#print axioms FormalDP.statisticMixedCovariance_ge_scaled_covariance
+#print axioms FormalDP.statisticMixedCovariance_antitone
+#print axioms FormalDP.unifiedStatisticInformation_mono
+
+#print axioms FormalDP.operatorRangeInverse_comp_self_comp_operatorRangeInverse
+#print axioms FormalDP.operatorRangeInverse_energy
+#print axioms FormalDP.posSemidef_abs_entry_le
+#print axioms FormalDP.posSemidef_norm_le_of_difference
+#print axioms FormalDP.statisticMixedCovarianceOperator_matrix
+#print axioms FormalDP.statisticMixedCovarianceOperator_positiveSemidefinite
+#print axioms FormalDP.statisticMixedCovarianceOperator_ge_scaled_covariance
+#print axioms FormalDP.unifiedInformationOperator_quadratic
+#print axioms FormalDP.unifiedInformationOperator_positiveSemidefinite
+#print axioms FormalDP.unifiedInformationOperator_matrix
+#print axioms FormalDP.unifiedInformationOperator_le_scaled_fisher
+#print axioms FormalDP.unifiedStatisticInformation_le_scaled_fisher
+#print axioms FormalDP.unifiedInformationRegion_le_scaled_fisher
+#print axioms FormalDP.unifiedEfficiencyConstant_ge_scaled_fisher
+#print axioms FormalDP.unifiedInformationRegion_norm_le
+#print axioms FormalDP.unifiedInformationRegion_isCompact
+#print axioms FormalDP.fisher_posDef_of_unifiedInformationRegion
+#print axioms FormalDP.boundedScore_unifiedInformation_posDef
+#print axioms FormalDP.exists_posDef_unifiedInformation_iff
+#print axioms FormalDP.unifiedInformationRegion_exists_loss_min
+#print axioms FormalDP.unifiedInformationRegion_exists_finite_loss_min
+#print axioms FormalDP.unifiedEfficiencyConstant_ne_top
+#print axioms FormalDP.unifiedEfficiencyConstant_sampling_le
+
+#print axioms FormalDP.diameter_linear_contraction
+#print axioms FormalDP.exists_range_preserving_compression
+#print axioms FormalDP.positiveSemidefinite_quadratic_zero_iff
+#print axioms FormalDP.selfAdjoint_eq_of_quadratic_eq
+#print axioms FormalDP.operatorRangeInverse_inner_of_solve
+#print axioms FormalDP.centeredStatistic_map
+#print axioms FormalDP.statisticCovarianceOperator_map
+#print axioms FormalDP.statisticMixedCovariance_kernel_score_adjoint
+#print axioms FormalDP.unified_score_mem_covariance_range
+#print axioms FormalDP.unified_rangeInverse_normal_equation
+#print axioms FormalDP.unifiedInformationOperator_quadratic_of_normal
+#print axioms FormalDP.unifiedStatisticInformation_translate
+#print axioms FormalDP.unifiedInformationOperator_map_of_preserves_normal
+#print axioms FormalDP.unifiedStatisticInformation_isometry
+#print axioms FormalDP.exists_unified_information_compression
+#print axioms FormalDP.unified_statistic_compression
+#print axioms FormalDP.unifiedInformationGenerators_fixed_dimension
+#print axioms FormalDP.unifiedInformationRegion_fixed_dimension
+
+#print axioms FormalDP.exists_dominated_weight_factor
+#print axioms FormalDP.exists_interiorInverseTarget_contraction
+#print axioms FormalDP.exists_inverseTarget_contraction
+#print axioms FormalDP.exists_statistic_of_interiorInverseTarget
+#print axioms FormalDP.exists_statistic_of_posDef_inverseTarget
+#print axioms FormalDP.gram_comp
+#print axioms FormalDP.interiorInverseTarget_le_inverse
+#print axioms FormalDP.interiorInverseTarget_posDef
+#print axioms FormalDP.interiorInverseTarget_tendsto
+#print axioms FormalDP.inverseTargetContractionGram_le_one
+#print axioms FormalDP.inverseTargetContractionGram_posDef
+#print axioms FormalDP.inverseTarget_congruence_identity
+#print axioms FormalDP.inverseTarget_information_mem_region
+#print axioms FormalDP.inverseTarget_residual_ge_noise
+#print axioms FormalDP.inverseTarget_residual_posDef
+#print axioms FormalDP.operator_norm_le_one_of_matrix_gram
+#print axioms FormalDP.scoreOperator_congruence_matrix
+#print axioms FormalDP.statisticCovarianceMatrix_map_square
+#print axioms FormalDP.statisticScoreMatrix_map_square
+#print axioms FormalDP.unifiedInformationGenerator_downward_mem_region
+
+#print axioms FormalDP.gram_comp_le_of_contraction
+#print axioms FormalDP.isCompact_matrixGram_preimage
+#print axioms FormalDP.unifiedEfficiencyConstant_antitone
+#print axioms FormalDP.unifiedEfficiencyConstant_antitone_interior
+#print axioms FormalDP.unifiedGramFactors_closure_isCompact
+#print axioms FormalDP.unifiedInformationGenerators_eq_matrixGram_image
+#print axioms FormalDP.unifiedInformationRegion_downward_closed
+#print axioms FormalDP.unifiedInformationRegion_eq_matrixGram_image_closure
+#print axioms FormalDP.unifiedInformationRegion_mono
+
+#print axioms FormalDP.mixedTestCoefficient_norm_sq
+#print axioms FormalDP.quadratic_normal_residual
+#print axioms FormalDP.quadratic_variational_eq_iff
+#print axioms FormalDP.quadratic_variational_isGreatest
+#print axioms FormalDP.quadratic_variational_le
+#print axioms FormalDP.statisticCovariance_quadratic_eq_variance
+#print axioms FormalDP.statisticMixedCovarianceOperator_quadratic
+#print axioms FormalDP.unifiedInformationGenerators_combo_mem_region
+#print axioms FormalDP.unifiedInformationRegion_convex
+#print axioms FormalDP.unifiedInformation_variational_eq_iff
+#print axioms FormalDP.unifiedInformation_variational_isGreatest
+#print axioms FormalDP.unifiedInformation_variational_le
+#print axioms FormalDP.unifiedMixStatistic_information_ge
+#print axioms FormalDP.unifiedMixStatistic_matrix_information_ge
+#print axioms FormalDP.unifiedMixStatistic_penalty_le
+#print axioms FormalDP.unifiedMixStatistic_projection
+#print axioms FormalDP.unifiedMixStatistic_score_pairing
+#print axioms FormalDP.variance_convexCombination
+
+#print axioms FormalDP.normal_pairing_zero_of_energy_zero
+#print axioms FormalDP.normal_rayleigh_isGreatest
+#print axioms FormalDP.normal_rayleigh_le
+#print axioms FormalDP.normal_rayleigh_self
+#print axioms FormalDP.positiveSemidefinite_cross_sq_le
+#print axioms FormalDP.unifiedInformation_pairing_zero
+#print axioms FormalDP.unifiedInformation_projection_rayleigh_isGreatest
+#print axioms FormalDP.unifiedInformation_rayleigh_isGreatest
+#print axioms FormalDP.unifiedInformation_rayleigh_le
+
+#print axioms FormalDP.exists_scalarInformationRatio_eq
+#print axioms FormalDP.normalizedProjection_apply
+#print axioms FormalDP.normalizedProjection_norm_le
+#print axioms FormalDP.scalarInformationRatio_eq_integral
+#print axioms FormalDP.scalarInformationRatio_nonneg
+#print axioms FormalDP.scalarProjection_diameter
+#print axioms FormalDP.scalarProjection_ratio
+#print axioms FormalDP.scalarProjection_score
+#print axioms FormalDP.scalarProjection_variance
+#print axioms FormalDP.unifiedInformationRegion_directional_le_of_scalar_bound
+
+#print axioms FormalDP.scalarEuclidean_projection
+#print axioms FormalDP.scalarEuclidean_score
+#print axioms FormalDP.scalarInformationRatio_isLUB
+#print axioms FormalDP.scalarInformationRatio_le_euclidean
+#print axioms FormalDP.scalarInformationRatio_le_generator
+#print axioms FormalDP.scalarTestCoefficient_norm
+#print axioms FormalDP.unifiedDirectionalValues_isCompact
+#print axioms FormalDP.unifiedDirectionalValues_nonempty
+#print axioms FormalDP.unified_directional_envelope
+#print axioms FormalDP.unified_directional_envelope_integral
+#print axioms FormalDP.unified_directional_region_attainment
+#print axioms FormalDP.unified_directional_upperBounds_eq
+#print axioms FormalDP.unified_directional_upperBounds_iff
+
+#print axioms FormalDP.scalarInformationRatio_privacy_isGreatest
+#print axioms FormalDP.scalarInformationRatio_privacy_le
+#print axioms FormalDP.scalarInformationRatio_sampling_supremum
+#print axioms FormalDP.scalarInformationRatio_sign_privacy
+#print axioms FormalDP.truncatedScore_variance_tendsto
+#print axioms FormalDP.truncatedTest_projection
+#print axioms FormalDP.truncatedTest_score
+#print axioms FormalDP.truncatedTest_variational_tendsto
+#print axioms FormalDP.unified_directional_privacy_endpoint
+#print axioms FormalDP.unified_directional_sampling_endpoint
+#print axioms FormalDP.unified_directional_sampling_le
+
+#print axioms FormalDP.mixedCovariance_posDef_of_posDef
+#print axioms FormalDP.ordinaryInformationPath_continuousAt
+#print axioms FormalDP.posDef_inverse_continuousAt
+#print axioms FormalDP.truncatedSamplingInformation_eventually_posDef
+#print axioms FormalDP.truncatedSamplingLoss_eventually_continuousAt
+#print axioms FormalDP.truncatedSamplingLoss_tendsto
+#print axioms FormalDP.truncatedStatisticCovariance_eventually_posDef
+#print axioms FormalDP.unifiedMatrixPath_continuousAt_interior
+#print axioms FormalDP.unifiedMatrixPath_continuous_of_posDef
+#print axioms FormalDP.unifiedStatisticPath_continuousAt_interior
+#print axioms FormalDP.unifiedStatisticPath_continuous_of_covariance_posDef
+#print axioms FormalDP.unifiedStatisticPath_loss_continuousAt
+
+#print axioms FormalDP.unifiedEfficiencyConstant_continuousAt_sampling
+#print axioms FormalDP.unifiedEfficiencyConstant_le_statistic
+#print axioms FormalDP.unifiedEfficiencyConstant_le_comap
+#print axioms FormalDP.unifiedEfficiencyConstant_le_fixedPartitionEfficiencyCandidate
+#print axioms FormalDP.UnitDiameterStatistic.comap_comap
+#print axioms FormalDP.partitionEfficiencyCandidate_zero
+#print axioms FormalDP.partitionEfficiencyCandidate_const_observation_information_zero
+#print axioms FormalDP.partitionEfficiencyCandidate_const_observation
+#print axioms FormalDP.extendedInverseLoss_zero_information_eq_top
+#print axioms FormalDP.partitionEfficiencyCandidate_mono
+#print axioms FormalDP.partitionEfficiencyCandidate_mono_comp
+#print axioms FormalDP.partitionEfficiencyCandidate_antitone_of_refining
+#print axioms FormalDP.partitionEfficiencyCandidate_tendsto_inf_of_refining
+#print axioms FormalDP.partitionEfficiencyCandidateInf_le
+#print axioms FormalDP.fixedPartitionProfileRisk_toReal_tendsto_of_partitionTV
+#print axioms FormalDP.unifiedEfficiencyConstant_tendsto_sampling
+#print axioms FormalDP.unifiedEfficiencyConstant_toReal_tendsto_sampling
+#print axioms FormalDP.unifiedStatisticPath_eventually_posDef
+#print axioms FormalDP.unifiedStatisticPath_extendedLoss_continuousAt
+
+#print axioms FormalDP.normal_energy_abs_sub_le
+#print axioms FormalDP.normal_energy_sub_le
+#print axioms FormalDP.normal_norm_le_of_coercive
+#print axioms FormalDP.selfAdjoint_norm_le_of_quadratic
+#print axioms FormalDP.statisticMixedCovariance_coercive
+#print axioms FormalDP.statisticMixedCovariance_quadratic_diff
+#print axioms FormalDP.unifiedInformation_operator_stability
+#print axioms FormalDP.unifiedInformation_quadratic_stability
+#print axioms FormalDP.unifiedInformation_quadratic_uniform_stability
+
+#print axioms FormalDP.unifiedHausdorffConstant_nonneg
+#print axioms FormalDP.unifiedInformationGenerators_hausdorff_le
+#print axioms FormalDP.unifiedInformationRegion_hausdorff_le
+#print axioms FormalDP.unifiedInformationRegion_locally_hausdorff_lipschitz
+#print axioms FormalDP.unifiedOperatorRegion_eq_closure
+#print axioms FormalDP.unifiedOperatorRegion_isCompact
+#print axioms FormalDP.unifiedOperatorRegion_nonempty
+
+#print axioms FormalDP.samplingInformation_eq_fisher_of_recovery
+#print axioms FormalDP.samplingInformation_quadratic_eq_of_recovery
+#print axioms FormalDP.twoPoint_affine_representation
+#print axioms FormalDP.twoPoint_constant_sampling_information
+#print axioms FormalDP.twoPoint_fisher_mem_sampling_generators
+#print axioms FormalDP.twoPoint_nonconstant_sampling_information
+#print axioms FormalDP.twoPoint_sampling_generators_subset
+#print axioms FormalDP.twoPoint_sampling_midpoint_not_mem
+#print axioms FormalDP.twoPoint_sampling_region_eq
+#print axioms FormalDP.twoPoint_sampling_region_not_convex
+#print axioms FormalDP.twoPoint_sampling_region_not_downward_closed
+#print axioms FormalDP.twoPoint_sampling_region_subset
+#print axioms FormalDP.twoPoint_score_recovery
+#print axioms FormalDP.unifiedStatisticInformation_one_eq_fisher_of_recovery
+
+#print axioms FormalDP.bernoulliScoreValue_mean
+#print axioms FormalDP.bernoulliScoreValue_memLp
+#print axioms FormalDP.bernoulliScoreValue_secondMoment
+#print axioms FormalDP.bernoulli_fisher_ne_zero
+#print axioms FormalDP.bernoulli_fisher_unit
+#print axioms FormalDP.bernoulli_logProbability_derivative
+#print axioms FormalDP.bernoulli_sampling_midpoint_counterexample
+#print axioms FormalDP.bernoulli_sampling_region_eq
+#print axioms FormalDP.bernoulli_sampling_region_not_convex
+
+#print axioms FormalDP.bernoulli_sampling_hausdorff_gap
+#print axioms FormalDP.bernoulli_sampling_hausdorff_not_tendsto
+#print axioms FormalDP.convex_hausdorff_pair_gap
+#print axioms FormalDP.twoPoint_operator_sampling_region_eq
+#print axioms FormalDP.twoPoint_sampling_hausdorff_gap
+
+#print axioms FormalDP.UnitDiameterStatistic.anchor_diameter
+#print axioms FormalDP.UnitDiameterStatistic.anchor_norm_le
+#print axioms FormalDP.densityScoreOperator_apply
+#print axioms FormalDP.densityScoreOperator_dist_le
+#print axioms FormalDP.densityScoreOperator_gram_dist_le
+#print axioms FormalDP.densityScoreOperator_norm_le
+#print axioms FormalDP.densityScoreOperator_sub
+#print axioms FormalDP.densityScore_integrand_integrable
+#print axioms FormalDP.gram_sub_identity
+#print axioms FormalDP.gram_sub_norm_le
+
+#print axioms FormalDP.UnitDiameterStatistic.anchor_translate
+#print axioms FormalDP.densityScore_anchor_independent
+#print axioms FormalDP.densityScore_anchor_integral
+#print axioms FormalDP.densityScore_anchored_dist_le
+#print axioms FormalDP.densityScore_anchored_gram_dist_le
+#print axioms FormalDP.densityScore_mean_inner
+#print axioms FormalDP.densityScore_raw_integrable
+
+#print axioms FormalDP.densityDerivative_centered_of_ae
+#print axioms FormalDP.densityDerivative_integrable_of_ae
+#print axioms FormalDP.densityScoreOperator_congr_ae
+#print axioms FormalDP.densityWeightedScore_centered
+#print axioms FormalDP.densityWeightedScore_integrable
+#print axioms FormalDP.scoreOperator_density_dist_le
+#print axioms FormalDP.scoreOperator_density_gram_dist_le
+#print axioms FormalDP.scoreOperator_eq_anchored_density
+#print axioms FormalDP.scoreOperator_eq_densityDerivative
+#print axioms FormalDP.scoreOperator_eq_density_integral
+
+#print axioms FormalDP.continuous_hilbertSchmidtNorm
+#print axioms FormalDP.densityScoreOperator_hilbertSchmidtNorm_le
+#print axioms FormalDP.densityScoreOperator_sub_hilbertSchmidtNorm_le
+#print axioms FormalDP.gram_sub_hilbertSchmidtNorm_le
+#print axioms FormalDP.hilbertSchmidtNorm_adjoint
+#print axioms FormalDP.hilbertSchmidtNorm_coordinates
+#print axioms FormalDP.hilbertSchmidtNorm_eq_basis
+#print axioms FormalDP.hilbertSchmidtNorm_le_opNorm
+#print axioms FormalDP.hilbertSchmidtNorm_nonneg
+#print axioms FormalDP.hilbertSchmidtNorm_sq
+#print axioms FormalDP.hilbertSchmidtNorm_zero
+#print axioms FormalDP.scoreOperator_density_gram_hilbertSchmidtNorm_le
+#print axioms FormalDP.scoreOperator_density_sub_hilbertSchmidtNorm_le
+#print axioms FormalDP.sum_norm_image_orthonormalBasis
+
+#print axioms FormalDP.densityL1_error_tendsto_zero
+#print axioms FormalDP.densityL1_eventually_mass_le
+#print axioms FormalDP.densityL1_eventually_uniform_gram_lt
+#print axioms FormalDP.densityL1_eventually_uniform_hilbertSchmidt_bound
+#print axioms FormalDP.densityL1_gram_error_tendsto_zero
+#print axioms FormalDP.densityL1_mass_continuousAt
+#print axioms FormalDP.densityL1_uniform_gram_bound
+#print axioms FormalDP.integral_norm_eq_toL1_norm
+#print axioms FormalDP.integral_norm_sub_eq_toL1_dist
+
+#print axioms FormalDP.density_diameterInformationRegion_closedBall_matching
+#print axioms FormalDP.density_diameterInformationRegion_eventually_matching
+#print axioms FormalDP.density_diameterInformationRegion_hilbertSchmidt_matching
+#print axioms FormalDP.diameterInformationRegion_hilbertSchmidt_matching
+#print axioms FormalDP.isClosed_hilbertSchmidt_matching
+
+#print axioms FormalDP.density_informationError_eventually_finite
+#print axioms FormalDP.density_informationError_real_right_limit
+#print axioms FormalDP.density_informationError_tendsto_zero
+#print axioms FormalDP.informationHSError_le
+#print axioms FormalDP.localInformationError_eventually_finite
+#print axioms FormalDP.localInformationError_le
+#print axioms FormalDP.localInformationError_mono
+#print axioms FormalDP.localInformationError_tendsto_zero
+#print axioms FormalDP.localInformationError_toReal_tendsto_zero
+
+#print axioms FormalDP.continuous_trace_operatorMatrix
+#print axioms FormalDP.density_informationCoefficient_finite
+#print axioms FormalDP.density_informationCoefficient_le
+#print axioms FormalDP.density_informationCoefficient_locally_bounded
+#print axioms FormalDP.density_informationCoefficient_real_locally_bounded
+#print axioms FormalDP.informationCoefficient_eq_iSup_hilbertSchmidt
+#print axioms FormalDP.informationCoefficient_le
+#print axioms FormalDP.trace_operatorMatrix_gram
+
+#print axioms FormalDP.density_traceInformationEnvelope_locally_bounded
+#print axioms FormalDP.informationCoefficient_toReal_eq_traceEnvelope
+
+#print axioms FormalDP.C1DensityScoreModel.continuous_densityScore
+#print axioms FormalDP.C1DensityScoreModel.informationError_eventually_finite
+#print axioms FormalDP.C1DensityScoreModel.informationError_right_limit
+#print axioms FormalDP.C1DensityScoreModel.traceCoefficient_locally_bounded
+#print axioms FormalDP.continuousAt_vectorDensity_of_derivative
+#print axioms FormalDP.continuous_l1DerivativeVector
+#print axioms FormalDP.continuous_vectorDensity_of_C1
+#print axioms FormalDP.l1CoordinateEmbedding_coe
+#print axioms FormalDP.l1DerivativeVector_eq_toL1
+
+#print axioms FormalDP.densityHalfL1_eq_norm
+#print axioms FormalDP.densityHalfL1_ratio_tendsto
+#print axioms FormalDP.densityHalfL1_score_ratio_tendsto
+#print axioms FormalDP.densityScore_directional_mass
+#print axioms FormalDP.norm_directional_increment_ratio_tendsto
+#print axioms FormalDP.norm_increment_ratio_tendsto
+
+#print axioms FormalDP.abs_setIntegral_le_half_norm
+#print axioms FormalDP.exists_setIntegral_eq_half_norm
+#print axioms FormalDP.measureReal_withDensity_eq_setIntegral
+#print axioms FormalDP.probabilityDensity_integrable
+#print axioms FormalDP.probabilityDensity_integral_one
+#print axioms FormalDP.probabilityTV_withDensity_eq
+#print axioms FormalDP.probabilityTV_withDensity_finite
+#print axioms FormalDP.probabilityTV_withDensity_toReal
+#print axioms FormalDP.probabilityTV_event_le
+#print axioms FormalDP.probabilityTV_event_oneSided_le
+#print axioms FormalDP.probabilityTV_le_one
+#print axioms FormalDP.probabilityTV_symm
+#print axioms FormalDP.probabilityTV_self
+#print axioms FormalDP.RandomizedTest.rejection_le_add_probabilityTV
+#print axioms FormalDP.integral_sub_le_probabilityTV_of_bounds
+#print axioms FormalDP.probabilityTV_bind_event_le_add
+#print axioms FormalDP.probabilityTV_bind_le
+#print axioms FormalDP.probabilityTV_map_le
+#print axioms FormalDP.probabilityTV_measurePreserving_equiv_eq
+#print axioms FormalDP.probabilityTV_prod_left_le
+#print axioms FormalDP.probabilityTV_prod_right_le
+#print axioms FormalDP.probabilityTV_triangle
+#print axioms FormalDP.probabilityTV_prod_telescope_le
+#print axioms FormalDP.iidLaw_split_measurePreserving_equiv
+#print axioms FormalDP.iidSplitEquiv_apply
+#print axioms FormalDP.iidLaw_split_probabilityTV_eq
+#print axioms FormalDP.iidLaw_one_measurePreserving
+#print axioms FormalDP.iidLaw_one_probabilityTV_eq
+#print axioms FormalDP.probabilityTV_iidLaw_le
+#print axioms FormalDP.probabilityTV_iidLaw_bind_le
+#print axioms FormalDP.probabilityTV_bind_event_le_of_kernel_event_le
+#print axioms FormalDP.probabilityTV_bind_event_le_add_of_kernel_event_le
+#print axioms FormalDP.probabilityTV_bind_le_add_of_kernel_probabilityTV_le
+#print axioms FormalDP.probabilityTV_le_of_event_affine
+#print axioms FormalDP.probabilityTV_le_of_event_affine_chain
+#print axioms FormalDP.IsApproxDP.probabilityTV_le_of_adjacent
+#print axioms FormalDP.IsApproxDP.probabilityTV_le_of_atMostOneChange
+#print axioms FormalDP.IsApproxDP.probabilityTV_le_of_changeCount
+#print axioms FormalDP.probabilityTV_bind_comap_le_add_of_changeCount
+#print axioms FormalDP.probabilityTV_bind_comap_le_add_of_atMostOneChange
+#print axioms FormalDP.IsApproxDP.integral_kernel_event_le_of_atMostOneChange
+#print axioms FormalDP.IsApproxDP.integral_kernel_event_affine_le_of_atMostOneChange
+#print axioms FormalDP.bind_comap_event_eq_ofReal_integral_toReal
+#print axioms FormalDP.probabilityTV_bind_averagedKernel_event_affine_le_of_atMostOneChange
+#print axioms FormalDP.probabilityTV_bind_comap_le_mul_of_atMostOneChange
+#print axioms FormalDP.probabilityTV_bind_averagedKernel_le_mul_of_atMostOneChange
+#print axioms FormalDP.probabilityTV_mixedIID_step_le
+#print axioms FormalDP.probabilityTV_mixedIID_telescope_le
+#print axioms FormalDP.probabilityTV_mixedIID_event_step_le
+#print axioms FormalDP.probabilityTV_mixedIID_record_contraction
+#print axioms FormalDP.mixedIID_record_event_le
+#print axioms FormalDP.probabilityTV_mixedIID_record_contraction_dpFiniteProfile
+#print axioms FormalDP.mixedIID_record_event_le_dpFiniteProfile
+#print axioms FormalDP.mixedIID_record_event_le_dpFiniteProfile_both
+#print axioms FormalDP.mixedIID_record_contraction_limit_of_tendsto
+#print axioms FormalDP.IsApproxDPKernel.limit_of_probabilityTV_tendsto
+#print axioms FormalDP.ProfileKernel.probabilityTV_tendsto_zero_of_varying_kernel_moving_input
+#print axioms FormalDP.mixedIID_record_contraction_profile_event_le_of_varying_profile_kernel
+#print axioms FormalDP.mixedIID_record_contraction_profile_limit_of_tendsto
+#print axioms FormalDP.mixedIID_record_contraction_profile_limit_of_zero_share
+#print axioms FormalDP.mixedIID_record_contraction_profile_event_le_of_tendsto
+#print axioms FormalDP.mixedIID_record_contraction_profile_event_le_of_zero_share_tendsto
+#print axioms FormalDP.mixedIID_record_contraction_profile_event_le_of_varying_profile_kernel_zero_share
+#print axioms FormalDP.mixedIID_record_contraction_finite_profile_event_le
+#print axioms FormalDP.uniformZeroProfileKernel_apply
+#print axioms FormalDP.uniformZeroProfileKernel_event_le
+#print axioms FormalDP.uniformZeroProfileKernel_mechanism_apply
+#print axioms FormalDP.uniformZeroProfileKernel_mechanism_eq_uniformRelease
+#print axioms FormalDP.isApproxDP_uniformZeroProfileKernel_mechanism_of_scalarSensitivity
+#print axioms FormalDP.isApproxDP_uniformRelease_unit_of_scalarSensitivity
+#print axioms FormalDP.uniformZeroProfileKernel_centered_secondMoment
+#print axioms FormalDP.laplaceOneProfileKernel_apply
+#print axioms FormalDP.laplaceOneProfileKernel_event_le
+#print axioms FormalDP.laplaceOneProfileKernel_mechanism_apply
+#print axioms FormalDP.laplaceOneProfileKernel_mechanism_eq_laplaceRelease
+#print axioms FormalDP.isApproxDP_laplaceOneProfileKernel_mechanism_of_scalarSensitivity
+#print axioms FormalDP.laplaceOneProfileKernel_centered_secondMoment
+#print axioms FormalDP.truncatedLaplaceBoundaryMass_eq_exp_factor
+#print axioms FormalDP.truncatedLaplaceBoundaryMass_le_profileDefect_of_calibration
+#print axioms FormalDP.truncatedLaplaceBoundaryMass_le_profileDefect_of_two_calibration
+#print axioms FormalDP.truncatedLaplaceBoundaryMass_le_profileDefect_of_interior_radius
+#print axioms FormalDP.truncatedLaplaceProfileDefect_ge_one_of_calibration
+#print axioms FormalDP.truncatedLaplaceProfileRadius_pos
+#print axioms FormalDP.truncatedLaplaceProfileRadius_calibration
+#print axioms FormalDP.truncatedLaplaceProfileRadius_calibration_le
+#print axioms FormalDP.truncatedLaplaceProfile_calibration_of_radius_ge
+#print axioms FormalDP.truncatedLaplaceProfileKernel_of_profileRadius_kernel
+#print axioms FormalDP.truncatedLaplaceProfileCoord_measurable
+#print axioms FormalDP.truncatedLaplaceProfileEmbed_measurable
+#print axioms FormalDP.truncatedLaplaceProfileCoord_embed
+#print axioms FormalDP.truncatedLaplaceProfileEmbed_coord
+#print axioms FormalDP.truncatedLaplaceProfileCoord_dist
+#print axioms FormalDP.truncatedLaplaceProfileEmbed_add
+#print axioms FormalDP.truncatedLaplaceProfileKernelE1_kernel_apply
+#print axioms FormalDP.truncatedLaplaceProfileKernelE1_kernel_eq_noise
+#print axioms FormalDP.truncatedLaplaceProfileNoise_profile
+#print axioms FormalDP.truncatedLaplaceInteriorProfileKernelE1_kernel_apply
+#print axioms FormalDP.truncatedLaplaceInteriorProfileKernelE1_kernel_eq_noise
+#print axioms FormalDP.truncatedLaplaceInteriorProfileNoise_profile
+#print axioms FormalDP.exists_truncatedLaplaceProfileKernel_of_calibration
+#print axioms FormalDP.finiteProfileBound_tendsto_of_eventually_ne_zero
+#print axioms FormalDP.finiteProfileBound_tendsto_of_zero_share
+#print axioms FormalDP.finiteProfileBound_tendsto_of_eventually_ne_zero_profile
+#print axioms FormalDP.finiteProfileBound_tendsto_of_zero_share_profile
+#print axioms FormalDP.dpFiniteProfileBound_tendsto_of_eventually_ne_zero
+#print axioms FormalDP.dpFiniteProfileBound_tendsto_of_zero_share
+#print axioms FormalDP.dpFiniteProfileBound_tendsto_of_share_one
+#print axioms FormalDP.dpFiniteProfile_factor_defect_tendsto_of_positive_share
+#print axioms FormalDP.dpFiniteProfile_factor_defect_tendsto_of_zero_share
+
+#print axioms FormalDP.dpFiniteProfile_weighted_factor_defect_tendsto
+#print axioms FormalDP.dpFiniteProfile_weighted_factor_defect_tendsto_of_zero_share
+#print axioms FormalDP.dpBudget_finiteLambda_sampling_profile_factor_defect_tendsto
+#print axioms FormalDP.dpBudget_finiteLambda_variance_profile_factor_defect_tendsto
+#print axioms FormalDP.dpBudget_finiteLambda_joint_scale_limit
+#print axioms FormalDP.dpBudget_zeroLambda_joint_scale_limit
+#print axioms FormalDP.dpBudget_zeroLambda_sampling_profile_factor_defect_tendsto
+#print axioms FormalDP.mixedKernelChain_event_le_of_kernel_event_le
+#print axioms FormalDP.probabilityTV_mixedKernelChain_le_sum
+#print axioms FormalDP.probabilityTV_mixedKernelChain_same_kernel_le
+#print axioms FormalDP.probabilityTV_mixedKernelChain_affine_bound
+#print axioms FormalDP.setIntegral_nonnegSet_eq_half_norm
+
+#print axioms FormalDP.C1DensityScoreModel.densityMap_directional_ratio
+#print axioms FormalDP.C1DensityScoreModel.densityMap_eq_toL1
+#print axioms FormalDP.C1DensityScoreModel.derivative_apply_eq
+#print axioms FormalDP.C1DensityScoreModel.localParameterLine_eventually_eq
+#print axioms FormalDP.C1DensityScoreModel.norm_derivative_apply
+#print axioms FormalDP.C1DensityScoreModel.probabilityTV_directional_ratio
+#print axioms FormalDP.C1DensityScoreModel.probabilityTV_envelope_ratio
+#print axioms FormalDP.C1DensityScoreModel.probabilityTV_eq_densityMap_norm
+#print axioms FormalDP.C1DensityScoreModel.probabilityTV_information_expansion
+#print axioms FormalDP.isLittleO_abs_of_ratio_tendsto
+#print axioms FormalDP.l1Derivative_apply_ae
+#print axioms FormalDP.l1Derivative_apply_eq_toL1
+
+#print axioms FormalDP.Adjacent.symm
+#print axioms FormalDP.adjacent_forall_iff_atMostOneChange
+#print axioms FormalDP.adjacent_iff_update
+#print axioms FormalDP.adjacent_ne
+#print axioms FormalDP.atMostOneChange_iff
+#print axioms FormalDP.empiricalMean_adjacent_sensitivity
+#print axioms FormalDP.empiricalMean_atMostOneChange_sensitivity
+#print axioms FormalDP.empiricalMean_measurable
+#print axioms FormalDP.empiricalMean_sub_of_agree_off
+#print axioms FormalDP.empiricalMean_zero
+#print axioms FormalDP.not_adjacent_self
+#print axioms FormalDP.not_adjacent_zero
+
+#print axioms FormalDP.Mechanism.deterministic_apply
+#print axioms FormalDP.Mechanism.postprocessKernel_event
+#print axioms FormalDP.Mechanism.postprocess_apply
+#print axioms FormalDP.Mechanism.postprocess_comp
+#print axioms FormalDP.Mechanism.postprocess_event
+#print axioms FormalDP.Mechanism.postprocess_id
+#print axioms FormalDP.estimatorKernel_identity_risk
+#print axioms FormalDP.exists_estimatorKernel_representation
+#print axioms FormalDP.measurable_conditionalRisk
+#print axioms FormalDP.mechanismRisk_deterministic
+#print axioms FormalDP.mechanismRisk_postprocess
+#print axioms FormalDP.mechanismRisk_postprocessKernel
+
+#print axioms FormalDP.continuous_quadraticLoss
+#print axioms FormalDP.measurable_quadraticLoss
+#print axioms FormalDP.quadraticLoss_eq_zero_iff
+#print axioms FormalDP.quadraticLoss_matrix
+#print axioms FormalDP.quadraticLoss_mono
+#print axioms FormalDP.quadraticLoss_toReal
+#print axioms FormalDP.quadraticRisk_add
+#print axioms FormalDP.quadraticRisk_deterministic
+#print axioms FormalDP.quadraticRisk_eq_zero_iff
+#print axioms FormalDP.quadraticRisk_mono
+#print axioms FormalDP.quadraticRisk_postprocess
+#print axioms FormalDP.quadraticRisk_zero_weight
+
+#print axioms FormalDP.iidLaw_coordinate
+#print axioms FormalDP.iidLaw_independent
+#print axioms FormalDP.iidLaw_map
+#print axioms FormalDP.iidLaw_of_independent
+#print axioms FormalDP.iidLaw_rectangle
+#print axioms FormalDP.iidLaw_zero
+#print axioms FormalDP.iidOutputLaw_event
+#print axioms FormalDP.iidQuadraticRisk_eq_zero_iff
+#print axioms FormalDP.iidQuadraticRisk_output
+#print axioms FormalDP.iidQuadraticRisk_zero_sample
+#print axioms FormalDP.mechanismRisk_iidOutputLaw
+#print axioms FormalDP.mechanismRisk_iid_realization
+
+#print axioms FormalDP.IsZCDP.absolutelyContinuous
+#print axioms FormalDP.IsZCDP.budget_nonneg
+#print axioms FormalDP.IsZCDP.mutuallyAbsolutelyContinuous
+#print axioms FormalDP.IsZCDP.renyiMoment_ne_top
+#print axioms FormalDP.isZCDP_iff_atMostOneChange
+#print axioms FormalDP.isZCDP_mono
+#print axioms FormalDP.IsZCDP.mono
+#print axioms FormalDP.isZCDP_zero_sample
+#print axioms FormalDP.one_le_renyiMoment
+#print axioms FormalDP.renyiDivergence_eq_top_iff
+#print axioms FormalDP.renyiDivergence_finite_formula
+#print axioms FormalDP.renyiDivergence_nonneg
+#print axioms FormalDP.renyiDivergence_of_not_ac
+#print axioms FormalDP.renyiDivergence_self
+#print axioms FormalDP.renyiMoment_eq_top_iff
+#print axioms FormalDP.renyiMoment_of_ac
+#print axioms FormalDP.renyiMoment_self
+
+#print axioms FormalDP.IsZCDP.postprocess
+#print axioms FormalDP.IsZCDP.postprocessKernel
+#print axioms FormalDP.exists_private_estimatorKernel_representation
+#print axioms FormalDP.lintegral_condExp_rpow_le
+#print axioms FormalDP.lintegral_rnDeriv_rpow_eq
+#print axioms FormalDP.renyiDivergence_compProd
+#print axioms FormalDP.renyiDivergence_kernel_le
+#print axioms FormalDP.renyiDivergence_map_le
+#print axioms FormalDP.renyiMoment_compProd
+#print axioms FormalDP.renyiMoment_map_le
+
+#print axioms FormalDP.isZCDP_constant_estimator
+#print axioms FormalDP.le_privateMinimaxRisk_iff
+#print axioms FormalDP.le_worstCaseQuadraticRisk
+#print axioms FormalDP.mechanismWorstCaseRisk_id
+#print axioms FormalDP.mechanismWorstCaseRisk_lower_bound
+#print axioms FormalDP.privateMinimaxRisk_antitone_budget
+#print axioms FormalDP.privateMinimaxRisk_empty
+#print axioms FormalDP.privateMinimaxRisk_eq_readout_inf
+#print axioms FormalDP.privateMinimaxRisk_le
+#print axioms FormalDP.privateMinimaxRisk_le_mechanism
+#print axioms FormalDP.privateMinimaxRisk_lt_iff
+#print axioms FormalDP.privateMinimaxRisk_mono_set
+#print axioms FormalDP.privateMinimaxRisk_mono_weight
+#print axioms FormalDP.privateMinimaxRisk_zero_weight
+#print axioms FormalDP.worstCaseQuadraticRisk_mono_set
+#print axioms FormalDP.worstCaseQuadraticRisk_postprocess
+
+#print axioms FormalDP.gaussianPDFReal_ratio
+#print axioms FormalDP.gaussianReal_ac_gaussianReal
+#print axioms FormalDP.gaussian_lintegral_exp_affine
+#print axioms FormalDP.isZCDP_scalarGaussian_calibrated
+#print axioms FormalDP.isZCDP_scalarGaussian_calibrated_of_pos
+#print axioms FormalDP.isZCDP_scalarGaussian_of_sq_bound
+#print axioms FormalDP.isZCDP_scalarGaussian_zero_iff
+#print axioms FormalDP.renyiDivergence_gaussianReal
+#print axioms FormalDP.renyiDivergence_gaussianReal_zero
+#print axioms FormalDP.renyiDivergence_gaussianReal_zero_of_ne
+#print axioms FormalDP.renyiMoment_gaussianReal
+#print axioms FormalDP.rnDeriv_gaussianReal_ratio
+#print axioms FormalDP.scalarGaussianMechanism_apply
+
+#print axioms FormalDP.coordinateGaussian_zero_dim
+#print axioms FormalDP.renyiDivergence_coordinateGaussian
+#print axioms FormalDP.renyiDivergence_gaussian_pi
+#print axioms FormalDP.renyiMoment_coordinateGaussian
+#print axioms FormalDP.renyiMoment_gaussian_pi
+#print axioms FormalDP.renyiMoment_measurableEquiv
+#print axioms FormalDP.renyiMoment_pi
+#print axioms FormalDP.renyiMoment_prod
+#print axioms FormalDP.renyiMoment_prod_of_ac
+#print axioms FormalDP.rnDeriv_prod_of_ac
+
+#print axioms FormalDP.coordinateGaussian_eq_add_noise
+#print axioms FormalDP.coordinateGaussian_map_add
+#print axioms FormalDP.coordinateGaussian_zero_variance
+#print axioms FormalDP.empiricalGaussian_variance_eq
+#print axioms FormalDP.gaussianEmpiricalMean_apply
+#print axioms FormalDP.gaussianEmpiricalMean_isZCDP
+#print axioms FormalDP.gaussianEmpiricalMean_postprocess_isZCDP
+#print axioms FormalDP.gaussianMechanism_apply
+#print axioms FormalDP.isZCDP_gaussian_calibrated
+#print axioms FormalDP.isZCDP_gaussian_calibrated_of_pos
+#print axioms FormalDP.isZCDP_gaussian_of_sq_bound
+
+#print axioms FormalDP.adaptiveMechanism_apply
+#print axioms FormalDP.isZCDP_adaptiveMechanism
+#print axioms FormalDP.isZCDP_iff_moment
+#print axioms FormalDP.kernel_likelihood_moment
+#print axioms FormalDP.kernel_withDensity_rnDeriv_eq
+#print axioms FormalDP.renyiDivergence_adaptive_le
+#print axioms FormalDP.renyiDivergence_le_iff_ac_integral
+#print axioms FormalDP.renyiDivergence_le_iff_moment
+#print axioms FormalDP.renyiMoment_adaptive_le
+#print axioms FormalDP.rnDeriv_adaptive_joint
+#print axioms FormalDP.rnDeriv_joint_same_base
+
+#print axioms FormalDP.runAdaptive_isZCDP
+#print axioms FormalDP.runAdaptive_isZCDP_standardBorel
+#print axioms FormalDP.runAdaptive_postprocess_isZCDP
+#print axioms FormalDP.runAdaptive_succ_apply
+#print axioms FormalDP.runAdaptive_zero_apply
+#print axioms FormalDP.runAdaptive_zero_isZCDP
+
+#print axioms FormalDP.conditionalScore_fisher_le
+#print axioms FormalDP.conditionalScore_fisher_quadratic_le
+#print axioms FormalDP.conditionalScore_inner
+#print axioms FormalDP.conditionalScore_stronglyMeasurable
+#print axioms FormalDP.conditionalScore_tower
+#print axioms FormalDP.integral_condExp_sq_le
+
+#print axioms FormalDP.exists_observedScore
+#print axioms FormalDP.observedScore_comp
+#print axioms FormalDP.observedScore_fisher_le
+#print axioms FormalDP.observedScore_fisher_quadratic
+#print axioms FormalDP.observedScore_stronglyMeasurable
+#print axioms FormalDP.observedScore_unique
+
+#print axioms FormalDP.exists_kernelScore
+#print axioms FormalDP.jointScore_fisher_quadratic
+#print axioms FormalDP.kernelScore_comp_snd
+#print axioms FormalDP.kernelScore_fisher_le
+#print axioms FormalDP.kernelScore_fisher_quadratic
+#print axioms FormalDP.kernelScore_stronglyMeasurable
+#print axioms FormalDP.kernelScore_unique
+
+#print axioms FormalDP.iidKernelScore_comp_snd
+#print axioms FormalDP.iidKernelScore_fisher_le
+#print axioms FormalDP.iidScore_fisher
+#print axioms FormalDP.iidScore_fisher_quadratic
+#print axioms FormalDP.iidScore_inner
+#print axioms FormalDP.iidScore_zero
+
+#print axioms FormalDP.DQMDensityModel.continuousAt_sqrtDensity
+#print axioms FormalDP.DQMDensityModel.derivative_norm_sq
+#print axioms FormalDP.DQMDensityModel.derivative_orthogonal
+#print axioms FormalDP.DQMDensityModel.derivative_unique
+#print axioms FormalDP.DQMDensityModel.fderiv_eq
+#print axioms FormalDP.DQMDensityModel.remainder_isLittleO
+#print axioms FormalDP.DQMDensityModel.sqrtDensity_norm_sq
+
+#print axioms FormalDP.DQMDensityModel.integral_quadraticRemainder_isLittleO
+#print axioms FormalDP.DQMDensityModel.integral_quadraticRemainder_sq
+#print axioms FormalDP.DQMDensityModel.quadraticRemainder_memLp
+#print axioms FormalDP.DQMDensityModel.remainder_coe_ae
+#print axioms FormalDP.hasFDerivAt_iff_integral_squared_remainder
+#print axioms FormalDP.hasFDerivAt_iff_squared_l2_remainder
+
+#print axioms FormalDP.l2ProductCLM_apply
+#print axioms FormalDP.l2Product_add_left
+#print axioms FormalDP.l2Product_add_right
+#print axioms FormalDP.l2Product_coe
+#print axioms FormalDP.l2Product_hasFDerivAt
+#print axioms FormalDP.l2Product_norm
+#print axioms FormalDP.l2Product_smul_left
+#print axioms FormalDP.l2Product_smul_right
+#print axioms FormalDP.memLp_product
+
+#print axioms FormalDP.DQMDensityModel.prod_derivative_norm_sq
+#print axioms FormalDP.DQMDensityModel.prod_dqm
+#print axioms FormalDP.DQMDensityModel.prod_score_apply
+#print axioms FormalDP.DQMDensityModel.product_density_law
+#print axioms FormalDP.DQMDensityModel.product_derivative_eq
+#print axioms FormalDP.DQMDensityModel.product_sqrt_eq
+
+#print axioms FormalDP.DQMDensityModel.reindex_dqm
+#print axioms FormalDP.DQMDensityModel.reindex_fisher
+#print axioms FormalDP.DQMDensityModel.reindex_fisher_quadratic
+#print axioms FormalDP.DQMDensityModel.reindex_law
+#print axioms FormalDP.DQMDensityModel.reindex_score
+#print axioms FormalDP.measurePreserving_withDensity_equiv
+
+#print axioms FormalDP.DQMDensityModel.iid_density
+#print axioms FormalDP.DQMDensityModel.iid_derivative_eq
+#print axioms FormalDP.DQMDensityModel.iid_dqm
+#print axioms FormalDP.DQMDensityModel.iid_fisher
+#print axioms FormalDP.DQMDensityModel.iid_law
+#print axioms FormalDP.DQMDensityModel.iid_score
+
+#print axioms FormalDP.DQMDensityModel.joint_dqm
+#print axioms FormalDP.DQMDensityModel.joint_fisher
+#print axioms FormalDP.DQMDensityModel.joint_law
+#print axioms FormalDP.DQMDensityModel.joint_score
+#print axioms FormalDP.withDensity_compProd_input
+#print axioms FormalDP.withDensity_compProd_input_ae
+
+#print axioms FormalDP.conditionalRoot_integral_sq
+#print axioms FormalDP.conditionalRoot_integral_sub_sq_le
+#print axioms FormalDP.conditionalRoot_memLp
+#print axioms FormalDP.conditionalRoot_nonneg
+#print axioms FormalDP.conditionalRoot_sq
+#print axioms FormalDP.conditionalRoot_sub_sq_le
+#print axioms FormalDP.sqrt_sub_sq_le_abs_sub
+
+#print axioms FormalDP.conditionalRoot_l2_contraction
+#print axioms FormalDP.conditionalRoot_sub_sq_le_condExp
+#print axioms FormalDP.conditional_cauchySchwarz_sq
+#print axioms FormalDP.conditional_quadratic_eq
+#print axioms FormalDP.conditional_quadratic_nonneg
+
+#print axioms FormalDP.conditionalRootTangent_add
+#print axioms FormalDP.conditionalRootTangent_integral_sq_le
+#print axioms FormalDP.conditionalRootTangent_memLp
+#print axioms FormalDP.conditionalRootTangent_smul
+#print axioms FormalDP.conditionalRootTangent_sq_le
+#print axioms FormalDP.conditionalRootTangent_zero
+#print axioms FormalDP.conditional_cross_zero_of_root_zero
+#print axioms FormalDP.integrable_product_of_memLp_two
+
+#print axioms FormalDP.DQMDensityModel.derivative_zero_on_density_zero
+#print axioms FormalDP.DQMDensityModel.derivative_zero_on_sqrtDensity_zero
+#print axioms FormalDP.sqrt_quadratic_hasDerivAt
+#print axioms FormalDP.sqrt_quadratic_hasDerivAt_of_support
+#print axioms FormalDP.sqrt_quadratic_normalized_remainder_sq_le
+#print axioms FormalDP.sqrt_quadratic_remainder_bound
+#print axioms FormalDP.sqrt_quadratic_reverse_triangle
+#print axioms FormalDP.sqrt_quadratic_tangent_bound
+#print axioms FormalDP.sqrt_quadratic_zero_hasDerivAt
+
+#print axioms FormalDP.DQMDensityModel.conditional_tangent_support
+#print axioms FormalDP.conditionalRoot_zero_transfer
+#print axioms FormalDP.conditional_second_zero_transfer
+#print axioms FormalDP.nonneg_zero_on_iff_condExp
+#print axioms FormalDP.zero_of_conditional_second_zero
+
+#print axioms FormalDP.conditionalRoot_directional_remainder_tendsto
+#print axioms FormalDP.integral_sqrt_quadratic_normalized_remainder_tendsto
+#print axioms FormalDP.sqrt_quadratic_normalized_remainder_tendsto
+
+#print axioms FormalDP.conditionalRootLp_coe
+#print axioms FormalDP.conditionalRootLp_lipschitz
+#print axioms FormalDP.conditionalRootLp_norm
+#print axioms FormalDP.conditionalRootLp_norm_sub_le
+#print axioms FormalDP.conditionalRootTangentCLM_apply
+#print axioms FormalDP.conditionalRootTangentCLM_norm_le
+#print axioms FormalDP.conditionalRootTangentLp_add
+#print axioms FormalDP.conditionalRootTangentLp_coe
+#print axioms FormalDP.conditionalRootTangentLp_norm_le
+#print axioms FormalDP.conditionalRootTangentLp_smul
+#print axioms FormalDP.conditionalRootTangent_congr_right
+#print axioms FormalDP.real_l2_norm_sq
+
+#print axioms FormalDP.DQMDensityModel.conditional_affine_hasDerivAt
+#print axioms FormalDP.conditionalRootLp_hasDerivAt
+#print axioms FormalDP.conditionalRootLp_remainder_norm_sq
+#print axioms FormalDP.conditionalRootLp_remainder_tendsto
+#print axioms FormalDP.conditionalRoot_congr_ae
+
+#print axioms FormalDP.DQMDensityModel.conditional_path_hasDerivAt
+#print axioms FormalDP.conditionalRootLp_path_hasDerivAt
+#print axioms FormalDP.hasDerivAt_comp_of_nonexpansive
+
+#print axioms FormalDP.conditionalRootResidual_norm_sub_le
+#print axioms FormalDP.conditionalRootResidual_tendsto
+#print axioms FormalDP.conditionalRootResidual_tendsto_varying
+
+#print axioms FormalDP.DQMDensityModel.conditional_uniform_closedBall
+#print axioms FormalDP.conditionalRootResidual_equicontinuous
+#print axioms FormalDP.conditionalRootResidual_tendstoUniformlyOn
+#print axioms FormalDP.conditionalRootResidual_uniform_closedBall
+
+#print axioms FormalDP.DQMDensityModel.conditional_hasFDerivAt
+#print axioms FormalDP.conditionalRootLp_affine_hasFDerivAt
+#print axioms FormalDP.conditionalRootLp_hasFDerivAt
+#print axioms FormalDP.hasFDerivAt_comp_of_nonexpansive
+
+#print axioms FormalDP.exists_observationL2
+#print axioms FormalDP.exists_observedRoot
+#print axioms FormalDP.exists_observedRootTangent
+#print axioms FormalDP.observedRootTangentCLM_pullback
+#print axioms FormalDP.observedRootTangent_add
+#print axioms FormalDP.observedRootTangent_norm_le
+#print axioms FormalDP.observedRootTangent_pullback
+#print axioms FormalDP.observedRootTangent_smul
+#print axioms FormalDP.observedRoot_norm
+#print axioms FormalDP.observedRoot_norm_sub_le
+#print axioms FormalDP.observedRoot_pullback
+
+#print axioms FormalDP.DQMDensityModel.observed_hasFDerivAt
+#print axioms FormalDP.hasFDerivAt_comp_linearIsometry_iff
+#print axioms FormalDP.observedRootTangentCLM_comp_pullback
+#print axioms FormalDP.observedRoot_hasFDerivAt
+
+#print axioms FormalDP.DQMDensityModel.observed_squared_density_law
+#print axioms FormalDP.observedRoot_coe_comp
+#print axioms FormalDP.observedRoot_nonneg
+#print axioms FormalDP.observedRoot_setIntegral_sq
+#print axioms FormalDP.observedRoot_squared_density_law
+
+#print axioms FormalDP.observedDirectionalScore_energy
+#print axioms FormalDP.observedDirectionalScore_integral_energy_le
+#print axioms FormalDP.observedDirectionalScore_measurable
+#print axioms FormalDP.observedDirectionalScore_mul_root
+#print axioms FormalDP.observedDirectionalScore_weighted_integrable
+#print axioms FormalDP.observedRootTangent_coe_comp
+#print axioms FormalDP.observedRootTangent_zero_on_root_zero
+
+#print axioms FormalDP.DQMDensityModel.observedDirectionalScore_centered
+#print axioms FormalDP.DQMDensityModel.observedDirectionalScore_weighted_centered
+#print axioms FormalDP.conditionalRoot_mul_tangent
+#print axioms FormalDP.observedDirectionalScore_integral_weighted
+#print axioms FormalDP.observedDirectionalScore_weighted_eq
+#print axioms FormalDP.observedDirectionalScore_weighted_first_integrable
+#print axioms FormalDP.observedRoot_integral_pairing
+
+#print axioms FormalDP.DQMDensityModel.observedDirectionalScore_memLp
+#print axioms FormalDP.DQMDensityModel.observedDirectionalScore_second_moment_le
+#print axioms FormalDP.observedDirectionalScore_add
+#print axioms FormalDP.observedDirectionalScore_memLp
+#print axioms FormalDP.observedDirectionalScore_second_moment_le
+#print axioms FormalDP.observedDirectionalScore_smul
+
+#print axioms FormalDP.DQMDensityModel.observedVectorScore_apply
+#print axioms FormalDP.DQMDensityModel.observedVectorScore_coordinate_tangent
+#print axioms FormalDP.scoreFromCoordinates_apply
+
+#print axioms FormalDP.DQMDensityModel.observed_derivative_eq
+#print axioms FormalDP.lpDerivative_apply_ae
+
+#print axioms FormalDP.DQMDensityModel.observedDensity_law
+#print axioms FormalDP.DQMDensityModel.observed_dqm
+#print axioms FormalDP.DQMDensityModel.observed_law
+#print axioms FormalDP.DQMDensityModel.observed_score
+#print axioms FormalDP.observedDensity_coe
+#print axioms FormalDP.observedDensity_measurable
+#print axioms FormalDP.observedDensity_sqrt
+
+#print axioms FormalDP.DQMDensityModel.kernelOutput_base_measure
+#print axioms FormalDP.DQMDensityModel.kernelOutput_derivative_eq
+#print axioms FormalDP.DQMDensityModel.kernelOutput_dqm
+#print axioms FormalDP.DQMDensityModel.kernelOutput_law
+#print axioms FormalDP.DQMDensityModel.kernelOutput_score
+
+#print axioms FormalDP.DQMDensityModel.observedDirectionalScore_setIntegral
+#print axioms FormalDP.observedDirectionalScore_setIntegral_density
+#print axioms FormalDP.observedDirectionalScore_setIntegral_weighted
+#print axioms FormalDP.observedRoot_setIntegral_pairing
+
+#print axioms FormalDP.DQMDensityModel.kernelOutput_score_conditional
+#print axioms FormalDP.DQMDensityModel.observedDirectionalScore_condExp
+#print axioms FormalDP.DQMDensityModel.observedVectorScore_conditional
+#print axioms FormalDP.DQMDensityModel.observed_score_conditional
+#print axioms FormalDP.observation_eq_condExp_of_setIntegral
+
+#print axioms FormalDP.DQMDensityModel.dominating_ne_zero
+#print axioms FormalDP.DQMDensityModel.probability_reference
+#print axioms FormalDP.DQMDensityModel.probability_reference_density_law
+#print axioms FormalDP.probabilityReferenceWeight_coe
+#print axioms FormalDP.probabilityReferenceWeight_law
+#print axioms FormalDP.probabilityReferenceWeight_measurable
+#print axioms FormalDP.probabilityReferenceWeight_pos
+#print axioms FormalDP.probabilityReference_density_law
+
+#print axioms FormalDP.DQMDensityModel.probabilityReference_dqm
+#print axioms FormalDP.probabilityReferenceL2_add
+#print axioms FormalDP.probabilityReferenceL2_coe
+#print axioms FormalDP.probabilityReferenceL2_norm
+#print axioms FormalDP.probabilityReferenceL2_smul
+#print axioms FormalDP.probabilityReference_sqrt_mul_memLp
+
+#print axioms FormalDP.DQMDensityModel.reference_derivative_eq
+#print axioms FormalDP.DQMDensityModel.reference_dqm
+#print axioms FormalDP.DQMDensityModel.reference_law
+#print axioms FormalDP.DQMDensityModel.reference_probability
+#print axioms FormalDP.DQMDensityModel.reference_score
+#print axioms FormalDP.DQMDensityModel.reference_score_centered
+#print axioms FormalDP.DQMDensityModel.reference_score_memLp
+#print axioms FormalDP.DQMDensityModel.reference_sqrt_eq
+
+#print axioms FormalDP.DQMDensityModel.exists_iidKernelOutput
+#print axioms FormalDP.DQMDensityModel.exists_sigmaFiniteKernelOutput
+#print axioms FormalDP.DQMDensityModel.sigmaFiniteKernelOutput_dqm
+#print axioms FormalDP.DQMDensityModel.sigmaFiniteKernelOutput_law
+#print axioms FormalDP.DQMDensityModel.sigmaFiniteKernelOutput_score_condExp
+
+#print axioms FormalDP.DQMDensityModel.iid_output_fisher_le
+#print axioms FormalDP.DQMDensityModel.sigmaFiniteKernelOutput_fisher
+#print axioms FormalDP.DQMDensityModel.sigmaFiniteKernelOutput_fisher_apply
+#print axioms FormalDP.DQMDensityModel.sigmaFiniteKernelOutput_fisher_le
+#print axioms FormalDP.fisherInformation_apply_of_measure_eq
+#print axioms FormalDP.fisherInformation_eq_kernelScore
+#print axioms FormalDP.fisherInformation_quadratic_of_measure_eq
+
+#print axioms FormalDP.IsZCDP.chiSquare_le
+#print axioms FormalDP.chiSquare_le_of_renyi_two
+#print axioms FormalDP.likelihoodRatio_chiSquare
+#print axioms FormalDP.likelihoodRatio_integrable_sq
+#print axioms FormalDP.likelihoodRatio_integral
+#print axioms FormalDP.likelihoodRatio_integral_sq
+#print axioms FormalDP.likelihoodRatio_memLp_two
+#print axioms FormalDP.renyiMoment_two_of_ac
+
+#print axioms FormalDP.IsZCDP.privacyLoss_exp_bound
+#print axioms FormalDP.likelihoodRatio_pos_ae
+#print axioms FormalDP.privacyLoss_exp_ae
+#print axioms FormalDP.privacyLoss_exp_bound
+#print axioms FormalDP.privacyLoss_exp_integrable
+#print axioms FormalDP.privacyLoss_lintegral_exp
+#print axioms FormalDP.privacyLoss_measurable
+
+#print axioms FormalDP.IsZCDP.privacyLoss_negative_bound
+#print axioms FormalDP.privacyLoss_abs_exp_bound
+#print axioms FormalDP.privacyLoss_lintegral_negative
+#print axioms FormalDP.privacyLoss_negative_bound
+#print axioms FormalDP.privacyLoss_negative_integrable
+#print axioms FormalDP.privacyLoss_swap_ae
+
+#print axioms FormalDP.IsZCDP.privacyLoss_tail_gaussian
+#print axioms FormalDP.exponential_tail_bound
+#print axioms FormalDP.privacyLoss_tail_gaussian
+#print axioms FormalDP.privacyLoss_tail_order
+
+#print axioms FormalDP.IsZCDP.privacyLoss_power_rate
+#print axioms FormalDP.privacyLoss_integral_power_le
+#print axioms FormalDP.privacyLoss_integral_power_rate
+#print axioms FormalDP.privacyLoss_power_bound
+#print axioms FormalDP.privacyLoss_power_integrable
+#print axioms FormalDP.scaled_pow_le_exp
+
+#print axioms FormalDP.IsZCDP.privacyLoss_exp_power_rate
+#print axioms FormalDP.privacyLoss_exp_power_bound
+#print axioms FormalDP.privacyLoss_exp_power_integrable
+#print axioms FormalDP.privacyLoss_integral_exp_power_le
+#print axioms FormalDP.privacyLoss_integral_exp_power_rate
+#print axioms FormalDP.privacyLoss_scaled_exp_bound
+#print axioms FormalDP.scaled_exp_sub_one_pow_le
+
+#print axioms FormalDP.component_absolutelyContinuous_mixture
+#print axioms FormalDP.component_mixture_density_law
+#print axioms FormalDP.component_mixture_density_pos_finite
+#print axioms FormalDP.component_mixture_equivalent
+#print axioms FormalDP.component_mixture_equivalent_of_renyi
+#print axioms FormalDP.mixture_absolutelyContinuous
+#print axioms FormalDP.mixture_component_density_law
+#print axioms FormalDP.mixture_component_density_pos_finite
+#print axioms FormalDP.mixture_null_iff
+
+#print axioms FormalDP.mixtureComponentDensity_eq_rnDeriv
+#print axioms FormalDP.mixtureComponentDensity_law
+#print axioms FormalDP.mixtureComponentDensity_measurable
+#print axioms FormalDP.mixtureDensity_eq_rnDeriv
+#print axioms FormalDP.mixtureDensity_law
+#print axioms FormalDP.mixtureDensity_measurable
+#print axioms FormalDP.mixtureDensity_pos_finite
+#print axioms FormalDP.withDensity_lintegral_eq_mixture
+
+#print axioms FormalDP.finite_lintegral_toReal
+#print axioms FormalDP.mixtureComponentDensity_real_pos_slices
+#print axioms FormalDP.mixtureRealDensity_eq_rnDeriv
+#print axioms FormalDP.mixtureRealDensity_slices
+#print axioms FormalDP.mixture_log_exp_integrable
+#print axioms FormalDP.mixture_log_exp_integral
+
+#print axioms FormalDP.mixtureDensity_exp_log_lower
+#print axioms FormalDP.mixtureDensity_reciprocal_error
+#print axioms FormalDP.mixtureLogDensity_eq_privacyLoss
+#print axioms FormalDP.mixtureLogDensity_integrable_prod
+#print axioms FormalDP.mixtureLogDensity_integrable_slices
+#print axioms FormalDP.mixtureLogDensity_measurable
+#print axioms FormalDP.reciprocal_error_le_exp_abs
+
+#print axioms FormalDP.continuous_exp_abs_sub_one_pow
+#print axioms FormalDP.convexOn_exp_abs_sub_one
+#print axioms FormalDP.convexOn_exp_abs_sub_one_pow
+#print axioms FormalDP.exp_abs_average_power_ae
+#print axioms FormalDP.exp_abs_average_power_integrable_bound
+#print axioms FormalDP.exp_abs_integral_sub_one_pow_le
+
+#print axioms FormalDP.integrable_prod_bound_of_nonneg
+#print axioms FormalDP.mixtureDensity_reciprocal_second_moment
+#print axioms FormalDP.mixtureLogDensity_average_exp_power
+#print axioms FormalDP.mixtureLogDensity_average_second_moment
+#print axioms FormalDP.mixtureLogDensity_exp_power_prod
+
+#print axioms FormalDP.abs_exp_sub_one_le_exp_abs
+#print axioms FormalDP.likelihoodRatio_difference_fourth
+#print axioms FormalDP.likelihoodRatio_difference_power
+#print axioms FormalDP.likelihoodRatio_difference_sq_memLp
+
+#print axioms FormalDP.integral_product_le_weighted_sq
+#print axioms FormalDP.mixture_product_error
+
+#print axioms FormalDP.barycentric_difference_memLp
+#print axioms FormalDP.barycentric_energy_bound
+#print axioms FormalDP.likelihoodRatio_reference_energy_ae
+#print axioms FormalDP.likelihoodRatio_reference_energy_integrable_iff
+#print axioms FormalDP.likelihoodRatio_reference_energy_integral
+#print axioms FormalDP.mixture_quotient_energy_bound
+#print axioms FormalDP.mixture_reference_energy_integral
+
+#print axioms FormalDP.barycentricRemainder_tendsto
+#print axioms FormalDP.barycentric_bound_factorization
+#print axioms FormalDP.barycentric_energy_asymptotic
+#print axioms FormalDP.barycentric_energy_sup_le
+#print axioms FormalDP.barycentric_energy_uniform_eventually
+
+#print axioms FormalDP.IsZCDP.adjacent_law_eq_zero
+#print axioms FormalDP.barycentric_difference_memLp_nonneg
+#print axioms FormalDP.barycentric_difference_memLp_zero
+#print axioms FormalDP.barycentric_energy_sup_le_nonneg
+#print axioms FormalDP.barycentric_energy_sup_zero
+#print axioms FormalDP.barycentric_energy_zero
+#print axioms FormalDP.kernel_law_eq_of_renyi_zero
+#print axioms FormalDP.measure_eq_of_renyi_two_le_zero
+#print axioms FormalDP.mixture_eq_component_of_renyi_zero
+
+#print axioms FormalDP.JointDensity.component_law
+#print axioms FormalDP.JointDensity.component_pos_finite
+#print axioms FormalDP.JointDensity.mixture_eq_rnDeriv
+#print axioms FormalDP.JointDensity.mixture_law
+#print axioms FormalDP.JointDensity.mixture_measurable
+#print axioms FormalDP.JointDensity.mixture_pos_finite
+#print axioms FormalDP.JointDensity.mixture_version_independent
+
+#print axioms FormalDP.JointDensity.exp_log_lower
+#print axioms FormalDP.JointDensity.log_eq_privacyLoss
+#print axioms FormalDP.JointDensity.log_exp_integrable
+#print axioms FormalDP.JointDensity.log_exp_integral
+#print axioms FormalDP.JointDensity.log_integrable_prod
+#print axioms FormalDP.JointDensity.log_integrable_slices
+#print axioms FormalDP.JointDensity.log_measurable
+#print axioms FormalDP.JointDensity.real_integral_eq_rnDeriv
+#print axioms FormalDP.JointDensity.real_pos_slices
+#print axioms FormalDP.JointDensity.real_slices
+#print axioms FormalDP.JointDensity.reciprocal_error
+
+#print axioms FormalDP.JointDensity.log_average_exp_power
+#print axioms FormalDP.JointDensity.log_average_second_moment
+#print axioms FormalDP.JointDensity.log_exp_power_prod
+#print axioms FormalDP.JointDensity.product_error
+#print axioms FormalDP.JointDensity.quotient_energy_bound
+#print axioms FormalDP.JointDensity.reciprocal_second_moment
+#print axioms FormalDP.barycentric_difference_memLp_joint
+#print axioms FormalDP.barycentric_energy_bound_joint
+#print axioms FormalDP.barycentric_energy_sup_le_joint
+#print axioms FormalDP.barycentric_energy_uniform_eventually_joint
+
+#print axioms FormalDP.averagedKernel_apply
+#print axioms FormalDP.averagedKernel_renyi_le
+#print axioms FormalDP.fixedRecordKernel_renyi
+#print axioms FormalDP.fixedRecordOutput_barycentric
+#print axioms FormalDP.fixedRecordOutput_renyi
+#print axioms FormalDP.measurable_fixedRecord
+#print axioms FormalDP.renyiDivergence_mixture_le
+
+#print axioms FormalDP.averagedKernel_comp
+#print axioms FormalDP.averagedKernel_measure_comp
+#print axioms FormalDP.fixedRecordOutput_actual_energy
+#print axioms FormalDP.fixedRecordOutput_mixture
+#print axioms FormalDP.iidLaw_refresh
+#print axioms FormalDP.lintegral_iidLaw_refresh
+#print axioms FormalDP.pi_update_replace
+#print axioms FormalDP.mixedIIDLaw_update
+
+#print axioms FormalDP.fixedRecordOutput_joint
+#print axioms FormalDP.fixedRecordOutput_joint_measurePreserving
+#print axioms FormalDP.integrable_fixedRecordOutput_joint_iff
+#print axioms FormalDP.integral_fixedRecordOutput_joint
+#print axioms FormalDP.lintegral_fixedRecordOutput_joint
+#print axioms FormalDP.measurable_record_output
+
+#print axioms FormalDP.iidRecord_pairing_integrable
+#print axioms FormalDP.fixedRecord_pairing_eq
+#print axioms FormalDP.fixedRecord_pairing_integrable
+#print axioms FormalDP.fixedRecord_pairing_iterated
+#print axioms FormalDP.sum_fixedRecord_pairing
+
+#print axioms FormalDP.integral_condExp_pairing
+#print axioms FormalDP.kernelScore_pairing
+#print axioms FormalDP.kernelScore_pairing_stronglyMeasurable
+#print axioms FormalDP.outputScore_pairing_sum
+#print axioms FormalDP.outputScore_pairing_sum_iterated
+
+#print axioms FormalDP.score_weight_integrable
+#print axioms FormalDP.weightedScoreOperator_apply
+#print axioms FormalDP.weightedScoreOperator_centered
+#print axioms FormalDP.weightedScoreOperator_eq_scoreOperator
+#print axioms FormalDP.weightedScoreOperator_pairing
+#print axioms FormalDP.weightedScoreOperator_map
+#print axioms FormalDP.weightedScore_integrand_integrable
+
+#print axioms FormalDP.KernelL2Density.integral_eq_one
+#print axioms FormalDP.KernelL2Density.pairing
+#print axioms FormalDP.KernelL2Density.test_integrable
+#print axioms FormalDP.KernelL2Density.weightedOperator_pairing
+#print axioms FormalDP.fixedRecordOutput_absolutelyContinuous
+#print axioms FormalDP.rnDensityOperator_sum_eq_direction
+#print axioms FormalDP.rnDensityOperator_sum_pairing
+
+#print axioms FormalDP.KernelL2Density.weighted_moment_of_bound
+#print axioms FormalDP.constantKernel_mixture
+#print axioms FormalDP.fixedRecordDensityL2_norm_sq_le
+#print axioms FormalDP.fixedRecordDensityL2_weighted_moment
+#print axioms FormalDP.fixedRecordOutput_renyi_two_le_output
+#print axioms FormalDP.kernelL2DensityOfRenyi_norm_sq_le
+#print axioms FormalDP.likelihoodRatio_memLp_integral_sq_le
+#print axioms FormalDP.renyiDivergence_component_mixture_le
+
+#print axioms FormalDP.KernelL2Density.stronglyMeasurable
+#print axioms FormalDP.fixedRecordDensityL2_stronglyMeasurable
+#print axioms FormalDP.l2Family_dist_sq_measurable
+#print axioms FormalDP.l2Family_stronglyMeasurable
+#print axioms FormalDP.measurable_of_dist_sections
+
+#print axioms FormalDP.privateRecordScoreOperator_sum
+#print axioms FormalDP.privateRecordScoreOperator_sum_centered
+#print axioms FormalDP.privateRecordScoreOperator_sum_gram
+#print axioms FormalDP.privateRecordScoreOperator_sum_hilbertSchmidt
+#print axioms FormalDP.scoreDirectionOperator_centered
+#print axioms FormalDP.scoreDirectionOperator_coe
+#print axioms FormalDP.scoreDirectionOperator_gram
+#print axioms FormalDP.scoreDirectionOperator_hilbertSchmidt
+#print axioms FormalDP.scoreDirectionOperator_norm_sq
+
+#print axioms FormalDP.densityDiameterBound_pos
+#print axioms FormalDP.densityDiameterBound_ratio_tendsto
+#print axioms FormalDP.diameterLE_normalize
+#print axioms FormalDP.fixedRecordDensityL2_diameter_le
+#print axioms FormalDP.fixedRecordDensityL2_eq_zeroBudget
+#print axioms FormalDP.fixedRecordDensityL2_norm_sub_sq_le
+#print axioms FormalDP.fixedRecordDensityL2_norm_sub_sq_le_nonneg
+#print axioms FormalDP.normalizedDensityStatistic_apply
+#print axioms FormalDP.normalizedDensityStatistic_memLp
+
+#print axioms FormalDP.gram_real_smul
+#print axioms FormalDP.hilbertStatistic_mem_diameterInformationGenerators
+#print axioms FormalDP.normalizedDensityStatistic_scoreOperator
+#print axioms FormalDP.privateAverageStatistic_fisher
+#print axioms FormalDP.privateAverageStatistic_operator
+#print axioms FormalDP.privateFisher_exists_generator
+#print axioms FormalDP.scoreOperator_average
+
+#print axioms FormalDP.diameterInformationRegion_trace_le_envelope
+#print axioms FormalDP.privacyContractionFactor_identity
+#print axioms FormalDP.privacyContractionFactor_tendsto
+#print axioms FormalDP.privateFisher_diameterInformationRegion
+#print axioms FormalDP.privateFisher_diameterInformationRegion_nonneg
+#print axioms FormalDP.privateFisher_trace_contraction
+#print axioms FormalDP.privateFisher_trace_le_envelope
+#print axioms FormalDP.privateFisher_trace_le_fisher
+#print axioms FormalDP.privateFisher_zeroBudget
+#print axioms FormalDP.privateRecordScoreOperator_zeroBudget
+
+#print axioms FormalDP.DQMDensityModel.exists_iidKernelOutput_fisher
+#print axioms FormalDP.DQMDensityModel.exists_privateIIDOutput_information
+#print axioms FormalDP.privateFisher_trace_contraction_nonneg
+
+#print axioms FormalDP.fixedRecordDensityL2_diameter_le_all
+#print axioms FormalDP.fixedRecordDensityL2_norm_sub_sq_le_all
+#print axioms FormalDP.fixedRecordDensityL2_norm_sub_sq_le_coarse
+
+#print axioms FormalDP.directional_projection_lowerBound
+#print axioms FormalDP.l2_projection_inequality
+#print axioms FormalDP.l2_residual_second_moment
+#print axioms FormalDP.matrixInverseOperator_positiveDefinite
+#print axioms FormalDP.matrixInverseOperator_solve
+#print axioms FormalDP.matrix_projection_inverse_lowerBound
+#print axioms FormalDP.matrix_projection_lowerBound
+
+#print axioms FormalDP.l2DirectionOperator_coe
+#print axioms FormalDP.l2DirectionOperator_norm_sq
+#print axioms FormalDP.secondMoment_bilinear
+#print axioms FormalDP.secondMoment_matrix_apply
+#print axioms FormalDP.secondMoment_positiveSemidefinite
+#print axioms FormalDP.secondMoment_projection_inverse_lowerBound
+#print axioms FormalDP.secondMoment_quadratic
+#print axioms FormalDP.secondMoment_score
+#print axioms FormalDP.secondMoment_selfAdjoint
+
+#print axioms FormalDP.bayesScore_fisher
+#print axioms FormalDP.bayesScore_fisher_matrix
+#print axioms FormalDP.bayes_estimator_weighted_lowerBound
+#print axioms FormalDP.bayes_estimator_weighted_lowerBound_of_integrable_trace
+#print axioms FormalDP.bayes_matrix_lowerBound
+#print axioms FormalDP.bayes_matrix_lowerBound_of_integrable_trace
+#print axioms FormalDP.bayes_weighted_lowerBound
+#print axioms FormalDP.directional_projection_extended
+#print axioms FormalDP.experimentScore_centered
+#print axioms FormalDP.experimentScore_memLp_of_integrable_trace
+#print axioms FormalDP.experimentScore_secondMoment_matrix
+#print axioms FormalDP.gram_quadratic_eq_sum
+#print axioms FormalDP.prior_add_experiment_information_matrix
+#print axioms FormalDP.prior_experiment_cross_moment
+#print axioms FormalDP.secondMoment_add_orthogonal
+#print axioms FormalDP.secondMoment_trace
+#print axioms FormalDP.trace_gram_mul_eq_sum
+#print axioms FormalDP.weighted_projection_extended
+
+#print axioms FormalDP.bayes_density_mixed_moment
+#print axioms FormalDP.bayes_product_density_hasLineDeriv
+#print axioms FormalDP.bayes_product_density_hasLineDeriv_of_support
+#print axioms FormalDP.bayes_product_density_law
+#print axioms FormalDP.c1PriorScore_fisher
+#print axioms FormalDP.c1Prior_vanTrees_weighted
+#print axioms FormalDP.density_error_score_mixed_moment
+#print axioms FormalDP.density_matrix_information_lowerBound
+#print axioms FormalDP.density_vanTrees_matrix
+#print axioms FormalDP.density_vanTrees_weighted
+#print axioms FormalDP.density_weighted_information_lowerBound
+#print axioms FormalDP.hasLineDerivAt_error_inner
+#print axioms FormalDP.integral_error_mul_density_derivative
+#print axioms FormalDP.integral_joint_error_mul_density_derivative
+#print axioms FormalDP.priorLogScore_energy
+#print axioms FormalDP.priorLogScore_hasGradient
+#print axioms FormalDP.priorLogScore_measurable
+#print axioms FormalDP.priorLogScore_memLp
+#print axioms FormalDP.priorLogScore_mul_density
+#print axioms FormalDP.priorScore_fisher_gradient
+#print axioms FormalDP.prior_density_score_centered
+#print axioms FormalDP.prior_gradient_lineDeriv
+#print axioms FormalDP.prior_gradient_zero
+
+-- DQM L1 density differentiation and bounded-test weak integration by parts.
+#print axioms FormalDP.DQMDensityModel.boundedExpectation_continuousOn
+#print axioms FormalDP.DQMDensityModel.boundedExpectation_hasFDerivAt
+#print axioms FormalDP.DQMDensityModel.boundedExpectation_hasLineDerivAt
+#print axioms FormalDP.DQMDensityModel.boundedExpectation_weakIntegrationByParts
+#print axioms FormalDP.DQMDensityModel.boundedScoreMoment_eq
+#print axioms FormalDP.DQMDensityModel.boundedTest_density_eq
+#print axioms FormalDP.DQMDensityModel.boundedTest_derivative_eq
+#print axioms FormalDP.DQMDensityModel.densityL1Derivative_coe
+#print axioms FormalDP.DQMDensityModel.densityL1Derivative_eq_toL1
+#print axioms FormalDP.DQMDensityModel.densityL1Derivative_integrable
+#print axioms FormalDP.DQMDensityModel.densityL1Map_coe
+#print axioms FormalDP.DQMDensityModel.densityL1Map_hasFDerivAt
+#print axioms FormalDP.boundedTestL1_apply
+#print axioms FormalDP.continuous_mul_of_tsupport_subset
+#print axioms FormalDP.integrable_mul_of_compact_tsupport_subset
+#print axioms FormalDP.l2MultiplyL1_coe
+
+-- DQM Bayes integration, scalar truncation, and complete risk projection.
+#print axioms FormalDP.DQMDensityModel.boundedScoreMoment_eq_kernel_ae
+#print axioms FormalDP.DQMDensityModel.boundedScoreMoment_prior_integrable
+#print axioms FormalDP.DQMDensityModel.boundedTest_c1TotalScore_zero
+#print axioms FormalDP.DQMDensityModel.boundedTest_experimentScore_integrationByParts
+#print axioms FormalDP.DQMDensityModel.boundedTest_priorScore_pairing
+#print axioms FormalDP.DQMDensityModel.boundedTest_totalScore_zero
+#print axioms FormalDP.DQMDensityModel.c1Prior_error_totalScore_moment
+#print axioms FormalDP.DQMDensityModel.c1Prior_vanTrees_matrix
+#print axioms FormalDP.DQMDensityModel.c1Prior_vanTrees_weighted_dqm
+#print axioms FormalDP.DQMDensityModel.integrableTest_c1TotalScore_zero
+#print axioms FormalDP.boundedTest_jointScore_integrable
+#print axioms FormalDP.compactPrior_jointParameter_memLp
+#print axioms FormalDP.compactPrior_parameter_memLp
+#print axioms FormalDP.integral_observation_mul_zero_of_bounded
+#print axioms FormalDP.prior_ae_mem_of_tsupport_subset
+#print axioms FormalDP.prior_neg_jointParameter_totalScore_moment
+#print axioms FormalDP.prior_neg_parameter_score_moment
+
+-- Automatic open-domain kernel extension and intrinsic van Trees interfaces.
+#print axioms FormalDP.DQMDensityModel.domainFisherMatrix_coe
+#print axioms FormalDP.DQMDensityModel.extendedKernel_joint_eq
+#print axioms FormalDP.DQMDensityModel.extendedKernel_law
+#print axioms FormalDP.DQMDensityModel.extendedKernel_risk
+#print axioms FormalDP.DQMDensityModel.extendedScore_averageFisher
+#print axioms FormalDP.DQMDensityModel.extendedScore_eq
+#print axioms FormalDP.DQMDensityModel.extendedScore_fisher
+#print axioms FormalDP.DQMDensityModel.extendedScore_fisher_ae
+#print axioms FormalDP.DQMDensityModel.extendedScore_measurable
+#print axioms FormalDP.DQMDensityModel.extendedScore_trace_integrable
+#print axioms FormalDP.DQMDensityModel.openDomain_vanTrees_matrix
+#print axioms FormalDP.DQMDensityModel.openDomain_vanTrees_weighted
+#print axioms FormalDP.DQMDensityModel.probabilityLaw_measurable
+#print axioms FormalDP.domainRetraction_coe
+#print axioms FormalDP.domainRetraction_measurable
+#print axioms FormalDP.prior_domain_nonempty
+
+-- Prior-support-only DQM, shared affine moments, and full van Trees forms.
+#print axioms FormalDP.DQMDensityModel.extendedKernel_dqmAt_exists
+#print axioms FormalDP.KernelDQMAt.boundedExpectation_continuousAt
+#print axioms FormalDP.KernelDQMAt.boundedExpectation_hasLineDerivAt
+#print axioms FormalDP.KernelDQMAt.remainder_isLittleO
+#print axioms FormalDP.boundedTest_l2SquareDensity
+#print axioms FormalDP.continuous_mul_of_continuousAt_tsupport
+#print axioms FormalDP.error_totalScore_moment_of_integrableTest_zero
+#print axioms FormalDP.extendDomainKernel_coe
+#print axioms FormalDP.extendDomainScore_coe
+#print axioms FormalDP.extendDomainScore_measurable
+#print axioms FormalDP.l2SquareDensity_aemeasurable
+#print axioms FormalDP.supportedDQM_boundedTest_totalScore_zero
+#print axioms FormalDP.supportedDQM_error_totalScore_moment
+#print axioms FormalDP.supportedDQM_experiment_integrationByParts
+#print axioms FormalDP.supportedDQM_integrableTest_totalScore_zero
+#print axioms FormalDP.supportedDQM_vanTrees_matrix
+#print axioms FormalDP.supportedDQM_vanTrees_weighted
+#print axioms FormalDP.KernelDQMAt.nonempty_congrKernel
+
+-- Actual affine priors, local windows, and normalized Fisher information.
+#print axioms FormalDP.map_withDensity_measurableEquiv
+#print axioms FormalDP.affinePriorMap_volume
+#print axioms FormalDP.affinePriorDensity_law
+#print axioms FormalDP.affinePriorDensity_measurable
+#print axioms FormalDP.affinePriorDensity_probability
+#print axioms FormalDP.affinePriorMap_symm_hasFDerivAt
+#print axioms FormalDP.affinePriorDensity_contDiff
+#print axioms FormalDP.affinePriorDensity_hasGradient
+#print axioms FormalDP.affinePriorDensity_tsupport
+#print axioms FormalDP.affinePriorDensity_hasCompactSupport
+#print axioms FormalDP.affinePriorDensity_support_radius
+#print axioms FormalDP.affinePriorDensity_integral
+#print axioms FormalDP.affinePriorScore_fisher
+#print axioms FormalDP.affinePriorDensity_logScore
+#print axioms FormalDP.affinePriorDensity_finiteEnergy
+#print axioms FormalDP.affinePriorDensity_c1Score
+#print axioms FormalDP.affinePriorDensity_c1Fisher
+#print axioms FormalDP.affinePriorScore_fisher_posDef
+#print axioms FormalDP.affinePriorDensity_eventually_supported
+#print axioms FormalDP.localParameterWindow_iff
+#print axioms FormalDP.localParameterWindow_eventually_subset
+#print axioms FormalDP.prior_support_norm_le_sqrt
+#print axioms FormalDP.affinePriorDensity_support_window
+#print axioms FormalDP.affinePriorScore_normalized_fisher
+#print axioms FormalDP.affinePriorScore_normalized_fisher_tendsto
+#print axioms FormalDP.localPrior_radius_ne_zero
+#print axioms FormalDP.affinePriorDensity_cube_support
+#print axioms FormalDP.affinePriorScore_cube_fisher
+#print axioms FormalDP.affinePriorScore_cube_normalized_fisher
+#print axioms FormalDP.affinePriorScore_cube_normalized_fisher_tendsto
+#print axioms FormalDP.localPriorScale_ne_zero
+#print axioms FormalDP.localPrior_eventually_positive
+#print axioms FormalDP.localPriorScale_eventually_support_window
+#print axioms FormalDP.localPriorScale_normalized_fisher_tendsto
+
+-- Constructed smooth priors and their van Trees interfaces.
+#print axioms FormalDP.SmoothPrior.affine_fisher
+#print axioms FormalDP.SmoothPrior.affine_score
+#print axioms FormalDP.SmoothPrior.fisher_posDef
+#print axioms FormalDP.SmoothPrior.localSequence_fisher_tendsto
+#print axioms FormalDP.SmoothPrior.localSequence_support_window
+#print axioms FormalDP.SmoothPrior.measurable
+#print axioms FormalDP.SmoothPrior.ofBump_tsupport_subset
+#print axioms FormalDP.SmoothPrior.totalInformation_posDef
+#print axioms FormalDP.SmoothPrior.vanTrees_matrix
+#print axioms FormalDP.SmoothPrior.vanTrees_weighted
+#print axioms FormalDP.averageFisherMatrix_posSemidef
+#print axioms FormalDP.compactBump_squared_mass_pos
+#print axioms FormalDP.compactC1Prior_fisher_posDef
+#print axioms FormalDP.compactC1_gradient_energy_integrable
+#print axioms FormalDP.compactPrior_fisher_posDef
+#print axioms FormalDP.exists_localSmoothPriors
+#print axioms FormalDP.exists_smoothPrior_supported
+#print axioms FormalDP.exists_smoothPrior_unitCube
+#print axioms FormalDP.normalizedBumpDensity_probability
+#print axioms FormalDP.squaredPriorDensity_contDiff
+#print axioms FormalDP.squaredPriorDensity_energy_le
+#print axioms FormalDP.squaredPriorDensity_finiteEnergy
+#print axioms FormalDP.squaredPriorDensity_hasCompactSupport
+#print axioms FormalDP.squaredPriorDensity_hasGradient
+#print axioms FormalDP.squaredPriorDensity_tsupport_subset
+
+-- Actual prior averages and local information-region limits.
+#print axioms FormalDP.SmoothPrior.localSequence_averageInformation_subsequence
+#print axioms FormalDP.SmoothPrior.localSequence_concentrates
+#print axioms FormalDP.averageFisherMatrix_of_ae_scaled
+#print axioms FormalDP.convex_hilbertSchmidt_matching
+#print axioms FormalDP.density_local_averageInformation_subsequence
+#print axioms FormalDP.exists_subsequence_of_hilbertSchmidt_matching
+#print axioms FormalDP.hilbertSchmidtNorm_add_le
+#print axioms FormalDP.hilbertSchmidtNorm_eq_columns
+#print axioms FormalDP.hilbertSchmidtNorm_eq_zero_iff
+#print axioms FormalDP.hilbertSchmidtNorm_smul
+#print axioms FormalDP.integrable_of_hilbertSchmidt_matching
+#print axioms FormalDP.integrable_operatorMatrix_trace
+#print axioms FormalDP.integral_hilbertSchmidt_matching
+#print axioms FormalDP.isClosed_hilbertSchmidt_matching_graph
+#print axioms FormalDP.isCompact_hilbertSchmidt_matching
+#print axioms FormalDP.local_averageInformation_eventually_matching
+#print axioms FormalDP.local_averageInformation_limit_mem
+#print axioms FormalDP.local_averageInformation_subsequence
+#print axioms FormalDP.mem_of_forall_hilbertSchmidt_matching
+#print axioms FormalDP.mem_of_tendsto_eventually_hilbertSchmidt_matching
+#print axioms FormalDP.mem_of_tendsto_hilbertSchmidt_matching
+#print axioms FormalDP.norm_basis_image_le_hilbertSchmidtNorm
+#print axioms FormalDP.opNorm_le_dim_mul_hilbertSchmidtNorm
+#print axioms FormalDP.operatorMatrix_integral_apply
+
+-- Exact privacy normalization and extended Bayes-risk liminf.
+#print axioms FormalDP.SmoothPrior.privateBayesRisk_liminf
+#print axioms FormalDP.SmoothPrior.privateNormalized_fisher_tendsto
+#print axioms FormalDP.privateEfficiencyConstant_le_risk_liminf
+#print axioms FormalDP.extendedInverseLoss_le_risk_limit
+#print axioms FormalDP.diameterInformationRegion_iInf_extendedInverseLoss
+#print axioms FormalDP.localInverseRisk_liminf
+#print axioms FormalDP.localOuterInformationRegion_isClosed
+#print axioms FormalDP.localOuterInformationRegion_convex
+#print axioms FormalDP.matrix_abs_entry_le_trace_of_posSemidef
+#print axioms FormalDP.matrix_norm_le_trace_of_posSemidef
+#print axioms FormalDP.finite_dimensional_operator_norm_le_trace
+#print axioms FormalDP.localOuterInformationRegion_subset_closedBall_of_local_norm_bound
+#print axioms FormalDP.localOuterInformationRegion_subset_closedBall_of_local_trace_bound
+#print axioms FormalDP.localOuterInformationRegion_isCompact_of_local_norm_bound
+#print axioms FormalDP.localOuterInformationRegion_isCompact_of_local_trace_bound
+#print axioms FormalDP.localOuterInformationRegion_positiveSemidefinite_of_local
+#print axioms FormalDP.localOuterInformationRegion_matrix_posSemidefinite_of_local
+#print axioms FormalDP.informationRegion_constant_le_risk_liminf
+#print axioms FormalDP.localOuterInformationConstant_le_risk_liminf
+#print axioms FormalDP.localOuterInformationConstant_le_risk_liminf_of_local_trace_bound
+#print axioms FormalDP.privacyBudget_eventually_positive
+#print axioms FormalDP.privacyContractionFactor_pos
+#print axioms FormalDP.privacyInformationScale_eq_rate
+#print axioms FormalDP.privacyInformationScale_inv
+#print axioms FormalDP.privacyInformationScale_pos
+#print axioms FormalDP.privacyLocalRate_nonneg
+#print axioms FormalDP.privacyRate_sq_div_informationScale
+#print axioms FormalDP.privacyRiskFactor_nonneg
+#print axioms FormalDP.privacyRiskFactor_sequence_tendsto
+#print axioms FormalDP.privacyRiskFactor_tendsto
+#print axioms FormalDP.scaled_finiteInverse_bound
+
+#print axioms FormalDP.le_liminf_iInf_iff_forall_sequences
+#print axioms FormalDP.ofReal_mul_iInf
+#print axioms FormalDP.lintegral_le_local_iSup
+#print axioms FormalDP.bayesRisk_le_worstCaseQuadraticRisk
+#print axioms FormalDP.privateEstimatorClass_nonempty
+#print axioms FormalDP.privateMinimax_liminf_iff_sequences
+#print axioms FormalDP.privateMinimax_liminf_of_bayes_sequences
+#print axioms FormalDP.mechanismSequence_risk_liminf_lowerBound
+#print axioms FormalDP.SmoothPrior.localSequence_ae_mem_window
+#print axioms FormalDP.SmoothPrior.privateMinimax_liminf
+
+#print axioms FormalDP.fisherInformation_stronglyMeasurable
+#print axioms FormalDP.normalizedFisher_mem_of_scaled
+#print axioms FormalDP.SmoothPrior.privateExperiment_bayesRisk_liminf
+#print axioms FormalDP.SmoothPrior.privateExperiments_minimax_liminf
+
+#print axioms FormalDP.DQMDensityModel.fisherInformation_eq_derivative_gram
+#print axioms FormalDP.DQMDensityModel.fisherInformation_quadratic_measurable
+#print axioms FormalDP.DQMDensityModel.fisherInformation_matrix_measurable
+#print axioms FormalDP.DQMDensityModel.fisherInformation_stronglyMeasurable
+#print axioms FormalDP.DQMDensityModel.extendedScore_fisher_stronglyMeasurable
+#print axioms FormalDP.SmoothPrior.dqm_averageInformation
+
+#print axioms FormalDP.l2Family_joint_approximation
+#print axioms FormalDP.l2_fast_liminf_ae
+#print axioms FormalDP.l2Family_exists_joint_representative
+#print axioms FormalDP.DQMDensityModel.exists_joint_score_representative
+#print axioms FormalDP.DQMDensityModel.exists_jointScore_model
+
+#print axioms FormalDP.DQMDensityModel.continuous_densityScore_of_C1
+#print axioms FormalDP.DQMDensityModel.privateLocal_minimax_lower
+#print axioms FormalDP.DQMDensityModel.privateLocal_minimax_lower_of_C1
+
+#print axioms FormalDP.exists_posDef_near_loss
+#print axioms FormalDP.unifiedMatrixInformation_posDef_inversion
+#print axioms FormalDP.unifiedInformationRegion_posDef_near_min
+#print axioms FormalDP.exists_statistic_near_posDef_information
+#print axioms FormalDP.exists_nearOptimal_unified_statistic
+#print axioms FormalDP.exists_nearOptimal_inverse_statistic
+#print axioms FormalDP.boundedVectorTestL1_apply
+#print axioms FormalDP.DQMDensityModel.boundedVectorTest_density_eq
+#print axioms FormalDP.DQMDensityModel.boundedVectorTest_derivative_eq
+#print axioms FormalDP.DQMDensityModel.statistic_bounded_test
+#print axioms FormalDP.DQMDensityModel.statisticMeanMap_hasFDerivAt
+#print axioms FormalDP.DQMDensityModel.statisticMeanMap_contDiffOn
+#print axioms FormalDP.DQMDensityModel.exists_nearOptimal_statistic_of_C1
+
+#print axioms FormalDP.exists_equiv_of_operatorMatrix_det_ne_zero
+#print axioms FormalDP.operatorMatrix_equiv_symm
+#print axioms FormalDP.exists_lipschitz_extension
+#print axioms FormalDP.exists_global_localInverse
+#print axioms FormalDP.localInverse_uniform_remainder
+#print axioms FormalDP.localInverse_global_remainder
+#print axioms FormalDP.localInverse_squared_remainder_bound
+#print axioms FormalDP.DQMDensityModel.exists_private_momentInverse
+#print axioms FormalDP.DQMDensityModel.exists_nearOptimal_private_momentInverse
+
+#print axioms FormalDP.localInverse_remainder_integrable
+#print axioms FormalDP.localInverse_integrated_remainder
+#print axioms FormalDP.localInverse_meanSquare_tendsto
+#print axioms FormalDP.localInverse_meanSquare_of_moment_bounds
+#print axioms FormalDP.coordinateGaussian_memLp
+#print axioms FormalDP.coordinateGaussian_map_smul
+#print axioms FormalDP.coordinateGaussian_zero_eq_scaled
+#print axioms FormalDP.coordinateGaussian_even_moment
+#print axioms FormalDP.coordinateGaussian_second_fourth_moments
+
+#print axioms FormalDP.integrable_pow_of_memLp_four
+#print axioms FormalDP.independent_centered_add_moments
+#print axioms FormalDP.independent_centered_sum_moment_bounds
+#print axioms FormalDP.independent_centered_mean_moment_bounds
+#print axioms FormalDP.statistic_sub_mean_norm_le
+#print axioms FormalDP.iid_bounded_centered_mean_moments
+#print axioms FormalDP.empiricalNoise_memLp
+#print axioms FormalDP.empiricalNoise_coordinate_moments
+#print axioms FormalDP.euclidean_norm_fourth_le
+#print axioms FormalDP.empiricalNoise_second_fourth_moments
+
+#print axioms FormalDP.iidOutputLaw_gaussianMechanism
+#print axioms FormalDP.centeredReleaseLaw_eq_centered_output
+#print axioms FormalDP.centeredReleaseLaw_memLp
+#print axioms FormalDP.integral_prod_norm_add_pow_le
+#print axioms FormalDP.centeredReleaseLaw_second_fourth_moments
+#print axioms FormalDP.momentInverse_output_meanSquare
+#print axioms FormalDP.eventually_parameterWindowFilter
+#print axioms FormalDP.momentInverse_output_meanSquare_uniform
+
+-- Exact covariance of the actual Gaussian empirical release.
+#print axioms FormalDP.independent_centered_sum_second_moment
+#print axioms FormalDP.iid_centered_mean_second_moment
+#print axioms FormalDP.empiricalNoise_direction_second_moment
+#print axioms FormalDP.empiricalNoise_secondMoment_eq
+#print axioms FormalDP.empiricalNoise_integral
+#print axioms FormalDP.gaussianReal_zero_second_moment
+#print axioms FormalDP.coordinateGaussian_direction_centered
+#print axioms FormalDP.coordinateGaussian_direction_second_moment
+#print axioms FormalDP.coordinateGaussian_zero_integral
+#print axioms FormalDP.integral_prod_add_sq_of_centered_right
+#print axioms FormalDP.centeredReleaseLaw_direction_second_moment
+#print axioms FormalDP.centeredReleaseLaw_secondMoment_eq
+#print axioms FormalDP.centeredReleaseLaw_secondMoment_matrix
+#print axioms FormalDP.centeredReleaseLaw_integral
+#print axioms FormalDP.centeredReleaseLaw_covariance_normalization
+
+-- Actual fixed-statistic uniform quadratic risk.
+#print axioms FormalDP.statisticCovarianceMatrix_eq_covariance
+#print axioms FormalDP.DQMDensityModel.boundedCovariance_continuousOn
+#print axioms FormalDP.DQMDensityModel.statisticCovarianceMatrix_continuous
+#print axioms FormalDP.secondMoment_linearMap
+#print axioms FormalDP.secondMoment_linearMap_trace
+#print axioms FormalDP.gaussianOutput_memLp
+#print axioms FormalDP.centeredReleaseLaw_linearRisk_normalization
+#print axioms FormalDP.output_linearRisk_eq_noise
+#print axioms FormalDP.DQMDensityModel.output_linearRisk_tendsto
+#print axioms FormalDP.toLp_vector_norm_sq
+#print axioms FormalDP.sqrt_risk_sub_le
+#print axioms FormalDP.meanSquare_risk_tendsto
+#print axioms FormalDP.meanSquare_linearMap_tendsto_zero
+#print axioms FormalDP.lipschitz_memLp_two
+#print axioms FormalDP.DQMDensityModel.momentInverse_output_risk_tendsto
+#print axioms FormalDP.DQMDensityModel.momentInverse_output_risk_uniform
+
+-- Actual PSD kernel risks and diagonal near-optimal estimators.
+#print axioms FormalDP.trace_lossFactor_covariance
+#print axioms FormalDP.gaussianEstimator_quadraticRisk_eq
+#print axioms FormalDP.gaussianEstimator_quadraticRisk_ne_top
+#print axioms FormalDP.DQMDensityModel.momentInverse_quadraticRisk_uniform
+#print axioms FormalDP.exists_eventual_diagonal
+#print axioms FormalDP.DQMDensityModel.exists_nearOptimal_private_uniformRisk
+#print axioms FormalDP.DQMDensityModel.exists_private_diagonal_uniformRisk
+
+-- Extended maximal risk and unified local minimax upper bounds.
+#print axioms FormalDP.normalized_iSup_le_of_uniform
+#print axioms FormalDP.normalized_iSup_limsup_le_of_uniform
+#print axioms FormalDP.DQMDensityModel.exists_private_maxRisk_limsup
+#print axioms FormalDP.DQMDensityModel.privateMinimax_limsup_upper
+#print axioms FormalDP.samplingShare_budget_eq
+#print axioms FormalDP.commonVarianceScale_tendsto_zero_of_budget
+#print axioms FormalDP.affineParameterWindows_shrink
+#print axioms FormalDP.affineParameterWindows_eventually_subset
+#print axioms FormalDP.DQMDensityModel.exists_unifiedLocal_private_upper
+#print axioms FormalDP.DQMDensityModel.unifiedLocal_minimax_upper_of_C1
+
+-- Exact privacy-dominated local minimax efficiency.
+#print axioms FormalDP.worstCaseQuadraticRisk_subtype
+#print axioms FormalDP.privateMinimaxRisk_subtype
+#print axioms FormalDP.limsup_mul_tendsto_one_le
+#print axioms FormalDP.privacy_commonScale_conversion
+#print axioms FormalDP.DQMDensityModel.privateLocal_minimax_upper_of_C1
+#print axioms FormalDP.privacyBudget_tendsto_zero
+#print axioms FormalDP.privacyLocalRate_tendsto_atTop_of_budget
+#print axioms FormalDP.DQMDensityModel.privateLocal_minimax_tendsto_of_C1
+
+-- Finite-alphabet geometry and exact single-observation moment identities.
+#print axioms FormalDP.categoricalGram_distance
+#print axioms FormalDP.categoricalGram_mem_of_configuration
+#print axioms FormalDP.categoricalGram_exists_realization
+#print axioms FormalDP.categoricalGram_mem_iff
+#print axioms FormalDP.categoricalGramRegion_nonempty
+#print axioms FormalDP.categoricalGramRegion_convex
+#print axioms FormalDP.categoricalGramRegion_isClosed
+#print axioms FormalDP.categoricalGramRegion_norm_le
+#print axioms FormalDP.categoricalGramRegion_isCompact
+#print axioms FormalDP.categoricalWeight_sum
+#print axioms FormalDP.categoricalIndicator_mean
+#print axioms FormalDP.categoricalIndicator_second
+#print axioms FormalDP.categoricalCovariance_centered
+#print axioms FormalDP.categoricalCovariance_mul_precision
+#print axioms FormalDP.categoricalCovariance_inv
+#print axioms FormalDP.categoricalPrecision_posDef
+#print axioms FormalDP.categoricalCovariance_posDef
+#print axioms FormalDP.categoricalScore_mean
+#print axioms FormalDP.categoricalScore_second
+
+-- Exact private symmetrization and actual iid count-channel reduction.
+#print axioms FormalDP.iidLaw_permute
+#print axioms FormalDP.datasetCounts_eq_sum
+#print axioms FormalDP.datasetCounts_sum
+#print axioms FormalDP.datasetCounts_update
+#print axioms FormalDP.Adjacent.permute
+#print axioms FormalDP.datasetCounts_permute
+#print axioms FormalDP.datasetCounts_eq_iff
+#print axioms FormalDP.countRepresentative_counts
+#print axioms FormalDP.Mechanism.symmetrize_event
+#print axioms FormalDP.Mechanism.symmetrize_isZCDP
+#print axioms FormalDP.Mechanism.symmetrize_permute
+#print axioms FormalDP.Mechanism.symmetrize_eq_of_counts
+#print axioms FormalDP.Mechanism.symmetrize_iidLaw
+#print axioms FormalDP.Mechanism.countChannel_factor
+#print axioms FormalDP.Mechanism.countChannel_iidLaw
+#print axioms FormalDP.Mechanism.countChannel_renyi_le
+#print axioms FormalDP.Mechanism.exists_private_countChannel
+#print axioms FormalDP.Mechanism.countReadoutChannel_apply
+#print axioms FormalDP.Mechanism.countReadoutChannel_factor
+#print axioms FormalDP.Mechanism.countReadoutChannel_isApproxDP
+#print axioms FormalDP.Mechanism.countReadoutChannel_iidLaw
+
+-- Exact conditional, Markov, and actual DQM information-residual decompositions.
+#print axioms FormalDP.secondMoment_congr_ae
+#print axioms FormalDP.secondMoment_comp_measurePreserving
+#print axioms FormalDP.conditionalVector_inner
+#print axioms FormalDP.conditionalResidual_pairing
+#print axioms FormalDP.conditional_secondMoment_decomposition
+#print axioms FormalDP.conditional_secondMoment_linearResidual
+#print axioms FormalDP.conditionalScore_fisher_decomposition
+#print axioms FormalDP.kernelScoreResidual_memLp
+#print axioms FormalDP.kernelScore_fisher_decomposition
+#print axioms FormalDP.kernelScore_residual_information
+#print axioms FormalDP.fisherInformation_decomposition_of_conditionalScore
+#print axioms FormalDP.kernelScore_fisher_linearResidual
+#print axioms FormalDP.DQMDensityModel.sigmaFiniteKernelOutput_fisher_decomposition
+#print axioms FormalDP.DQMDensityModel.exists_iidKernelOutput_information_decomposition
+
+-- Actual categorical laws, iid count moments, and canonical-output count residuals.
+#print axioms FormalDP.categoricalPrecision_mul_indicator
+#print axioms FormalDP.categoricalWeight_pos
+#print axioms FormalDP.categoricalLaw_singleton
+#print axioms FormalDP.categoricalLaw_memLp
+#print axioms FormalDP.categoricalLaw_integral
+#print axioms FormalDP.categoricalIndicatorVector_mean
+#print axioms FormalDP.categoricalCenteredIndicator_mean
+#print axioms FormalDP.categoricalCenteredIndicator_secondMoment
+#print axioms FormalDP.categoricalScoreVector_mean
+#print axioms FormalDP.categoricalProbabilityScore_fisher
+#print axioms FormalDP.categoricalScoreVector_linear
+#print axioms FormalDP.categoricalCountVector_sum
+#print axioms FormalDP.categoricalCountVector_centered_sum
+#print axioms FormalDP.categoricalCountVector_memLp
+#print axioms FormalDP.categoricalCountVector_mean
+#print axioms FormalDP.categoricalCountVector_covariance
+#print axioms FormalDP.categoricalCountVector_update_sub
+#print axioms FormalDP.categoricalIndicatorVector_norm_le_one
+#print axioms FormalDP.categoricalCountVector_update_norm_le_two
+#print axioms FormalDP.categoricalCountVector_update_norm_le_sqrt_two
+#print axioms FormalDP.categoricalCountVector_update_norm_sq_eq_two_of_distinct
+#print axioms FormalDP.categoricalSumScore_linear
+#print axioms FormalDP.categoricalCountResidual_memLp
+#print axioms FormalDP.categoricalCountResidual_eq_raw
+#print axioms FormalDP.categoricalOutput_information_residual
+#print axioms FormalDP.categoricalOutput_information_residual_normalized
+
+#print axioms FormalDP.finiteCountingL2_coe
+#print axioms FormalDP.openCategoricalSimplex_isOpen
+#print axioms FormalDP.categoricalWeight_hasFDerivAt
+#print axioms FormalDP.categoricalWeightDerivative_score
+#print axioms FormalDP.categoricalSqrtDensity_hasFDerivAt
+#print axioms FormalDP.categoricalDensity_coe
+#print axioms FormalDP.categoricalSqrtDerivative_coe
+#print axioms FormalDP.categoricalDQM_law
+#print axioms FormalDP.categoricalDQM_score
+#print axioms FormalDP.exists_categoricalDQMOutput_residual
+
+#print axioms FormalDP.datasetCounts_le
+#print axioms FormalDP.CountAdjacent.symm
+#print axioms FormalDP.countProfileHalfL1_dataset_eq_one_of_adjacent
+#print axioms FormalDP.countProfileHalfL1_eq_one_of_adjacent
+#print axioms FormalDP.countProfile_sum
+#print axioms FormalDP.countProfileHalfL1_triangle
+#print axioms FormalDP.countProfileHalfL1_le_sampleSize
+#print axioms FormalDP.datasetCounts_pos_iff
+#print axioms FormalDP.exists_countShift
+#print axioms FormalDP.countShift_adjacent
+#print axioms FormalDP.countShift_balance
+#print axioms FormalDP.countShift_target_pos
+#print axioms FormalDP.countShift_reverse
+#print axioms FormalDP.countShift_real_coordinates
+#print axioms FormalDP.countShift_sum
+#print axioms FormalDP.datasetCounts_zero_event
+#print axioms FormalDP.iidLaw_count_zero
+#print axioms FormalDP.categoricalLaw_count_zero
+#print axioms FormalDP.categoricalWeight_le_one
+#print axioms FormalDP.categoricalLaw_count_zero_real
+#print axioms FormalDP.categoricalLaw_count_zero_le
+#print axioms FormalDP.countBoundary_envelope_tendsto
+#print axioms FormalDP.conditionalResidual_abs_le
+#print axioms FormalDP.Mechanism.countChannel_mutuallyAC
+#print axioms FormalDP.Mechanism.countShift_withDensity_rnDeriv
+#print axioms FormalDP.categoricalCountResidual_abs_le
+#print axioms FormalDP.categoricalCountResidual_boundary_le
+#print axioms FormalDP.categoricalCountResidual_boundary_le_margin
+#print axioms FormalDP.iidLaw_singleton_counts
+#print axioms FormalDP.countMultiplicity_pos
+#print axioms FormalDP.iidCountLaw_singleton
+#print axioms FormalDP.countShift_update
+#print axioms FormalDP.markedCountSample_card
+#print axioms FormalDP.countMultiplicity_shift
+#print axioms FormalDP.dataset_weight_product
+#print axioms FormalDP.countMonomial_shift
+#print axioms FormalDP.categoricalCount_mass
+#print axioms FormalDP.categoricalCount_mass_pos
+#print axioms FormalDP.categoricalCount_mass_shift
+#print axioms FormalDP.categoricalCount_mass_ratio
+#print axioms FormalDP.categoricalCount_shift_sum
+#print axioms FormalDP.Mechanism.categoricalCountShift_integral
+#print axioms FormalDP.exists_bounded_conditionalMean
+#print axioms FormalDP.categoricalCountShift_coordinate
+#print axioms FormalDP.Mechanism.countShift_residual_transport
+#print axioms FormalDP.count_positive_sum
+#print axioms FormalDP.categoricalCount_mass_sum
+#print axioms FormalDP.integral_likelihood_difference
+#print axioms FormalDP.Mechanism.countShift_residual_exact
+#print axioms FormalDP.Mechanism.exists_countConditionalMean
+#print axioms FormalDP.categoricalCompact_margin
+#print axioms FormalDP.iidCountLaw_zero
+#print axioms FormalDP.categoricalCount_zero_mass
+#print axioms FormalDP.Mechanism.countZeroResidual_le
+#print axioms FormalDP.Mechanism.countShiftCrossMoment_error_le
+#print axioms FormalDP.countShiftCrossMoment_uniform_on_compact
+#print axioms FormalDP.countShiftConditionalMean_uniform_on_compact
+#print axioms FormalDP.finiteKernel_integrable
+#print axioms FormalDP.finiteKernel_integral
+#print axioms FormalDP.Mechanism.countDifference_measurable
+#print axioms FormalDP.Mechanism.countDifference_residual_integrable
+#print axioms FormalDP.Mechanism.countShiftCrossMoment_integral
+#print axioms FormalDP.Mechanism.countMeanVector_coordinate_measurable
+#print axioms FormalDP.Mechanism.countMeanVector_bounds
+#print axioms FormalDP.Mechanism.countMeanVector_coordinate_integrable
+#print axioms FormalDP.Mechanism.countMeanVector_coordinate_conditional
+#print axioms FormalDP.Mechanism.countCrossMatrix_integrable
+#print axioms FormalDP.Mechanism.countCrossMatrix_eq
+#print axioms FormalDP.countCrossMatrix_uniform_on_compact
+#print axioms FormalDP.Mechanism.countZeroResidual_integral
+#print axioms FormalDP.Mechanism.countCrossMatrix_exact
+#print axioms FormalDP.countCrossMatrix_norm_uniform_on_compact
+#print axioms FormalDP.Mechanism.countDifference_split
+#print axioms FormalDP.Mechanism.countPrivacyDifference_measurable
+#print axioms FormalDP.Mechanism.countPrivacyDifference_memLp
+#print axioms FormalDP.Mechanism.countPrivacyDifference_centered
+#print axioms FormalDP.Mechanism.countDifference_conditional_gram
+#print axioms FormalDP.Mechanism.countDifference_memLp
+#print axioms FormalDP.Mechanism.countDifference_product_integrable
+#print axioms FormalDP.Mechanism.countPrivacyDifference_product_integrable
+#print axioms FormalDP.Mechanism.countJointGram_split
+#print axioms FormalDP.integral_affine_centered_product
+#print axioms FormalDP.countPriorDifference_linearization
+#print axioms FormalDP.countPriorRemainder_abs_le
+#print axioms FormalDP.countPriorLinear_abs_le
+#print axioms FormalDP.countPrior_denominator_le
+#print axioms FormalDP.countPriorRemainder_central_le
+#print axioms FormalDP.countPrior_central_baseline_pos
+#print axioms FormalDP.countPriorDifference_central_error_le
+
+#print axioms FormalDP.categoricalSumScore_coordinate
+#print axioms FormalDP.countPriorLinear_eq_average_score
+#print axioms FormalDP.countPriorLinear_secondMoment
+#print axioms FormalDP.countPriorLinear_memLp
+#print axioms FormalDP.countPriorLinear_centered
+#print axioms FormalDP.countPriorLinear_gram
+#print axioms FormalDP.centeredCountCoordinate_abs_le
+#print axioms FormalDP.countPriorDifference_abs_le
+#print axioms FormalDP.countPriorGram_tail_le
+#print axioms FormalDP.countPriorLinear_tail_le
+#print axioms FormalDP.iidCountLaw_subgaussian
+#print axioms FormalDP.iidCountLaw_abs_tail
+#print axioms FormalDP.iidCountLaw_max_tail
+#print axioms FormalDP.iidCountLaw_tail_integral_le
+
+#print axioms FormalDP.abs_product_perturbation_le
+#print axioms FormalDP.setIntegral_product_perturbation_le
+#print axioms FormalDP.countPriorGram_central_error_le
+#print axioms FormalDP.countPriorGram_integral
+#print axioms FormalDP.countPriorGram_error_le
+#print axioms FormalDP.countPriorGram_norm_error_le
+#print axioms FormalDP.countPriorGram_compact_error_bound
+
+#print axioms FormalDP.countPriorGramErrorBound_cubic
+#print axioms FormalDP.countPriorCubicRemainder_tendsto
+#print axioms FormalDP.countPriorCubicTail_tendsto
+#print axioms FormalDP.countPriorCubicScale_cube
+#print axioms FormalDP.countPriorCubicScale_tendsto
+#print axioms FormalDP.countPriorCubicScale_eventually
+#print axioms FormalDP.countPriorGramErrorBound_tendsto
+#print axioms FormalDP.countPriorGram_uniform_on_compact
+#print axioms FormalDP.countPriorGram_tendstoUniformlyOn
+
+#print axioms FormalDP.countExtend_coordinate
+#print axioms FormalDP.countExtend_adjacent
+#print axioms FormalDP.countExtend_pos
+#print axioms FormalDP.countExtend_shift
+#print axioms FormalDP.categoricalGram_exists_scaled
+#print axioms FormalDP.Mechanism.countStar_renyi
+#print axioms FormalDP.Mechanism.countStar_baseline
+#print axioms FormalDP.Mechanism.countStar_difference_memLp
+#print axioms FormalDP.Mechanism.countStar_difference_energy
+#print axioms FormalDP.Mechanism.countStarGram_representation
+#print axioms FormalDP.Mechanism.countStarGram_average_representation
+
+#print axioms FormalDP.datasetCounts_insertNth
+#print axioms FormalDP.countExtend_injective
+#print axioms FormalDP.countExtend_remove
+#print axioms FormalDP.countMultiplicity_extend
+#print axioms FormalDP.countExtend_surjective
+#print axioms FormalDP.countMonomial_extend
+#print axioms FormalDP.categoricalCount_mass_extend
+#print axioms FormalDP.categoricalCount_mass_extend_ratio
+#print axioms FormalDP.categoricalCount_extend_sum
+#print axioms FormalDP.countExtensionWeight_pos
+#print axioms FormalDP.Mechanism.countPrivacyDifference_extension
+#print axioms FormalDP.Mechanism.countPrivacyGram_extension_integral
+#print axioms FormalDP.Mechanism.countPrivacyGram_weighted_sum
+#print axioms FormalDP.Mechanism.countPrivacyGram_weighted_decomposition
+
+#print axioms FormalDP.countExtensionWeight_le
+#print axioms FormalDP.countExtensionWeight_inv_le
+#print axioms FormalDP.countPrivacyWeight_abs_sub_one_le
+#print axioms FormalDP.countExtensionWeight_sub_one
+#print axioms FormalDP.countExtensionWeight_central_le
+#print axioms FormalDP.countPrivacyWeight_central_le
+#print axioms FormalDP.countPrivacyWeightError_norm_le
+#print axioms FormalDP.countPrivacyWeightErrorBound_cubic
+#print axioms FormalDP.countPrivacyCubicBound_tendsto
+#print axioms FormalDP.countPrivacyWeightErrorBound_tendsto
+#print axioms FormalDP.countPrivacyWeightError_uniform_on_compact
+#print axioms FormalDP.countPrivacyGram_uniform_approximation
+
+#print axioms FormalDP.countJointGram_uniform_bounded_budget
+#print axioms FormalDP.countJointGram_uniform_on_compact
+#print axioms FormalDP.countJointGram_uniform_sample_size
+#print axioms FormalDP.countJointMoments_uniform_on_compact
+#print axioms FormalDP.categoricalTransition_compact_posDef
+#print axioms FormalDP.countJointGram_inverse_uniform_on_compact
+#print axioms FormalDP.categoricalPrecision_continuous
+#print axioms FormalDP.compact_posDef_inverse_stability
+#print axioms FormalDP.secondMoment_projection_cross_lowerBound
+
+#print axioms FormalDP.crossMoment_bilinear
+#print axioms FormalDP.crossMoment_matrix_apply
+#print axioms FormalDP.Mechanism.countResidualVector_memLp
+#print axioms FormalDP.Mechanism.countDifferenceVector_memLp
+#print axioms FormalDP.Mechanism.countJointGram_secondMoment
+#print axioms FormalDP.Mechanism.countJointGram_posSemidef
+#print axioms FormalDP.Mechanism.countCrossMatrix_crossMoment
+#print axioms FormalDP.Mechanism.countResidualGram_apply
+#print axioms FormalDP.Mechanism.countResidualGram_projection
+#print axioms FormalDP.matrix_perturbation_add_identity
+#print axioms FormalDP.compact_matrix_conjugation_stability
+#print axioms FormalDP.countResidualGram_uniform_lowerBound
+
+#print axioms FormalDP.condExp_comp_measurePreserving
+#print axioms FormalDP.Mechanism.countChannel_joint_measurePreserving
+#print axioms FormalDP.matrix_conjugate_identity_error
+#print axioms FormalDP.Mechanism.countResidualVector_eq_condExp
+#print axioms FormalDP.Mechanism.countResidualVector_comp_counts
+#print axioms FormalDP.Mechanism.countResidualGram_eq_iid
+#print axioms FormalDP.Mechanism.countOutput_information_residual_normalized
+#print axioms FormalDP.categoricalOutput_transition_uniform
+#print axioms FormalDP.Mechanism.categoricalCountOutput_law
+#print axioms FormalDP.Mechanism.categoricalCountOutput_information
+#print axioms FormalDP.categoricalCountOutput_transition_contraction
+
+#print axioms FormalDP.categoricalIndicator_score
+#print axioms FormalDP.covariance_woodbury_information
+#print axioms FormalDP.categoricalTransitionInformation_concave
+#print axioms FormalDP.categoricalSubmodelInformation_concave
+#print axioms FormalDP.categoricalLinearStatistic_mean
+#print axioms FormalDP.categoricalLinearStatistic_weighted_mean
+#print axioms FormalDP.categoricalLinearStatistic_mean_hasFDerivAt
+#print axioms FormalDP.categoricalLinearStatistic_centered
+#print axioms FormalDP.categoricalLinearStatistic_covariance
+#print axioms FormalDP.categoricalIndicator_scoreOperator
+#print axioms FormalDP.categoricalLinearStatistic_scoreMatrix
+#print axioms FormalDP.categoricalGram_exists_linearStatistic
+#print axioms FormalDP.categoricalGram_exists_gaussianStatistic
+#print axioms FormalDP.categoricalGram_exists_gaussianStatistic_submodel
+#print axioms FormalDP.categoricalCountOutput_gaussian_contraction
+
+#print axioms FormalDP.DQMDensityModel.submodel_law
+#print axioms FormalDP.DQMDensityModel.submodel_fisher_quadratic
+#print axioms FormalDP.DQMDensityModel.submodel_fisher
+#print axioms FormalDP.operatorMatrix_rectangular_congruence
+#print axioms FormalDP.rectangular_identity_error
+#print axioms FormalDP.categoricalLinearStatistic_submodel_mean_hasFDerivAt
+#print axioms FormalDP.Mechanism.categoricalSubmodel_law
+#print axioms FormalDP.categoricalSubmodel_transition_contraction
+#print axioms FormalDP.categoricalSubmodel_gaussian_contraction
+
+#print axioms FormalDP.cellDatasetKernel_iidLaw
+#print axioms FormalDP.cellDataset_table_map
+#print axioms FormalDP.cellKernel_conditional_mix
+#print axioms FormalDP.Mechanism.frozenCell_apply
+#print axioms FormalDP.frozenCell_table_atMostOne
+#print axioms FormalDP.Mechanism.frozenCell_isZCDP
+#print axioms FormalDP.Mechanism.frozenCell_iidLaw
+#print axioms FormalDP.Mechanism.exists_frozenPartition
+
+#print axioms FormalDP.simpleFunc_ae_positive_fiber
+#print axioms FormalDP.simpleFunc_exists_positive_fibers
+#print axioms FormalDP.exists_simpleFunc_positive_fibers_L1
+#print axioms FormalDP.integral_norm_condExp_le
+#print axioms FormalDP.partition_residual_L1_le_twice
+#print axioms FormalDP.exists_positive_partition_conditional_L1
+#print axioms FormalDP.exists_finite_positive_partition_L1
+#print axioms FormalDP.exists_center_score_frozen_partition
+
+#print axioms FormalDP.cellRestrictionL1_coe
+#print axioms FormalDP.densityVectorL1_coe
+#print axioms FormalDP.cellRestrictionL1_integral
+#print axioms FormalDP.cellDensityResidual_coe
+#print axioms FormalDP.cellDensityResidual_norm
+#print axioms FormalDP.cellDensityResidual_continuousAt
+#print axioms FormalDP.finiteCellResidual_continuousAt
+#print axioms FormalDP.C1DensityScoreModel.cellMass_eq
+#print axioms FormalDP.C1DensityScoreModel.cellMass_continuous
+#print axioms FormalDP.C1DensityScoreModel.finiteCellMass_eventually_lower
+#print axioms FormalDP.C1DensityScoreModel.partitionResidual_eq
+#print axioms FormalDP.C1DensityScoreModel.partitionResidual_continuousAt
+#print axioms FormalDP.C1DensityScoreModel.partitionResidual_eventually_lt
+#print axioms FormalDP.C1DensityScoreModel.partitionResidual_uniform_shrinking
+
+#print axioms FormalDP.setIntegral_finite_fibers
+#print axioms FormalDP.finiteCellMean_comp_integrable
+#print axioms FormalDP.finiteCellMean_eq_condExp
+#print axioms FormalDP.finitePartition_residual_eq_sum
+#print axioms FormalDP.C1DensityScoreModel.partitionResidual_eq_conditional
+#print axioms FormalDP.C1DensityScoreModel.exists_fixed_partition_uniform_residual
+
+#print axioms FormalDP.scoreOperator_sub_norm_le
+#print axioms FormalDP.C1DensityScoreModel.scoreNormMean_eq_density_norm
+#print axioms FormalDP.C1DensityScoreModel.scoreNormMean_eventually_le
+#print axioms FormalDP.densityDiameterBound_transition_tendsto
+#print axioms FormalDP.privateOutputScore_sub_norm_le
+#print axioms FormalDP.privateFisher_sub_norm_le
+#print axioms FormalDP.privateFisher_normalized_sub_norm_le
+#print axioms FormalDP.privateFisher_conditional_sub_norm_le
+#print axioms FormalDP.C1DensityScoreModel.exists_fixed_partition_uniform_privateFisher_error
+
+#print axioms FormalDP.fisherInformation_eq_of_pairings
+#print axioms FormalDP.kernelScore_fisher_eq_of_joint_map
+#print axioms FormalDP.cellChannel_joint_measurePreserving
+#print axioms FormalDP.cellDatasetKernel_labels
+#print axioms FormalDP.Mechanism.frozenCell_joint_measurePreserving
+#print axioms FormalDP.Mechanism.frozenCell_score_fisher
+#print axioms FormalDP.Mechanism.exists_frozenPartition_score
+#print axioms FormalDP.C1DensityScoreModel.exists_fixed_partition_uniform_frozenFisher_error
+
+#print axioms FormalDP.iidKernelScore_fisher_congr
+#print axioms FormalDP.DQMDensityModel.finiteObserved_law
+#print axioms FormalDP.DQMDensityModel.finiteObserved_score_conditional
+#print axioms FormalDP.DQMDensityModel.finiteObserved_score_ae
+#print axioms FormalDP.DQMDensityModel.exists_partitionIIDOutput_fisher
+#print axioms FormalDP.DQMDensityModel.exists_fixed_partition_uniform_frozenDQM_error
+
+#print axioms FormalDP.renyiMoment_map_likelihood
+#print axioms FormalDP.renyiDivergence_map_likelihood
+#print axioms FormalDP.renyiDivergence_mixture_le_countable
+#print axioms FormalDP.kernelScore_fisher_of_recover
+#print axioms FormalDP.privateFisher_sub_norm_le_countable
+
+#print axioms FormalDP.categoricalCoordinates_baseline
+#print axioms FormalDP.categoricalCoordinates_mem
+#print axioms FormalDP.categoricalLaw_coordinates
+#print axioms FormalDP.partitionMassOperator_apply
+#print axioms FormalDP.exists_option_positive_partition_L1
+#print axioms FormalDP.C1DensityScoreModel.partitionCoordinates_eq
+#print axioms FormalDP.C1DensityScoreModel.partitionCoordinates_contDiff
+#print axioms FormalDP.C1DensityScoreModel.partitionCoordinates_hasFDerivAt
+#print axioms FormalDP.C1DensityScoreModel.partitionCoordinates_derivative_basis
+#print axioms FormalDP.C1DensityScoreModel.partitionCoordinates_derivative_continuous
+#print axioms FormalDP.C1DensityScoreModel.partitionCoordinates_mem
+#print axioms FormalDP.C1DensityScoreModel.partitionCoordinates_law
+#print axioms FormalDP.C1DensityScoreModel.exists_partitionChart
+#print axioms FormalDP.C1DensityScoreModel.partitionChartOutput_law
+#print axioms FormalDP.C1DensityScoreModel.exists_partitionChart_gaussian_contraction
+
+#print axioms FormalDP.DQMDensityModel.boundedTest_score_eq_of_law
+#print axioms FormalDP.DQMDensityModel.score_ae_eq_of_law
+#print axioms FormalDP.DQMDensityModel.fisher_eq_of_law
+#print axioms FormalDP.C1DensityScoreModel.partitionChartOutput_fisher
+#print axioms FormalDP.UnitDiameterStatistic.comap_law
+#print axioms FormalDP.UnitDiameterStatistic.comap_integral
+#print axioms FormalDP.statisticCovarianceMatrix_comap
+#print axioms FormalDP.DQMDensityModel.partitionStatistic_mean
+#print axioms FormalDP.DQMDensityModel.partitionStatistic_scoreOperator
+#print axioms FormalDP.DQMDensityModel.partitionStatistic_scoreMatrix
+#print axioms FormalDP.DQMDensityModel.partitionStatistic_covariance
+#print axioms FormalDP.DQMDensityModel.exists_partitionGaussian_contraction
+
+#print axioms FormalDP.DQMDensityModel.exists_fixed_partition_originalGaussian_bound
+#print axioms FormalDP.categoricalSubmodelInformation_continuousAt
+#print axioms FormalDP.categoricalSubmodelInformation_uniform_center
+#print axioms FormalDP.continuous_uniform_shrinking
+#print axioms FormalDP.categoricalInformation_uniform_shrinking
+#print axioms FormalDP.C1DensityScoreModel.partitionInformation_uniform_shrinking
+
+#print axioms FormalDP.categoricalSubmodelInformation_isHermitian
+#print axioms FormalDP.operator_error_posSemidef
+#print axioms FormalDP.C1DensityScoreModel.partition_centerGram_contraction
+#print axioms FormalDP.DQMDensityModel.exists_fixed_partition_centerGram_bound
+#print axioms FormalDP.informationLowerEnvelope_isClosed
+#print axioms FormalDP.informationLowerEnvelope_convex
+#print axioms FormalDP.integrable_of_compact_information_domination
+#print axioms FormalDP.integral_dominated_by_concave_information
+#print axioms FormalDP.categoricalSubmodelInformation_continuousOn_gram
+#print axioms FormalDP.categoricalInformation_average
+#print axioms FormalDP.DQMDensityModel.exists_fixed_partition_averagedGram_bound
+
+#print axioms FormalDP.gaussianInformation_eq_scaled_unified
+#print axioms FormalDP.categoricalSubmodelInformation_zero
+#print axioms FormalDP.DQMDensityModel.partition_centerGram_exists_statistic
+#print axioms FormalDP.DQMDensityModel.partition_centerGram_mem_scaled_unified
+#print axioms FormalDP.DQMDensityModel.averagedFisher_eventually_unified_bound
+
+#print axioms FormalDP.normalized_inverseRisk_of_domination
+#print axioms FormalDP.DQMDensityModel.retractedPrior_averageFisher
+#print axioms FormalDP.DQMDensityModel.transition_bayesRisk_eventually_lower
+#print axioms FormalDP.compact_inverseRisk_liminf
+#print axioms FormalDP.SmoothPrior.transitionNormalized_fisher_tendsto
+#print axioms FormalDP.DQMDensityModel.transitionLocal_minimax_lower
+
+#print axioms FormalDP.commonInformationScale_eq_samplingShare_mul
+#print axioms FormalDP.budgetRatio_tendsto_of_share
+#print axioms FormalDP.finiteTransition_scales
+#print axioms FormalDP.transition_commonScale_conversion
+#print axioms FormalDP.transition_commonScale_factor_tendsto
+#print axioms FormalDP.one_le_privacyRate_mul_commonScale_sqrt
+#print axioms FormalDP.localParameterWindow_rescale
+#print axioms FormalDP.limsup_mul_tendsto_le
+#print axioms FormalDP.DQMDensityModel.localWindow_minimax_upper_of_C1
+#print axioms FormalDP.DQMDensityModel.transitionLocal_minimax_upper
+#print axioms FormalDP.DQMDensityModel.transitionLocal_minimax_tendsto
+#print axioms FormalDP.DQMDensityModel.transitionLocal_minimax_commonScale_tendsto
+#print axioms FormalDP.DQMDensityModel.transitionUnifiedLocal_minimax_tendsto
+
+#print axioms FormalDP.exists_localWindow_rescaling
+#print axioms FormalDP.DQMDensityModel.privateLocal_minimax_commonScale_tendsto
+#print axioms FormalDP.DQMDensityModel.privateUnifiedLocal_minimax_tendsto
+#print axioms FormalDP.DQMDensityModel.unifiedLocal_minimax_tendsto_of_lt_one
+
+-- Actual local experiment comparison and bounded randomized-risk transfer.
+#print axioms FormalDP.l2Product_inner
+#print axioms FormalDP.l2MultiplyL1_norm_le
+#print axioms FormalDP.l2Square_unit_distance_le
+#print axioms FormalDP.DQMDensityModel.sqrtDensity_inner_nonneg
+#print axioms FormalDP.DQMDensityModel.probabilityTV_le_sqrtDensity_distance
+#print axioms FormalDP.DQMDensityModel.iid_sqrtDensity_inner
+#print axioms FormalDP.DQMDensityModel.iid_sqrtDensity_distance_sq_le
+#print axioms FormalDP.DQMDensityModel.iid_probabilityTV_le_sqrtDensity_distance
+#print axioms FormalDP.DQMDensityModel.difference_remainder_isLittleO
+#print axioms FormalDP.DQMDensityModel.sameTangent_isLittleO
+#print axioms FormalDP.DQMDensityModel.iid_probabilityTV_eventually_le_of_commonCenter
+#print axioms FormalDP.DQMDensityModel.iid_probabilityTV_eventually_le_of_sameTangent
+#print axioms FormalDP.DQMDensityModel.iid_probabilityTV_uniform_tendsto_of_sameTangent
+#print axioms FormalDP.abs_integral_sub_le_probabilityTV
+#print axioms FormalDP.mechanismRisk_le_bound
+#print axioms FormalDP.mechanismRisk_sub_le_probabilityTV
+#print axioms FormalDP.DQMDensityModel.iid_mechanismRisk_eventually_close_of_commonCenter
+#print axioms FormalDP.DQMDensityModel.iid_mechanismRisk_eventually_close_of_sameTangent
+
+-- Constructed bounded-score affine comparison experiments and tangent approximation.
+#print axioms FormalDP.affineRoot_normalizer_pos
+#print axioms FormalDP.affineRoot_norm_sq
+#print axioms FormalDP.affineRoot_contDiff
+#print axioms FormalDP.affineRoot_zero
+#print axioms FormalDP.affineRoot_derivative_continuous
+#print axioms FormalDP.affineRoot_hasFDerivAt
+#print axioms FormalDP.affineRootDerivative_continuous
+#print axioms FormalDP.affineRoot_hasFDerivAt_zero
+#print axioms FormalDP.affineRootDomain_isOpen
+#print axioms FormalDP.zero_mem_affineRootDomain
+#print axioms FormalDP.affineRootDensity_aemeasurable
+#print axioms FormalDP.affineRootDensity_probability
+#print axioms FormalDP.affineRootDensity_zero
+#print axioms FormalDP.affineRoot_nonnegative
+#print axioms FormalDP.affineRoot_sqrtDensity
+#print axioms FormalDP.boundedRootDirection_memLp
+#print axioms FormalDP.boundedRootTangent_coe
+#print axioms FormalDP.boundedRootTangent_relative_bound
+#print axioms FormalDP.DQMDensityModel.boundedRootTangent_orthogonal
+#print axioms FormalDP.DQMDensityModel.boundedAffine_probability
+#print axioms FormalDP.DQMDensityModel.boundedAffine_center_law
+#print axioms FormalDP.DQMDensityModel.boundedRootTangent_error_sq
+#print axioms FormalDP.DQMDensityModel.boundedRootTangent_error_le
+#print axioms FormalDP.DQMDensityModel.boundedAffine_local_sqrt
+#print axioms FormalDP.centeredTruncatedScore_measurable
+#print axioms FormalDP.centeredTruncatedScore_norm_le
+#print axioms FormalDP.truncatedScore_error_sq_tendsto_zero
+#print axioms FormalDP.centeredTruncatedScore_error_sq_tendsto_zero
+#print axioms FormalDP.DQMDensityModel.truncatedRootTangent_tendsto
+#print axioms FormalDP.DQMDensityModel.truncatedRootInformation_tendsto
+#print axioms FormalDP.DQMDensityModel.affineRootInformation_continuous
+#print axioms FormalDP.DQMDensityModel.exists_affineRoot_comparison
+
+-- Full smooth comparison models, actual Fisher and uniform randomized-risk transfer.
+#print axioms FormalDP.affineScoreVector_measurable
+#print axioms FormalDP.affineScore_denominator_lower
+#print axioms FormalDP.affineScoreVector_norm_le
+#print axioms FormalDP.affineScoreVector_memLp
+#print axioms FormalDP.affineRootDerivative_orthogonal
+#print axioms FormalDP.affineRootDerivative_score_eq
+#print axioms FormalDP.affineScoreVector_centered
+#print axioms FormalDP.affineRootDensityMap_contDiff
+#print axioms FormalDP.DQMDensityModel.boundedAffineDQM_fisher
+#print axioms FormalDP.DQMDensityModel.boundedAffineDQM_fisher_continuous
+#print axioms FormalDP.DQMDensityModel.boundedAffineDQM_density_contDiff
+#print axioms FormalDP.DQMDensityModel.boundedAffineDQM_center
+#print axioms FormalDP.DQMDensityModel.exists_smoothDQM_comparison
+#print axioms FormalDP.DQMDensityModel.exists_smoothDQM_uniform_risk_comparison
+
+-- PSD clipping and extended quadratic-risk transfer to smooth experiments.
+#print axioms FormalDP.mechanismRisk_const_mul
+#print axioms FormalDP.radialClipFactor_nonneg
+#print axioms FormalDP.radialClipFactor_le_one
+#print axioms FormalDP.radialClipFactor_mul_le
+#print axioms FormalDP.radialClip_norm_sub_le
+#print axioms FormalDP.weightedNorm_nonneg
+#print axioms FormalDP.weightedNorm_continuous
+#print axioms FormalDP.weightedNorm_gram
+#print axioms FormalDP.weightedNorm_le_opNorm
+#print axioms FormalDP.weightedRadialClip_measurable
+#print axioms FormalDP.weightedRadialClip_radius
+#print axioms FormalDP.quadraticLoss_weightedRadialClip_le
+#print axioms FormalDP.quadraticLoss_weightedRadialClip_bound
+#print axioms FormalDP.rootNClipRadius_nonneg
+#print axioms FormalDP.weightedNorm_le_rootNClipRadius
+#print axioms FormalDP.rootN_quadraticLoss_clip_bound
+#print axioms FormalDP.weightedClipMechanism_private
+#print axioms FormalDP.quadraticRisk_weightedClipMechanism_le
+#print axioms FormalDP.mechanismRisk_scaled_clip
+#print axioms FormalDP.DQMDensityModel.exists_smoothDQM_quadratic_risk_transfer
+
+-- Actual root-n priors and classical randomized Bayes bounds.
+#print axioms FormalDP.loewnerLE_add_id_of_norm_sub_le
+#print axioms FormalDP.average_information_le_const
+#print axioms FormalDP.SmoothPrior.exists_rootN_priors
+#print axioms FormalDP.DQMDensityModel.sampling_bayesRisk_lower
+#print axioms FormalDP.DQMDensityModel.sampling_bayesRisk_eventually_lower
+#print axioms FormalDP.DQMDensityModel.exists_rootN_bayes_lower
+
+-- Pointwise-DQM sampling lower bound on expanding root-n windows.
+#print axioms FormalDP.DQMDensityModel.exists_sampling_comparison_lower
+#print axioms FormalDP.DQMDensityModel.sampling_fixedRadius_risk_liminf
+#print axioms FormalDP.DQMDensityModel.sampling_fixedRadius_minimax_lower
+#print axioms FormalDP.DQMDensityModel.sampling_expandingWindow_minimax_lower
+
+-- Unified local efficiency, all limiting shares, and sampling corollary.
+#print axioms FormalDP.one_le_sqrt_sampling_mul_commonScale
+#print axioms FormalDP.samplingShare_tendsto_one_of_budgetRatio
+#print axioms FormalDP.DQMDensityModel.samplingUnifiedLocal_minimax_lower
+#print axioms FormalDP.DQMDensityModel.samplingUnifiedLocal_minimax_tendsto
+#print axioms FormalDP.DQMDensityModel.unifiedLocal_minimax_tendsto
+#print axioms FormalDP.DQMDensityModel.samplingLocal_minimax_tendsto
+
+-- Actual local mean-inverse attainment with the exact maximal-risk limit.
+#print axioms FormalDP.DQMDensityModel.exists_unifiedLocal_attaining_sequence
+
+-- Fixed-statistic actual local upper bound and absolute-deviation suprema.
+#print axioms FormalDP.iSup_abs_ofReal_tendsto_zero_of_uniform
+#print axioms FormalDP.ciSup_abs_tendsto_zero_of_extended
+#print axioms FormalDP.DQMDensityModel.exists_fixedStatistic_local_upper
+#print axioms FormalDP.DQMDensityModel.exists_fixedStatistic_local_upper_real
+
+-- Compact identification, actual local charts and deterministic localization.
+#print axioms FormalDP.exists_finite_separating_family
+#print axioms FormalDP.compact_identifier_separation
+#print axioms FormalDP.compact_identifier_minimizer_localizes
+#print axioms FormalDP.compact_identifier_exists_minimizer
+#print axioms FormalDP.DQMDensityModel.exists_locally_identifying_statistic
+#print axioms FormalDP.DQMDensityModel.exists_finite_identifying_charts
+
+-- Complete actual bounded identifier on compact parameter sets.
+#print axioms FormalDP.UnitDiameterStatistic.exists_norm_bound
+#print axioms FormalDP.UnitDiameterStatistic.euclidean_mean_eq_iff
+#print axioms FormalDP.exists_statistic_separating_measures
+#print axioms FormalDP.exists_statistic_pair_identification
+#print axioms FormalDP.exists_statistic_finite_identification
+#print axioms FormalDP.DQMDensityModel.exists_bounded_identifier
+
+-- Borel exact compact selection and actual private preliminary estimator.
+#print axioms FormalDP.exists_measurable_compact_real_selection
+#print axioms FormalDP.exists_measurable_compact_selection
+#print axioms FormalDP.exists_measurable_closest_mean
+#print axioms FormalDP.DQMDensityModel.exists_private_preliminary_estimator
+
+-- Actual uniform exponential concentration and private localization rate.
+#print axioms FormalDP.subgaussian_abs_tail
+#print axioms FormalDP.iid_bounded_centered_mean_subgaussian
+#print axioms FormalDP.gaussianReal_zero_subgaussian
+#print axioms FormalDP.empiricalNoise_coordinate_subgaussian
+#print axioms FormalDP.coordinateGaussian_coordinate_subgaussian
+#print axioms FormalDP.exists_coordinate_large_of_norm
+#print axioms FormalDP.vector_subgaussian_norm_tail
+#print axioms FormalDP.centeredReleaseLaw_norm_tail
+#print axioms FormalDP.gaussianEmpiricalMean_noise_tail
+#print axioms FormalDP.localization_exponential_decay
+#print axioms FormalDP.preliminary_error_le_noise_tail
+#print axioms FormalDP.private_preliminary_uniform_rate
+#print axioms FormalDP.exists_private_localization_of_identifier
+#print axioms FormalDP.DQMDensityModel.exists_private_localization
+
+-- Quarter-power resource allocation and second-stage scale preservation.
+#print axioms FormalDP.commonScale_retained_fraction_eq
+#print axioms FormalDP.samplingShare_retained_fraction_eq
+#print axioms FormalDP.retained_resources_preserve_scale_and_share
+#print axioms FormalDP.negligible_split_preserves_second_stage
+#print axioms FormalDP.rpow_div_log_tendsto_atTop
+#print axioms FormalDP.half_le_nat_floor_of_two_le
+#print axioms FormalDP.quarter_allocation_bounds
+#print axioms FormalDP.floor_fraction_tendsto_zero
+#print axioms FormalDP.quarter_allocation_resources
+#print axioms FormalDP.common_information_resource_bounds
+#print axioms FormalDP.common_scale_quarter_allocation
+#print axioms FormalDP.common_scale_quarter_second_stage
+#print axioms FormalDP.trace_mul_pos_of_posDef
+#print axioms FormalDP.finiteInverseLoss_pos
+#print axioms FormalDP.DQMDensityModel.statisticScoreMatrix_continuous
+#print axioms FormalDP.DQMDensityModel.statisticScoreMatrix_eventually_nonsingular
+#print axioms FormalDP.DQMDensityModel.statisticInverseRisk_continuousAt
+#print axioms FormalDP.DQMDensityModel.statisticMixedCovariance_eventually_posDef
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_le_inverseRisk
+#print axioms FormalDP.DQMDensityModel.exists_nearOptimal_statistic_neighborhood
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_toReal_upperSemicontinuousAt
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_upperSemicontinuousAt
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_toReal_pos
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_compact_upper
+#print axioms FormalDP.DQMDensityModel.samplingEfficiencyConstant_continuousOn
+#print axioms FormalDP.DQMDensityModel.samplingEfficiencyConstant_compact_bounds
+#print axioms FormalDP.DQMDensityModel.exists_relative_risk_neighborhood
+#print axioms FormalDP.DQMDensityModel.exists_finite_relative_risk_cover
+#print axioms FormalDP.DQMDensityModel.exists_finite_sampling_risk_cover
+#print axioms FormalDP.boundedVectorTestL1_norm_le
+#print axioms FormalDP.boundedTestL1_norm_le
+#print axioms FormalDP.DQMDensityModel.boundedExpectation_dist_le
+#print axioms FormalDP.DQMDensityModel.statisticMeanMap_dist_le
+#print axioms FormalDP.DQMDensityModel.statisticScoreOperator_dist_le
+#print axioms FormalDP.DQMDensityModel.densityL1Derivative_continuous
+#print axioms FormalDP.DQMDensityModel.eventually_uniform_statistic_mean_score
+#print axioms FormalDP.DQMDensityModel.boundedCovariance_dist_le
+#print axioms FormalDP.DQMDensityModel.statisticCovarianceMatrix_dist_le
+#print axioms FormalDP.DQMDensityModel.statisticCovarianceMatrix_dist_le_of_diameter
+#print axioms FormalDP.DQMDensityModel.eventually_uniform_statistic_covariance
+#print axioms FormalDP.DQMDensityModel.eventually_uniform_statistic_matrices
+#print axioms FormalDP.ordinaryInformation_uniform_near_bounded
+#print axioms FormalDP.DQMDensityModel.exists_statisticScoreMatrix_norm_bound
+#print axioms FormalDP.DQMDensityModel.statisticCovarianceMatrix_norm_le
+#print axioms FormalDP.DQMDensityModel.eventually_uniform_unifiedStatisticInformation
+#print axioms FormalDP.DQMDensityModel.unifiedInformationRegion_parameter_hausdorff_tendsto
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_lowerSemicontinuousAt
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_continuousAt_interior
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_continuousOn
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_compact_bounds
+#print axioms FormalDP.DQMDensityModel.exists_finite_unified_risk_cover
+#print axioms FormalDP.compactProjection_mem
+#print axioms FormalDP.compactProjection_inner_le
+#print axioms FormalDP.compactProjection_eq_self
+#print axioms FormalDP.compactProjection_lipschitz
+#print axioms FormalDP.compactProjection_range
+#print axioms FormalDP.compactProjection_readout
+#print axioms FormalDP.ClosedBallInverseChart.image_subset_interior
+#print axioms FormalDP.ClosedBallInverseChart.readout_properties
+#print axioms FormalDP.exists_closedBallInverseChart
+#print axioms FormalDP.DQMDensityModel.exists_nearOptimal_chart_at
+#print axioms FormalDP.DQMDensityModel.exists_finite_nearOptimal_charts
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.readout_properties
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.exists_uniform_projection_radius
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.inverse_hasFDerivAt
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.readout_hasFDerivAt
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.relative_risk_sup_le
+#print axioms FormalDP.DQMDensityModel.finite_nearOptimal_charts_uniform_projection_radius
+
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.exists_linearization_norm_bound
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.gaussian_meanSquare_uniform
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.normalizedExpansionError_nonneg
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.output_meanSquare_uniform
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.releaseNoise_meanSquare_uniform
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.uniform_remainder
+#print axioms FormalDP.DQMDensityModel.finite_charts_expansion_sup_tendsto
+#print axioms FormalDP.DQMDensityModel.finite_charts_meanSquare_uniform
+#print axioms FormalDP.compact_contDiff_uniform_remainder
+#print axioms FormalDP.integrated_remainder_of_uniform_bounds
+#print axioms FormalDP.uniform_meanSquare_of_moment_bounds
+
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.estimator_isZCDP
+#print axioms FormalDP.DQMDensityModel.exists_robust_gaussianTwoStageChartEstimator
+#print axioms FormalDP.DQMDensityModel.finite_chart_readouts_compact
+#print axioms FormalDP.DQMDensityModel.gaussianTwoStageChartEstimator_isZCDP
+#print axioms FormalDP.DQMDensityModel.twoStageChartEstimator_iid_lintegral
+#print axioms FormalDP.DQMDensityModel.twoStageChartEstimator_isZCDP
+#print axioms FormalDP.DQMDensityModel.twoStageChartTranscript_apply
+#print axioms FormalDP.IsZCDP.restrictRecords
+#print axioms FormalDP.adjacent_restrictRecords
+#print axioms FormalDP.exists_measurable_first_chart
+#print axioms FormalDP.exists_robust_measurable_chart_selection
+#print axioms FormalDP.iidLaw_split_lintegral
+#print axioms FormalDP.iidLaw_split_measurePreserving
+#print axioms FormalDP.isClosed_chartEligible
+#print axioms FormalDP.selectedMechanismKernel_atHistory
+#print axioms FormalDP.selectedMechanism_isZCDP
+#print axioms FormalDP.selectedSplit_iid_lintegral
+
+#print axioms FormalDP.DQMDensityModel.exists_twoStage_uniform_risk_bound
+#print axioms FormalDP.DQMDensityModel.finite_chart_iid_risk_bound
+#print axioms FormalDP.DQMDensityModel.finite_chart_quadraticLoss_bound
+#print axioms FormalDP.DQMDensityModel.twoStageChartEstimator_relativeRisk_limsup
+#print axioms FormalDP.DQMDensityModel.twoStageChartEstimator_risk_le
+#print axioms FormalDP.iidOutputLaw_postprocess_lintegral
+#print axioms FormalDP.iidOutputLaw_postprocess_risk_le
+#print axioms FormalDP.lintegral_le_good_add_bad
+#print axioms FormalDP.relativeRisk_sup_limsup_of_localization
+#print axioms FormalDP.uniform_relativeRisk_of_localization
+
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.covarianceTrace_share_bound
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.nearOptimal_risk_uniform
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.output_risk_limit_uniform
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.output_risk_trace_uniform
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.quadraticRisk_uniform
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.releaseNoise_linear_risk_bound
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.releaseNoise_readout_memLp
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.releaseNoise_risk_approximation_uniform
+#print axioms FormalDP.DQMDensityModel.finite_nearOptimal_chart_risk_uniform
+#print axioms FormalDP.integral_norm_linearMap_sq_le
+#print axioms FormalDP.mixedTrace_share_bound
+#print axioms FormalDP.normalized_risk_sub_le
+#print axioms FormalDP.uniform_meanSquare_linearMap
+#print axioms FormalDP.uniform_risk_of_meanSquare
+
+#print axioms FormalDP.DQMDensityModel.CompactChartPlan.estimator_eventually_isZCDP
+#print axioms FormalDP.DQMDensityModel.CompactChartPlan.totalEstimator_eventually_iidOutputLaw
+#print axioms FormalDP.DQMDensityModel.CompactChartPlan.totalEstimator_isZCDP
+#print axioms FormalDP.DQMDensityModel.CompactChartPlan.totalEstimator_risk_limsup
+#print axioms FormalDP.DQMDensityModel.exists_allocated_compact_plan
+#print axioms FormalDP.DQMDensityModel.exists_allocated_private_localization
+#print axioms FormalDP.DQMDensityModel.finite_chart_risk_total_scale
+#print axioms FormalDP.DQMDensityModel.nearOptimal_twoStage_relativeRisk_limsup
+#print axioms FormalDP.Mechanism.castSize_iidOutputLaw
+#print axioms FormalDP.Mechanism.castSize_isZCDP
+#print axioms FormalDP.allocated_secondStage_resources
+#print axioms FormalDP.preliminaryAllocation_growth
+#print axioms FormalDP.preliminaryBudget_eventually_eq
+#print axioms FormalDP.preliminaryBudget_pos
+#print axioms FormalDP.subtype_preliminary_error_eq
+#print axioms FormalDP.uniform_risk_scale_transfer
+
+#print axioms FormalDP.DQMDensityModel.exists_compact_private_upper
+#print axioms FormalDP.exists_diagonal_limsup_le
+
+#print axioms FormalDP.DQMDensityModel.compactRelativeMinimax_lower
+#print axioms FormalDP.DQMDensityModel.compactRelativeMinimax_tendsto
+#print axioms FormalDP.DQMDensityModel.scaled_localMinimax_le_compactRelativeMinimax
+#print axioms FormalDP.DQMDensityModel.scaled_localRisk_le_compactRelativeMaxRisk
+#print axioms FormalDP.affineWindow_eventually_subset
+#print axioms FormalDP.exists_expanding_shrinking_radii
+
+#print axioms FormalDP.DQMDensityModel.compactMinimax_lower_at_interior
+#print axioms FormalDP.DQMDensityModel.compactMinimax_tendsto
+#print axioms FormalDP.DQMDensityModel.exists_compactMinimax_tendsto_max
+#print axioms FormalDP.DQMDensityModel.scaled_compactRisk_le_relative
+
+#print axioms FormalDP.bounded_triangular_charFun_pow_tendsto
+#print axioms FormalDP.charFun_centered_bounded_remainder
+#print axioms FormalDP.norm_exp_imaginary_remainder_le
+#print axioms FormalDP.scalarIIDSumLaw_charFun
+#print axioms FormalDP.scalarIIDSumLaw_tendsto_gaussian
+#print axioms FormalDP.vectorIIDSumLaw_charFun
+#print axioms FormalDP.vectorIIDSumLaw_tendsto_gaussian
+
+#print axioms FormalDP.charFun_coordinateGaussian_zero
+#print axioms FormalDP.charFun_scaled_centeredReleaseLaw
+#print axioms FormalDP.empiricalMean_centered_eq
+#print axioms FormalDP.scaledEmpiricalLaw_tendsto_gaussian
+#print axioms FormalDP.scaledReleaseLaw_eq_gaussianEmpiricalMean_output
+#print axioms FormalDP.scaledReleaseLaw_tendsto
+#print axioms FormalDP.scaledReleaseLaw_tendsto_gaussian
+#print axioms FormalDP.scaled_centeredReleaseLaw_eq
+#print axioms FormalDP.vectorIIDSumLaw_tendsto_scaled_gaussian
+
+#print axioms FormalDP.DQMDensityModel.exists_gaussianRelease_tendsto
+#print axioms FormalDP.DQMDensityModel.statistic_direction_second_moment_tendsto
+#print axioms FormalDP.normalizedRelease_scale_identities
+#print axioms FormalDP.normalizedRelease_scale_limits
+
+#print axioms FormalDP.DQMDensityModel.exists_fixedStatistic_sequential_gaussian_limit
+#print axioms FormalDP.integral_norm_le_sqrt_second_moment
+#print axioms FormalDP.lipschitz_integral_sub_le_meanSquare
+#print axioms FormalDP.momentInverseLaw_tendsto
+#print axioms FormalDP.probabilityLaw_tendsto_of_meanSquare
+
+#print axioms FormalDP.DQMDensityModel.exists_fixedStatistic_uniform_gaussian_limit
+#print axioms FormalDP.boundedLipschitzDist_le_of_prokhorov
+#print axioms FormalDP.boundedLipschitzDist_le_two
+#print axioms FormalDP.boundedLipschitzDist_nonneg
+#print axioms FormalDP.boundedLipschitzDist_tendsto_zero
+#print axioms FormalDP.charFun_momentInverseGaussianLaw
+#print axioms FormalDP.charFun_momentInverseGaussianLaw_covariance
+#print axioms FormalDP.momentInverseGaussian_covariance_matrix
+#print axioms FormalDP.momentInverseLaw_eq_estimator_output
+#print axioms FormalDP.nonneg_lipschitz_integral_le_of_prokhorov
+#print axioms FormalDP.shrinkingWindows_of_radius_bound
+#print axioms FormalDP.shrinkingWindows_uniform_of_sequences
+#print axioms FormalDP.unitBoundedLipschitz_integral_abs_le
+#print axioms FormalDP.unitBoundedLipschitz_integral_le_of_prokhorov
+
+#print axioms FormalDP.charFun_covarianceGaussianLaw
+#print axioms FormalDP.charFun_matrixGaussianLaw
+#print axioms FormalDP.covarianceGaussianLaw_BL_tendsto
+#print axioms FormalDP.covarianceGaussianLaw_tendsto
+#print axioms FormalDP.exists_inverse_statistic_sequence
+#print axioms FormalDP.exists_optimizer_gaussian_target_sequence
+#print axioms FormalDP.exists_optimizer_inverse_statistic_sequence
+#print axioms FormalDP.exists_statistic_sequence_tendsto_information
+#print axioms FormalDP.matrixGaussianLaw_BL_tendsto
+#print axioms FormalDP.matrixGaussianLaw_tendsto
+#print axioms FormalDP.momentInverseGaussianLaw_BL_tendsto
+#print axioms FormalDP.momentInverseGaussianLaw_eq_inverse_information
+#print axioms FormalDP.posDef_of_extendedInverseLoss_ne_top
+#print axioms FormalDP.unifiedInformation_minimizer_posDef
+
+#print axioms FormalDP.DQMDensityModel.exists_private_gaussian_diagonal
+#print axioms FormalDP.DQMDensityModel.exists_unifiedLocal_gaussian_attaining_sequence
+#print axioms FormalDP.DQMDensityModel.unifiedLocal_estimatorRisk_tendsto_of_upper
+#print axioms FormalDP.boundedLipschitzDist_triangle
+#print axioms FormalDP.ciSup_nonneg_tendsto_zero_of_uniform
+#print axioms FormalDP.exists_joint_uniform_diagonal
+#print axioms FormalDP.unitBoundedLipschitz_integral_le_dist
+
+#print axioms FormalDP.DQMDensityModel.exists_optimalGaussian_attaining_sequence
+#print axioms FormalDP.existsUnique_unifiedInformation_minimizer
+#print axioms FormalDP.finiteInverseLoss_strict_antitone
+#print axioms FormalDP.finiteInverseLoss_strict_convexCombination
+#print axioms FormalDP.hermitian_congruence_ne_zero
+#print axioms FormalDP.optimalUnifiedInformation_one
+#print axioms FormalDP.optimalUnifiedInformation_posDef
+#print axioms FormalDP.optimalUnifiedInformation_spec
+#print axioms FormalDP.unifiedInformation_minimizer_unique
+#print axioms FormalDP.unifiedInformation_one_minimizer_eq_fisher
+
+#print axioms FormalDP.categoricalDQM_densityL1_contDiff
+#print axioms FormalDP.categoricalDQM_densityL1_eq
+#print axioms FormalDP.categoricalDQM_fisher
+#print axioms FormalDP.categoricalDQM_fisher_inv
+#print axioms FormalDP.categoricalDQM_fisher_posDef
+#print axioms FormalDP.categoricalFullProbabilityWeight_posDef
+#print axioms FormalDP.categoricalFullProbabilityWeight_quadratic
+#print axioms FormalDP.categoricalFullProbabilityWeight_trace
+#print axioms FormalDP.categoricalFullProbability_sampling_minimax_tendsto
+#print axioms FormalDP.categoricalLocal_exists_gaussian_attainment
+#print axioms FormalDP.categoricalLocal_minimax_tendsto
+#print axioms FormalDP.categoricalSampling_minimax_tendsto
+#print axioms FormalDP.categoricalWeight_contDiff
+#print axioms FormalDP.categorical_fullProbability_sampling_constant
+#print axioms FormalDP.categorical_sampling_constant
+#print axioms FormalDP.finiteCountingL1_coe
+
+#print axioms FormalDP.bernoulliCategoricalParameter_bijective
+#print axioms FormalDP.bernoulliCategoricalParameter_coordinate
+#print axioms FormalDP.bernoulliCategoricalStatistic_optimal
+#print axioms FormalDP.bernoulliCategoricalStatistic_scoreMatrix
+#print axioms FormalDP.bernoulli_categoricalLocal_minimax_tendsto
+#print axioms FormalDP.bernoulli_categorical_transition_constants
+#print axioms FormalDP.bernoulli_categorical_unified_constant
+#print axioms FormalDP.categoricalConfigurationMap_diameter
+#print axioms FormalDP.categoricalConfigurationMap_indicator
+#print axioms FormalDP.categoricalConfigurationMap_statistic
+#print axioms FormalDP.categoricalGram_binary_le_one
+#print axioms FormalDP.categoricalGram_binary_unit_loss
+#print axioms FormalDP.categoricalGram_exists_posDef_min
+#print axioms FormalDP.categoricalGram_exists_statistic
+#print axioms FormalDP.categoricalGram_one_binary
+#print axioms FormalDP.categoricalLaw_binary
+#print axioms FormalDP.categoricalLocal_minimax_gram_constant
+#print axioms FormalDP.categoricalStatistic_covariance
+#print axioms FormalDP.categoricalStatistic_finite_loss_iff
+#print axioms FormalDP.categoricalStatistic_gram
+#print axioms FormalDP.categoricalStatistic_gram_mem
+#print axioms FormalDP.categoricalStatistic_information_inv
+#print axioms FormalDP.categoricalStatistic_information_posDef
+#print axioms FormalDP.categoricalStatistic_loss
+#print axioms FormalDP.categoricalStatistic_loss_interpolation
+#print axioms FormalDP.categoricalStatistic_optimal_iff_privacy
+#print axioms FormalDP.categoricalStatistic_scoreMatrix
+#print axioms FormalDP.categorical_constant_interpolation_real
+#print axioms FormalDP.categorical_constant_le_statistic_loss
+#print axioms FormalDP.categorical_exists_common_optimal_statistic
+#print axioms FormalDP.categorical_diameterInformationRegion
+#print axioms FormalDP.categorical_privacy_constant
+#print axioms FormalDP.categorical_transition_normalizations
+#print axioms FormalDP.categorical_unified_constant
+#print axioms FormalDP.mixedCovariance_congruence_inverse
+
+#print axioms FormalDP.categoricalConfigurationMap_matrix
+#print axioms FormalDP.categoricalFullProbabilityWeight_inv
+#print axioms FormalDP.categoricalFullProbability_gram_min
+#print axioms FormalDP.categoricalFullProbability_local_minimax_tendsto
+#print axioms FormalDP.categoricalFullProbability_loss_lower
+#print axioms FormalDP.categoricalFullProbability_privacy_constant
+#print axioms FormalDP.categoricalFullProbability_transition_constants
+#print axioms FormalDP.categoricalFullProbability_unified_constant
+#print axioms FormalDP.categoricalGram_fullWeight_trace_bound
+#print axioms FormalDP.categoricalGram_pairwise_trace_bound
+#print axioms FormalDP.categoricalRectangular_finite_loss_iff
+#print axioms FormalDP.categoricalRectangular_information
+#print axioms FormalDP.categoricalRectangular_information_posDef
+#print axioms FormalDP.categoricalRectangular_loss
+#print axioms FormalDP.categoricalRectangular_loss_interpolation
+#print axioms FormalDP.categoricalRectangular_optimal_iff_privacy
+#print axioms FormalDP.categoricalSimplexGram_exists_optimal_statistic
+#print axioms FormalDP.categoricalSimplexGram_inv
+#print axioms FormalDP.categoricalSimplexGram_loss
+#print axioms FormalDP.categoricalSimplexGram_mem
+#print axioms FormalDP.categoricalThreeGram_mem_iff
+#print axioms FormalDP.categoricalGramRegion_two_eq
+#print axioms FormalDP.categorical_diameterInformationRegion_two
+#print axioms FormalDP.categoricalThreeIsoGram_eq_simplex
+#print axioms FormalDP.categoricalThreeAnisoGram_eq_gram
+#print axioms FormalDP.categoricalThreeIsoGram_mem
+#print axioms FormalDP.categoricalThreeAnisoGram_posSemidef
+#print axioms FormalDP.categoricalThreeAnisoGram_posDef
+#print axioms FormalDP.categoricalThreeAnisoGram_mem
+#print axioms FormalDP.categoricalThreeIsoGram_posDef
+#print axioms FormalDP.categoricalThreeIsoWeight_posDef
+#print axioms FormalDP.categoricalThreeAnisoWeight_posDef
+#print axioms FormalDP.categoricalThreeIsoSupport_posSemidef
+#print axioms FormalDP.categoricalThreeAnisoSupport_posSemidef
+#print axioms FormalDP.categoricalThreeIsoSupport_eq_gradient
+#print axioms FormalDP.categoricalThreeAnisoSupport_eq_gradient
+#print axioms FormalDP.categoricalThreeIsoSupport_trace_le
+#print axioms FormalDP.categoricalThreeAnisoSupport_trace_le
+#print axioms FormalDP.finiteInverseLoss_ge_of_support
+#print axioms FormalDP.categoricalThreeIsoGram_finite_loss_min
+#print axioms FormalDP.categoricalThreeAnisoGram_finite_loss_min
+#print axioms FormalDP.categoricalThreeIsoGram_extended_loss_min
+#print axioms FormalDP.categoricalThreeAnisoGram_extended_loss_min
+#print axioms FormalDP.categoricalThree_unique_of_extended_loss_min
+#print axioms FormalDP.categoricalThreeIsoGram_unique_optimizer
+#print axioms FormalDP.categoricalThreeAnisoGram_unique_optimizer
+#print axioms FormalDP.categoricalThreeIsoGram_inv
+#print axioms FormalDP.categoricalThreeAnisoGram_inv
+#print axioms FormalDP.categoricalThreeIsoGram_iso_loss
+#print axioms FormalDP.categoricalThreeAnisoGram_aniso_loss
+#print axioms FormalDP.categoricalThreeAnisoGram_iso_loss
+#print axioms FormalDP.categoricalThreeIsoGram_aniso_loss
+#print axioms FormalDP.categoricalThree_half_loss_values
+#print axioms FormalDP.categoricalThree_optimizer_difference_det
+#print axioms FormalDP.categoricalSimplexGram_posDef
+#print axioms FormalDP.categoricalSimplexGram_unique
+#print axioms FormalDP.configurationInverseCovariance_posDef
+#print axioms FormalDP.inverse_tangent_posSemidef
+#print axioms FormalDP.matrixRangeInverse_pairing_of_solve
+#print axioms FormalDP.operatorMatrix_rectangular_covariance
+#print axioms FormalDP.rectangularConfiguration_information
+#print axioms FormalDP.rectangularConfiguration_information_inv
+#print axioms FormalDP.rectangularOperatorMatrix_adjoint
+#print axioms FormalDP.unifiedMatrixInformation_congr_covariance
+
+#print axioms FormalDP.CategoricalGaussianConfiguration.estimator_isZCDP
+#print axioms FormalDP.CategoricalGaussianConfiguration.estimator_risk
+#print axioms FormalDP.CategoricalGaussianConfiguration.estimator_worstRisk
+#print axioms FormalDP.CategoricalGaussianConfiguration.global_risk_tendsto
+#print axioms FormalDP.categoricalFullProbability_sampling_le
+#print axioms FormalDP.categoricalGaussianConfiguration_exists
+#print axioms FormalDP.categoricalUniformParameter_sampling
+#print axioms FormalDP.categoricalUniformParameter_weight
+#print axioms FormalDP.closedCategoricalIndicatorVector_mean
+#print axioms FormalDP.closedCategoricalIndicator_secondMoment
+#print axioms FormalDP.closedCategoricalLaw_integral
+#print axioms FormalDP.closedCategoricalLaw_interior
+#print axioms FormalDP.closedCategoricalLaw_memLp
+#print axioms FormalDP.closedCategoricalLaw_singleton
+#print axioms FormalDP.closedCategoricalLinearStatistic_covariance
+#print axioms FormalDP.closedCategoricalLinearStatistic_mean
+#print axioms FormalDP.closedCategoricalWeight_nonneg
+#print axioms FormalDP.closedCategorical_exists_global_attainment
+#print axioms FormalDP.closedCategorical_global_lower
+#print axioms FormalDP.closedCategorical_global_minimax_tendsto
+#print axioms FormalDP.closedCategorical_local_minimax_le
+#print axioms FormalDP.closedCategorical_minimax_le
+#print axioms FormalDP.closedCategorical_riskBound_tendsto
+#print axioms FormalDP.linearGaussian_quadraticRisk_eq
+
+#print axioms FormalDP.Mechanism.mapRecords_iidLaw
+#print axioms FormalDP.Mechanism.mapRecords_isZCDP
+#print axioms FormalDP.Mechanism.mapRecords_isApproxDP
+#print axioms FormalDP.boundedMeanEndpointLaw_integral
+#print axioms FormalDP.boundedMeanEndpointLaw_mean
+#print axioms FormalDP.boundedMeanEndpointLaw_sampling_max
+#print axioms FormalDP.boundedMeanEndpointLaw_variance
+#print axioms FormalDP.boundedMeanEstimator_isZCDP
+#print axioms FormalDP.boundedMeanEstimator_private_risk_tendsto
+#print axioms FormalDP.boundedMeanEstimator_risk
+#print axioms FormalDP.boundedMeanEstimator_sampling_risk_tendsto
+#print axioms FormalDP.boundedMeanEstimator_transition_risk_tendsto
+#print axioms FormalDP.boundedMeanEstimator_worstRisk_eq
+#print axioms FormalDP.boundedMeanEstimator_worstRisk_le
+#print axioms FormalDP.boundedMeanStatistic_mean
+#print axioms FormalDP.boundedMeanStatistic_trace
+#print axioms FormalDP.boundedMean_global_risk_asymptotic
+#print axioms FormalDP.boundedMean_memLp
+#print axioms FormalDP.boundedMean_minimax_le
+#print axioms FormalDP.boundedMean_private_bound_tendsto
+#print axioms FormalDP.boundedMean_ratio_of_scaled_limits
+#print axioms FormalDP.boundedMean_sampling_le
+#print axioms FormalDP.boundedMean_sampling_bound_tendsto
+#print axioms FormalDP.boundedMean_sampling_lower
+#print axioms FormalDP.boundedMean_sampling_minimax_tendsto
+#print axioms FormalDP.boundedMean_transition_bound_tendsto
+#print axioms FormalDP.boundedScalar_categorical_minimax_le
+#print axioms FormalDP.boundedScalar_private_minimax_tendsto
+#print axioms FormalDP.boundedScalar_probability_loss
+#print axioms FormalDP.boundedScalar_transition_minimax_tendsto
+#print axioms FormalDP.closedCategorical_global_private_lower
+#print axioms FormalDP.closedCategorical_global_private_minimax_tendsto
+#print axioms FormalDP.closedCategorical_private_riskBound_tendsto
+#print axioms FormalDP.iidLaw_mapRecords
+#print axioms FormalDP.meanBoxScale_dimension_sq
+#print axioms FormalDP.meanBoxScale_pos
+#print axioms FormalDP.meanBoxScale_sq
+#print axioms FormalDP.meanBox_dist_sq_le
+#print axioms FormalDP.privateBoundedMeanEstimator_eventually_eq
+#print axioms FormalDP.privateBoundedMeanEstimator_isZCDP
+#print axioms FormalDP.privateBoundedMeanEstimator_private_risk_tendsto
+#print axioms FormalDP.privateBoundedMeanEstimator_transition_risk_tendsto
+#print axioms FormalDP.privateMinimaxRisk_embedding_le
+#print axioms FormalDP.quadraticRisk_mapRecords_postprocess_le
+#print axioms FormalDP.scaledGaussianMean_risk
+
+-- Globally normalized scores and constructive fixed-radius geometry.
+#print axioms FormalDP.fixedRadiusStatistic_ae_eq
+#print axioms FormalDP.fixedRadiusStatistic_covariance
+#print axioms FormalDP.fixedRadiusStatistic_gram
+#print axioms FormalDP.fixedRadiusStatistic_integral
+#print axioms FormalDP.fixedRadiusStatistic_scoreOperator
+#print axioms FormalDP.fixedRadius_informationCoefficient_lower
+#print axioms FormalDP.fixedRadius_information_mem
+#print axioms FormalDP.fixedRadius_inverseLoss
+#print axioms FormalDP.fixedRadius_matrix_information_mem
+#print axioms FormalDP.fixedRadius_norm_ae
+#print axioms FormalDP.fixedRadius_pos
+#print axioms FormalDP.fixedRadius_privateEfficiencyConstant_upper
+#print axioms FormalDP.normalizedScoreStatistic_ae_eq
+#print axioms FormalDP.normalizedScoreStatistic_covariance
+#print axioms FormalDP.normalizedScoreStatistic_integral
+#print axioms FormalDP.normalizedScoreStatistic_scoreOperator
+
+-- Symmetric score contraction and sharp fixed-radius constants.
+#print axioms FormalDP.UnitDiameterStatistic.inner_le_support
+#print axioms FormalDP.UnitDiameterStatistic.norm_support_le
+#print axioms FormalDP.UnitDiameterStatistic.support_bddAbove
+#print axioms FormalDP.UnitDiameterStatistic.support_continuous
+#print axioms FormalDP.UnitDiameterStatistic.support_lipschitz
+#print axioms FormalDP.UnitDiameterStatistic.support_sub_le
+#print axioms FormalDP.UnitDiameterStatistic.support_width_le
+#print axioms FormalDP.UnitDiameterStatistic.support_zero
+#print axioms FormalDP.finiteInverseLoss_one_lower_of_trace
+#print axioms FormalDP.fixedRadius_informationCoefficient
+#print axioms FormalDP.fixedRadius_privateEfficiencyConstant
+#print axioms FormalDP.scoreOperator_hilbertSchmidt_pairing
+#print axioms FormalDP.score_integral_norm_sq_of_isotropic
+#print axioms FormalDP.symmetricScore_hilbertSchmidt_sq_le
+#print axioms FormalDP.symmetricScore_informationCoefficient_le
+#print axioms FormalDP.symmetricScore_matrix_trace_le
+#print axioms FormalDP.symmetricScore_pairing_le
+
+-- Same-statistic information and loss throughout the closed beta interval.
+#print axioms FormalDP.fixedRadiusStatistic_covarianceMatrix
+#print axioms FormalDP.fixedRadiusStatistic_scoreMatrix
+#print axioms FormalDP.fixedRadiusStatistic_unifiedInformation
+#print axioms FormalDP.fixedRadiusStatistic_unifiedLoss
+#print axioms FormalDP.fixedRadius_unifiedEfficiencyConstant_upper
+#print axioms FormalDP.fixedRadius_unified_denominator_pos
+#print axioms FormalDP.unifiedMatrixInformation_scalar
+
+-- Endpoint interpolation and fixed-radius optimality for all beta.
+#print axioms FormalDP.fixedRadiusStatistic_unified_optimal
+#print axioms FormalDP.fixedRadius_unifiedEfficiencyConstant
+#print axioms FormalDP.statisticCovarianceMatrix_posDef_of_score_det
+#print axioms FormalDP.unifiedEfficiencyConstant_toReal_ge_endpoints
+#print axioms FormalDP.unifiedMatrixInformation_loss_interpolation
+#print axioms FormalDP.unifiedMatrixInformation_posDef_of_invertible
+
+-- Actual product Bernoulli laws and coordinatewise box endpoints.
+#print axioms FormalDP.boundedMeanProductLaw_mean
+#print axioms FormalDP.meanBoxMeanMap_hasFDerivAt
+#print axioms FormalDP.meanBoxProductEndpoint_injective
+#print axioms FormalDP.productBernoulliCenter_fisher
+#print axioms FormalDP.productBernoulliCenter_fisherOperator
+#print axioms FormalDP.productBernoulliCenter_flip_map
+#print axioms FormalDP.productBernoulliCenter_informationCoefficient
+#print axioms FormalDP.productBernoulliCenter_score
+#print axioms FormalDP.productBernoulliCenter_score_cross
+#print axioms FormalDP.productBernoulliCenter_score_norm_sq
+#print axioms FormalDP.productBernoulliCenter_score_symmetric
+#print axioms FormalDP.productBernoulliCenter_unifiedConstant
+#print axioms FormalDP.productBernoulliLaw_integral_apply
+#print axioms FormalDP.productBernoulliLaw_integral_coordinate
+#print axioms FormalDP.productBernoulliLaw_mean
+#print axioms FormalDP.productBernoulliLaw_memLp
+#print axioms FormalDP.productBernoulliScoreVector_mean
+#print axioms FormalDP.productBernoulliScore_coordinate_mean
+
+-- Actual product density, DQM derivative and L1 smoothness.
+#print axioms FormalDP.bernoulliCoordinateWeight_hasFDerivAt
+#print axioms FormalDP.bernoulliCoordinateWeight_pos
+#print axioms FormalDP.openBernoulliCube_isOpen
+#print axioms FormalDP.productBernoulliDQM_center_fisher
+#print axioms FormalDP.productBernoulliDQM_center_symmetric
+#print axioms FormalDP.productBernoulliDQM_center_unifiedConstant
+#print axioms FormalDP.productBernoulliDQM_densityL1_contDiff
+#print axioms FormalDP.productBernoulliDQM_densityL1_eq
+#print axioms FormalDP.productBernoulliDQM_fisher
+#print axioms FormalDP.productBernoulliDQM_law
+#print axioms FormalDP.productBernoulliDQM_score
+#print axioms FormalDP.productBernoulliDensity_coe
+#print axioms FormalDP.productBernoulliLaw_eq_withDensity
+#print axioms FormalDP.productBernoulliSqrtDensity_hasFDerivAt
+#print axioms FormalDP.productBernoulliSqrtDerivative_coe
+#print axioms FormalDP.productBernoulliWeightDerivative_score
+#print axioms FormalDP.productBernoulliWeight_contDiff
+#print axioms FormalDP.productBernoulliWeight_hasFDerivAt
+#print axioms FormalDP.productBernoulliWeight_pos
+
+#print axioms FormalDP.boundedMean_private_lower
+#print axioms FormalDP.boundedMean_private_minimax_tendsto
+#print axioms FormalDP.boundedMean_product_local_minimax_le
+#print axioms FormalDP.boundedMean_product_minimax_le
+#print axioms FormalDP.boundedMean_product_probability_loss
+#print axioms FormalDP.boundedMean_transition_lower
+#print axioms FormalDP.boundedMean_transition_minimax_tendsto
+
+#print axioms FormalDP.InvertibleScoreStatistic.information_posDef
+#print axioms FormalDP.InvertibleScoreStatistic.loss_eq_sampling_add_privacy
+#print axioms FormalDP.InvertibleScoreStatistic.loss_eq_trace
+#print axioms FormalDP.InvertibleScoreStatistic.loss_ge_constant
+#print axioms FormalDP.InvertibleScoreStatistic.loss_interpolation
+#print axioms FormalDP.exists_invertibleScoreStatistic_minimizing_sequence
+#print axioms FormalDP.exists_nearOptimal_invertibleScoreStatistic
+#print axioms FormalDP.tendsto_components_of_weighted_sum
+#print axioms FormalDP.unifiedEfficiencyConstant_eq_endpoints_iff
+#print axioms FormalDP.unifiedEfficiencyConstant_eq_endpoints_of_common_statistic
+#print axioms FormalDP.unifiedEfficiencyConstant_eq_iInf_endpointLoss
+#print axioms FormalDP.unifiedEfficiencyConstant_eq_iInf_trace
+#print axioms FormalDP.unifiedEfficiencyConstant_regime_lower
+
+#print axioms FormalDP.binaryIndicator_covariance
+#print axioms FormalDP.binaryIndicator_mean
+#print axioms FormalDP.binaryIndicator_scoreMatrix
+#print axioms FormalDP.binaryIndicator_unifiedInformation
+#print axioms FormalDP.binaryIndicator_unifiedLoss
+#print axioms FormalDP.binaryIndicator_unified_optimal
+#print axioms FormalDP.binaryObservation_law
+#print axioms FormalDP.binaryScore_absMean
+#print axioms FormalDP.binaryScore_constant
+#print axioms FormalDP.binaryScore_fisher
+#print axioms FormalDP.binaryScore_normalized_of_values
+#print axioms FormalDP.binaryScore_targetConstant
+#print axioms FormalDP.binaryScore_targetConstant_of_values
+#print axioms FormalDP.binaryScore_unifiedConstant
+#print axioms FormalDP.integral_binary_observation
+#print axioms FormalDP.scalar_privateConstant_of_absMean
+#print axioms FormalDP.unifiedEfficiencyConstant_smul_weight
+
+#print axioms FormalDP.exists_observed_scalarStatistic
+#print axioms FormalDP.exists_scalarStatistic_conditioned_moments
+#print axioms FormalDP.exists_scalar_score_statistic
+#print axioms FormalDP.privateEfficiencyConstant_smul_weight
+#print axioms FormalDP.scalarScore_variational_reduction
+#print axioms FormalDP.scalarVarianceObjective_iInf_eq_score_functions
+#print axioms FormalDP.scalar_privateConstant
+#print axioms FormalDP.scalar_sign_information
+#print axioms FormalDP.scalar_sign_information_mem
+
+#print axioms FormalDP.clippedAffineStatistic_covariance
+#print axioms FormalDP.clippedAffineStatistic_objective
+#print axioms FormalDP.clippedAffineValue_bounds
+#print axioms FormalDP.exists_scalarVarianceObjective_eq_loss
+#print axioms FormalDP.finiteInverseLoss_fin_one
+#print axioms FormalDP.scalarInformationRatio_eq_score_ratio
+#print axioms FormalDP.scalarVariance_denominator_pos
+#print axioms FormalDP.scalar_targetConstant_eq_score_iInf
+#print axioms FormalDP.scalar_unifiedConstant_eq_iInf
+#print axioms FormalDP.scalar_unifiedConstant_eq_score_iInf
+#print axioms FormalDP.scalar_unifiedConstant_le_clippedAffine
+#print axioms FormalDP.unifiedEfficiencyConstant_le_scalarVarianceObjective
+
+#print axioms FormalDP.clippedAffineStatistic_eq_projection
+#print axioms FormalDP.clippedAffineStatistic_objective_le
+#print axioms FormalDP.intervalProjection_residual_nonpos
+#print axioms FormalDP.intervalProjection_secondMoment_min
+#print axioms FormalDP.intervalProjection_unique
+#print axioms FormalDP.intervalProjection_variance_min
+
+#print axioms FormalDP.ScalarInfluence.bounded_range
+#print axioms FormalDP.ScalarInfluence.diameter_le_width
+#print axioms FormalDP.ScalarInfluence.diameter_pos
+#print axioms FormalDP.ScalarInfluence.intrinsicObjective_le
+#print axioms FormalDP.ScalarInfluence.minimalWidth_objective
+#print axioms FormalDP.ScalarInfluence.statistic_cross
+#print axioms FormalDP.ScalarInfluence.statistic_objective
+#print axioms FormalDP.normalizedScalarInfluence_objective
+#print axioms FormalDP.scalarInfluence_iInf_eq_intrinsic
+#print axioms FormalDP.scalarVarianceObjective_iInf_eq_influence
+#print axioms FormalDP.scalarVarianceObjective_iInf_eq_intrinsicInfluence
+#print axioms FormalDP.scalar_targetConstant_eq_influence
+#print axioms FormalDP.scalar_unifiedConstant_eq_influence
+
+#print axioms FormalDP.clippedAffineInfimum_le_threshold
+#print axioms FormalDP.clippedAffineStatistic_bounds
+#print axioms FormalDP.clippedAffineStatistic_objective_tendsto_threshold
+#print axioms FormalDP.clippedAffineStatistic_tendsto_threshold
+#print axioms FormalDP.scalar_unifiedConstant_le_clippedAffineInfimum
+#print axioms FormalDP.thresholdStatistic_bounds
+#print axioms FormalDP.unitIntervalStatistic_moments_tendsto
+
+#print axioms FormalDP.clippedAffineInfimum_le_thresholdWithTie
+#print axioms FormalDP.clippedAffineStatistic_objective_tendsto_thresholdWithTie
+#print axioms FormalDP.clippedAffineStatistic_tendsto_thresholdWithTie
+#print axioms FormalDP.exists_clippedAffine_near_thresholdWithTie
+#print axioms FormalDP.thresholdValueWithTie_bounds
+
+#print axioms FormalDP.affineScore_abs_moment_bounds
+#print axioms FormalDP.affineScore_norm_control
+#print axioms FormalDP.clippingDualObjective_coercive_lower
+#print axioms FormalDP.clippingDualObjective_norm_le
+#print axioms FormalDP.clippingPotential_eq_projection
+#print axioms FormalDP.clippingPotential_ge_quadratic
+#print axioms FormalDP.clippingPotential_integrable
+#print axioms FormalDP.clippingPotential_interior_lower
+#print axioms FormalDP.clippingPotential_norm_le
+#print axioms FormalDP.clippingPotential_of_nonpos
+#print axioms FormalDP.clippingPotential_of_one_le
+#print axioms FormalDP.clippingPotential_of_unitInterval
+#print axioms FormalDP.continuous_clippingPotential
+#print axioms FormalDP.hasDerivAt_clippingPotential
+#print axioms FormalDP.hasDerivAt_positivePart_sq
+#print axioms FormalDP.integral_clippingPotential_interior_lower
+#print axioms FormalDP.unitClip_bounds
+
+#print axioms FormalDP.clippedAffineStatistic_eq_unitClip
+#print axioms FormalDP.clippingDual_minimizer_moments
+#print axioms FormalDP.continuous_clippingDualObjective
+#print axioms FormalDP.continuous_integral_clippingPotential_affine
+#print axioms FormalDP.continuous_unitClip
+#print axioms FormalDP.exists_clippedAffine_matching_moments
+#print axioms FormalDP.exists_clippingDual_minimizer
+#print axioms FormalDP.exists_positive_unitClip_matching_moments
+#print axioms FormalDP.exists_unitClip_matching_moments
+#print axioms FormalDP.hasDerivAt_integral_clippingPotential
+#print axioms FormalDP.unitClip_affine_memLp
+#print axioms FormalDP.unitClip_cross_nonpos_of_slope_nonpos
+
+#print axioms FormalDP.affineScalarStatistic_cross
+#print axioms FormalDP.affineScalarStatistic_variance
+#print axioms FormalDP.clippedAffineInfimum_le_of_interior
+#print axioms FormalDP.clippedAffineInfimum_le_of_unitInterval
+#print axioms FormalDP.clippedAffineInfimum_le_scalarVarianceObjective
+#print axioms FormalDP.exists_positive_unitInterval_statistic
+#print axioms FormalDP.interiorScalarStatistic_bounds
+#print axioms FormalDP.interiorScalarStatistic_objective_tendsto
+#print axioms FormalDP.scalarEuclidean_loss_le_objective
+#print axioms FormalDP.scalarVarianceObjective_iInf_eq_clippedAffine
+#print axioms FormalDP.scalar_clippedAffine_minimizer_attains
+#print axioms FormalDP.scalar_targetConstant_eq_clippedAffine
+#print axioms FormalDP.scalar_target_clippedAffine_minimizer_attains
+#print axioms FormalDP.scalar_unifiedConstant_eq_clippedAffine
+
+#print axioms FormalDP.continuous_radialExcess
+#print axioms FormalDP.existsUnique_radialExcess_balance
+#print axioms FormalDP.existsUnique_radial_tail_threshold
+#print axioms FormalDP.existsUnique_radial_threshold_of_secondMoment
+#print axioms FormalDP.exists_radialClip_optimizer
+#print axioms FormalDP.integral_mul_add_sq_le
+#print axioms FormalDP.integral_radialClip_balance
+#print axioms FormalDP.integral_radial_tail
+#print axioms FormalDP.integral_radius_min
+#print axioms FormalDP.radialClip_balance
+#print axioms FormalDP.radialClip_quotient_eq
+#print axioms FormalDP.radialClip_quotient_le
+#print axioms FormalDP.radialClip_quotient_optimal
+#print axioms FormalDP.radialExcess_antitone
+#print axioms FormalDP.radialExcess_integrable
+#print axioms FormalDP.radialExcess_nonneg
+#print axioms FormalDP.radialExcess_threshold_bounds
+#print axioms FormalDP.radialExcess_zero
+
+#print axioms FormalDP.Score.IsSpherical.centralSymmetry
+#print axioms FormalDP.Score.pos_dimension_of_secondMoment
+#print axioms FormalDP.clippedScoreStatistic_ae_eq
+#print axioms FormalDP.clippedScoreStatistic_covariance
+#print axioms FormalDP.clippedScoreStatistic_covarianceMatrix
+#print axioms FormalDP.clippedScoreStatistic_covariance_apply
+#print axioms FormalDP.clippedScoreStatistic_covariance_commutes
+#print axioms FormalDP.clippedScoreStatistic_covariance_trace
+#print axioms FormalDP.clippedScoreStatistic_integral
+#print axioms FormalDP.clippedScoreStatistic_norm_le
+#print axioms FormalDP.clippedScoreStatistic_norm_sq_integral
+#print axioms FormalDP.clippedScoreStatistic_scoreMatrix
+#print axioms FormalDP.clippedScoreStatistic_scoreOperator
+#print axioms FormalDP.clippedScoreStatistic_scoreOperator_apply
+#print axioms FormalDP.clippedScoreStatistic_scoreOperator_commutes
+#print axioms FormalDP.clippedScoreStatistic_scoreOperator_scalar
+#print axioms FormalDP.clippedScoreStatistic_score_pairing
+#print axioms FormalDP.clippedScoreStatistic_score_trace
+#print axioms FormalDP.clippedScoreStatistic_unifiedInformation
+#print axioms FormalDP.clippedScoreStatistic_unifiedLoss
+#print axioms FormalDP.clippedScoreVector_eq_direction
+#print axioms FormalDP.clippedScoreVector_inner
+#print axioms FormalDP.clippedScoreVector_isometry
+#print axioms FormalDP.clippedScoreVector_neg
+#print axioms FormalDP.clippedScoreVector_norm
+#print axioms FormalDP.clippedScoreVector_norm_le
+#print axioms FormalDP.clippedScoreVector_zero
+#print axioms FormalDP.clippedScore_secondMoment_pos
+#print axioms FormalDP.continuous_clippedScoreVector
+#print axioms FormalDP.exists_scalar_of_commutes_isometries
+#print axioms FormalDP.exists_spherical_clipped_upper
+
+#print axioms FormalDP.InvertibleScoreStatistic.inverseScoreOperator_calibration
+#print axioms FormalDP.InvertibleScoreStatistic.inverseScoreOperator_comp
+#print axioms FormalDP.InvertibleScoreStatistic.inverseScoreOperator_matrix
+#print axioms FormalDP.InvertibleScoreStatistic.loss_eq_influence
+#print axioms FormalDP.Score.IsSpherical.fisher_commutes
+#print axioms FormalDP.Score.IsSpherical.fisher_eq_scalar
+#print axioms FormalDP.Score.mapEquivariant_isSpherical
+#print axioms FormalDP.clippedScoreStatistic_scaled_optimal
+#print axioms FormalDP.clippedScoreStatistic_unified_optimal
+#print axioms FormalDP.exists_spherical_clipped_optimum
+#print axioms FormalDP.integral_inner_le_sqrt_moments
+#print axioms FormalDP.scoreVector_eq_clip_add_tail
+#print axioms FormalDP.sphericalScore_calibration_bound
+#print axioms FormalDP.sphericalScore_linear_norm_mean_le
+#print axioms FormalDP.sphericalScore_pairing_split_le
+#print axioms FormalDP.sphericalScore_tail_pairing_le
+#print axioms FormalDP.spherical_invertibleStatistic_loss_lower
+#print axioms FormalDP.spherical_scaled_unifiedEfficiencyConstant
+#print axioms FormalDP.spherical_unifiedEfficiencyConstant
+#print axioms FormalDP.sqrtRadiusScore_fisherInformation
+#print axioms FormalDP.sqrtRadiusScore_isSpherical
+#print axioms FormalDP.sqrtRadiusVector_isometry
+#print axioms FormalDP.sqrtRadiusVector_measurable
+#print axioms FormalDP.sqrtRadiusVector_memLp
+#print axioms FormalDP.sqrtRadiusVector_norm
+#print axioms FormalDP.sqrtRadiusVector_norm_sq
+#print axioms FormalDP.sqrtRadiusVector_recover
+#print axioms FormalDP.tailScoreVector_isometry
+#print axioms FormalDP.tailScoreVector_measurable
+#print axioms FormalDP.tailScoreVector_memLp
+#print axioms FormalDP.tailScoreVector_norm
+#print axioms FormalDP.tailScoreVector_norm_le
+#print axioms FormalDP.tailScore_isSpherical
+#print axioms FormalDP.tailScore_norm_mean
+
+#print axioms FormalDP.Score.IsSpherical.fisherMatrix_posDef
+#print axioms FormalDP.Score.norm_mean_pos_of_secondMoment
+#print axioms FormalDP.directionStatistic_ae_eq
+#print axioms FormalDP.directionStatistic_privateLoss
+#print axioms FormalDP.directionStatistic_private_optimal
+#print axioms FormalDP.directionStatistic_scoreOperator
+#print axioms FormalDP.factorizedScore_isSpherical
+#print axioms FormalDP.factorizedScore_norm
+#print axioms FormalDP.factorizedScore_secondMoment
+#print axioms FormalDP.factorized_spherical_optimum
+#print axioms FormalDP.factorized_spherical_privateConstant
+#print axioms FormalDP.factorized_spherical_unique_threshold
+#print axioms FormalDP.factorized_uniformSphere_identDistrib
+#print axioms FormalDP.factorized_uniformSphere_norm
+#print axioms FormalDP.independent_smul_uniformSphere_identDistrib
+#print axioms FormalDP.sphericalScore_equivariant_scoreOperator
+#print axioms FormalDP.spherical_constant_eq_of_radiusLaw
+#print axioms FormalDP.spherical_invertibleStatistic_private_lower
+#print axioms FormalDP.spherical_privateEfficiencyConstant
+#print axioms FormalDP.stdGaussian_zero_singleton
+#print axioms FormalDP.uniformSphereLaw_map_isometry
+#print axioms FormalDP.uniformSphereLaw_norm_one
+#print axioms FormalDP.uniformSphere_identDistrib
+#print axioms FormalDP.uniformSphere_norm_one
+#print axioms FormalDP.unitDirection_inner
+#print axioms FormalDP.unitDirection_isometry
+#print axioms FormalDP.unitDirection_measurable
+#print axioms FormalDP.unitDirection_norm_le
+#print axioms FormalDP.unitDirection_norm_of_ne_zero
+
+#print axioms FormalDP.gaussianLocationLaw_eq_coordinateGaussian
+#print axioms FormalDP.gaussianLocationScore_fisher
+#print axioms FormalDP.gaussianLocationScore_isSpherical
+#print axioms FormalDP.gaussianLocationScore_radius_integral
+#print axioms FormalDP.gaussianLocationScore_secondMoment
+#print axioms FormalDP.gaussianLocationScore_secondMoment_pos
+#print axioms FormalDP.gaussianLocationScore_standardized
+#print axioms FormalDP.gaussianLocation_clippedStatistic_ae_eq
+#print axioms FormalDP.gaussianLocation_clippedVector
+#print axioms FormalDP.gaussianLocation_clipped_optimal
+#print axioms FormalDP.gaussianLocation_directionStatistic_ae_eq
+#print axioms FormalDP.gaussianLocation_directionVector
+#print axioms FormalDP.gaussianLocation_direction_optimal
+#print axioms FormalDP.gaussianLocation_privateConstant
+#print axioms FormalDP.gaussianLocation_samplingConstant
+#print axioms FormalDP.gaussianLocation_score_denominator
+#print axioms FormalDP.gaussianLocation_score_threshold
+#print axioms FormalDP.gaussianLocation_standardized_law
+#print axioms FormalDP.gaussianLocation_unifiedConstant
+#print axioms FormalDP.gaussianLocation_unique_threshold
+
+-- Unknown-scale Gaussian quantile analytic core.
+#print axioms FormalDP.gaussianLocationScaleStandardize_measurable
+#print axioms FormalDP.gaussianLocationScaleStandardize_hasLaw
+#print axioms FormalDP.gaussianLocationScaleCoordinate_measurable
+#print axioms FormalDP.gaussianLocationScale_standardized_memLp_four
+#print axioms FormalDP.gaussianLocationScale_standardized_sq_memLp_two
+#print axioms FormalDP.gaussianLocationScale_scoreCoordinate_memLp
+#print axioms FormalDP.gaussianLocationScale_scoreCoordinate_centered
+#print axioms FormalDP.gaussianLocationScaleScore_apply
+#print axioms FormalDP.gaussianLocationScaleScore_coordinates
+#print axioms FormalDP.gaussianQuantileTargetDerivative_apply
+#print axioms FormalDP.gaussianQuantileTarget_hasFDerivAt
+#print axioms FormalDP.gaussianQuantileResidual_zero_set_finite
+#print axioms FormalDP.gaussianQuantileResidual_zero_set_ae
+#print axioms FormalDP.gaussianQuantileResidual_abs_hasDerivAt
+#print axioms FormalDP.gaussianQuantileResidualIntegral_hasDerivAt
+#print axioms FormalDP.gaussianQuantile_stationary_of_minimizer
+#print axioms FormalDP.gaussianQuantileNuisance_centered
+#print axioms FormalDP.gaussianQuantileNuisance_integrable
+#print axioms FormalDP.gaussianQuantileResidual_integrable
+#print axioms FormalDP.gaussianLocationScaleScore_nuisance
+#print axioms FormalDP.gaussianQuantileResidual_centered_difference
+#print axioms FormalDP.measurable_realSign
+#print axioms FormalDP.realSign_abs_le_one
+#print axioms FormalDP.realSign_mul_self
+#print axioms FormalDP.GaussianQuantileInfluence.integrable_mul
+#print axioms FormalDP.GaussianQuantileInfluence.slope_le
+#print axioms FormalDP.gaussianQuantileSignInfluence_slope
+#print axioms FormalDP.gaussianQuantileD_eq_residualIntegral_of_minimizer
+#print axioms FormalDP.gaussianQuantileD_nonneg
+#print axioms FormalDP.gaussianQuantile_optimal_slope
+#print axioms FormalDP.gaussianQuantilePrivacyConstant_eq_main_formula
+
+-- Unknown-scale Gaussian quantile: actual two-parameter DQM package.
+#print axioms FormalDP.gaussianLocationScaleParameterDomain_isOpen
+#print axioms FormalDP.gaussianLocationScalePDF_nonneg
+#print axioms FormalDP.gaussianLocationScalePDF_measurable
+#print axioms FormalDP.gaussianLocationScalePDF_pos
+#print axioms FormalDP.gaussianLocationScalePDF_eq_radial
+#print axioms FormalDP.gaussianLocationScaleOverlapVariance_pos
+#print axioms FormalDP.gaussianLocationScaleOverlapFactor_nonneg
+#print axioms FormalDP.gaussianLocationScaleOverlapCenter_self
+#print axioms FormalDP.gaussianLocationScaleOverlapVariance_self
+#print axioms FormalDP.gaussianLocationScaleOverlapFactor_self
+#print axioms FormalDP.gaussianLocationScalePDF_mul_overlap
+#print axioms FormalDP.gaussianLocationScaleDensity_measurable
+#print axioms FormalDP.gaussianLocationScaleDensity_law
+#print axioms FormalDP.gaussianLocationScalePDF_hasFDerivAt
+#print axioms FormalDP.gaussianLocationScale_sqrt_mul_memLp
+#print axioms FormalDP.gaussianLocationScaleSqrtPDF_hasFDerivAt
+#print axioms FormalDP.gaussianLocationScaleSqrtPDF_memLp
+#print axioms FormalDP.gaussianLocationScaleSqrtMap_coe
+#print axioms FormalDP.gaussianLocationScaleScore_inner
+#print axioms FormalDP.gaussianLocationScalePDF_integral
+#print axioms FormalDP.gaussianLocationScale_pdf_score_integral
+#print axioms FormalDP.gaussianLocationScale_standard_fourth_moment
+#print axioms FormalDP.gaussianLocationScale_standard_third_moment
+#print axioms FormalDP.gaussianLocationScaleFisherOperator_apply
+#print axioms FormalDP.gaussianLocationScaleFisherOperator_selfAdjoint
+#print axioms FormalDP.gaussianLocationScaleFisherOperator_quadratic
+#print axioms FormalDP.gaussianLocationScaleScore_fisher_quadratic
+#print axioms FormalDP.gaussianLocationScaleScore_fisher
+#print axioms FormalDP.gaussianLocationScaleSqrtPDF_overlap
+#print axioms FormalDP.gaussianLocationScaleSqrtPDF_distance_sq
+#print axioms FormalDP.gaussianLocationScaleSqrtTangent_cross
+#print axioms FormalDP.gaussianLocationScaleSqrtTangent_memLp
+#print axioms FormalDP.gaussianLocationScaleSqrtDerivative_coe
+#print axioms FormalDP.gaussianLocationScaleSqrtTangent_integral_sq
+#print axioms FormalDP.gaussianLocationScaleSqrtDerivative_norm_sq
+#print axioms FormalDP.gaussianLocationScaleSqrtMap_inner_derivative
+#print axioms FormalDP.gaussianLocationScaleSqrtMap_norm_sub_sq
+#print axioms FormalDP.gaussianLocationScaleSqrtMap_remainder_sq
+#print axioms FormalDP.gaussianLocationScaleOverlapFactor_aux_eq
+#print axioms FormalDP.gaussianLocationScaleOverlapCross_aux_eq
+#print axioms FormalDP.gaussianLocationScaleSqrtMap_remainder_isLittleO
+#print axioms FormalDP.gaussianLocationScaleSqrtMap_hasFDerivAt
+#print axioms FormalDP.gaussianLocationScaleDQM_law
+#print axioms FormalDP.gaussianLocationScaleDQM_score
+#print axioms FormalDP.gaussianLocationScaleDQM_densityL1_contDiffOn
+#print axioms FormalDP.gaussianLocationScaleDQM_fisher
+#print axioms FormalDP.gaussianLocationScaleFisherOperator_matrix
+#print axioms FormalDP.gaussianLocationScaleDQM_fisher_posDef
+
+-- Unknown-scale Gaussian quantile: rank-one pullback and actual risk bridge.
+#print axioms FormalDP.gaussianQuantileResidualDirection_apply
+#print axioms FormalDP.gaussianQuantileResidualDirection_inner_gradient
+#print axioms FormalDP.gaussianLocationScaleScore_inner_residualDirection
+#print axioms FormalDP.gaussianLocationScale_directionalMoment_residual
+#print axioms FormalDP.gaussianQuantileTargetVector_apply
+#print axioms FormalDP.gaussianQuantileTargetLinearMap_apply
+#print axioms FormalDP.gaussianQuantileTargetVector_hasFDerivAt
+#print axioms FormalDP.gaussianQuantilePullbackWeight_apply
+#print axioms FormalDP.gaussianQuantilePullbackWeight_quadratic
+#print axioms FormalDP.gaussianQuantilePullbackWeight_gradient
+#print axioms FormalDP.gaussianQuantilePullbackWeight_operatorMatrix
+#print axioms FormalDP.gaussianQuantilePullbackMatrix_vecMulVec
+#print axioms FormalDP.gaussianQuantilePullbackMatrix_mulVec
+#print axioms FormalDP.gaussianQuantilePullbackMatrix_trace_mul
+#print axioms FormalDP.gaussianQuantilePullbackMatrix_posSemidefinite
+#print axioms FormalDP.gaussianQuantilePullbackMatrix_rank_one
+#print axioms FormalDP.gaussianQuantilePullbackWeight_rank_one
+#print axioms FormalDP.gaussianQuantilePullbackWeight_positiveSemidefinite
+#print axioms FormalDP.gaussianQuantileResidualSign_scoreOperator_apply
+#print axioms FormalDP.gaussianQuantileResidualSign_gram_eq_pullback
+#print axioms FormalDP.gaussianQuantileResidualSign_gram_matrix_eq_pullback
+#print axioms FormalDP.gaussianQuantile_extendedInverseLoss_eq_rangeInverse_quadratic
+#print axioms FormalDP.gaussianQuantile_gradient_mem_range_of_finite
+#print axioms FormalDP.gaussianQuantile_extendedInverseLoss_eq_of_normal
+#print axioms FormalDP.gaussianQuantile_extendedInverseLoss_eq_rank_one
+#print axioms FormalDP.gaussianQuantile_extendedInverseLoss_ge_rank_one
+#print axioms FormalDP.gaussianQuantileNuisance_abs_integral_pos
+#print axioms FormalDP.gaussianQuantileResidualIntegral_lower_bound
+#print axioms FormalDP.gaussianQuantileResidualIntegral_continuous
+#print axioms FormalDP.gaussianQuantileResidualIntegral_pos
+#print axioms FormalDP.exists_gaussianQuantileResidualIntegral_minimizer
+#print axioms FormalDP.gaussianQuantileD_pos
+#print axioms FormalDP.gaussianQuantile_privateEfficiencyConstant_eq_main
+#print axioms FormalDP.gaussianQuantile_privateEfficiencyConstant_eq_d
+#print axioms FormalDP.gaussianQuantile_unifiedEfficiencyConstant_zero_eq_d
+#print axioms FormalDP.gaussianQuantile_affineTarget_local_minimax
+#print axioms FormalDP.gaussianQuantile_gaussianLocationScale_local_minimax
+#print axioms FormalDP.gaussianQuantile_gaussianLocationScale_local_minimax_eq_d
+#print axioms FormalDP.standardGaussianScore_fisher
+#print axioms FormalDP.standardGaussianScore_isSpherical
+#print axioms FormalDP.standardGaussian_norm_secondMoment
+
+#print axioms FormalDP.gaussianLocationDensity_law
+#print axioms FormalDP.gaussianLocationDensity_measurable
+#print axioms FormalDP.gaussianLocationLaw_eq_withDensity
+#print axioms FormalDP.gaussianLocationPDF_contDiff
+#print axioms FormalDP.gaussianLocationPDF_eq_radial
+#print axioms FormalDP.gaussianLocationPDF_hasFDerivAt
+#print axioms FormalDP.gaussianLocationPDF_measurable
+#print axioms FormalDP.gaussianLocationPDF_nonneg
+#print axioms FormalDP.gaussianLocationPDF_pos
+#print axioms FormalDP.gaussianLocationSqrtPDF_hasFDerivAt
+#print axioms FormalDP.gaussianLocationSqrtPDF_integral_sq
+#print axioms FormalDP.gaussianLocationSqrtPDF_memLp
+#print axioms FormalDP.gaussianLocationSqrtTangent_memLp
+#print axioms FormalDP.gaussianLocation_sqrt_mul_memLp
+
+#print axioms FormalDP.gaussianLocationPDF_integral
+#print axioms FormalDP.gaussianLocationSqrtMap_coe
+#print axioms FormalDP.gaussianLocationSqrtMap_continuous
+#print axioms FormalDP.gaussianLocationSqrtMap_lipschitz
+#print axioms FormalDP.gaussianLocationSqrtMap_norm_sub_le
+#print axioms FormalDP.gaussianLocationSqrtMap_norm_sub_sq
+#print axioms FormalDP.gaussianLocationSqrtPDF_distance_sq
+#print axioms FormalDP.gaussianLocationSqrtPDF_eq_radial
+#print axioms FormalDP.gaussianLocationSqrtPDF_mul
+#print axioms FormalDP.gaussianLocationSqrtPDF_overlap
+#print axioms FormalDP.gaussianLocation_midpoint_energy
+
+#print axioms FormalDP.gaussianLocationDQM_law
+#print axioms FormalDP.gaussianLocationDQM_score
+#print axioms FormalDP.gaussianLocationPDF_score_integral
+#print axioms FormalDP.gaussianLocationScore_fisher_all
+#print axioms FormalDP.gaussianLocationScore_shift_inner
+#print axioms FormalDP.gaussianLocationSqrtDerivative_coe
+#print axioms FormalDP.gaussianLocationSqrtDerivative_norm_sq
+#print axioms FormalDP.gaussianLocationSqrtMap_hasFDerivAt
+#print axioms FormalDP.gaussianLocationSqrtMap_inner_derivative
+#print axioms FormalDP.gaussianLocationSqrtMap_remainder_le
+#print axioms FormalDP.gaussianLocationSqrtMap_remainder_sq
+#print axioms FormalDP.gaussianLocationSqrtTangent_cross
+#print axioms FormalDP.gaussianLocationSqrtTangent_integral_sq
+
+#print axioms FormalDP.continuous_derivative_of_quadratic_remainder
+#print axioms FormalDP.gaussianLocationDQM_densityL1_contDiff
+#print axioms FormalDP.gaussianLocationDQM_fisher
+#print axioms FormalDP.gaussianLocationDQM_fisher_continuous
+#print axioms FormalDP.gaussianLocationDQM_fisher_posDef
+#print axioms FormalDP.gaussianLocationDQM_unifiedConstant
+#print axioms FormalDP.gaussianLocationSqrtDerivative_continuous
+#print axioms FormalDP.gaussianLocationSqrtMap_contDiff
+#print axioms FormalDP.gaussianLocation_local_minimax_tendsto
+
+#print axioms FormalDP.gaussianLocationLaw_injective
+#print axioms FormalDP.gaussianLocationLaw_mean
+#print axioms FormalDP.gaussianLocation_compact_isotropic_tendsto
+#print axioms FormalDP.gaussianLocation_compact_minimax_tendsto
+#print axioms FormalDP.gaussianLocation_compact_relative_tendsto
+#print axioms FormalDP.gaussianLocation_unifiedConstant_center
+
+#print axioms FormalDP.clippedScoreStatistic_loss_eq_radial
+#print axioms FormalDP.clippedScoreStatistic_loss_tendsto
+#print axioms FormalDP.clippedScoreStatistic_samplingLoss
+#print axioms FormalDP.clippedScoreStatistic_samplingLoss_tendsto
+#print axioms FormalDP.gaussianLocation_clipped_loss_tendsto
+#print axioms FormalDP.gaussianLocation_clipped_sampling_tendsto
+#print axioms FormalDP.integral_radial_min_sq
+#print axioms FormalDP.integral_radial_min_sq_tendsto
+#print axioms FormalDP.integral_radius_min_tendsto
+#print axioms FormalDP.radial_min_eq_mul_unitClip
+
+#print axioms FormalDP.gaussianLocation_lambdaConstant
+#print axioms FormalDP.gaussianLocation_lambdaConstant_tendsto_private
+#print axioms FormalDP.gaussianLocation_lambdaConstant_tendsto_sampling
+#print axioms FormalDP.gaussianLocation_threshold_tendsto_zero
+#print axioms FormalDP.gaussianLocation_unique_lambda_threshold
+#print axioms FormalDP.integral_radius_unitClip_tendsto_mean
+#print axioms FormalDP.radial_threshold_ratio_tendsto
+#print axioms FormalDP.radial_threshold_tendsto_zero
+
+#print axioms FormalDP.gaussianLocation_threshold_noise_tendsto
+#print axioms FormalDP.gaussianLocation_threshold_sq_div_tendsto
+#print axioms FormalDP.gaussianLocation_threshold_tendsto_atTop
+#print axioms FormalDP.radial_threshold_scaled_sq_tendsto
+#print axioms FormalDP.radial_threshold_tendsto_atTop
+#print axioms FormalDP.standardGaussian_isOpenPosMeasure
+#print axioms FormalDP.standardGaussian_radialExcess_pos
+
+#print axioms FormalDP.continuous_standardNormalPDF
+#print axioms FormalDP.gaussianLocation_scalar_denominator
+#print axioms FormalDP.gaussianLocation_scalar_privateConstant
+#print axioms FormalDP.gaussianLocation_scalar_threshold_iff
+#print axioms FormalDP.gaussianLocation_scalar_unifiedConstant
+#print axioms FormalDP.standardGaussian_one_radius_integral
+#print axioms FormalDP.standardNormalPDF_hasDerivAt
+#print axioms FormalDP.standardNormalPDF_interval_secondMoment
+#print axioms FormalDP.standardNormalPDF_mul_integrable
+#print axioms FormalDP.standardNormalPDF_tail_firstMoment
+#print axioms FormalDP.standardNormalPDF_tendsto_zero
+#print axioms FormalDP.standardNormal_abs_mean
+#print axioms FormalDP.standardNormal_abs_mean_sq
+#print axioms FormalDP.standardNormal_abs_tail_excess
+#print axioms FormalDP.standardNormal_clipped_crossMoment
+#print axioms FormalDP.standardNormal_integral_abs
+#print axioms FormalDP.standardNormal_setIntegral
+#print axioms FormalDP.standardNormal_tail_excess
+#print axioms FormalDP.standardNormal_tail_firstMoment
+
+#print axioms FormalDP.gaussianLocationReference_isAddHaarMeasure
+#print axioms FormalDP.gaussianLocation_privateConstant_gamma
+#print axioms FormalDP.standardGaussian_integral_density
+#print axioms FormalDP.standardGaussian_norm_mean
+#print axioms FormalDP.standardGaussian_norm_moment
+#print axioms FormalDP.standardGaussian_norm_moment_radial
+
+#print axioms FormalDP.DQMDensityModel.exists_prescribedStatistic_diagonal_uniformRisk
+#print axioms FormalDP.DQMDensityModel.statisticSequence_inverseRisk_tendsto
+
+#print axioms FormalDP.clippedScoreStatistic_information_posDef
+#print axioms FormalDP.gaussianLocationDQM_score_isSpherical
+#print axioms FormalDP.gaussianLocationDQM_score_secondMoment
+#print axioms FormalDP.gaussianLocation_exists_clipped_sampling_risk
+#print axioms FormalDP.integral_radius_unitClip_pos
+
+-- Actual Poisson moments, mean score and endpoint constants.
+#print axioms FormalDP.poisson_mass_succ
+#print axioms FormalDP.poisson_hasSum_mul_shift
+#print axioms FormalDP.poisson_integrable_mul_of_shift
+#print axioms FormalDP.poisson_integral_mul
+#print axioms FormalDP.poisson_integrable_id
+#print axioms FormalDP.poisson_integral_id
+#print axioms FormalDP.poisson_integrable_sq
+#print axioms FormalDP.poisson_integral_sq
+#print axioms FormalDP.poisson_memLp_two
+#print axioms FormalDP.poisson_integral_centered_sq
+#print axioms FormalDP.poisson_stein
+#print axioms FormalDP.poisson_integral_centered_posPart
+#print axioms FormalDP.poisson_integral_centered_abs
+#print axioms FormalDP.poissonMeanDensity_eq_mass
+#print axioms FormalDP.poissonMeanDensity_law
+#print axioms FormalDP.poissonMeanScoreValue_memLp
+#print axioms FormalDP.poissonMeanScoreValue_centered
+#print axioms FormalDP.poissonMeanScoreValue_secondMoment
+#print axioms FormalDP.poissonMeanScoreValue_absMean
+#print axioms FormalDP.poissonMeanScoreValue_stein
+#print axioms FormalDP.poissonMeanScore_apply
+#print axioms FormalDP.poissonMeanScore_fisher
+#print axioms FormalDP.poissonMeanScore_fisher_posDef
+#print axioms FormalDP.poissonMeanDensity_hasDerivAt
+#print axioms FormalDP.poissonMean_privateConstant
+#print axioms FormalDP.poissonMean_diameterMatrixInformationRegion_iff
+#print axioms FormalDP.poissonMean_unifiedConstant_zero
+#print axioms FormalDP.poissonMean_samplingConstant
+
+-- Poisson tail balance and actual winsorized candidate.
+#print axioms FormalDP.continuous_poissonLowerTail
+#print axioms FormalDP.continuous_poissonUpperTail
+#print axioms FormalDP.poissonClippedCount_bounds
+#print axioms FormalDP.poissonClippedCount_eq_tails
+#print axioms FormalDP.poissonClippedCount_mean
+#print axioms FormalDP.poissonClippedCount_memLp
+#print axioms FormalDP.poissonClippedCount_quadratic
+#print axioms FormalDP.poissonClippedCount_shift_integrable
+#print axioms FormalDP.poissonClippedCount_variance_balance
+#print axioms FormalDP.poissonClippedIncrement_pos
+#print axioms FormalDP.poissonClippedStatistic_covariance
+#print axioms FormalDP.poissonClippedStatistic_objective
+#print axioms FormalDP.poissonLowerTail_eq_integral
+#print axioms FormalDP.poissonLowerTail_eq_upper_add
+#print axioms FormalDP.poissonLowerTail_integrable
+#print axioms FormalDP.poissonLowerTail_mean
+#print axioms FormalDP.poissonLowerTail_nonneg
+#print axioms FormalDP.poissonLowerTail_strictMonoOn
+#print axioms FormalDP.poissonLowerTail_zero
+#print axioms FormalDP.poissonMean_existsUnique_lowerThreshold
+#print axioms FormalDP.poissonMean_existsUnique_tailMass
+#print axioms FormalDP.poissonMean_existsUnique_thresholds
+#print axioms FormalDP.poissonUpperTail_integrable
+#print axioms FormalDP.poissonUpperTail_mean
+#print axioms FormalDP.poissonUpperTail_pos
+#print axioms FormalDP.poissonUpperTail_strictAnti
+#print axioms FormalDP.poissonUpperTail_zero
+#print axioms FormalDP.poisson_integral_pos
+
+-- Global Poisson clipping optimality and genuine transition constant.
+#print axioms FormalDP.covariance_add_sq_le
+#print axioms FormalDP.poissonClippedCount_pairing_le
+#print axioms FormalDP.poissonClippedStatistic_le_unitInterval
+#print axioms FormalDP.poissonClippedStatistic_objective_le
+#print axioms FormalDP.poissonClippedStatistic_optimal
+#print axioms FormalDP.poissonMean_constant_normalizations
+#print axioms FormalDP.poissonMean_directional_pairing
+#print axioms FormalDP.poissonMean_exists_clipped_optimum
+#print axioms FormalDP.poissonMean_unifiedConstant
+
+-- Poisson threshold asymptotics and actual endpoint limits.
+#print axioms FormalDP.poissonClippedCount_increment_tendsto_one
+#print axioms FormalDP.poissonClippedCount_scorePairing_tendsto_mass
+#print axioms FormalDP.poissonClippedCount_tendsto_id
+#print axioms FormalDP.poissonMean_increment_div_width_tendsto
+#print axioms FormalDP.poissonMean_lambdaConstant_tendsto_private
+#print axioms FormalDP.poissonMean_lambdaConstant_tendsto_sampling
+#print axioms FormalDP.poissonMean_lowerThreshold_tendsto_zero
+#print axioms FormalDP.poissonMean_thresholds_tendsto_private
+#print axioms FormalDP.poissonMean_unifiedConstant_tendsto_private
+#print axioms FormalDP.poissonMean_unifiedConstant_tendsto_sampling
+#print axioms FormalDP.poissonMean_upperThreshold_tendsto_atTop
+#print axioms FormalDP.poissonMean_width_div_lambda_tendsto
+#print axioms FormalDP.radialExcess_tendsto_zero
+
+#print axioms FormalDP.poissonMeanDensity_integral_mul
+#print axioms FormalDP.poissonMeanDensity_nonneg
+#print axioms FormalDP.poissonMeanNNRealDensity_law
+#print axioms FormalDP.poissonMeanRealSqrtMap_eq
+#print axioms FormalDP.poissonMeanRealSqrtMap_hasDerivAt
+#print axioms FormalDP.poissonMeanSqrtDensity_distance_sq
+#print axioms FormalDP.poissonMeanSqrtDensity_integral_sq
+#print axioms FormalDP.poissonMeanSqrtDensity_memLp
+#print axioms FormalDP.poissonMeanSqrtDensity_mul
+#print axioms FormalDP.poissonMeanSqrtDensity_overlap
+#print axioms FormalDP.poissonMeanSqrtDensity_sq
+#print axioms FormalDP.poissonMeanSqrtMap_coe
+#print axioms FormalDP.poissonMeanSqrtMap_norm_sub_le
+#print axioms FormalDP.poissonMeanSqrtMap_norm_sub_sq
+#print axioms FormalDP.poissonMeanSqrtTangentMap_coe
+#print axioms FormalDP.poissonMeanSqrtTangent_integral_sq
+#print axioms FormalDP.poissonMeanSqrtTangent_memLp
+#print axioms FormalDP.poissonMean_sqrt_mul_memLp
+#print axioms FormalDP.poissonSqrtMeanMap_hasDerivAt
+#print axioms FormalDP.poissonSqrtMeanTangentMap_coe
+#print axioms FormalDP.poissonSqrtMeanTangentMap_inner
+#print axioms FormalDP.poissonSqrtMeanTangentMap_norm_sq
+#print axioms FormalDP.poissonSqrtMeanTangent_cross
+#print axioms FormalDP.poissonSqrtMeanTangent_integral_sq
+#print axioms FormalDP.poissonSqrtMeanTangent_memLp
+#print axioms FormalDP.poissonSqrtMean_remainder_le
+
+#print axioms FormalDP.poissonMeanDQM_densityL1_contDiffOn
+#print axioms FormalDP.poissonMeanDQM_fisher
+#print axioms FormalDP.poissonMeanDQM_fisher_posDef
+#print axioms FormalDP.poissonMeanDQM_law
+#print axioms FormalDP.poissonMeanDQM_score
+#print axioms FormalDP.poissonMeanDQM_unifiedConstant
+#print axioms FormalDP.poissonMeanDomain_isOpen
+#print axioms FormalDP.poissonMeanParameterSqrt_contDiffOn
+#print axioms FormalDP.poissonMeanRealSqrtMap_contDiffOn
+#print axioms FormalDP.poissonMean_local_minimax_tendsto
+#print axioms FormalDP.poissonMean_windows_eventually_positive
+#print axioms FormalDP.poissonSqrtMeanMap_contDiffOn
+#print axioms FormalDP.poissonSqrtMeanTangentMap_continuousOn
+
+#print axioms FormalDP.poissonMeanDQM_fisher_continuous
+#print axioms FormalDP.poissonMeanDQM_injOn
+#print axioms FormalDP.poissonMeanLaw_injOn
+#print axioms FormalDP.poissonMean_compact_minimax_tendsto
+#print axioms FormalDP.poissonMean_compact_relative_tendsto
+#print axioms FormalDP.poissonMeasure_injective
+
+#print axioms FormalDP.poissonClippedCount_increment_pos
+#print axioms FormalDP.poissonClippedCount_moments_tendsto
+#print axioms FormalDP.poissonClippedCount_variance_tendsto
+#print axioms FormalDP.poissonClippedMeanStatistic_DQM_samplingRisk_tendsto
+#print axioms FormalDP.poissonClippedMeanStatistic_covariance
+#print axioms FormalDP.poissonClippedMeanStatistic_det_ne_zero
+#print axioms FormalDP.poissonClippedMeanStatistic_inverseRisk
+#print axioms FormalDP.poissonClippedMeanStatistic_samplingRisk_tendsto
+#print axioms FormalDP.poissonClippedMeanStatistic_scoreMatrix
+#print axioms FormalDP.poissonMeanDQM_covariance
+#print axioms FormalDP.poissonMeanDQM_scoreMatrix
+#print axioms FormalDP.poissonMean_exists_clipped_sampling_risk
+
+#print axioms FormalDP.laplaceLocationLaw_lowerHalf
+#print axioms FormalDP.laplaceLocationLaw_upperHalf
+#print axioms FormalDP.laplaceLocationScoreValue_centered
+#print axioms FormalDP.laplaceLocationScoreValue_memLp
+#print axioms FormalDP.laplaceLocationScore_apply
+#print axioms FormalDP.laplaceLocationScore_fisher
+#print axioms FormalDP.laplaceLocationScore_fisher_posDef
+#print axioms FormalDP.laplaceLocation_constant_and_optimal
+#print axioms FormalDP.laplaceLocation_constant_normalizations
+#print axioms FormalDP.laplaceLocation_unifiedConstant
+#print axioms FormalDP.laplaceUpperIndicator_measurable
+#print axioms FormalDP.laplaceUpperIndicator_probability
+#print axioms FormalDP.standardLaplaceLaw_Ici_zero
+#print axioms FormalDP.standardLaplaceLaw_Ioi_zero
+#print axioms FormalDP.standardLaplaceLaw_integrable_id
+#print axioms FormalDP.standardLaplaceLaw_integrable_sq
+#print axioms FormalDP.standardLaplaceLaw_integral_id
+#print axioms FormalDP.standardLaplaceLaw_integral_sq
+#print axioms FormalDP.laplaceLocationLaw_centered_integral
+#print axioms FormalDP.laplaceLocationLaw_centered_secondMoment
+#print axioms FormalDP.uniformHalfLaw_ae_mem_Icc
+#print axioms FormalDP.uniformHalfLaw_integrable_id
+#print axioms FormalDP.uniformHalfLaw_integrable_sq
+#print axioms FormalDP.uniformHalfLaw_integral_id
+#print axioms FormalDP.uniformHalfLaw_integral_sq
+#print axioms FormalDP.uniformHalfLaw_centered_integral
+#print axioms FormalDP.uniformHalfLaw_centered_secondMoment
+#print axioms FormalDP.uniformLocationLaw_centered_integral
+#print axioms FormalDP.uniformLocationLaw_centered_secondMoment
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.integrable_id
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.integral_id
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.directional_integrable
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.covariance_integrable
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.covariance_eq_directionalSecondMoment
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.covariance_comm
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.directionalSecondMoment_eq_integral
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.directionalSecondMoment_nonneg
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.covariance_self_nonneg
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.directionalSecondMoment_smul
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.directionalSecondMoment_zero
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.secondMoment_eq_integral
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.secondMoment_nonneg
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.secondMoment_integrable
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.secondMoment_eq_sum_directional
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.translatedLaw_apply
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.translatedLaw_centered
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.translatedLaw_directionalSecondMoment
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.translatedLaw_secondMoment
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.scaledLaw_centered
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.scaledLaw_directionalSecondMoment
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.scaledLaw_secondMoment
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.scaledLaw_covariance
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.scaledNoise_law
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.scaledNoise_secondMoment
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.mapLinearNoise_law
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.mapLinearNoise_directionalSecondMoment
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.mapLinearNoise_noiseKernel_apply
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.noiseKernel_isMarkov
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.noiseKernel_apply
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.translatedLaw_squaredError
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.noiseKernel_squaredError
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.mechanismRisk_noise_additive
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.mechanismRisk_noise_constant
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.profileRisk_noise_additive
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.profileRisk_scaled_noise_additive
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.truncatedLaplaceProfileKernelE1_profileRisk_additive
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.truncatedLaplaceInteriorProfileKernelE1_profileRisk_additive
+#print axioms FormalDP.isApproxDP_truncatedLaplaceProfileKernelE1_mechanism_with_query_error
+#print axioms FormalDP.isApproxDP_truncatedLaplaceInteriorProfileKernelE1_mechanism_with_query_error
+#print axioms FormalDP.ProfileKernel.quadraticRisk_pair_lower
+#print axioms FormalDP.ProfileKernel.profileRisk_dirac_pair_lower
+#print axioms FormalDP.ProfileKernel.profileRisk_dirac_pair_max_lower
+#print axioms FormalDP.constrainedMinimaxRisk_ge_profilePair_of_risk_bridge
+#print axioms FormalDP.approxDPMinimaxRisk_ge_profilePair_of_risk_bridge
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.toProfileKernel_kernel
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.mechanism_apply
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.toProfileKernel_mechanism_eq_mechanism
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.isApproxDP_mechanism_of_profile
+#print axioms FormalDP.standardGaussianProfileNoise_apply
+#print axioms FormalDP.standardGaussianProfileNoise_centered
+#print axioms FormalDP.standardGaussianProfileNoise_directionalSecondMoment
+#print axioms FormalDP.standardGaussianProfileNoise_secondMoment
+#print axioms FormalDP.uniformProfileNoise_secondMoment
+#print axioms FormalDP.uniformProfileNoise_centered
+#print axioms FormalDP.uniformProfileNoise_memLp_two
+#print axioms FormalDP.uniformProfileNoise_ae_norm_le
+#print axioms FormalDP.truncatedLaplaceProfileNoise_centered
+#print axioms FormalDP.truncatedLaplaceProfileNoise_memLp_two
+#print axioms FormalDP.truncatedLaplaceProfileNoise_ae_norm_le
+#print axioms FormalDP.truncatedLaplaceProfileNoise_secondMoment
+#print axioms FormalDP.standardLaplacePDF_integrable
+#print axioms FormalDP.standardLaplacePDF_integral
+#print axioms FormalDP.standardLaplacePDF_id_integrable
+#print axioms FormalDP.standardLaplacePDF_id_integral
+#print axioms FormalDP.standardLaplacePDF_sq_integrable
+#print axioms FormalDP.standardLaplacePDF_sq_integral
+#print axioms FormalDP.truncatedLaplaceWeight_measurable
+#print axioms FormalDP.truncatedLaplacePDF_measurable
+#print axioms FormalDP.truncatedLaplacePDF_nonneg
+#print axioms FormalDP.truncatedLaplaceWeight_continuous
+#print axioms FormalDP.truncatedLaplacePDF_integrable
+#print axioms FormalDP.truncatedLaplacePDF_integral
+#print axioms FormalDP.truncatedLaplacePDF_sq_integrable
+#print axioms FormalDP.truncatedLaplacePDF_sq_integral
+#print axioms FormalDP.truncatedLaplaceLaw_isProbability
+#print axioms FormalDP.truncatedLaplaceLaw_ae_mem_Icc
+#print axioms FormalDP.truncatedLaplacePDF_integral_id
+#print axioms FormalDP.truncatedLaplaceLocationPDF_measurable
+#print axioms FormalDP.truncatedLaplaceLocationPDF_nonneg
+#print axioms FormalDP.truncatedLaplaceLocationLaw_eq_map
+#print axioms FormalDP.truncatedLaplaceLocationDensityLaw_isProbability
+#print axioms FormalDP.truncatedLaplaceBoundaryPDF_measurable
+#print axioms FormalDP.truncatedLaplaceBoundaryPDF_nonneg
+#print axioms FormalDP.truncatedLaplaceBoundaryPDFNeg_nonneg
+#print axioms FormalDP.truncatedLaplacePDF_neg
+#print axioms FormalDP.truncatedLaplacePDF_shift_le
+#print axioms FormalDP.truncatedLaplacePDF_shift_le_neg
+#print axioms FormalDP.truncatedLaplaceBoundaryMass_nonneg
+#print axioms FormalDP.truncatedLaplaceBoundaryPDF_integral
+#print axioms FormalDP.truncatedLaplaceBoundaryPDF_integrable
+#print axioms FormalDP.truncatedLaplaceLocationDensityLaw_event_le_of_ge
+#print axioms FormalDP.truncatedLaplaceLocationDensityLaw_reflect
+#print axioms FormalDP.truncatedLaplaceLocationDensityLaw_event_le
+#print axioms FormalDP.truncatedLaplaceBoundaryMass_le_of_calibration
+#print axioms FormalDP.truncatedLaplaceBoundaryMass_le_of_canonical_calibration
+#print axioms FormalDP.isApproxDP_truncatedLaplaceRelease_of_calibrated_sensitivity
+#print axioms FormalDP.isApproxDP_truncatedLaplaceRelease_of_canonical_sensitivity
+#print axioms FormalDP.truncatedLaplaceKernel_isMarkov
+#print axioms FormalDP.truncatedLaplaceKernel_apply
+#print axioms FormalDP.truncatedLaplaceRelease_apply
+#print axioms FormalDP.isApproxDP_truncatedLaplaceRelease_of_sensitivity
+#print axioms FormalDP.ProfileKernel.chain_event_le
+#print axioms FormalDP.truncatedLaplaceLaw_integral_sq_tendsto_of_tendsto
+#print axioms FormalDP.truncatedLaplaceLaw_integral_sq_tendsto_of_rate_tendsto
+#print axioms FormalDP.truncatedLaplaceLaw_scaled_integral_sq_tendsto
+
+#print axioms FormalDP.laplaceDisplacement_hasDerivAt
+#print axioms FormalDP.laplaceLocationDensity_law
+#print axioms FormalDP.laplaceLocationLaw_singleton
+#print axioms FormalDP.laplaceLocationPDF_eq_exp
+#print axioms FormalDP.laplaceLocationPDF_hasDerivAt
+#print axioms FormalDP.laplaceLocationPDF_integrable
+#print axioms FormalDP.laplaceLocationPDF_law
+#print axioms FormalDP.laplaceLocationPDF_nonneg
+#print axioms FormalDP.laplaceLocationPDF_pos
+#print axioms FormalDP.laplaceLocationPDF_shift_le
+#print axioms FormalDP.laplaceLocationSqrtMap_coe
+#print axioms FormalDP.laplaceLocationSqrtPDF_hasDerivAt
+#print axioms FormalDP.laplaceLocationSqrtPDF_hasDerivAt_ae
+#print axioms FormalDP.laplaceLocationSqrtPDF_integral_sq
+#print axioms FormalDP.laplaceLocationSqrtPDF_memLp
+#print axioms FormalDP.laplaceLocationSqrtTangent_integral_sq
+#print axioms FormalDP.laplaceLocationSqrtTangent_local_bound
+#print axioms FormalDP.laplaceLocationSqrtTangent_memLp
+#print axioms FormalDP.laplaceLocationSqrtTangent_sq
+#print axioms FormalDP.laplaceLocation_sqrt_mul_memLp
+
+-- Laplace L2 regularity and actual local efficiency.
+#print axioms FormalDP.laplaceLocationDQM_densityL1_contDiff
+#print axioms FormalDP.laplaceLocationDQM_fisher
+#print axioms FormalDP.laplaceLocationDQM_fisher_posDef
+#print axioms FormalDP.laplaceLocationDQM_law
+#print axioms FormalDP.laplaceLocationDQM_score
+#print axioms FormalDP.laplaceLocationDQM_sqrt_contDiff
+#print axioms FormalDP.laplaceLocationDQM_unifiedConstant
+#print axioms FormalDP.laplaceLocationScoreValue_continuousAt
+#print axioms FormalDP.laplaceLocationSqrtMap_contDiff
+#print axioms FormalDP.laplaceLocationSqrtMap_hasDerivAt
+#print axioms FormalDP.laplaceLocationSqrtPDF_eq_exp
+#print axioms FormalDP.laplaceLocationSqrtPDF_slope_bound
+#print axioms FormalDP.laplaceLocationSqrtPDF_slope_error_bound
+#print axioms FormalDP.laplaceLocationSqrtPDF_slope_error_tendsto
+#print axioms FormalDP.laplaceLocationSqrtTangentMap_coe
+#print axioms FormalDP.laplaceLocationSqrtTangentMap_continuous
+#print axioms FormalDP.laplaceLocation_local_minimax_tendsto
+#print axioms FormalDP.laplaceLocation_local_squaredRisk_tendsto
+
+-- Laplace identifiability and compact efficiency.
+#print axioms FormalDP.laplaceLocationDQM_fisher_continuous
+#print axioms FormalDP.laplaceLocationDQM_injOn
+#print axioms FormalDP.laplaceLocationLaw_injective
+#print axioms FormalDP.laplaceLocation_compact_minimax_tendsto
+#print axioms FormalDP.laplaceLocation_compact_relative_tendsto
+#print axioms FormalDP.laplaceLocation_compact_squaredRisk_tendsto
+
+-- Prescribed Laplace indicator and actual risk.
+#print axioms FormalDP.laplaceLocationIndicator_DQM_covariance
+#print axioms FormalDP.laplaceLocationIndicator_DQM_inverseRisk
+#print axioms FormalDP.laplaceLocationIndicator_DQM_scoreMatrix
+#print axioms FormalDP.laplaceLocation_exists_indicator_uniformRisk
+
+-- Actual logistic density and location differentiation.
+#print axioms FormalDP.logisticLocationCDF_hasDerivAt
+#print axioms FormalDP.logisticLocationCDF_hasDerivAt_location
+#print axioms FormalDP.logisticLocationCDF_tendsto_atBot
+#print axioms FormalDP.logisticLocationCDF_tendsto_atTop
+#print axioms FormalDP.logisticLocationLaw_Iic
+#print axioms FormalDP.logisticLocationLaw_injective
+#print axioms FormalDP.logisticLocationLogPDF_hasDerivAt_location
+#print axioms FormalDP.logisticLocationPDF_hasDerivAt_location
+#print axioms FormalDP.logisticLocationPDF_integrable
+#print axioms FormalDP.logisticLocationPDF_integral
+#print axioms FormalDP.logisticLocationPDF_le_laplace
+#print axioms FormalDP.logisticLocationPDF_pos
+
+-- Logistic uniform transform and Fisher information.
+#print axioms FormalDP.logisticLocationCDF_integrable
+#print axioms FormalDP.logisticLocationCDF_map
+#print axioms FormalDP.logisticLocationCDF_moment
+#print axioms FormalDP.logisticLocationScoreValue_abs_le
+#print axioms FormalDP.logisticLocationScoreValue_centered
+#print axioms FormalDP.logisticLocationScoreValue_law
+#print axioms FormalDP.logisticLocationScoreValue_memLp
+#print axioms FormalDP.logisticLocationScoreValue_secondMoment
+#print axioms FormalDP.logisticLocationScore_fisher
+#print axioms FormalDP.logisticLocationScore_fisher_posDef
+
+-- Logistic reference L2 differentiation and DQM/C1.
+#print axioms FormalDP.logisticLocationDQM_densityL1_contDiff
+#print axioms FormalDP.logisticLocationDQM_fisher
+#print axioms FormalDP.logisticLocationDQM_fisher_posDef
+#print axioms FormalDP.logisticLocationDQM_law
+#print axioms FormalDP.logisticLocationDQM_score
+#print axioms FormalDP.logisticLocationDQM_sqrt_contDiff
+#print axioms FormalDP.logisticLocationDensity_law
+#print axioms FormalDP.logisticLocationPDF_local_bound
+#print axioms FormalDP.logisticLocationSqrtMap_coe
+#print axioms FormalDP.logisticLocationSqrtMap_contDiff
+#print axioms FormalDP.logisticLocationSqrtMap_hasDerivAt
+#print axioms FormalDP.logisticLocationSqrtPDF_hasDerivAt
+#print axioms FormalDP.logisticLocationSqrtPDF_integral_sq
+#print axioms FormalDP.logisticLocationSqrtPDF_memLp
+#print axioms FormalDP.logisticLocationSqrtPDF_slope_bound
+#print axioms FormalDP.logisticLocationSqrtPDF_slope_error_bound
+#print axioms FormalDP.logisticLocationSqrtPDF_slope_error_tendsto
+#print axioms FormalDP.logisticLocationSqrtTangentMap_coe
+#print axioms FormalDP.logisticLocationSqrtTangentMap_continuous
+#print axioms FormalDP.logisticLocationSqrtTangent_integral_sq
+#print axioms FormalDP.logisticLocationSqrtTangent_local_bound
+#print axioms FormalDP.logisticLocationSqrtTangent_memLp
+#print axioms FormalDP.logisticLocation_sqrt_mul_memLp
+
+-- Logistic clipping formulas and actual sampling endpoint.
+#print axioms FormalDP.logisticLocation_samplingConstant
+#print axioms FormalDP.logisticSamplingFormula_gap
+#print axioms FormalDP.logisticSamplingFormula_privacy_rewrite
+#print axioms FormalDP.logisticSamplingFormula_privacy_tendsto
+#print axioms FormalDP.logisticSamplingFormula_strict_gap
+#print axioms FormalDP.logisticSamplingFormula_tendsto_atTop
+#print axioms FormalDP.logisticThreshold_alternative
+#print axioms FormalDP.logisticThreshold_denominator_pos
+#print axioms FormalDP.logisticThreshold_equation
+#print axioms FormalDP.logisticThreshold_mem_Ioo
+#print axioms FormalDP.logisticThreshold_rationalized
+#print axioms FormalDP.logisticThreshold_tail_equation
+#print axioms FormalDP.logisticThreshold_tendsto_one
+#print axioms FormalDP.logisticThreshold_tendsto_zero
+#print axioms FormalDP.logisticThreshold_unique
+
+-- Actual logistic radial law and clipping integrals.
+#print axioms FormalDP.logisticLocationScore_denominator
+#print axioms FormalDP.logisticLocationScore_norm
+#print axioms FormalDP.logisticLocationScore_tail
+#print axioms FormalDP.logisticLocation_inversePairing_formula
+#print axioms FormalDP.logisticLocation_score_threshold
+#print axioms FormalDP.logisticStandardRadius_denominator
+#print axioms FormalDP.logisticStandardRadius_integral
+#print axioms FormalDP.logisticStandardRadius_law
+#print axioms FormalDP.logisticStandardRadius_tail
+
+-- Logistic symmetry and true optimal constants.
+#print axioms FormalDP.logisticCDFUniform_reflection
+#print axioms FormalDP.logisticLocationScoreValue_symmetric
+#print axioms FormalDP.logisticLocationScore_isSpherical
+#print axioms FormalDP.logisticLocationScore_normMean
+#print axioms FormalDP.logisticLocationScore_secondMoment
+#print axioms FormalDP.logisticLocation_clipped_optimal
+#print axioms FormalDP.logisticLocation_privateConstant
+#print axioms FormalDP.logisticLocation_unifiedConstant
+#print axioms FormalDP.logisticLocation_unifiedConstant_zero
+
+-- Logistic all-regime local and compact minimax efficiency.
+#print axioms FormalDP.logisticLocationDQM_fisher_continuous
+#print axioms FormalDP.logisticLocationDQM_injOn
+#print axioms FormalDP.logisticLocationDQM_unifiedConstant
+#print axioms FormalDP.logisticLocation_compact_minimax_tendsto
+#print axioms FormalDP.logisticLocation_compact_relative_tendsto
+#print axioms FormalDP.logisticLocation_compact_squaredRisk_tendsto
+#print axioms FormalDP.logisticLocation_local_minimax_tendsto
+#print axioms FormalDP.logisticLocation_unifiedConstant_center
+
+#print axioms FormalDP.DQMDensityModel.exists_fixedStatistic_exact_uniformRisk
+#print axioms FormalDP.logisticLocationDQM_clippedInformation_posDef
+#print axioms FormalDP.logisticLocationDQM_score_isSpherical
+#print axioms FormalDP.logisticLocationDQM_statisticInformation
+#print axioms FormalDP.logisticLocation_exists_clipped_uniformRisk
+
+#print axioms FormalDP.logisticLocation_clipped_samplingLoss
+#print axioms FormalDP.logisticLocation_direction_information_posDef
+#print axioms FormalDP.logisticLocation_direction_privateLoss
+#print axioms FormalDP.logisticLocation_exists_fixedStatistic_uniformRisk
+#print axioms FormalDP.logisticLocation_exists_private_uniformRisk
+#print axioms FormalDP.logisticLocation_exists_sampling_uniformRisk
+
+#print axioms FormalDP.binomialThreeCenter_integral
+#print axioms FormalDP.binomialThreeLogMass_center_deriv
+#print axioms FormalDP.binomialThreeMass_center_deriv
+#print axioms FormalDP.binomialThreeMass_eq_probability
+#print axioms FormalDP.binomialThreeSamplingFormula_atTop
+#print axioms FormalDP.binomialThreeSamplingFormula_gap
+#print axioms FormalDP.binomialThreeSamplingFormula_private_limit
+#print axioms FormalDP.binomialThreeSamplingFormula_strict_gap
+#print axioms FormalDP.binomialThreeScoreValue_centered
+#print axioms FormalDP.binomialThreeScoreValue_memLp
+#print axioms FormalDP.binomialThreeScoreValue_symmetric
+#print axioms FormalDP.binomialThreeScore_fisher
+#print axioms FormalDP.binomialThreeScore_inversePairing
+#print axioms FormalDP.binomialThreeScore_isSpherical
+#print axioms FormalDP.binomialThreeScore_norm
+#print axioms FormalDP.binomialThreeScore_normMean
+#print axioms FormalDP.binomialThreeScore_radial_integral
+#print axioms FormalDP.binomialThreeScore_secondMoment
+#print axioms FormalDP.binomialThreeScore_threshold
+#print axioms FormalDP.binomialThreeThreshold_high
+#print axioms FormalDP.binomialThreeThreshold_low
+#print axioms FormalDP.binomialThreeThreshold_pos
+#print axioms FormalDP.binomialThree_breakpoint
+#print axioms FormalDP.binomialThree_clipped_optimal
+#print axioms FormalDP.binomialThree_privateConstant
+#print axioms FormalDP.binomialThree_samplingConstant
+#print axioms FormalDP.binomialThree_unifiedConstant
+
+#print axioms FormalDP.binomialThreeDensity_coe
+#print axioms FormalDP.binomialThreeLaw_eq_withDensity
+#print axioms FormalDP.binomialThreeLaw_injective
+#print axioms FormalDP.binomialThreeLaw_integral
+#print axioms FormalDP.binomialThreeLaw_mean
+#print axioms FormalDP.binomialThreeLaw_variance
+#print axioms FormalDP.binomialThreeLogMass_deriv
+#print axioms FormalDP.binomialThreeMass_contDiff
+#print axioms FormalDP.binomialThreeMass_deriv
+#print axioms FormalDP.binomialThreeMass_nonneg
+#print axioms FormalDP.binomialThreeMass_pos
+#print axioms FormalDP.binomialThreeParametricScoreValue_centered
+#print axioms FormalDP.binomialThreeParametricScoreValue_secondMoment
+#print axioms FormalDP.binomialThreeParametricScore_center
+#print axioms FormalDP.binomialThreeParametricScore_fisher
+#print axioms FormalDP.binomialThreeParametricScore_fisher_continuous
+#print axioms FormalDP.binomialThreeParametricScore_fisher_posDef
+#print axioms FormalDP.binomialThreeSqrtMass_contDiff
+#print axioms FormalDP.binomialThreeSqrtMass_deriv
+
+#print axioms FormalDP.binomialThreeDQM_densityL1_contDiff
+#print axioms FormalDP.binomialThreeDQM_densityL1_eq
+#print axioms FormalDP.binomialThreeDQM_fisher
+#print axioms FormalDP.binomialThreeDQM_fisher_continuous
+#print axioms FormalDP.binomialThreeDQM_fisher_posDef
+#print axioms FormalDP.binomialThreeDQM_injOn
+#print axioms FormalDP.binomialThreeDQM_law
+#print axioms FormalDP.binomialThreeDQM_score
+#print axioms FormalDP.binomialThreeDomain_isOpen
+#print axioms FormalDP.binomialThreeMass_extension
+#print axioms FormalDP.binomialThreeSqrtDerivative_coe
+#print axioms FormalDP.binomialThreeSqrtMap_coe
+#print axioms FormalDP.binomialThreeSqrtMap_hasFDerivAt
+#print axioms FormalDP.initialSegmentCountingLp_coe
+#print axioms FormalDP.initialSegmentExtension_memLp
+
+#print axioms FormalDP.binomialThreeCenter_local_minimax_tendsto
+#print axioms FormalDP.binomialThreeDQM_extendedLaw
+#print axioms FormalDP.binomialThreeDQM_unifiedConstant
+#print axioms FormalDP.binomialThreeExtendedLaw_eq
+#print axioms FormalDP.binomialThree_centerConstant
+#print axioms FormalDP.binomialThree_compact_minimax_tendsto
+#print axioms FormalDP.binomialThree_compact_relative_tendsto
+#print axioms FormalDP.binomialThree_local_minimax_tendsto
+#print axioms FormalDP.privateMinimaxRisk_congr_law
+#print axioms FormalDP.constrainedMinimaxRisk_antitone_feasible
+#print axioms FormalDP.constrainedMinimaxRisk_congr_law
+#print axioms FormalDP.constrainedMinimaxRisk_eq_readout_inf
+#print axioms FormalDP.constrainedMinimaxRisk_le
+#print axioms FormalDP.constrainedMinimaxRisk_le_mechanism
+#print axioms FormalDP.constrainedMinimaxRisk_mono_set
+#print axioms FormalDP.constrainedMinimaxRisk_subtype
+#print axioms FormalDP.le_constrainedMinimaxRisk_iff
+#print axioms FormalDP.privateMinimaxRisk_eq_constrainedMinimaxRisk
+
+#print axioms FormalDP.binomialThreeCenter_ae_iff
+#print axioms FormalDP.binomialThreeCenter_exists_clipped_uniformRisk
+#print axioms FormalDP.binomialThreeCenter_exists_fixedStatistic_uniformRisk
+#print axioms FormalDP.binomialThreeCenter_exists_private_uniformRisk
+#print axioms FormalDP.binomialThreeCenter_exists_sampling_uniformRisk
+#print axioms FormalDP.binomialThreeDQM_centerStatisticInformation
+#print axioms FormalDP.binomialThree_clipped_apply
+#print axioms FormalDP.binomialThree_clipped_coordinates_high
+#print axioms FormalDP.binomialThree_clipped_coordinates_low
+#print axioms FormalDP.binomialThree_clipped_samplingLoss
+#print axioms FormalDP.binomialThree_direction_information_posDef
+#print axioms FormalDP.binomialThree_direction_privateLoss
+
+#print axioms FormalDP.DQMDensityModel.affineTarget_local_minimax_tendsto
+#print axioms FormalDP.exists_affine_risk_lift
+#print axioms FormalDP.exists_range_lift_contraction
+#print axioms FormalDP.exists_weighted_range_lift
+#print axioms FormalDP.operatorMatrix_pullbackWeight
+#print axioms FormalDP.privateMinimaxRisk_affine
+#print axioms FormalDP.pullbackWeight_positiveSemidefinite
+#print axioms FormalDP.pullbackWeight_quadratic
+#print axioms FormalDP.quadraticLoss_affine
+#print axioms FormalDP.quadraticRisk_affine_postprocess
+
+#print axioms FormalDP.HasFDerivAt.exists_slowWindow_remainder
+#print axioms FormalDP.HasFDerivAt.fixedRadius_remainder
+#print axioms FormalDP.exists_slowWindow_target_remainder
+#print axioms FormalDP.privateMinimaxRisk_target_perturbation
+#print axioms FormalDP.quadraticLoss_target_perturbation
+#print axioms FormalDP.quadraticRisk_target_perturbation
+
+#print axioms FormalDP.DQMDensityModel.differentiableTarget_local_minimax_of_remainder
+#print axioms FormalDP.DQMDensityModel.exists_differentiableTarget_local_minimax
+#print axioms FormalDP.privateMinimaxRisk_target_perturbation_scaled
+#print axioms FormalDP.privateMinimaxRisk_target_perturbation_tendsto
+#print axioms FormalDP.tendsto_of_mutual_ennreal_approx
+#print axioms FormalDP.tendsto_of_mutual_ennreal_bounds
+
+#print axioms FormalDP.ContinuousOn.pullbackWeight
+#print axioms FormalDP.DQMDensityModel.targetEfficiencyConstant_pos
+#print axioms FormalDP.continuous_pullbackWeight
+#print axioms FormalDP.extendedInverseLoss_joint_lowerSemicontinuousOn
+#print axioms FormalDP.finiteInverseLoss_joint_continuousAt
+#print axioms FormalDP.pullbackWeight_eq_zero_iff
+#print axioms FormalDP.regularizedInverseLoss_joint_continuousOn
+
+#print axioms FormalDP.DQMDensityModel.statisticInverseRisk_varyingWeight_continuousAt
+#print axioms FormalDP.DQMDensityModel.targetEfficiencyConstant_compact_bounds
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_varyingWeight_compact_bounds
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_varyingWeight_continuousAt_interior
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_varyingWeight_continuousOn
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_varyingWeight_lowerSemicontinuousAt
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_varyingWeight_upperSemicontinuousAt
+
+#print axioms FormalDP.ClosedBallInverseChart.exists_projection_radius
+#print axioms FormalDP.ClosedBallInverseChart.targetReadout_derivative_bound
+#print axioms FormalDP.ClosedBallInverseChart.targetReadout_hasFDerivAt
+#print axioms FormalDP.ClosedBallInverseChart.targetReadout_properties
+#print axioms FormalDP.ClosedBallInverseChart.targetReadout_uniform_remainder
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.targetEstimator_isZCDP
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.target_output_meanSquare_uniform
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.target_releaseNoise_meanSquare_uniform
+
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.target_output_inverseRisk_uniform
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.target_output_risk_trace_uniform
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.target_releaseNoise_linear_risk_bound
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.target_releaseNoise_readout_memLp
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.target_releaseNoise_risk_approximation_uniform
+#print axioms FormalDP.centeredReleaseLaw_rectangular_linearRisk_normalization
+#print axioms FormalDP.rectangular_trace_covariance_eq_gram
+#print axioms FormalDP.secondMoment_rectangular_linearMap_trace
+#print axioms FormalDP.target_trace_eq_pullback
+
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.targetEstimator_isZCDP
+#print axioms FormalDP.DQMDensityModel.exists_finite_target_charts
+#print axioms FormalDP.DQMDensityModel.exists_finite_varyingWeight_charts
+#print axioms FormalDP.DQMDensityModel.exists_varyingWeight_chart_at
+#print axioms FormalDP.DQMDensityModel.exists_varyingWeight_relative_risk_neighborhood
+
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.inverse_hasFDerivAt
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.target_covarianceTrace_share_bound
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.target_nearOptimal_risk_uniform
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.target_output_inverseRisk_limit_uniform
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.target_output_inverseRisk_uniform
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.target_output_meanSquare_uniform
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.target_output_risk_limit_uniform
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.target_output_risk_trace_uniform
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.target_quadraticRisk_uniform
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.target_releaseNoise_linear_risk_bound
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.target_releaseNoise_meanSquare_uniform
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.target_releaseNoise_readout_memLp
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.target_releaseNoise_risk_approximation_uniform
+#print axioms FormalDP.DQMDensityModel.finite_target_chart_risk_uniform
+#print axioms FormalDP.mixedLoss_share_bound
+
+#print axioms FormalDP.DQMDensityModel.TargetCharts.exists_robust_gaussianTwoStageChartEstimator
+#print axioms FormalDP.DQMDensityModel.TargetCharts.exists_twoStage_uniform_risk_bound
+#print axioms FormalDP.DQMDensityModel.TargetCharts.finite_chart_iid_risk_bound
+#print axioms FormalDP.DQMDensityModel.TargetCharts.finite_chart_quadraticLoss_bound
+#print axioms FormalDP.DQMDensityModel.TargetCharts.finite_chart_readouts_compact
+#print axioms FormalDP.DQMDensityModel.TargetCharts.finite_chart_risk_total_scale
+#print axioms FormalDP.DQMDensityModel.TargetCharts.gaussianTwoStageChartEstimator_isZCDP
+#print axioms FormalDP.DQMDensityModel.TargetCharts.nearOptimal_twoStage_relativeRisk_limsup
+#print axioms FormalDP.DQMDensityModel.TargetCharts.twoStageChartEstimator_iid_lintegral
+#print axioms FormalDP.DQMDensityModel.TargetCharts.twoStageChartEstimator_isZCDP
+#print axioms FormalDP.DQMDensityModel.TargetCharts.twoStageChartEstimator_relativeRisk_limsup
+#print axioms FormalDP.DQMDensityModel.TargetCharts.twoStageChartEstimator_risk_le
+#print axioms FormalDP.DQMDensityModel.TargetCharts.twoStageChartTranscript_apply
+
+#print axioms FormalDP.DQMDensityModel.CompactTargetPlan.estimator_eventually_isZCDP
+#print axioms FormalDP.DQMDensityModel.CompactTargetPlan.totalEstimator_eventually_iidOutputLaw
+#print axioms FormalDP.DQMDensityModel.CompactTargetPlan.totalEstimator_isZCDP
+#print axioms FormalDP.DQMDensityModel.CompactTargetPlan.totalEstimator_risk_limsup
+#print axioms FormalDP.DQMDensityModel.exists_allocated_compact_target_plan
+#print axioms FormalDP.DQMDensityModel.exists_compact_target_private_upper
+
+#print axioms FormalDP.DQMDensityModel.compactTargetMinimax_lower_at_interior
+#print axioms FormalDP.DQMDensityModel.compactTargetMinimax_tendsto
+#print axioms FormalDP.DQMDensityModel.compactTargetRelativeMinimax_lower
+#print axioms FormalDP.DQMDensityModel.compactTargetRelativeMinimax_tendsto
+#print axioms FormalDP.DQMDensityModel.exists_compactTargetMinimax_tendsto_max
+#print axioms FormalDP.DQMDensityModel.scaled_compactTargetRisk_le_relative
+#print axioms FormalDP.DQMDensityModel.scaled_localTargetMinimax_le_compactTargetRelativeMinimax
+#print axioms FormalDP.DQMDensityModel.scaled_localTargetRisk_le_compactTargetRelativeMaxRisk
+#print axioms FormalDP.DQMDensityModel.targetEfficiencyConstant_continuousOn
+
+#print axioms FormalDP.IsGDP.postprocess
+#print axioms FormalDP.IsGDP.postprocessKernel
+#print axioms FormalDP.RandomizedTest.rejection_comap
+#print axioms FormalDP.RandomizedTest.rejection_const
+#print axioms FormalDP.RandomizedTest.rejection_indicator
+#print axioms FormalDP.RandomizedTest.rejection_kernelComap
+#print axioms FormalDP.RandomizedTest.rejection_le_one
+#print axioms FormalDP.gaussianTradeoff_antitone
+#print axioms FormalDP.gaussianTradeoff_at_zero
+#print axioms FormalDP.gaussianTradeoff_le_one_sub
+#print axioms FormalDP.gaussianTradeoff_one
+#print axioms FormalDP.gaussianTradeoff_zero
+#print axioms FormalDP.isGDP_constant
+#print axioms FormalDP.isGDP_iff_atMostOneChange
+#print axioms FormalDP.isGDP_iff_test_errors
+#print axioms FormalDP.isGDP_iff_tests
+#print axioms FormalDP.isGDP_of_kernel_eq
+#print axioms FormalDP.isGDP_zero_iff_kernel_eq
+#print axioms FormalDP.isGDP_zero_sample
+#print axioms FormalDP.le_testTradeoff_iff
+#print axioms FormalDP.testTradeoff_antitone
+#print axioms FormalDP.testTradeoff_kernel
+#print axioms FormalDP.testTradeoff_le
+#print axioms FormalDP.testTradeoff_le_one_sub
+#print axioms FormalDP.testTradeoff_map
+#print axioms FormalDP.testTradeoff_one
+#print axioms FormalDP.testTradeoff_self
+#print axioms FormalDP.testTradeoff_zero_of_absolutelyContinuous
+
+#print axioms FormalDP.IsGDP.absolutelyContinuous
+#print axioms FormalDP.IsGDP.lintegral_rnDeriv_sub_le
+#print axioms FormalDP.IsGDP.mutuallyAbsolutelyContinuous
+#print axioms FormalDP.IsGDP.testingAdvantage_le
+#print axioms FormalDP.lintegral_rnDeriv_sub_le_of_tradeoff_le
+#print axioms FormalDP.testTradeoff_zero_eq_one_iff
+#print axioms FormalDP.testingAdvantage_eq_lintegral_rnDeriv_sub
+#print axioms FormalDP.testingAdvantage_le_iff_tradeoff
+#print axioms FormalDP.testingAdvantage_le_lintegral_rnDeriv_sub
+#print axioms FormalDP.testingAdvantage_le_of_tradeoff_le
+#print axioms FormalDP.testingAdvantage_le_one
+#print axioms FormalDP.randomizedTest_rejection_le_of_event_le
+#print axioms FormalDP.testingAdvantage_le_iff_event
+
+#print axioms FormalDP.IsGDP.isZCDP
+#print axioms FormalDP.IsGDP.renyiMoment_le
+#print axioms FormalDP.integral_rpow_mul_sub
+#print axioms FormalDP.lintegral_rpow_eq_positivePart_mixture
+#print axioms FormalDP.lintegral_rpow_le_of_positivePart_le
+#print axioms FormalDP.lintegral_rpow_positivePart
+#print axioms FormalDP.renyiDivergence_le_of_tradeoff_le
+#print axioms FormalDP.renyiMoment_le_of_tradeoff_le
+#print axioms FormalDP.rpow_eq_lintegral_positivePart
+
+#print axioms FormalDP.bind_gaussianAffineKernel
+#print axioms FormalDP.gaussianReal_bind_affineKernel
+#print axioms FormalDP.gaussianReal_map_standard_affine
+#print axioms FormalDP.gaussianTradeoff_abs
+#print axioms FormalDP.gaussianTradeoff_le_gaussianReal
+#print axioms FormalDP.gaussianTradeoff_le_gaussianReal_of_bound
+#print axioms FormalDP.gaussianTradeoff_mul_le
+#print axioms FormalDP.gaussianTradeoff_neg
+#print axioms FormalDP.gaussianTradeoff_parameter_mono
+#print axioms FormalDP.isGDP_gaussianReal_of_bound
+#print axioms FormalDP.isGDP_mono
+#print axioms FormalDP.IsGDP.mono
+#print axioms FormalDP.isGDP_scalarGaussianMechanism_calibrated
+#print axioms FormalDP.isGDP_scalarGaussianMechanism_of_bound
+
+#print axioms FormalDP.gaussianDirectionalReadout_affine
+#print axioms FormalDP.gaussianDirectionalReadout_inner
+#print axioms FormalDP.gaussianDirectionalReadout_shift
+#print axioms FormalDP.gaussianDirectionalReadout_standard
+#print axioms FormalDP.gaussianTradeoff_le_coordinateGaussian
+#print axioms FormalDP.gaussianTradeoff_le_coordinateGaussian_of_bound
+#print axioms FormalDP.isGDP_gaussianMechanism_calibrated
+#print axioms FormalDP.isGDP_gaussianMechanism_of_bound
+#print axioms FormalDP.orthogonalNoise_norm_sq
+#print axioms FormalDP.stdGaussian_eq_coordinateGaussian
+#print axioms FormalDP.stdGaussian_map_affine
+#print axioms FormalDP.testTradeoff_prod_right
+
+#print axioms FormalDP.Mechanism.mapRecords_isGDP
+#print axioms FormalDP.empiricalGaussian_variance_gdp
+#print axioms FormalDP.exists_gdp_localization_of_identifier
+#print axioms FormalDP.gaussianEmpiricalMean_isGDP
+#print axioms FormalDP.gaussianEmpiricalMean_isGDP_sqrt
+#print axioms FormalDP.gaussianEmpiricalMean_postprocess_isGDP
+
+#print axioms FormalDP.adaptiveMechanism_lintegral_rnDeriv_sub_le
+#print axioms FormalDP.lintegral_adaptive_mul_sub_le
+#print axioms FormalDP.lintegral_mul_sub_le_of_sub_le
+#print axioms FormalDP.lintegral_rnDeriv_adaptive_sub_le
+
+#print axioms FormalDP.adaptiveMechanism_testingAdvantage_le
+#print axioms FormalDP.coordinateGaussian_map_pair
+#print axioms FormalDP.gaussianReference_product_sub_le
+#print axioms FormalDP.gaussianTradeoff_le_prod
+#print axioms FormalDP.rnDeriv_product_eq
+
+#print axioms FormalDP.IsGDP.restrictRecords
+#print axioms FormalDP.continuous_cdf_of_noAtoms
+#print axioms FormalDP.exists_standardGaussian_tail
+#print axioms FormalDP.gaussianTradeoff_le_of_testingAdvantage_le
+#print axioms FormalDP.gaussian_testingAdvantage_add_tail
+#print axioms FormalDP.isGDP_adaptiveMechanism
+#print axioms FormalDP.runAdaptive_isGDP
+#print axioms FormalDP.runAdaptive_postprocess_isGDP
+#print axioms FormalDP.selectedMechanism_isGDP
+#print axioms FormalDP.testTradeoff_le_of_testingAdvantage_le_of_test
+#print axioms FormalDP.testingAdvantage_add_threshold
+
+#print axioms FormalDP.DQMDensityModel.CompactChartPlan.estimator_eventually_isGDP
+#print axioms FormalDP.DQMDensityModel.CompactChartPlan.totalEstimator_isGDP
+#print axioms FormalDP.DQMDensityModel.CompactTargetPlan.estimator_eventually_isGDP
+#print axioms FormalDP.DQMDensityModel.CompactTargetPlan.totalEstimator_isGDP
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.estimator_isGDP
+#print axioms FormalDP.DQMDensityModel.NearOptimalChart.targetEstimator_isGDP
+#print axioms FormalDP.DQMDensityModel.TargetCharts.gaussianTwoStageChartEstimator_isGDP
+#print axioms FormalDP.DQMDensityModel.TargetCharts.twoStageChartEstimator_isGDP
+#print axioms FormalDP.DQMDensityModel.VaryingWeightChart.targetEstimator_isGDP
+#print axioms FormalDP.DQMDensityModel.exists_compact_gdp_upper
+#print axioms FormalDP.DQMDensityModel.exists_compact_target_gdp_upper
+#print axioms FormalDP.DQMDensityModel.gaussianTwoStageChartEstimator_isGDP
+#print axioms FormalDP.DQMDensityModel.twoStageChartEstimator_isGDP
+#print axioms FormalDP.Mechanism.castSize_isGDP
+#print axioms FormalDP.Mechanism.castSize_isApproxDP
+
+#print axioms FormalDP.DQMDensityModel.compactGDPMinimax_tendsto
+#print axioms FormalDP.DQMDensityModel.compactRelativeGDPMinimax_tendsto
+#print axioms FormalDP.DQMDensityModel.compactRelativeMinimax_le_gdp
+#print axioms FormalDP.DQMDensityModel.exists_compactGDPMinimax_tendsto_max
+#print axioms FormalDP.gdpMinimaxRisk_le
+#print axioms FormalDP.gdpMinimaxRisk_le_mechanism
+#print axioms FormalDP.privateMinimaxRisk_le_gdpMinimaxRisk
+
+#print axioms FormalDP.DQMDensityModel.exists_optimalGaussian_gdp_attaining_sequence
+#print axioms FormalDP.DQMDensityModel.exists_unifiedLocal_gdp_attaining_sequence
+#print axioms FormalDP.DQMDensityModel.unifiedLocal_gdpMinimax_tendsto
+
+-- Actual dominated-model information geometry.
+#print axioms FormalDP.DQMDensityModel.diameterInformationGenerators_eq_model_integrals
+#print axioms FormalDP.DQMDensityModel.diameterInformationRegion_model_compression
+#print axioms FormalDP.DQMDensityModel.diameterMatrixInformationRegion_eq_model_integrals
+#print axioms FormalDP.DQMDensityModel.diameterMatrixInformationRegion_model_geometry
+#print axioms FormalDP.DQMDensityModel.hilbert_compression
+#print axioms FormalDP.DQMDensityModel.privateEfficiencyConstant_model_attained
+#print axioms FormalDP.DQMDensityModel.privateEfficiencyConstant_model_minimum
+#print axioms FormalDP.DQMDensityModel.scoreOperator_dominating_integral
+#print axioms FormalDP.DQMDensityModel.scoreOperator_observation_integral
+#print axioms FormalDP.DQMDensityModel.statistic_translation
+
+-- Unified information geometry of the dominated model.
+#print axioms FormalDP.DQMDensityModel.statisticCovarianceMatrix_model_integral
+#print axioms FormalDP.DQMDensityModel.statisticScoreMatrix_model_integral
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_model_attained
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_model_minimum
+#print axioms FormalDP.DQMDensityModel.unifiedInformationRegion_eq_model_integrals
+#print axioms FormalDP.DQMDensityModel.unifiedInformationRegion_model_compression
+#print axioms FormalDP.DQMDensityModel.unifiedInformationRegion_model_convex_downward
+#print axioms FormalDP.DQMDensityModel.unifiedInformationRegion_model_geometry
+#print axioms FormalDP.DQMDensityModel.unifiedInformationRegion_model_privacy_endpoint
+#print axioms FormalDP.DQMDensityModel.unifiedInformationRegion_model_sampling_endpoint
+#print axioms FormalDP.DQMDensityModel.unifiedStatisticInformation_model_invariance
+
+-- Directional model envelopes and matrix beta stability.
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_model_antitone
+#print axioms FormalDP.DQMDensityModel.unifiedEfficiencyConstant_model_sampling_limit
+#print axioms FormalDP.DQMDensityModel.unifiedInformationRegion_model_locally_lipschitz
+#print axioms FormalDP.DQMDensityModel.unifiedInformationRegion_model_mono
+#print axioms FormalDP.DQMDensityModel.unified_directional_model_endpoints
+#print axioms FormalDP.DQMDensityModel.unified_directional_model_integral
+#print axioms FormalDP.unifiedInformationRegion_matrix_hausdorff_le
+#print axioms FormalDP.unifiedInformationRegion_matrix_locally_lipschitz
+
+-- Exact diameter Gaussian calibration and preliminary localization.
+#print axioms FormalDP.boundedGaussianMean_apply
+#print axioms FormalDP.boundedGaussianMean_exact_diameter_isZCDP
+#print axioms FormalDP.boundedGaussianMean_isZCDP
+#print axioms FormalDP.boundedGaussianMean_normalized_law
+#print axioms FormalDP.boundedGaussianMean_postprocess_normalized
+#print axioms FormalDP.boundedGaussianMean_zero
+#print axioms FormalDP.empiricalAverage_measurable
+#print axioms FormalDP.empiricalAverage_normalize
+#print axioms FormalDP.empiricalAverage_sensitivity
+#print axioms FormalDP.eq_of_diameterLE_zero
+#print axioms FormalDP.exists_calibrated_private_localization
+#print axioms FormalDP.exists_exact_diameter_private_localization
+#print axioms FormalDP.identifier_subsingleton_of_zero_diameter
+#print axioms FormalDP.singleton_localization_error_zero
+
+#print axioms FormalDP.DQMDensityModel.exists_prior_bounded_information
+#print axioms FormalDP.DQMDensityModel.privateMinimax_pos_of_informationScale_bound
+#print axioms FormalDP.DQMDensityModel.private_bayesRisk_lower_of_region_bound
+#print axioms FormalDP.DQMDensityModel.strongPrivacy_minimax_lower
+#print axioms FormalDP.DQMDensityModel.strongPrivacy_minimax_lower_of_isBigO
+#print axioms FormalDP.privacyBudget_tendsto_zero_of_bounded
+#print axioms FormalDP.privacyInformationScale_eventually_bounded
+
+#print axioms FormalDP.IsZCDP.absolutelyContinuous_all
+#print axioms FormalDP.IsZCDP.event_pow_le_all
+#print axioms FormalDP.IsZCDP.event_sq_le
+#print axioms FormalDP.IsZCDP.output_mutuallyAbsolutelyContinuous
+#print axioms FormalDP.kernel_comp_absolutelyContinuous_of_all
+#print axioms FormalDP.measure_sq_le_renyiMoment_two
+#print axioms FormalDP.relation_of_adjacent
+#print axioms FormalDP.replacementPath_length
+#print axioms FormalDP.replacementPath_step
+#print axioms FormalDP.replacementPath_zero
+
+#print axioms FormalDP.IsZCDP.output_event_pow_le
+#print axioms FormalDP.IsZCDP.output_testing_lower
+#print axioms FormalDP.groupTestingLowerBound_pos
+
+#print axioms FormalDP.IsZCDP.iidQuadraticRisk_pair_lower
+#print axioms FormalDP.IsZCDP.worstCaseQuadraticRisk_eq_top_of_unbounded
+#print axioms FormalDP.privateMinimaxRisk_eq_top_of_iSup_quadraticLoss
+#print axioms FormalDP.privateMinimaxRisk_eq_top_of_unbounded
+#print axioms FormalDP.quadraticRisk_pair_lower_of_testing
+#print axioms FormalDP.quadratic_separation_le
+
+#print axioms FormalDP.DQMDensityModel.privateLocal_minimax_trace_lower_of_C1
+#print axioms FormalDP.extendedInverseLoss_one_lower_of_trace_bound
+#print axioms FormalDP.finiteInverseLoss_one_lower_of_trace_bound
+#print axioms FormalDP.privateEfficiencyConstant_one_lower_of_trace
+
+#print axioms FormalDP.DQMDensityModel.no_common_unifiedLocal_efficiency
+#print axioms FormalDP.extendedInverseLoss_add_weight
+#print axioms FormalDP.minimax_limit_le_add_of_common_risk_limits
+#print axioms FormalDP.unifiedEfficiencyConstant_add_eq_iff_common_min
+#print axioms FormalDP.unifiedEfficiencyConstant_superadditive
+#print axioms FormalDP.worstCaseQuadraticRisk_add_le
+
+#print axioms FormalDP.DQMDensityModel.scalarTarget_local_minimax
+#print axioms FormalDP.scalarUnifiedInformation_attained
+#print axioms FormalDP.scalarUnifiedInformation_eq_integral
+#print axioms FormalDP.scalarUnifiedInformation_pos
+#print axioms FormalDP.scalarUnifiedInformation_privacy
+#print axioms FormalDP.scalarUnifiedInformation_sampling
+#print axioms FormalDP.scalar_unifiedConstant_eq_information
+#print axioms FormalDP.scalar_unifiedConstant_privacy
+#print axioms FormalDP.scalar_unifiedConstant_sampling
+
+#print axioms FormalDP.centerConfiguration_energy_le
+#print axioms FormalDP.centerConfiguration_sub
+#print axioms FormalDP.centerConfiguration_sum
+#print axioms FormalDP.centeredConfiguration_energy_eq
+#print axioms FormalDP.centeredConfiguration_energy_le
+#print axioms FormalDP.centeredConfiguration_pairwise_energy
+#print axioms FormalDP.regularSimplexVertex_diameter
+#print axioms FormalDP.regularSimplexVertex_dist_sq
+#print axioms FormalDP.regularSimplexVertex_energy
+#print axioms FormalDP.regularSimplexVertex_sum
+
+#print axioms FormalDP.simplexFrameVertex_diameter
+#print axioms FormalDP.simplexFrameVertex_dist_sq
+#print axioms FormalDP.simplexFrameVertex_matrix
+#print axioms FormalDP.simplexFrameVertex_sum
+#print axioms FormalDP.simplexFrame_center_score
+#print axioms FormalDP.simplexFrame_column_sum
+#print axioms FormalDP.simplexFrame_scoreMatrix
+#print axioms FormalDP.simplexFrame_simplex_information
+#print axioms FormalDP.simplexFrame_trace
+#print axioms FormalDP.simplexFrame_trace_configuration
+#print axioms FormalDP.simplexFrame_trace_le
+#print axioms FormalDP.simplexFrame_trace_le_diameter
+
+#print axioms FormalDP.simplexFrame_dimension
+#print axioms FormalDP.simplexFrame_optimal_trace
+
+#print axioms FormalDP.UnitDiameterStatistic.integral_sub_integral_le
+#print axioms FormalDP.finiteCellMean_diameter
+#print axioms FormalDP.finiteCellMean_eq_cond_integral
+#print axioms FormalDP.integral_finiteCellMean_smul
+#print axioms FormalDP.scoreOperator_finiteCellMean
+
+#print axioms FormalDP.finiteCellMean_comp
+#print axioms FormalDP.operatorMatrix_rectangular_gram
+#print axioms FormalDP.simplexFrameStatistic_information
+#print axioms FormalDP.simplexFrame_informationCoefficient
+#print axioms FormalDP.simplexFrame_information_mem
+#print axioms FormalDP.simplexFrame_scoreOperator_matrix
+#print axioms FormalDP.simplexFrame_scoreOperator_trace_le
+
+#print axioms FormalDP.Score.exists_finite_label
+#print axioms FormalDP.simplexFrame_score_injective
+#print axioms FormalDP.simplexScore_information
+#print axioms FormalDP.simplexScore_privateEfficiencyConstant
+
+#print axioms FormalDP.DQMDensityModel.simplexIsometry_local_minimax
+#print axioms FormalDP.DQMDensityModel.simplexScore_local_minimax
+#print axioms FormalDP.simplexIsometry_adjoint_basis
+#print axioms FormalDP.simplexIsometry_centered_vertex
+#print axioms FormalDP.simplexIsometry_information
+#print axioms FormalDP.simplexIsometry_matrix
+
+#print axioms FormalDP.DQMDensityModel.exists_fixedStatistic_allShares_uniformRisk
+#print axioms FormalDP.DQMDensityModel.fixedRadius_exists_uniformRisk
+#print axioms FormalDP.DQMDensityModel.fixedRadius_local_minimax
+
+#print axioms FormalDP.exists_statistic_of_ellipsoid
+#print axioms FormalDP.unifiedEfficiencyConstant_le_ellipsoid
+
+#print axioms FormalDP.EllipsoidInfluence.constant_le_objective
+#print axioms FormalDP.EllipsoidInfluence.exists_statistic
+#print axioms FormalDP.EllipsoidInfluence.objective_nonneg
+#print axioms FormalDP.InvertibleScoreStatistic.ellipsoid_objective
+#print axioms FormalDP.InvertibleScoreStatistic.scoreOperator_comp_inverse
+#print axioms FormalDP.memLp_of_ellipsoid_diameter
+#print axioms FormalDP.unifiedEfficiencyConstant_eq_iInf_ellipsoid
+#print axioms FormalDP.unifiedEfficiencyConstant_eq_iInf_ellipsoid_extended
+
+#print axioms FormalDP.UnitDiameterStatistic.exists_observed_condExp
+#print axioms FormalDP.diameterLE_of_mem_closedConvexHull
+#print axioms FormalDP.ellipsoid_bound_of_mem_closedConvexHull
+#print axioms FormalDP.exists_observed_condExp_in_closedConvexHull
+#print axioms FormalDP.exists_observed_ellipsoid_condExp
+
+#print axioms FormalDP.EllipsoidInfluence.exists_conditioned
+#print axioms FormalDP.integral_norm_sq_condExp_le
+#print axioms FormalDP.scoreOperator_condExp
+
+#print axioms FormalDP.ellipsoidBlock_posSemidef_iff
+#print axioms FormalDP.matrix_integral_posSemidef
+#print axioms FormalDP.matrix_trace_integral
+#print axioms FormalDP.matrix_integral_posDef
+#print axioms FormalDP.integrable_ellipsoidBlock
+#print axioms FormalDP.integral_ellipsoidBlock
+#print axioms FormalDP.ellipsoid_bound_integral
+#print axioms FormalDP.ellipsoid_diameter_integral
+
+#print axioms FormalDP.orthogonal_entry_sq_le_one
+#print axioms FormalDP.continuous_orthogonalConjugate
+#print axioms FormalDP.integrable_orthogonalConjugate
+#print axioms FormalDP.orthogonalMatrixAverage_invariant
+#print axioms FormalDP.orthogonalMatrixAverage_offDiag
+#print axioms FormalDP.orthogonalMatrixAverage_diag_eq
+#print axioms FormalDP.trace_orthogonalConjugate
+#print axioms FormalDP.trace_orthogonalMatrixAverage
+#print axioms FormalDP.orthogonalMatrixAverage_eq_scalar
+#print axioms FormalDP.orthogonalConjugate_posDef
+#print axioms FormalDP.orthogonalMatrixAverage_posDef
+#print axioms FormalDP.orthogonalHaar_integral_mul_left
+#print axioms FormalDP.orthogonalHaar_integral_mul_right
+
+#print axioms FormalDP.exists_norm_bound_of_ellipsoid_diameter
+#print axioms FormalDP.operatorMatrix_orthogonalOperator
+#print axioms FormalDP.orthogonalOperator_one
+#print axioms FormalDP.orthogonalOperator_mul
+#print axioms FormalDP.orthogonalOperator_norm
+#print axioms FormalDP.continuous_orthogonalOperator
+#print axioms FormalDP.stronglyMeasurable_orthogonalRotate
+#print axioms FormalDP.integrable_orthogonalRotate
+#print axioms FormalDP.stronglyMeasurable_orthogonalAverage
+#print axioms FormalDP.norm_orthogonalAverage_le
+#print axioms FormalDP.orthogonalRotate_mul
+#print axioms FormalDP.orthogonalAverage_equivariant
+#print axioms FormalDP.orthogonalOperator_inv_adjoint
+#print axioms FormalDP.orthogonalOperator_inner
+#print axioms FormalDP.orthogonalConjugate_inv
+#print axioms FormalDP.orthogonalConjugate_operator
+#print axioms FormalDP.orthogonalConjugate_quadratic
+#print axioms FormalDP.orthogonalAverage_ellipsoid_diameter
+#print axioms FormalDP.orthogonalAverage_ellipsoid
+
+#print axioms FormalDP.memLp_orthogonalRotate_prod
+#print axioms FormalDP.integral_orthogonalRotate_eq_zero
+#print axioms FormalDP.integral_orthogonalAverage_eq_zero
+#print axioms FormalDP.norm_orthogonalAverage_sq_le
+#print axioms FormalDP.integral_norm_orthogonalAverage_sq_le
+#print axioms FormalDP.integral_orthogonalRotate_calibrated
+#print axioms FormalDP.integrable_orthogonalRotate_pairing_prod
+#print axioms FormalDP.integral_orthogonalAverage_calibrated
+
+#print axioms FormalDP.Score.IsSpherical.orthogonalLaw_preserving
+#print axioms FormalDP.Score.IsSpherical.orthogonalAverage_moments
+
+#print axioms FormalDP.EllipsoidInfluence.exists_haarAveraged
+
+#print axioms FormalDP.orthogonalOperator_isometryOrthogonal
+#print axioms FormalDP.equivariant_mem_span
+#print axioms FormalDP.equivariant_zero
+#print axioms FormalDP.equivariant_neg
+#print axioms FormalDP.equivariant_radial_formula
+#print axioms FormalDP.exists_measurable_radial_amplitude
+#print axioms FormalDP.orthogonalAverage_isometry_equivariant
+#print axioms FormalDP.orthogonalAverage_exists_radial
+#print axioms FormalDP.radial_amplitude_norm
+#print axioms FormalDP.scalarShape_quadratic
+#print axioms FormalDP.odd_scalar_ellipsoid_iff
+
+#print axioms FormalDP.EllipsoidInfluence.trace_calibration
+#print axioms FormalDP.EllipsoidInfluence.exists_radial
+
+#print axioms FormalDP.radialEssentialBound_bounds
+#print axioms FormalDP.boundedRadialVersion_spec
+#print axioms FormalDP.radialEssentialBound_sq_le
+#print axioms FormalDP.radialEssentialBound_pos
+#print axioms FormalDP.boundedRadialVersion_moments
+#print axioms FormalDP.boundedRadialVersion_comp_ae
+
+#print axioms FormalDP.EllipsoidInfluence.exists_tightRadial
+#print axioms FormalDP.EllipsoidInfluence.exists_normalizedRadial
+
+#print axioms FormalDP.exists_ellipsoid_of_radial
+#print axioms FormalDP.RadialCompetitor.objective_nonneg
+#print axioms FormalDP.RadialCompetitor.exists_ellipsoid
+#print axioms FormalDP.EllipsoidInfluence.exists_radialCompetitor
+#print axioms FormalDP.unifiedEfficiencyConstant_eq_iInf_radial
+#print axioms FormalDP.unifiedEfficiencyConstant_eq_iInf_radial_extended
+
+#print axioms FormalDP.radialLaplaceWeight_integral
+#print axioms FormalDP.radialLaplaceWeight_integral_pos
+#print axioms FormalDP.radialLaplaceWeight_integrable
+#print axioms FormalDP.radialLaplacePDF_integrable
+#print axioms FormalDP.radialLaplacePDF_integral
+#print axioms FormalDP.radialLaplacePDF_pos
+#print axioms FormalDP.radialLaplaceLaw_probability
+#print axioms FormalDP.radialLaplaceLaw_noAtoms
+#print axioms FormalDP.radialLaplacePDF_continuous
+#print axioms FormalDP.radialLaplaceLaw_map_isometry
+#print axioms FormalDP.radialLaplaceLocationLaw_probability
+#print axioms FormalDP.radialLaplaceLocationLaw_density
+#print axioms FormalDP.radialLaplaceLocationLaw_noAtoms
+#print axioms FormalDP.radialLaplaceLocationLaw_unitDirection_norm
+
+#print axioms FormalDP.radialLaplaceLocationLaw_centered_hasLaw
+#print axioms FormalDP.radialLaplaceScoreValue_measurable
+#print axioms FormalDP.radialLaplaceScoreValue_identDistrib
+#print axioms FormalDP.radialLaplaceScoreValue_memLp
+#print axioms FormalDP.radialLaplaceScoreValue_centered
+#print axioms FormalDP.radialLaplaceScore_isSpherical
+#print axioms FormalDP.radialLaplaceScore_norm
+#print axioms FormalDP.radialLaplaceScore_fisherInformation
+#print axioms FormalDP.radialLaplacePDF_log
+#print axioms FormalDP.radialLaplace_logDensity_hasFDerivAt
+#print axioms FormalDP.radialLaplace_density_hasFDerivAt
+#print axioms FormalDP.radialLaplace_sqrtDensity_hasFDerivAt
+
+#print axioms FormalDP.radialLaplaceLocationPDF_integrable
+#print axioms FormalDP.radialLaplaceSqrtPDF_memLp
+#print axioms FormalDP.radialLaplaceSqrtPDF_eq_exp
+#print axioms FormalDP.radialLaplaceSqrtPDF_slope_bound
+#print axioms FormalDP.radialLaplaceSqrtTangent_bound
+#print axioms FormalDP.radialLaplaceSqrtPDF_error_bound
+#print axioms FormalDP.radialLaplaceSqrtPDF_error_tendsto
+#print axioms FormalDP.radialLaplaceSqrtTangent_memLp
+#print axioms FormalDP.radialLaplaceSqrtMap_coe
+#print axioms FormalDP.radialLaplaceSqrtDerivative_coe
+#print axioms FormalDP.radialLaplaceSqrtMap_hasFDerivAt
+#print axioms FormalDP.radialLaplaceDensity_law
+#print axioms FormalDP.radialLaplaceDQM_law
+#print axioms FormalDP.radialLaplaceDQM_score
+
+#print axioms FormalDP.radialLaplacePDF_shift_le
+#print axioms FormalDP.radialLaplaceSqrtTangent_sq_le
+#print axioms FormalDP.radialLaplaceSqrtTangent_local_bound
+#print axioms FormalDP.radialLaplaceScoreValue_continuousAt
+#print axioms FormalDP.radialLaplaceSqrtDerivative_apply_continuous
+#print axioms FormalDP.radialLaplaceSqrtMap_contDiff
+#print axioms FormalDP.radialLaplaceDQM_densityL1_contDiff
+#print axioms FormalDP.radialLaplaceDQM_fisher
+#print axioms FormalDP.radialLaplaceDQM_fisher_posDef
+#print axioms FormalDP.radialLaplaceDQM_fisher_continuous
+#print axioms FormalDP.radialLaplaceLocationLaw_injective
+#print axioms FormalDP.radialLaplaceDQM_injOn
+
+#print axioms FormalDP.radialLaplaceScore_fixedRadius
+#print axioms FormalDP.radialLaplace_unifiedConstant
+#print axioms FormalDP.radialLaplace_constant_normalizations
+#print axioms FormalDP.radialLaplaceDQM_unifiedConstant
+#print axioms FormalDP.radialLaplaceDQM_constant
+#print axioms FormalDP.radialLaplace_local_minimax_tendsto
+#print axioms FormalDP.radialLaplace_compact_minimax_tendsto
+#print axioms FormalDP.radialLaplace_compact_relative_tendsto
+#print axioms FormalDP.radialLaplaceSpatialSign_fixedRadius_ae
+#print axioms FormalDP.radialLaplaceSpatialSign_optimal
+#print axioms FormalDP.unifiedStatisticInformation_congr_ae
+
+#print axioms FormalDP.radialLaplaceSpatialSign_information
+#print axioms FormalDP.radialLaplaceSpatialSign_DQM_information
+#print axioms FormalDP.radialLaplaceSpatialSign_DQM_loss
+#print axioms FormalDP.radialLaplace_exists_spatialSign_uniformRisk
+
+#print axioms FormalDP.gaussianDesignScoreValue_measurable
+#print axioms FormalDP.gaussianDesignScoreValue_memLp
+#print axioms FormalDP.gaussianDesignScoreValue_centered
+#print axioms FormalDP.gaussianDesignScore_isSpherical
+#print axioms FormalDP.gaussianDesignScore_norm_mean
+#print axioms FormalDP.gaussianDesignScore_secondMoment
+#print axioms FormalDP.gaussianDesignScore_fisher
+#print axioms FormalDP.gaussianDesignScore_norm
+#print axioms FormalDP.gaussianDesignScore_secondMoment_pos
+#print axioms FormalDP.gaussianDesignScore_norm_mean_pos
+
+#print axioms FormalDP.canonicalGaussianWeight_measurable
+#print axioms FormalDP.canonicalGaussianWeight_zero
+#print axioms FormalDP.canonicalGaussianLaw_zero
+#print axioms FormalDP.canonicalGaussianLaw_probability
+#print axioms FormalDP.canonicalGaussian_logWeight
+#print axioms FormalDP.canonicalGaussian_logWeight_hasFDerivAt
+#print axioms FormalDP.canonicalGaussianWeight_hasFDerivAt
+#print axioms FormalDP.canonicalGaussianNullScore_logDerivative
+#print axioms FormalDP.canonicalGaussianNullScore_fisher
+#print axioms FormalDP.canonicalGaussianNullScore_isSpherical
+#print axioms FormalDP.canonicalGaussianNullScore_norm_mean
+#print axioms FormalDP.canonicalGaussianNullScore_secondMoment
+
+#print axioms FormalDP.canonicalResponse_mgf
+#print axioms FormalDP.canonicalResponse_integrableExpSet
+#print axioms FormalDP.canonicalResponse_cgf
+#print axioms FormalDP.canonicalResponse_amplitude_memLp
+#print axioms FormalDP.canonicalResponse_amplitude_secondMoment
+#print axioms FormalDP.canonicalResponse_cumulant_analytic
+#print axioms FormalDP.canonicalGaussianNullScore_fisher_cumulant
+#print axioms FormalDP.canonicalGaussianNullScore_logDerivative_of_normalized
+
+#print axioms FormalDP.canonicalGLM_secondMoment
+#print axioms FormalDP.canonicalGLM_secondMoment_pos
+#print axioms FormalDP.canonicalGLM_unique_threshold
+#print axioms FormalDP.canonicalGLM_unifiedConstant
+#print axioms FormalDP.canonicalGLM_clipped_optimal
+#print axioms FormalDP.canonicalGLM_privateConstant
+#print axioms FormalDP.canonicalGLM_direction_optimal
+#print axioms FormalDP.canonicalGLM_samplingConstant
+#print axioms FormalDP.canonicalGLM_clipped_sampling_tendsto
+#print axioms FormalDP.canonicalGLM_radius_integral
+
+#print axioms FormalDP.l1_derivative_eq_pointwise
+#print axioms FormalDP.DQMDensityModel.densityDerivative_pointwise
+#print axioms FormalDP.canonicalGaussianDQM_score_ae
+
+#print axioms FormalDP.unifiedEfficiencyConstant_score_ae
+#print axioms FormalDP.canonicalGaussianDQM_law
+#print axioms FormalDP.canonicalGaussianDQM_unifiedConstant
+
+#print axioms FormalDP.canonicalGaussianDQM_fisher
+#print axioms FormalDP.canonicalGaussianDQM_fisher_posDef
+#print axioms FormalDP.canonicalGLM_local_minimax_tendsto
+
+#print axioms FormalDP.canonicalGLMDirectionStatistic_ae
+#print axioms FormalDP.canonicalGLMClippedStatistic_ae
+#print axioms FormalDP.canonicalGLMDirectionStatistic_optimal
+#print axioms FormalDP.canonicalGLMClippedStatistic_optimal
+#print axioms FormalDP.canonicalGLM_statistics_zero
+#print axioms FormalDP.canonicalGLMClippedStatistic_sampling_tendsto
+
+#print axioms FormalDP.logisticCumulant_hasDerivAt
+#print axioms FormalDP.logisticCumulant_deriv
+#print axioms FormalDP.logisticCumulant_deriv_zero
+#print axioms FormalDP.logisticCumulant_secondDeriv_zero
+#print axioms FormalDP.logisticResponse_weight
+#print axioms FormalDP.logisticResponse_normalized
+#print axioms FormalDP.logisticResponse_abs_amplitude
+#print axioms FormalDP.logisticResponse_abs_mean
+#print axioms FormalDP.logisticResponse_weight_le_two
+#print axioms FormalDP.logisticResponse_successProbability
+#print axioms FormalDP.logisticRegressionNullScore_norm
+#print axioms FormalDP.logisticRegressionNullScore_fisher
+#print axioms FormalDP.logisticRegression_radius_integral
+#print axioms FormalDP.logisticRegression_privateConstant
+#print axioms FormalDP.logisticRegression_samplingConstant
+
+#print axioms FormalDP.logisticMean_mem_Icc
+#print axioms FormalDP.logisticRootWeight_sq
+#print axioms FormalDP.logisticRootWeight_eq_sqrt
+#print axioms FormalDP.logisticRootWeight_le_two
+#print axioms FormalDP.logisticRootWeight_hasDerivAt
+#print axioms FormalDP.logisticRootDerivative_abs_le_one
+#print axioms FormalDP.logisticRootWeight_lipschitz
+#print axioms FormalDP.logisticMean_continuous
+#print axioms FormalDP.logisticRootWeight_continuous
+#print axioms FormalDP.logisticRootDerivative_continuous
+#print axioms FormalDP.logisticSqrtDensity_measurable
+#print axioms FormalDP.logisticSqrtTangent_measurable
+#print axioms FormalDP.logisticSqrtDensity_hasFDerivAt
+#print axioms FormalDP.logisticSqrtTangent_bound
+#print axioms FormalDP.logisticSqrtDensity_increment_bound
+#print axioms FormalDP.logisticSqrtDensity_error_bound
+#print axioms FormalDP.logisticSqrtDensity_error_tendsto
+#print axioms FormalDP.logisticSqrtDensity_memLp
+#print axioms FormalDP.logisticSqrtTangent_memLp
+#print axioms FormalDP.logisticSqrtMap_coe
+#print axioms FormalDP.logisticSqrtDerivative_coe
+#print axioms FormalDP.logisticSqrtMap_hasFDerivAt
+#print axioms FormalDP.logisticSqrtDerivative_apply_continuous
+#print axioms FormalDP.logisticSqrtMap_contDiff
+#print axioms FormalDP.logisticDensityL1Map_coe
+#print axioms FormalDP.logisticDensityL1Map_contDiff
+
+#print axioms FormalDP.logisticRegressionDensity_measurable
+#print axioms FormalDP.logisticRegressionDensity_law
+#print axioms FormalDP.logisticRegressionLaw_le
+#print axioms FormalDP.logisticRegressionScoreValue_measurable
+#print axioms FormalDP.logisticRegressionScoreValue_bound
+#print axioms FormalDP.logisticRegressionScoreValue_memLp
+#print axioms FormalDP.logisticResponse_centered
+#print axioms FormalDP.logisticRegressionScoreValue_centered
+#print axioms FormalDP.logisticRegressionScore_logDerivative
+#print axioms FormalDP.logisticRegressionDQM_density
+#print axioms FormalDP.logisticRegressionDQM_densityL1_contDiff
+#print axioms FormalDP.logisticRegression_local_minimax_tendsto
+
+#print axioms FormalDP.poissonLogResponse_mass
+#print axioms FormalDP.poissonLogResponseLaw_eq
+#print axioms FormalDP.poissonLogResponse_normalized
+#print axioms FormalDP.poissonLogCumulant_secondDeriv_zero
+#print axioms FormalDP.poissonLogResponse_abs_mean
+#print axioms FormalDP.poissonRegressionNullScore_value
+#print axioms FormalDP.poissonRegressionNullScore_fisher
+#print axioms FormalDP.poissonRegression_radius_integral
+#print axioms FormalDP.poissonLogResponse_residual_memLp
+#print axioms FormalDP.poissonLogResponse_residual_centered
+#print axioms FormalDP.poissonLogResponse_residual_secondMoment
+#print axioms FormalDP.poissonLogResponse_integral
+#print axioms FormalDP.poissonRegression_privateConstant
+#print axioms FormalDP.poissonRegression_samplingConstant
+
+#print axioms FormalDP.gaussian_integrable_exp_norm
+#print axioms FormalDP.gaussian_integrable_pow_mul_exp_norm
+#print axioms FormalDP.hasFDerivAt_l2_of_fiber_remainders
+#print axioms FormalDP.l2_norm_sq_prod
+#print axioms FormalDP.memLp_two_prod_of_fibers
+#print axioms FormalDP.poissonRegressionDQM_densityL1_contDiff
+#print axioms FormalDP.poissonRegressionDQM_fisher_zero
+#print axioms FormalDP.poissonRegressionDQM_law
+#print axioms FormalDP.poissonRegressionDQM_score
+#print axioms FormalDP.poissonRegressionDQM_unifiedConstant
+#print axioms FormalDP.poissonRegressionDensity_law
+#print axioms FormalDP.poissonRegressionDensity_measurable
+#print axioms FormalDP.poissonRegressionFiberDerivative_apply_continuous
+#print axioms FormalDP.poissonRegressionFiberDerivative_coe
+#print axioms FormalDP.poissonRegressionFiberDerivative_local_bound
+#print axioms FormalDP.poissonRegressionFiberDerivative_norm
+#print axioms FormalDP.poissonRegressionFiberDerivative_sub_sq
+#print axioms FormalDP.poissonRegressionFiber_coe
+#print axioms FormalDP.poissonRegressionFiber_eq
+#print axioms FormalDP.poissonRegressionFiber_hasFDerivAt
+#print axioms FormalDP.poissonRegressionFiber_remainder_sq
+#print axioms FormalDP.poissonRegressionRootRate_pos
+#print axioms FormalDP.poissonRegressionRootRate_sq
+#print axioms FormalDP.poissonRegressionRootTangent_fiber_sq
+#print axioms FormalDP.poissonRegressionRootTangent_measurable
+#print axioms FormalDP.poissonRegressionRootTangent_memLp
+#print axioms FormalDP.poissonRegressionRootTangent_score
+#print axioms FormalDP.poissonRegressionRoot_fiber_sq
+#print axioms FormalDP.poissonRegressionRoot_measurable
+#print axioms FormalDP.poissonRegressionRoot_memLp
+#print axioms FormalDP.poissonRegressionScoreValue_centered
+#print axioms FormalDP.poissonRegressionScoreValue_measurable
+#print axioms FormalDP.poissonRegressionScoreValue_memLp
+#print axioms FormalDP.poissonRegressionSqrtDerivative_apply_continuous
+#print axioms FormalDP.poissonRegressionSqrtDerivative_coe
+#print axioms FormalDP.poissonRegressionSqrtDerivative_sub_sq
+#print axioms FormalDP.poissonRegressionSqrtMap_coe
+#print axioms FormalDP.poissonRegressionSqrtMap_contDiff
+#print axioms FormalDP.poissonRegressionSqrtMap_hasFDerivAt
+#print axioms FormalDP.poissonRegressionSqrtMap_remainder_sq
+#print axioms FormalDP.poissonRegression_local_minimax_tendsto
+
+#print axioms FormalDP.linearRegressionPredictor_apply
+#print axioms FormalDP.linearRegressionPredictor_norm
+#print axioms FormalDP.gaussianRegressionRoot_measurable
+#print axioms FormalDP.gaussianRegressionDensity_measurable
+#print axioms FormalDP.gaussianRegressionScoreValue_measurable
+#print axioms FormalDP.gaussianRegressionRootTangent_measurable
+#print axioms FormalDP.gaussianRegressionFiber_coe
+#print axioms FormalDP.gaussianRegressionRootTangent_location
+#print axioms FormalDP.gaussianRegressionFiberDerivative_coe
+#print axioms FormalDP.gaussianRegressionFiber_hasFDerivAt
+#print axioms FormalDP.gaussianRegressionFiberDerivative_norm
+#print axioms FormalDP.gaussianRegressionRoot_memLp
+#print axioms FormalDP.gaussianRegressionRootTangent_fiber_sq
+#print axioms FormalDP.gaussianRegressionRootTangent_memLp
+#print axioms FormalDP.gaussianRegressionSqrtMap_coe
+#print axioms FormalDP.gaussianRegressionSqrtDerivative_coe
+#print axioms FormalDP.gaussianRegressionFiber_remainder_sq
+#print axioms FormalDP.gaussianRegressionSqrtMap_remainder_sq
+#print axioms FormalDP.gaussianRegressionSqrtMap_hasFDerivAt
+#print axioms FormalDP.gaussianRegressionFiberDerivative_apply_continuous
+#print axioms FormalDP.gaussianRegressionFiberDerivative_sub_sq
+#print axioms FormalDP.gaussianRegressionSqrtDerivative_sub_sq
+#print axioms FormalDP.gaussianRegressionSqrtDerivative_apply_continuous
+#print axioms FormalDP.gaussianRegressionSqrtMap_contDiff
+#print axioms FormalDP.gaussianRegressionLaw_probability
+#print axioms FormalDP.gaussianRegressionScoreValue_memLp
+#print axioms FormalDP.gaussianRegressionScoreValue_coordinate
+#print axioms FormalDP.gaussianRegressionScoreValue_centered
+#print axioms FormalDP.gaussianRegressionDQM_law
+#print axioms FormalDP.gaussianRegressionDQM_score
+#print axioms FormalDP.gaussianRegressionDQM_densityL1_contDiff
+#print axioms FormalDP.gaussianLocationLaw_shift
+#print axioms FormalDP.gaussianRegressionLaw_apply
+#print axioms FormalDP.gaussianRegressionLaw_eq_map
+#print axioms FormalDP.gaussianRegressionScoreValue_identDistrib
+#print axioms FormalDP.gaussianRegressionAmplitude_measurable
+#print axioms FormalDP.gaussianRegressionAmplitude_memLp
+#print axioms FormalDP.gaussianRegressionDQM_isSpherical
+#print axioms FormalDP.gaussianRegressionAmplitude_abs
+#print axioms FormalDP.gaussianRegressionAmplitude_secondMoment
+#print axioms FormalDP.gaussianRegressionAmplitude_abs_mean
+#print axioms FormalDP.gaussianRegressionDQM_secondMoment
+#print axioms FormalDP.gaussianRegressionDQM_norm_mean
+#print axioms FormalDP.gaussianRegressionDQM_fisher
+#print axioms FormalDP.gaussianRegressionAmplitude_abs_mean_explicit
+#print axioms FormalDP.independentScalarScore_isSpherical
+#print axioms FormalDP.independentScalarScore_norm_mean
+#print axioms FormalDP.gaussianRegression_secondMoment_pos
+#print axioms FormalDP.gaussianRegression_privateConstant
+#print axioms FormalDP.gaussianRegression_samplingConstant
+#print axioms FormalDP.gaussianRegression_clipped_optimum
+#print axioms FormalDP.gaussianRegression_local_minimax_tendsto
+#print axioms FormalDP.gaussianRegression_unique_threshold
+#print axioms FormalDP.gaussianRegression_direction_optimal
+#print axioms FormalDP.sphericalRegression_constants
+
+#print axioms FormalDP.block_posDef_of_cross_isUnit
+#print axioms FormalDP.inverseLoss_block_iff
+#print axioms FormalDP.positiveWeight_sqrt_isUnit
+#print axioms FormalDP.weightedInverseLoss_block_iff
+#print axioms FormalDP.weightedInverseLoss_block_trace
+#print axioms FormalDP.weightedInverseLoss_block_attained
+#print axioms FormalDP.finiteAlphabetGram_mem
+#print axioms FormalDP.finiteAlphabetGram_exists_realization
+#print axioms FormalDP.finiteAlphabet_centered_norm_le
+#print axioms FormalDP.finiteAlphabetGramRegion_eq_inter
+#print axioms FormalDP.finiteAlphabetGramRegion_isCompact
+#print axioms FormalDP.finiteAlphabetProbability_nonneg
+#print axioms FormalDP.finiteAlphabet_integral
+#print axioms FormalDP.finiteAlphabetProbability_sum
+#print axioms FormalDP.finiteAlphabetConfigurationMatrix_gram
+#print axioms FormalDP.finiteAlphabet_statisticScoreMatrix
+#print axioms FormalDP.finiteAlphabet_statisticGram
+#print axioms FormalDP.finiteAlphabet_centered_statistic
+#print axioms FormalDP.finiteAlphabetConfigurationMatrix_mean
+#print axioms FormalDP.finiteAlphabet_statisticCovariance_centered
+#print axioms FormalDP.finiteAlphabet_diameter_generators
+#print axioms FormalDP.finiteAlphabetInformationImage_isCompact
+#print axioms FormalDP.finiteAlphabet_diameterInformationRegion
+#print axioms FormalDP.finiteAlphabet_privacy_sdp
+
+#print axioms FormalDP.gramResolventDenominator_posDef
+#print axioms FormalDP.gramResolventBlock_iff
+#print axioms FormalDP.regularizedGramResolvent_eq_factor
+#print axioms FormalDP.regularizedGramResolvent_posSemidef
+#print axioms FormalDP.regularizedGramResolvent_continuousOn
+#print axioms FormalDP.regularizedGramResolvent_zero
+#print axioms FormalDP.weightedInverseLoss_block_mono
+#print axioms FormalDP.weightedInverseLoss_block_scale
+#print axioms FormalDP.finiteAlphabetCovariance_posSemidef
+#print axioms FormalDP.finiteAlphabet_unifiedStatisticInformation
+#print axioms FormalDP.finiteAlphabet_unifiedGenerators
+#print axioms FormalDP.finiteAlphabet_unifiedImage_isCompact
+#print axioms FormalDP.finiteAlphabet_unifiedInformationRegion
+#print axioms FormalDP.finiteAlphabet_unified_sdp
+#print axioms FormalDP.finiteAlphabet_unified_firstBlock_zero
+#print axioms FormalDP.finiteAlphabet_unified_sdp_zero_iff
+#print axioms FormalDP.finiteAlphabet_unified_sdp_zero_objective
+
+#print axioms FormalDP.ClosedBallInverseChart.readout_hasStrictFDerivAt
+
+#print axioms FormalDP.CentralL1DensityModel.center_density_aemeasurable
+#print axioms FormalDP.CentralL1DensityModel.densityMap_eq_toL1
+#print axioms FormalDP.CentralL1DensityModel.densityMap_hasFDerivAt
+#print axioms FormalDP.CentralL1DensityModel.derivative_eq_toL1
+#print axioms FormalDP.CentralL1DensityModel.derivative_centered
+#print axioms FormalDP.CentralL1DensityModel.derivativeTangent_coe
+#print axioms FormalDP.CentralL1DensityModel.derivativeTangent_zero
+#print axioms FormalDP.CentralL1DensityModel.derivativeTangent_add
+#print axioms FormalDP.CentralL1DensityModel.derivativeTangent_smul
+#print axioms FormalDP.CentralL1DensityModel.derivativeTangent_halfNorm
+#print axioms FormalDP.CentralL1DensityModel.norm_derivative
+#print axioms FormalDP.CentralL1DensityModel.parameterLine_eventually_eq
+#print axioms FormalDP.CentralL1DensityModel.probabilityTV_directional_ratio
+#print axioms FormalDP.CentralL1DensityModel.probabilityTV_directional_ratio_eq_tangent_halfNorm
+#print axioms FormalDP.CentralL1DensityModel.probabilityTV_pair_eq_densityMap_norm
+#print axioms FormalDP.CentralL1DensityModel.probabilityTV_pair_directional_ratio
+#print axioms FormalDP.CentralL1DensityModel.probabilityTV_pair_directional_ratio_eq_tangent_halfNorm
+#print axioms FormalDP.CentralL1DensityModel.probabilityTV_parameterLine_tendsto_zero
+#print axioms FormalDP.CentralL1DensityModel.probabilityTV_eq_densityMap_norm
+#print axioms FormalDP.CentralL1DensityModel.weightedScore_integrable
+#print axioms FormalDP.CentralL1DensityModel.modelLaw_isProbability
+#print axioms FormalDP.CentralL1DensityModel.localLineLaw_eq_modelLaw
+#print axioms FormalDP.CentralL1DensityModel.localLineLaw_isProbability
+#print axioms FormalDP.CentralL1DensityModel.centerLaw_isProbability
+#print axioms FormalDP.DQMDensityModel.toCentralL1_center
+#print axioms FormalDP.DQMDensityModel.toCentralL1_density
+#print axioms FormalDP.DQMDensityModel.toCentralL1_score
+#print axioms FormalDP.DQMDensityModel.toCentralL1_derivative
+#print axioms FormalDP.IsApproxDP.postprocess
+#print axioms FormalDP.approxDPDefect_mono
+#print axioms FormalDP.approxDPDefect_nonneg
+#print axioms FormalDP.approxDPFactor_ge_one
+#print axioms FormalDP.approxDPFactor_pos
+#print axioms FormalDP.approxDPMinimaxRisk_antitone_budget
+#print axioms FormalDP.approxDPMinimaxRisk_eq_constrainedMinimaxRisk
+#print axioms FormalDP.approxDPMinimaxRisk_eq_readout_inf
+#print axioms FormalDP.approxDPMinimaxRisk_le
+#print axioms FormalDP.approxDPMinimaxRisk_le_mechanism
+#print axioms FormalDP.approxDPMinimaxRisk_mono_set
+#print axioms FormalDP.approxDPMinimaxRisk_precomp_le
+#print axioms FormalDP.quadraticRisk_lintegral_le_liminf_of_weak_tendsto
+#print axioms FormalDP.approxDPMinimax_liminf_iff_sequences
+#print axioms FormalDP.approxDPMinimax_liminf_of_bayes_sequences
+#print axioms FormalDP.approxDP_localMinimax_liminf_of_bayes_sequences
+#print axioms FormalDP.approxDP_local_mechanism_liminf_lowerBound_of_bayes
+#print axioms FormalDP.testingLowerBound_of_probabilityTV_le
+#print axioms FormalDP.quadraticRisk_pair_lower_of_probabilityTV_le
+#print axioms FormalDP.CentralL1DensityModel.iid_localPair_outputTV_le
+#print axioms FormalDP.CentralL1DensityModel.iid_localPair_quadraticRisk_lower
+#print axioms FormalDP.CentralL1DensityModel.iid_localPair_quadraticRisk_lower_tangent
+#print axioms FormalDP.CentralL1DensityModel.iid_localPair_quadraticRisk_lower_dpFiniteProfile
+#print axioms FormalDP.CentralL1DensityModel.localLineLaw_tv_ratio_tendsto_tangent_halfNorm
+#print axioms FormalDP.CentralL1DensityModel.localLineLaw_dpTau_mul_probabilityTV_tendsto
+#print axioms FormalDP.CentralL1DensityModel.localLineLaw_recordContraction_profile_factor_defect_tendsto
+#print axioms FormalDP.CentralL1DensityModel.iid_localPair_quadraticRisk_lower_tangent_sequence
+#print axioms FormalDP.CentralL1DensityModel.iid_localPair_quadraticRisk_lower_tangent_sequence_finset
+#print axioms FormalDP.quadraticRisk_pair_lower_of_dpFiniteProfile_le
+#print axioms FormalDP.IsApproxDP.quadraticRisk_mixedIID_pair_lower
+#print axioms FormalDP.IsApproxDP.quadraticRisk_mixedIID_pair_lower_dpFiniteProfile
+#print axioms FormalDP.approxDPMinimaxRisk_ge_scalarPair_of_probabilityTV_le
+#print axioms FormalDP.approxDPMinimaxRisk_ge_pair_of_probabilityTV_le
+#print axioms FormalDP.approxDPMinimaxRisk_ge_pair_of_recordContraction
+#print axioms FormalDP.DQMDensityModel.sampling_fixedRadius_approxDP_minimax_lower
+#print axioms FormalDP.DQMDensityModel.sampling_expandingWindow_approxDP_minimax_lower
+#print axioms FormalDP.exists_approxDP_estimatorKernel_representation
+#print axioms FormalDP.approxDP_mechanismSequence_risk_liminf_lowerBound
+#print axioms FormalDP.approxDP_mechanismSequence_risk_limsup_upperBound
+#print axioms FormalDP.limsup_ofReal_mul_ofReal_eq_of_tendsto
+#print axioms FormalDP.dpCalibratedEta_eq_delta
+#print axioms FormalDP.dpCalibratedEta_eq_epsilon
+#print axioms FormalDP.dpCalibratedEta_eq_ratio_mul_gamma
+#print axioms FormalDP.dpCalibratedEta_eq_zero_of_zero_budgets
+#print axioms FormalDP.dpCalibratedEta_exp_sub_one_le
+#print axioms FormalDP.dpCalibratedEta_mul_kappa_le_epsilon
+#print axioms FormalDP.dpCalibratedEta_nonneg
+#print axioms FormalDP.dpCalibrationRatio_eq_delta_div_gamma
+#print axioms FormalDP.dpCalibrationRatio_eq_epsilon_div_gamma
+#print axioms FormalDP.dpCalibrationRatio_eq_eta_div_gamma
+#print axioms FormalDP.dpCalibrationRatio_eq_one_of_zero_budgets
+#print axioms FormalDP.dpCalibrationRatio_mul_gamma
+#print axioms FormalDP.dpGamma_eq
+#print axioms FormalDP.dpGamma_nonneg
+#print axioms FormalDP.dpGamma_pos_of_ne_zero
+#print axioms FormalDP.dpGamma_tendsto_zero
+#print axioms FormalDP.dpGamma_zero_iff
+#print axioms FormalDP.dpKappa_add_delta_ratio_of_ne_zero
+#print axioms FormalDP.dpKappa_eq_one_iff_delta_eq_zero
+#print axioms FormalDP.dpKappa_eq_zero_iff_epsilon_eq_zero
+#print axioms FormalDP.dpKappa_eq_zero_of_gamma_zero
+#print axioms FormalDP.dpKappa_le_one_of_ne_zero
+#print axioms FormalDP.dpKappa_mul_gamma_of_ne_zero
+#print axioms FormalDP.dpKappa_nonneg_of_ne_zero
+#print axioms FormalDP.dpLambda_eq
+#print axioms FormalDP.dpLambda_eq_gamma_mul_tau
+#print axioms FormalDP.dpLambda_nonneg
+#print axioms FormalDP.dpLambda_tendsto_zero_of_square_budget
+#print axioms FormalDP.dpLambda_zero
+#print axioms FormalDP.dpSamplingShare_eq_lambda_div_one_add
+#print axioms FormalDP.dpSamplingShare_tendsto_of_lambda
+#print axioms FormalDP.dpBudget_finiteLambda_limit
+#print axioms FormalDP.dpSigmaSq_mul_nat_eq_one_div_samplingShare
+#print axioms FormalDP.dpBudget_finiteLambda_variance_limit
+#print axioms FormalDP.dpBudget_sigmaSq_tendsto_zero_of_lambda_atTop
+#print axioms FormalDP.dpTau_tendsto_atTop_of_lambda_atTop
+#print axioms FormalDP.DPBudget.Sequence.sigmaSq_tendsto_zero_of_lambda_atTop
+#print axioms FormalDP.dpTau_sq_eq_nat_mul_dpLambda
+#print axioms FormalDP.dpSigmaSq_eq_one_add_lambda_div_dpTau_sq
+#print axioms FormalDP.dpSigmaSq_mul_dpTau_sq_eq_one_add_dpLambda
+#print axioms FormalDP.dpSigmaSq_tendsto_zero_of_tau_atTop
+#print axioms FormalDP.exists_dp_commonScale_slowWindow
+#print axioms FormalDP.exists_dp_commonScale_slowWindow_in_domain
+#print axioms FormalDP.dpSamplingShare_tendsto_zero_of_lambda
+#print axioms FormalDP.dpSamplingShare_tendsto_one_of_lambda_atTop
+#print axioms FormalDP.dpSigmaSq_mul_nat_tendsto_one_of_lambda_atTop
+#print axioms FormalDP.dpSamplingShare_zero
+#print axioms FormalDP.dpSigmaSq_eq
+#print axioms FormalDP.dpSigmaSq_eq_manuscript_formula
+#print axioms FormalDP.dpSigmaSq_eq_one_add_lambda_div
+#print axioms FormalDP.dpSigmaSq_mul_nat_mul_lambda
+#print axioms FormalDP.dpSigmaSq_pos_of_pos
+#print axioms FormalDP.dpSigmaSq_zero
+#print axioms FormalDP.dpTau_eq
+#print axioms FormalDP.dpTau_nonneg
+#print axioms FormalDP.dpTau_pos_of_pos
+#print axioms FormalDP.dpTau_zero
+#print axioms FormalDP.isApproxDPTests_iff_testingAdvantage
+#print axioms FormalDP.isApproxDP_iff_tests
+#print axioms FormalDP.isApproxDP_iff_testingAdvantage
+#print axioms FormalDP.isApproxDP_constant
+#print axioms FormalDP.isApproxDP_iff_atMostOneChange
+#print axioms FormalDP.isApproxDP_iff_real_events
+#print axioms FormalDP.isApproxDP_iff_real_atMostOneChange
+#print axioms FormalDP.isApproxDP_mono
+#print axioms FormalDP.IsApproxDP.mono
+#print axioms FormalDP.isApproxDP_of_kernel_eq
+#print axioms FormalDP.isApproxDP_of_testTradeoff
+#print axioms FormalDP.isApproxDP_of_testingAdvantage
+#print axioms FormalDP.isApproxDP_self
+#print axioms FormalDP.isApproxDP_zero_sample
+#print axioms FormalDP.le_approxDPMinimaxRisk_iff
+#print axioms FormalDP.IsApproxDPTests.postprocessKernel
+#print axioms FormalDP.isApproxDP_of_tests
+
+#print axioms FormalDP.ProfileKernel.postprocess_kernel
+#print axioms FormalDP.ProfileKernel.postprocessKernel_kernel
+#print axioms FormalDP.ProfileKernel.profile_event
+#print axioms FormalDP.ProfileKernel.mechanism_apply
+#print axioms FormalDP.ProfileKernel.commonMixture_apply
+#print axioms FormalDP.ProfileKernel.commonMixture_profile
+#print axioms FormalDP.ProfileKernel.pullback_kernel_apply
+#print axioms FormalDP.ProfileKernel.productPullback_kernel_apply
+#print axioms FormalDP.ProfileKernel.isApproxDP_of_productProfileKernel
+#print axioms FormalDP.ProfileKernel.event_diff_le_profilePhi
+#print axioms FormalDP.ProfileKernel.probabilityTV_le_profileOmega
+#print axioms FormalDP.ProfileKernel.probabilityTV_tendsto_zero_of_tendsto
+#print axioms FormalDP.ProfileKernel.continuous_real_event
+#print axioms FormalDP.ProfileKernel.continuous_event
+#print axioms FormalDP.ProfileKernel.measurable_real_event_of_borel
+#print axioms FormalDP.ProfileKernel.measurable_event_of_borel
+#print axioms FormalDP.ProfileKernel.exists_dense_input_sequence_probabilityTV_tendsto
+#print axioms FormalDP.ProfileKernel.eq_of_eq_on_dense
+#print axioms FormalDP.ProfileKernel.eq_of_event_eq_on_dense
+#print axioms FormalDP.ProfileKernel.event_affine_le_limit_of_tendsto
+#print axioms FormalDP.ProfileKernel.probabilityTV_chain_le_sum
+#print axioms FormalDP.ProfileKernel.probabilityTV_chain_le_of_step_le
+#print axioms FormalDP.truncatedLaplaceBoundaryMass_tendsto_zero
+#print axioms FormalDP.truncatedLaplaceBoundaryMass_le_linear
+#print axioms FormalDP.truncatedLaplaceTVModulus_tendsto_zero
+#print axioms FormalDP.truncatedLaplaceLocationDensityLaw_probabilityTV_le
+#print axioms FormalDP.truncatedLaplaceTVModulus_le_linear
+#print axioms FormalDP.truncatedLaplaceLocationDensityLaw_probabilityTV_le_linear
+#print axioms FormalDP.truncatedLaplaceLocationDensityLaw_probabilityTV_tendsto_zero
+#print axioms FormalDP.TangentL1.halfNorm_eq_zero_iff
+#print axioms FormalDP.TangentL1.halfNorm_nonneg
+#print axioms FormalDP.TangentL1.halfNorm_sub
+#print axioms FormalDP.TangentL1.isClosed
+#print axioms FormalDP.TangentL1.halfNorm_zero
+#print axioms FormalDP.TangentL1.halfNorm_add_le
+#print axioms FormalDP.TangentL1.halfNorm_smul
+#print axioms FormalDP.TangentL1.halfNorm_neg
+#print axioms FormalDP.TangentL1.abs_halfNorm_sub_le
+#print axioms FormalDP.TangentL1.halfNorm_sub_tendsto_zero_iff
+#print axioms FormalDP.TangentL1.integral_zero
+#print axioms FormalDP.TangentL1.ofDerivative_coe
+#print axioms FormalDP.dpProfileDelta_nonneg
+#print axioms FormalDP.dpProfile_factor_sub_one_add_delta
+#print axioms FormalDP.dpProfileOmega_le_one
+#print axioms FormalDP.dpProfileOmega_le_phi
+#print axioms FormalDP.dpProfileOmega_nonneg
+#print axioms FormalDP.dpProfileOmega_mono
+#print axioms FormalDP.dpProfilePhi_le_linear
+#print axioms FormalDP.dpProfileOmega_le_linear
+#print axioms FormalDP.dpProfilePhi_kappa_zero
+#print axioms FormalDP.dpProfilePhi_mono
+#print axioms FormalDP.dpProfilePhi_nonneg
+#print axioms FormalDP.dpProfilePhi_pos
+#print axioms FormalDP.dpProfilePhi_zero
+#print axioms FormalDP.dpProfilePhi_add
+#print axioms FormalDP.finiteProfileAlpha_zero
+#print axioms FormalDP.finiteProfileFactor_zero
+#print axioms FormalDP.finiteProfileDefect_zero_share
+#print axioms FormalDP.finiteProfileDefect_eq_of_ne_zero
+#print axioms FormalDP.finiteProfileAlpha_tendsto
+#print axioms FormalDP.finiteProfileFactor_tendsto
+#print axioms FormalDP.finiteProfileDefect_tendsto_of_eventually_ne_zero
+#print axioms FormalDP.finiteProfileDefect_tendsto_of_zero_share
+#print axioms FormalDP.isApproxDP_postprocessKernel_of_tests
+#print axioms FormalDP.IsApproxDP.postprocessKernel
+#print axioms FormalDP.isApproxDP_of_profileKernel
+#print axioms FormalDP.commonMixtureKernel_apply
+#print axioms FormalDP.isApproxDPKernel_commonMixture
+#print axioms FormalDP.IsApproxDP.measure_le_smul
+#print axioms FormalDP.isApproxDP_adaptiveMechanism
+#print axioms FormalDP.isApproxDP_adaptiveMechanism_two
+#print axioms FormalDP.isApproxDP_adaptiveMechanism_pureFirst
+#print axioms FormalDP.runAdaptive_isApproxDP_pure
+#print axioms FormalDP.runAdaptive_last_isApproxDP
+#print axioms FormalDP.approxDPBudgetFin_fst
+#print axioms FormalDP.approxDPBudgetFin_const
+#print axioms FormalDP.approxDPBudgetFin_snd
+#print axioms FormalDP.approxDPBudgetFin_mono
+#print axioms FormalDP.approxDPBudgetFin_nonneg_delta
+#print axioms FormalDP.IsApproxDPKernel.mono
+#print axioms FormalDP.IsApproxDPKernel.postprocess
+#print axioms FormalDP.IsApproxDPKernel.postprocessKernel
+#print axioms FormalDP.isApproxDPKernel_parallel_blockwise
+#print axioms FormalDP.Kernel.finiteProd_eq_of_forall_eq
+#print axioms FormalDP.Kernel.finiteProd_congr
+#print axioms FormalDP.Kernel.finiteProd_congr_of_apply_eq
+#print axioms FormalDP.Mechanism.finiteProd_kernel_eq
+#print axioms FormalDP.runAdaptive_isApproxDP
+#print axioms FormalDP.isApproxDPKernel_parallel
+#print axioms FormalDP.isApproxDPKernel_parallel_dataset
+#print axioms FormalDP.isApproxDPKernel_prod
+#print axioms FormalDP.Mechanism.prod_apply
+#print axioms FormalDP.Mechanism.prod3_apply
+#print axioms FormalDP.isApproxDP_mechanism_prod
+#print axioms FormalDP.isApproxDP_mechanism_prod_pure
+#print axioms FormalDP.isApproxDP_mechanism_prod3_pure
+#print axioms FormalDP.Mechanism.measurable_finSnoc
+#print axioms FormalDP.isApproxDP_mechanism_finiteProd_pure
+#print axioms FormalDP.isApproxDP_mechanism_finiteProd
+#print axioms FormalDP.Kernel.finiteProd_isMarkov
+#print axioms FormalDP.Kernel.finiteProd_succ_apply
+#print axioms FormalDP.Kernel.isApproxDPKernel_finiteProd_pure
+#print axioms FormalDP.Kernel.isApproxDPKernel_finiteProd
+#print axioms FormalDP.measure_affine_le_limit_of_tendsto
+#print axioms FormalDP.boundedContinuous_affine_integral_le_limit_of_tendsto
+#print axioms FormalDP.measure_affine_le_of_closed_of_boundedContinuous_lintegral
+#print axioms FormalDP.measure_affine_le_of_boundedContinuous_lintegral
+#print axioms FormalDP.measure_affine_le_of_null_frontier_of_weak_tendsto
+#print axioms FormalDP.measure_tendsto_of_probabilityTV_tendsto
+#print axioms FormalDP.measure_affine_le_of_probabilityTV_tendsto
+#print axioms FormalDP.IsApproxDPKernel.limit_of_tendsto
+#print axioms FormalDP.IsApproxDP.limit_of_tendsto
+#print axioms FormalDP.IsApproxDP.limit_of_tendsto_parameters
+#print axioms FormalDP.approxDPBudgetFin_pure
+#print axioms FormalDP.approxDPBudgetInfinite_pure
+#print axioms FormalDP.approxDPBudgetFin_prefix_snd
+#print axioms FormalDP.summable_approxDPBudgetInfiniteTail
+#print axioms FormalDP.approxDPBudgetInfiniteTerm_tendsto
+#print axioms FormalDP.approxDPBudgetInfiniteTerm_nonneg
+#print axioms FormalDP.approxDPBudgetInfiniteTerm_norm_le
+#print axioms FormalDP.approxDPBudgetInfinite_fst_prefix_tendsto
+#print axioms FormalDP.approxDPBudgetInfinite_snd_prefix_tendsto
+#print axioms FormalDP.approxDPBudgetInfinite_fst_prefix_le
+#print axioms FormalDP.approxDPBudgetInfinite_snd_prefix_le
+#print axioms FormalDP.approxDPBudgetInfinite_fst_prefix_mono
+#print axioms FormalDP.approxDPBudgetInfinite_snd_prefix_mono
+#print axioms FormalDP.summable_approxDPBudgetInfinite_weighted_of_summable
+#print axioms FormalDP.approxDPBudgetInfinite_mono
+#print axioms FormalDP.approxDPBudgetInfinite_prefix_tendsto_of_summable
+#print axioms FormalDP.approxDPBudgetInfinite_isLUB_prefix
+#print axioms FormalDP.runAdaptive_isApproxDP_le_infiniteBudget
+#print axioms FormalDP.runAdaptive_isApproxDP_le_infiniteBudget_pure
+#print axioms FormalDP.InfiniteTranscript.isApproxDP_on_cylinder
+#print axioms FormalDP.InfiniteTranscript.isApproxDP_of_cylinder
+#print axioms FormalDP.measurableCylinders_isSetAlgebra
+#print axioms FormalDP.measure_affine_le_of_measureDense
+#print axioms FormalDP.InfiniteTranscript.isApproxDP_on_measurable_of_monotone_cylinder_approximation
+#print axioms FormalDP.InfiniteTranscript.isApproxDP_of_measurable_cylinder_approximation
+#print axioms FormalDP.InfiniteTranscript.marginal_isProjectiveMeasureFamily
+#print axioms FormalDP.InfiniteTranscript.marginal_map_restrict₂
+#print axioms FormalDP.InfiniteTranscript.marginal_prefix_map
+#print axioms FormalDP.InfiniteTranscript.marginal_isApproxDP_of_prefix_budgets
+#print axioms FormalDP.InfiniteTranscript.marginal_isApproxDP_of_prefix_budget_tendsto
+#print axioms FormalDP.InfiniteTranscript.isApproxDP_of_prefix_budget_tendsto
+#print axioms FormalDP.InfiniteTranscript.isApproxDP_of_finite_prefix_budgets
+#print axioms FormalDP.InfiniteTranscript.isApproxDP_on_cylinder_of_prefix_budgets
+#print axioms FormalDP.InfiniteTranscript.isApproxDP_on_cylinder_of_prefix_budget
+#print axioms FormalDP.InfiniteTranscript.isApproxDP_of_measurable_cylinder_approximation_of_prefix_budgets
+#print axioms FormalDP.InfiniteTranscript.isApproxDP_of_measurable_cylinder_approximation_of_finite_prefix_budgets
+#print axioms FormalDP.IsApproxDP.chain_bound
+#print axioms FormalDP.IsApproxDP.chain_bound_sum
+#print axioms FormalDP.IsApproxDP.chain_bound_zero_epsilon
+#print axioms FormalDP.IsApproxDP.dataset_chain_bound
+#print axioms FormalDP.IsApproxDP.dataset_chain_bound_zero_epsilon
+#print axioms FormalDP.approxDPGeom_eq_sum
+#print axioms FormalDP.approxDPReach_of_datasets
+#print axioms FormalDP.approxDPGeom_succ
+#print axioms FormalDP.approxDPGeom_zero
+
+#print axioms FormalDP.lintegral_approxDP_le
+#print axioms FormalDP.Mechanism.frozenCell_isApproxDP
+#print axioms FormalDP.Mechanism.exists_frozenPartition_isApproxDP
+#print axioms FormalDP.Mechanism.exists_frozenPartition_isApproxDP_score
+#print axioms FormalDP.Mechanism.symmetrize_isApproxDP
+#print axioms FormalDP.Mechanism.countChannel_isApproxDP
+#print axioms FormalDP.Mechanism.exists_private_countChannel_isApproxDP
+#print axioms FormalDP.Mechanism.countChannel_probabilityTV_le
+
+#print axioms FormalDP.dpProfilePhi_eq_exp_sub_one_div
+#print axioms FormalDP.dpProfilePhi_one
+#print axioms FormalDP.dpProfilePhi_continuous
+#print axioms FormalDP.dpProfileDelta_continuous
+#print axioms FormalDP.dpProfileOmega_continuous
+#print axioms FormalDP.dpProfileOmega_continuous_kappa
+#print axioms FormalDP.dpProfileOmega_continuous_pair
+#print axioms FormalDP.dpProfileOmega_tendsto_of_tendsto
+#print axioms FormalDP.dpProfileOmega_tendsto_zero_of_tendsto
+#print axioms FormalDP.dpProfileDelta_zero
+#print axioms FormalDP.dpProfileDelta_one
+#print axioms FormalDP.profileFactor_zero
+#print axioms FormalDP.profileFactor_one
+#print axioms FormalDP.profileDefect_zero
+#print axioms FormalDP.profileDefect_one
+#print axioms FormalDP.profileFactor_mono_of_le
+#print axioms FormalDP.profileDefect_mono_of_le
+#print axioms FormalDP.isApproxDP_of_scalarSensitivity
+#print axioms FormalDP.isApproxDP_of_scalarSensitivity_kappa_zero
+#print axioms FormalDP.isApproxDP_of_scalarSensitivity_kappa_one
+
+#print axioms FormalDP.scalarSensitivity_iff_abs_sub
+#print axioms FormalDP.profileFactor_calibrated_le
+#print axioms FormalDP.profileDefect_calibrated_le
+#print axioms FormalDP.profile_calibrated_bounds
+#print axioms FormalDP.isApproxDP_of_profileKernel_of_calibration
+#print axioms FormalDP.isApproxDP_of_nonneg_scaled_profileKernel
+#print axioms FormalDP.nonempty_approxDPMinimaxClass
+
+#print axioms FormalDP.datasetChangeCount_symm
+#print axioms FormalDP.datasetChangeCount_self
+#print axioms FormalDP.datasetChangeCount_le
+#print axioms FormalDP.approxDPReach_replace_finset
+#print axioms FormalDP.approxDPReach_changeCount
+#print axioms FormalDP.approxDPReach_changeCount_le
+#print axioms FormalDP.affine_iteration_bound
+#print axioms FormalDP.recordContractionFactor_one
+#print axioms FormalDP.recordContractionFactor_eq_dpFiniteProfileFactor
+#print axioms FormalDP.recordContractionDefect_eq_dpFiniteProfileDefect
+#print axioms FormalDP.dpFiniteProfileDefect_zero_share
+#print axioms FormalDP.dpFiniteProfileDefect_eq_of_share_ne_zero
+#print axioms FormalDP.recordContractionFactor_ge_one
+#print axioms FormalDP.recordContractionDefect_eq_ofReal
+#print axioms FormalDP.recordContraction_sum_eq_quotient
+#print axioms FormalDP.recordContractionDefect_eq_quotient
+#print axioms FormalDP.recordContractionFactor_zero_budget
+#print axioms FormalDP.recordContractionDefect_zero_tv
+#print axioms FormalDP.recordContractionDefect_zero_budget
+#print axioms FormalDP.recordContraction_bound_of_step
+#print axioms FormalDP.IsApproxDP.chain_bound_recordContraction
+#print axioms FormalDP.IsApproxDP.chain_bound_zero_budget
+#print axioms FormalDP.IsApproxDP.changeCount_bound
+#print axioms FormalDP.IsApproxDP.changeCount_bound_of_le
+#print axioms FormalDP.IsApproxDP.changeCount_bound_of_le_zero_budget
+
+#print axioms FormalDP.dpCalibrationRatio_nonneg
+#print axioms FormalDP.dpDeltaRatio_tendsto
+#print axioms FormalDP.dpEpsilonRatio_tendsto
+#print axioms FormalDP.dpCalibrationRatio_tendsto_one
+#print axioms FormalDP.dpCalibratedEta_le_gamma
+#print axioms FormalDP.dpCalibrationRatio_le_one
+#print axioms FormalDP.dpCalibratedEta_eventually_pos
+#print axioms FormalDP.dpKappa_eq_ratio
+#print axioms FormalDP.dpGamma_tendsto_zero_iff_of_nonneg
+#print axioms FormalDP.dpCalibrationRatio_tendsto_one_of_gamma
+#print axioms FormalDP.dpCalibratedEta_eq_ratio_mul_gamma_of_nonneg
+#print axioms FormalDP.laplaceKernel_apply
+#print axioms FormalDP.laplaceRelease_apply
+#print axioms FormalDP.laplaceLocationPDF_le_mul
+#print axioms FormalDP.laplaceLocationLaw_event_le
+#print axioms FormalDP.isApproxDP_laplaceRelease_unit
+#print axioms FormalDP.isApproxDP_laplaceRelease_of_sensitivity
+#print axioms FormalDP.laplaceLocationLaw_squaredError
+#print axioms FormalDP.mechanismRisk_laplaceRelease_additive
+#print axioms FormalDP.mechanismRisk_laplaceRelease_constant
+#print axioms FormalDP.mechanismRisk_laplaceRelease_toReal_eq_additive
+#print axioms FormalDP.mechanismRisk_laplaceRelease_scaledRisk_tendsto_of_query_term
+#print axioms FormalDP.mechanismRisk_laplaceRelease_dep_scaledRisk_tendsto_of_query_term
+#print axioms FormalDP.uniformLocationLaw_eq_smul_restrict
+#print axioms FormalDP.restrict_interval_shift_le
+#print axioms FormalDP.uniformLocationLaw_event_le_of_le
+#print axioms FormalDP.restrict_interval_shift_le_of_ge
+#print axioms FormalDP.uniformLocationLaw_event_le_of_ge
+#print axioms FormalDP.uniformLocationLaw_event_le
+#print axioms FormalDP.uniformKernel_apply
+#print axioms FormalDP.uniformRelease_apply
+#print axioms FormalDP.isApproxDP_uniformRelease_of_sensitivity
+#print axioms FormalDP.isApproxDP_uniformRelease_unit
+#print axioms FormalDP.isApproxDP_uniformRelease_unitSensitivity_scaled
+#print axioms FormalDP.uniformLocationLaw_zero
+#print axioms FormalDP.uniformRelease_zero_apply
+#print axioms FormalDP.isApproxDP_uniformRelease_zero_of_adjacent_eq
+#print axioms FormalDP.uniformLocationLaw_squaredError
+#print axioms FormalDP.uniformLocationLaw_squaredLoss
+#print axioms FormalDP.mechanismRisk_uniformRelease_additive
+#print axioms FormalDP.mechanismRisk_uniformRelease_constant
+#print axioms FormalDP.isApproxDP_uniformRelease_constant
+#print axioms FormalDP.isApproxDP_unitSensitiveApproxDPRelease
+#print axioms FormalDP.unitSensitiveApproxDPRelease_risk
+#print axioms FormalDP.uniformRelease_normalizedRisk_eq
+#print axioms FormalDP.uniformRelease_constant_normalizedRisk_eq
+#print axioms FormalDP.uniformRelease_constant_normalizedRisk_tendsto
+#print axioms FormalDP.uniformRelease_constant_dpGamma_normalizedRisk_tendsto_of_zero_share
+#print axioms FormalDP.uniformRelease_normalizedRisk_tendsto_of_query_term_tendsto_zero
+#print axioms FormalDP.uniformRelease_normalizedRisk_tendsto_of_query_sequence_term_tendsto_zero
+#print axioms FormalDP.uniformRelease_dep_normalizedRisk_tendsto_of_query_sequence_term_tendsto_zero
+#print axioms FormalDP.uniformRelease_dep_dpGamma_normalizedRisk_tendsto_of_zero_share_query_sequence
+#print axioms FormalDP.uniformRelease_approxDP_minimax_limsup_le_of_query_sequence_term
+#print axioms FormalDP.truncatedLaplaceLocationLaw_squaredError
+#print axioms FormalDP.mechanismRisk_truncatedLaplaceRelease_constant
+#print axioms FormalDP.mechanismRisk_truncatedLaplaceRelease_additive
+#print axioms FormalDP.mechanismRisk_truncatedLaplaceRelease_toReal_eq_additive
+#print axioms FormalDP.mechanismRisk_truncatedLaplaceRelease_scaledRisk_tendsto_of_query_term
+#print axioms FormalDP.mechanismRisk_truncatedLaplaceRelease_scaledRisk_limsup_eq_of_query_term
+#print axioms FormalDP.mechanismRisk_truncatedLaplaceRelease_dep_scaledRisk_tendsto_of_query_term
+#print axioms FormalDP.mechanismRisk_truncatedLaplaceRelease_dep_scaledRisk_limsup_eq_of_query_term
+#print axioms FormalDP.mechanismRisk_truncatedLaplaceRelease_le_of_query_error
+#print axioms FormalDP.mechanismRisk_truncatedLaplaceRelease_constant_toReal_eq
+#print axioms FormalDP.isApproxDP_dpTruncatedLaplaceRelease_sequence_of_sensitivity
+#print axioms FormalDP.dpTruncatedLaplaceRelease_scaledRisk_tendsto_of_query_sequence_term
+#print axioms FormalDP.uniformRelease_constant_dpSigmaSq_normalizedRisk_eq
+#print axioms FormalDP.uniformRelease_constant_dpSigmaSq_normalizedRisk_tendsto
+#print axioms FormalDP.scalarE1_measurable
+#print axioms FormalDP.quadraticLoss_scalarE1
+#print axioms FormalDP.mechanismWorstCaseRisk_uniformRelease_scalarE1_eq
+#print axioms FormalDP.uniformRelease_constant_approxDP_minimax_le
+#print axioms FormalDP.laplaceRelease_constant_approxDP_minimax_le
+#print axioms FormalDP.laplaceRelease_approxDP_minimax_limsup_le_of_query_sequence_term
+#print axioms FormalDP.mechanismWorstCaseRisk_truncatedLaplaceRelease_scalarE1_eq
+#print axioms FormalDP.truncatedLaplaceRelease_constant_approxDP_minimax_le
+#print axioms FormalDP.truncatedLaplaceRelease_approxDP_minimax_le_of_query_error
+#print axioms FormalDP.truncatedLaplaceInteriorProfileRelease_constant_approxDP_minimax_le
+#print axioms FormalDP.truncatedLaplaceProfileRelease_constant_approxDP_minimax_le
+#print axioms FormalDP.truncatedLaplaceRelease_constant_approxDP_minimax_limsup_le
+#print axioms FormalDP.truncatedLaplaceRelease_constant_approxDP_minimax_limsup_le_of_inner
+#print axioms FormalDP.truncatedLaplaceRelease_constant_approxDP_minimax_limsup_le_of_pure
+#print axioms FormalDP.truncatedLaplaceRelease_approxDP_minimax_limsup_le_of_query_sequence_term
+#print axioms FormalDP.truncatedLaplaceRelease_approxDP_minimax_limsup_le_of_query_sequence_term_of_pure
+#print axioms FormalDP.Measure.symmetric_openHalf_toReal_eq_half
+#print axioms FormalDP.Measure.symmetric_absTail_toReal_eq_two
+#print axioms FormalDP.additiveProfile_survival_lower_bound
+#print axioms FormalDP.additiveProfile_secondMoment_lower_bound
+#print axioms FormalDP.additiveProfile_secondMoment_lower_bound_kappa_zero
+#print axioms FormalDP.additiveProfile_secondMoment_lower_bound_kappa_one
+#print axioms FormalDP.additiveProfile_secondMoment_lower_bound_of_interior
+#print axioms FormalDP.additiveProfile_secondMoment_lower_bound_of_symmetric
+#print axioms FormalDP.additiveProfile_secondMoment_lower_bound_of_symmetric_full
+#print axioms FormalDP.additiveProfile_noise_noAtoms
+#print axioms FormalDP.additiveProfile_secondMoment_lower_bound_of_symmetry
+#print axioms FormalDP.truncatedLaplaceInteriorProfileKernel_minimal_centered_secondMoment
+#print axioms FormalDP.uniformZeroProfileKernel_minimal_centered_secondMoment
+#print axioms FormalDP.laplaceOneProfileKernel_minimal_centered_secondMoment
+#print axioms FormalDP.ProfileKernel.translated_kernel_apply
+#print axioms FormalDP.ProfileKernel.translated_profile_event
+#print axioms FormalDP.ProfileKernel.translated_centered_secondMoment
+#print axioms FormalDP.ProfileKernel.translated_centered_secondMoment_iSup_eq
+#print axioms FormalDP.profileFactor_mul_add
+#print axioms FormalDP.profileDefect_add
+#print axioms FormalDP.measure_affine_lintegral_le
+#print axioms FormalDP.measure_affine_lintegral_le_of_monotone_truncation
+#print axioms FormalDP.measure_affine_lintegral_le_of_min_truncation
+#print axioms FormalDP.measure_lintegral_le_of_event_le
+#print axioms FormalDP.mixedIID_record_contraction_profile_lintegral_le_of_tendsto
+#print axioms FormalDP.mixedIID_record_contraction_profile_lintegral_le_of_tendsto_min_truncation
+#print axioms FormalDP.mixedIID_record_contraction_profileRisk_le_of_tendsto
+#print axioms FormalDP.mixedIID_record_contraction_profile_lintegral_le_of_zero_share_tendsto
+#print axioms FormalDP.mixedIID_record_contraction_profileRisk_le_of_zero_share_tendsto
+#print axioms FormalDP.scalarProfileMoment_zero
+#print axioms FormalDP.scalarProfileMoment_one
+#print axioms FormalDP.scalarProfileInteriorThreshold_pos
+#print axioms FormalDP.scalarProfileMoment_eq_truncatedLaplaceLaw_integral_sq
+#print axioms FormalDP.scalarProfile_zero_tail_integral_Ioc
+#print axioms FormalDP.scalarProfile_one_tail_integral
+#print axioms FormalDP.scalarProfileInterior_tail_integral
+#print axioms FormalDP.uniformZeroProfileKernel_centered_secondMoment_eq_scalarProfileMoment
+#print axioms FormalDP.laplaceOneProfileKernel_centered_secondMoment_eq_scalarProfileMoment
+#print axioms FormalDP.truncatedLaplaceKernel_centered_secondMoment
+#print axioms FormalDP.truncatedLaplaceProfileKernel_centered_secondMoment
+#print axioms FormalDP.truncatedLaplaceProfileRadius_centered_secondMoment
+#print axioms FormalDP.truncatedLaplaceInteriorProfileKernel_centered_secondMoment
+#print axioms FormalDP.truncatedLaplaceProfileNoise_secondMoment_eq_momentProfile
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.weightedSecondMoment_eq_integral
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.weightedSecondMoment_integrable
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.weightedSecondMoment_nonneg
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.translatedLaw_quadraticLoss
+#print axioms FormalDP.Mechanism.iidOutputLaw_mergeNullCells
+#print axioms FormalDP.Mechanism.iidRisk_mergeNullCells
+#print axioms FormalDP.exists_mergeNullCells_iidRisk_bridge
+#print axioms FormalDP.ProfileKernel.profileRisk_iidLaw_mergeNullCells
+#print axioms FormalDP.exists_mergeNullCells_profileRisk_bridge
+#print axioms FormalDP.isApproxDP_truncatedLaplaceProfileRelease_of_calibration
+#print axioms FormalDP.truncatedLaplaceProfileRelease_eq_truncatedLaplaceRelease
+#print axioms FormalDP.isApproxDP_truncatedLaplaceProfileRelease_with_query_error
+#print axioms FormalDP.isApproxDP_truncatedLaplaceProfileRelease_with_query_error_of_profileRadius
+#print axioms FormalDP.isApproxDP_truncatedLaplaceInteriorProfileRelease_with_query_error
+#print axioms FormalDP.dpTruncatedLaplaceRadius_profile_calibration_of_radius_dominates
+#print axioms FormalDP.isApproxDP_truncatedLaplaceProfileRelease_with_query_error_of_dpRadius
+#print axioms FormalDP.isApproxDP_categoricalCountProfileTruncatedLaplaceRelease_with_query_error
+#print axioms FormalDP.categoricalCountCoordinate_measurable
+#print axioms FormalDP.categoricalCountCoordinate_update_sub
+#print axioms FormalDP.categoricalCountCoordinate_update_abs_le_one
+#print axioms FormalDP.categoricalCountCoordinate_adjacent_sensitivity
+#print axioms FormalDP.categoricalCountProfileCoordinate_measurable
+#print axioms FormalDP.categoricalCountProfileCoordinate_dataset
+#print axioms FormalDP.categoricalCountProfileTruncatedLaplaceKernel_apply
+#print axioms FormalDP.isApproxDPKernel_categoricalCountProfileTruncatedLaplace
+#print axioms FormalDP.isApproxDPKernel_categoricalCountProfileTruncatedLaplace_of_delta_le_half
+#print axioms FormalDP.categoricalCountReadout_isApproxDP
+#print axioms FormalDP.categoricalCountCoordinate_centered_secondMoment
+#print axioms FormalDP.categoricalCountVector_centered_secondMoment_trace
+#print axioms FormalDP.categoricalCountVector_mean_centered_secondMoment_trace
+#print axioms FormalDP.CategoricalHistogram.Weighted.measurable
+#print axioms FormalDP.CategoricalHistogram.Weighted.update_sub
+#print axioms FormalDP.CategoricalHistogram.Weighted.update_norm_sq_le
+#print axioms FormalDP.CategoricalHistogram.Weighted.memLp
+#print axioms FormalDP.CategoricalHistogram.Weighted.iidRisk
+#print axioms FormalDP.CategoricalHistogram.Weighted.profileRisk_noise_additive
+#print axioms FormalDP.CategoricalHistogram.Weighted.profileRisk_iidRisk
+#print axioms FormalDP.CategoricalHistogram.ScaledWeighted.profileRisk_iidRisk
+#print axioms FormalDP.CategoricalHistogram.ScaledInverseProbability.profileRisk_iidRisk
+#print axioms FormalDP.CategoricalHistogram.ScaledWeighted.isApproxDP_with_iidRisk_of_calibration
+#print axioms FormalDP.CategoricalHistogram.ScaledWeighted.isApproxDP_with_iidMechanismRisk_of_calibration
+#print axioms FormalDP.CategoricalHistogram.ScaledInverseProbability.isApproxDP_with_iidMechanismRisk_of_calibration
+#print axioms FormalDP.finitePartition_exists_positive_fiber
+#print axioms FormalDP.finitePartition_ae_positive_fiber
+#print axioms FormalDP.mergeNullCells_apply
+#print axioms FormalDP.mergeNullCells_measurable
+#print axioms FormalDP.mergeNullCells_ae_eq
+#print axioms FormalDP.mergeNullCells_preimage_eq_of_ne
+#print axioms FormalDP.mergeNullCells_target_fiber_pos
+#print axioms FormalDP.mergeNullCells_positive_range
+#print axioms FormalDP.exists_option_categoricalParameter_map_eq
+#print axioms FormalDP.mergeNullCells_map_eq
+#print axioms FormalDP.mergeNullCells_iidCountLaw_eq
+#print axioms FormalDP.Mechanism.countChannel_iidLaw_mergeNullCells
+#print axioms FormalDP.exists_mergeNullCells_countChannel_bridge
+#print axioms FormalDP.CategoricalHistogram.Weighted.adjacent_norm_sq_le
+#print axioms FormalDP.CategoricalHistogram.Weighted.adjacent_norm_le
+#print axioms FormalDP.CategoricalHistogram.InverseProbability.adjacent_norm_le
+#print axioms FormalDP.CategoricalHistogram.ScaledInverseProbability.adjacent_norm_le
+#print axioms FormalDP.CategoricalHistogram.Weighted.scaled_adjacent_norm_le
+#print axioms FormalDP.CategoricalHistogram.Weighted.isApproxDP
+#print axioms FormalDP.CategoricalHistogram.ScaledWeighted.isApproxDP
+#print axioms FormalDP.CategoricalHistogram.ScaledWeighted.isApproxDP_of_calibration
+#print axioms FormalDP.CategoricalHistogram.InverseProbability.measurable
+#print axioms FormalDP.CategoricalHistogram.ScaledInverseProbability.measurable
+#print axioms FormalDP.CategoricalHistogram.ScaledInverseProbability.isApproxDP_of_calibration
+#print axioms FormalDP.categoricalInverseProbabilityCountCoordinate_measurable
+#print axioms FormalDP.categoricalInverseProbabilityCountCoordinate_centered_secondMoment
+#print axioms FormalDP.categoricalScaledInverseProbabilityCountCoordinate_measurable
+#print axioms FormalDP.categoricalScaledInverseProbabilityCountCoordinate_centered_secondMoment
+#print axioms FormalDP.categoricalCountTruncatedLaplaceRelease_apply
+#print axioms FormalDP.categoricalCountTruncatedLaplaceRelease_event
+#print axioms FormalDP.isApproxDP_categoricalCountTruncatedLaplaceRelease_of_sensitivity
+#print axioms FormalDP.isApproxDP_categoricalCountTruncatedLaplaceRelease
+#print axioms FormalDP.categoricalCountTruncatedLaplaceRelease_kernel_eq_profile
+#print axioms FormalDP.categoricalCountTruncatedLaplaceRelease_iidRisk
+#print axioms FormalDP.categoricalCountTruncatedLaplaceRelease_iidRisk_tendsto
+#print axioms FormalDP.categoricalCountMeanTruncatedLaplaceRelease_apply
+#print axioms FormalDP.isApproxDP_categoricalCountMeanTruncatedLaplaceRelease
+#print axioms FormalDP.categoricalCountMeanTruncatedLaplaceRelease_iidRisk
+#print axioms FormalDP.categoricalCountVectorMeanTruncatedLaplaceRelease_apply
+#print axioms FormalDP.categoricalCountVectorMeanTruncatedLaplaceRelease_iidRisk
+#print axioms FormalDP.categoricalCountVectorMeanTruncatedLaplaceRelease_iidRisk_tendsto
+#print axioms FormalDP.categoricalCountVectorMeanTruncatedLaplaceRelease_approxDP_minimax_limsup_le
+#print axioms FormalDP.categoricalCountVectorMeanTruncatedLaplaceRelease_approxDP_minimax_limsup_le_of_sampling
+#print axioms FormalDP.categoricalCovariance_trace_le_one
+#print axioms FormalDP.categoricalCountVectorMeanTruncatedLaplaceRelease_approxDP_minimax_limsup_le_of_finite_window
+#print axioms FormalDP.categoricalCountVector_measurable
+#print axioms FormalDP.categoricalCountVectorScaledProfileMechanism_apply
+#print axioms FormalDP.categoricalCountVectorScaledProfileMechanism_iidRisk_eq_profileRisk_map
+#print axioms FormalDP.isApproxDP_categoricalCountVectorScaledProfileMechanism_of_sensitivity
+#print axioms FormalDP.categoricalCountProfileVector_measurable
+#print axioms FormalDP.categoricalCountProfileVector_dataset
+#print axioms FormalDP.categoricalCountVectorProfileChannel_apply
+#print axioms FormalDP.categoricalCountVectorProfileMechanism_apply
+#print axioms FormalDP.categoricalCountVectorProfileMechanism_kernel_eq_channel
+#print axioms FormalDP.categoricalCountVector_adjacent_norm_le_sqrt_two
+#print axioms FormalDP.isApproxDP_categoricalCountVectorProfileMechanism_of_sensitivity
+#print axioms FormalDP.isApproxDP_categoricalCountVectorProfileMechanism_of_sqrt_two
+#print axioms FormalDP.isApproxDP_categoricalCountVectorProfileMechanism_of_calibration
+#print axioms FormalDP.isApproxDP_categoricalCountVectorProfileMechanism_of_calibration_sqrt_two
+#print axioms FormalDP.categoricalTwoCoordinateLaplaceRelease_apply
+#print axioms FormalDP.categoricalTwoCoordinateLaplaceRelease_event
+#print axioms FormalDP.isApproxDP_categoricalTwoCoordinateLaplaceRelease
+#print axioms FormalDP.categoricalThreeCoordinateLaplaceRelease_apply
+#print axioms FormalDP.categoricalThreeCoordinateLaplaceRelease_event
+#print axioms FormalDP.isApproxDP_categoricalThreeCoordinateLaplaceRelease
+#print axioms FormalDP.isApproxDP_categoricalCountVectorLaplaceRelease
+#print axioms FormalDP.isApproxDP_categoricalCountVectorLaplaceRelease_zero
+#print axioms FormalDP.Kernel.finiteProd_eq_pi_laplace
+#print axioms FormalDP.lintegral_pi_sum_eval_laplace
+#print axioms FormalDP.categoricalCountVectorLaplaceRelease_kernel_eq_pi_map
+#print axioms FormalDP.categoricalVector_norm_sq_sub_laplace
+#print axioms FormalDP.categoricalVector_ofReal_norm_sq_sub_laplace
+#print axioms FormalDP.categoricalCountVectorLaplaceRelease_conditionalRisk
+#print axioms FormalDP.categoricalCountVectorLaplaceRelease_iidRisk
+#print axioms FormalDP.categoricalCountVectorLaplaceRelease_iidRisk_tendsto_of_query_term
+#print axioms FormalDP.categoricalCountLaplaceRelease_apply
+#print axioms FormalDP.isApproxDP_categoricalCountLaplaceRelease
+#print axioms FormalDP.categoricalCountLaplaceRelease_iidRisk
+#print axioms FormalDP.categoricalCountVectorTruncatedLaplaceRelease_apply
+#print axioms FormalDP.isApproxDP_categoricalCountVectorTruncatedLaplaceRelease
+#print axioms FormalDP.isApproxDP_categoricalCountVectorTruncatedLaplaceRelease_of_delta_le_half
+#print axioms FormalDP.isApproxDP_categoricalCountVectorTruncatedLaplaceRelease_of_budget
+#print axioms FormalDP.isApproxDP_categoricalCountVectorTruncatedLaplaceRelease_of_constant_budget
+#print axioms FormalDP.categoricalCountVectorTruncatedLaplaceRelease_countChannel_isApproxDP
+#print axioms FormalDP.categoricalCountVectorTruncatedLaplaceRelease_countChannel_iidLaw
+#print axioms FormalDP.isApproxDP_categoricalCountVectorTruncatedLaplaceRelease_zero
+#print axioms FormalDP.categoricalCountProfileVectorTruncatedLaplaceKernel_apply
+#print axioms FormalDP.categoricalCountCoordinate_comp_perm
+#print axioms FormalDP.categoricalCountVectorTruncatedLaplaceRelease_kernel_comp_perm
+#print axioms FormalDP.categoricalCountVectorTruncatedLaplaceRelease_kernel_eq_profile_dataset
+#print axioms FormalDP.categoricalCountVectorTruncatedLaplaceRelease_countChannel_eq_profileKernel
+#print axioms FormalDP.categoricalCountVectorTruncatedLaplaceRelease_countChannel_kernel_isApproxDP
+#print axioms FormalDP.categoricalCountVectorTruncatedLaplaceRelease_joint_count_certificate_of_delta_le_half
+#print axioms FormalDP.isApproxDPKernel_categoricalCountProfileVectorTruncatedLaplace
+#print axioms FormalDP.isApproxDPKernel_categoricalCountProfileVectorTruncatedLaplace_of_delta_le_half
+#print axioms FormalDP.Kernel.finiteProd_eq_pi
+#print axioms FormalDP.lintegral_pi_sum_eval
+#print axioms FormalDP.categoricalCountVectorTruncatedLaplaceRelease_kernel_eq_pi_map
+#print axioms FormalDP.categoricalVector_norm_sq_sub
+#print axioms FormalDP.categoricalVector_ofReal_norm_sq_sub
+#print axioms FormalDP.categoricalCountVectorTruncatedLaplaceRelease_conditionalRisk
+#print axioms FormalDP.categoricalCountVectorTruncatedLaplaceRelease_iidRisk
+#print axioms FormalDP.categoricalCountVectorTruncatedLaplaceRelease_iidRisk_tendsto
+#print axioms FormalDP.dpTruncatedLaplace_scaled_secondMoment_tendsto_one_of_product_atTop
+#print axioms FormalDP.dpTruncatedLaplace_constant_risk_scaled_tendsto_one_of_product_atTop
+#print axioms FormalDP.dpTruncatedLaplaceRelease_scaledRisk_tendsto_of_query_sequence_term_of_product_atTop
+#print axioms FormalDP.dpTruncatedLaplace_scaled_secondMoment_tendsto_one_of_budget
+#print axioms FormalDP.dpTruncatedLaplace_constant_risk_scaled_tendsto_one_of_budget
+#print axioms FormalDP.dpTruncatedLaplaceRelease_scaledRisk_tendsto_of_query_sequence_term_of_budget
+#print axioms FormalDP.dpTruncatedLaplaceRelease_dep_scaledRisk_tendsto_of_query_sequence_term_of_budget
+#print axioms FormalDP.dpTruncatedLaplace_constant_risk_scaled_secondMoment_tendsto
+#print axioms FormalDP.probabilityTV_bind_le_event_affine_add
+#print axioms FormalDP.probabilityTV_mixedKernelChain_event_affine_add_le
+#print axioms FormalDP.probabilityTV_mixedKernelChain_affine_bound_varying
+#print axioms FormalDP.dpTruncatedLaplaceRadius_mul_rate
+#print axioms FormalDP.dpTruncatedLaplaceRadius_pos
+#print axioms FormalDP.one_le_dpTruncatedLaplaceRadius
+#print axioms FormalDP.dpTruncatedLaplaceRadius_canonical_calibration
+#print axioms FormalDP.isApproxDP_truncatedLaplaceRelease_of_dpRadius
+#print axioms FormalDP.dpTruncatedLaplace_scaled_secondMoment_tendsto
+#print axioms FormalDP.dpTruncatedLaplace_scaled_secondMoment_tendsto_scalarProfileMoment
+#print axioms FormalDP.dpTruncatedLaplace_constant_risk_scaled_tendsto_scalarProfileMoment
+#print axioms FormalDP.dpTruncatedLaplace_scaled_secondMoment_tendsto_scalarProfileMoment_one
+#print axioms FormalDP.uniformRelease_constant_normalizedRisk_tendsto_scalarProfileMoment_zero
+#print axioms FormalDP.mixedKernelChain_zero
+#print axioms FormalDP.mixedKernelChain_succ
+#print axioms FormalDP.truncatedLaplaceLaw_integrable_id
+#print axioms FormalDP.truncatedLaplaceLaw_integrable_sq
+#print axioms FormalDP.truncatedLaplaceLaw_integral_id
+#print axioms FormalDP.truncatedLaplaceLaw_integral_sq
+#print axioms FormalDP.truncatedLaplacePDF_id_integrable
+
+#print axioms FormalDP.ProfileKernel.loss_lintegral_chain_le
+#print axioms FormalDP.ProfileKernel.mechanismRisk_chain_le
+#print axioms FormalDP.profileRisk_eq_bind
+#print axioms FormalDP.ProfileKernel.mechanismRisk_eq_profileRisk_map
+#print axioms FormalDP.ProfileKernel.loss_lintegral_le_of_profile
+#print axioms FormalDP.ProfileKernel.mechanismRisk_le_of_query_dist_bound
+#print axioms FormalDP.ProfileKernel.mechanismRisk_le_of_query_dist_field
+#print axioms FormalDP.ProfileKernel.profileRisk_le_of_query_dist_field
+#print axioms FormalDP.ProfileKernel.profileRisk_le_of_query_dist_bound
+#print axioms FormalDP.profileRisk_toReal_sub_le_output_probabilityTV
+#print axioms FormalDP.profileRisk_toReal_sub_le_output_probabilityTV_of_kernels
+#print axioms FormalDP.bounded_lintegral_toReal_tendsto_of_probabilityTV
+#print axioms FormalDP.profileRisk_toReal_tendsto_of_varying_output_probabilityTV
+#print axioms FormalDP.profileRisk_toReal_tendsto_of_output_probabilityTV
+#print axioms FormalDP.profileRisk_toReal_ge_of_output_probabilityTV
+#print axioms FormalDP.profileRisk_toReal_pair_max_ge_of_output_probabilityTV
+#print axioms FormalDP.profileRisk_toReal_sub_le_input_probabilityTV
+#print axioms FormalDP.profileRisk_toReal_tendsto_of_input_probabilityTV
+#print axioms FormalDP.profileRisk_toReal_ge_of_input_probabilityTV
+
+#print axioms FormalDP.profileRisk_toReal_sub_le_mixedKernelChain
+
+#print axioms FormalDP.countLatticeCounts_sum
+#print axioms FormalDP.countLatticeApproximation
+#print axioms FormalDP.exists_datasetCountProfile_of_sum
+#print axioms FormalDP.countLatticeHalfL1Approximation
+
+#print axioms FormalDP.dpProfilePhi_continuous_kappa
+#print axioms FormalDP.dpProfilePhi_continuous_pair
+#print axioms FormalDP.dpProfileDelta_continuous_kappa
+#print axioms FormalDP.dpProfileDelta_continuous_pair
+#print axioms FormalDP.profileFactor_continuous_kappa
+#print axioms FormalDP.profileFactor_continuous_pair
+#print axioms FormalDP.profileDefect_continuous_kappa
+#print axioms FormalDP.profileDefect_continuous_pair
+#print axioms FormalDP.probabilityTVCauchy_of_tendsto
+#print axioms FormalDP.probabilityMeasure_eq_of_probabilityTV_tendsto
+#print axioms FormalDP.DenseProfileKernelExtension.approximant_probabilityTVCauchy
+#print axioms FormalDP.DenseProfileKernelExtension.probabilityTV_law_le_profileOmega
+#print axioms FormalDP.DenseProfileKernelExtension.probabilityTV_law_tendsto_zero_of_dense_sequences
+#print axioms FormalDP.DenseProfileKernelExtension.approximant_bounded_lintegral_toReal_tendsto
+#print axioms FormalDP.DenseProfileKernelExtension.profileRisk_toProfileKernel_map_subtype_eq
+#print axioms FormalDP.DenseProfileKernelExtension.limitLaw_event_affine_le
+#print axioms FormalDP.DenseProfileKernelExtension.kernel_eq_of_law_eq
+#print axioms FormalDP.DenseProfileKernelExtension.continuous_event
+#print axioms FormalDP.DenseProfileKernelExtension.measurable_event_of_borel
+#print axioms FormalDP.ProfileKernel.event_affine_le_limit_of_probabilityTV_tendsto
+
+#print axioms FormalDP.ProfileKernel.lintegral_le_of_pure_profile
+
+#print axioms FormalDP.fixedPartitionProfileRiskSequence_toReal_tendsto_of_output_probabilityTV
+#print axioms FormalDP.fixedPartitionProfileRiskVaryingSequence_toReal_tendsto_of_output_probabilityTV
+#print axioms FormalDP.fixedPartitionProfileRiskVaryingSequence_liminf_of_output_probabilityTV
+
+#print axioms FormalDP.approxDP_finiteHistogram_profile_attainment_bridge_of_uniform_target_residual
+#print axioms FormalDP.approxDP_finiteHistogram_profile_attainment_bridge_of_uniform_target_residual_of_eventually
+#print axioms FormalDP.approxDP_finiteHistogram_profile_attainment_bridge_of_uniform_target_residual_of_eventually_bounds
+#print axioms FormalDP.approxDP_categoricalCountVectorMeanTruncatedLaplace_uniform_attainment_bridge_of_target_residual
+
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.weightedSecondMoment_scaledLaw
+
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.mechanismRisk_noise_quadratic
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.profileRisk_noise_quadratic
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.profileRisk_scaled_noise_quadratic
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.mapLinearNoise_weightedSecondMoment
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.mechanismRisk_mapLinearNoise_quadratic
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.profileRisk_mapLinearScaledNoise_quadratic
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.profileRisk_mapLinearNoise_affine_quadratic
+
+#print axioms FormalDP.countLatticeFrequencies_sum
+#print axioms FormalDP.countLatticeFrequencies_nonneg
+#print axioms FormalDP.countLatticeFrequencies_coordinate_tendsto
+#print axioms FormalDP.countLatticeFrequencies_tendsto
+#print axioms FormalDP.countLatticeFrequencies_tendsto_of_varying_target
+#print axioms FormalDP.countLatticeHalfL1Approximation_tendsto_zero
+#print axioms FormalDP.normalizedCategoricalCountLaw_tendsto_gaussian
+#print axioms FormalDP.normalizedCategoricalCountLawVarying_tendsto_gaussian
+#print axioms FormalDP.normalizedCategoricalCountLawVaryingShifted_coe
+#print axioms FormalDP.translatedCategoricalGaussianLaw_coe
+#print axioms FormalDP.charFun_categoricalCountGaussian
+#print axioms FormalDP.normalizedCategoricalCountLawVaryingShifted_tendsto_gaussian
+#print axioms FormalDP.exists_normalizedCategoricalCountLaw_tendsto_gaussian
+#print axioms FormalDP.categoricalCountCovarianceOperator_quadratic_tendsto_of_parameter_tendsto
+
+#print axioms FormalDP.profileKernelOutputProbabilityMeasure_coe
+#print axioms FormalDP.profileKernelOutputProbabilityMeasure_tendsto_of_boundedLipschitzTransfer
+#print axioms FormalDP.normalizedCategoricalCount_profileOutputProbabilityMeasure_tendsto
+#print axioms FormalDP.profileRisk_toReal_eq_integral_of_boundedContinuous_nonneg
+#print axioms FormalDP.profileRisk_toReal_tendsto_of_varying_output_weak
+#print axioms FormalDP.normalizedCategoricalCount_profileRisk_toReal_tendsto_of_varying_output_weak
+#print axioms FormalDP.normalizedCategoricalCount_profileRisk_toReal_tendsto
+#print axioms FormalDP.profileQuadraticRisk_toReal_tendsto_of_output_weak_of_uniform_tail
+#print axioms FormalDP.profileQuadraticRisk_toReal_tendsto_of_varying_output_weak_of_uniform_tail
+#print axioms FormalDP.normalizedCategoricalCount_profileQuadraticRisk_toReal_tendsto_of_uniform_tail
+#print axioms FormalDP.normalizedCategoricalCount_profileQuadraticRisk_toReal_tendsto_of_varying_output_weak_of_uniform_tail
+
+#print axioms FormalDP.normalizedCategoricalCountVarying_profileOutputProbabilityMeasure_tendsto
+#print axioms FormalDP.normalizedCategoricalCountVarying_profileOutputProbabilityMeasure_tendsto_of_parameter_tendsto
+#print axioms FormalDP.normalizedCategoricalCountVarying_profileRisk_toReal_tendsto
+#print axioms FormalDP.normalizedCategoricalCountVarying_profileRisk_tendsto_of_sampling_noise
+#print axioms FormalDP.normalizedCategoricalCountProfileMechanismVaryingQ_apply
+#print axioms FormalDP.normalizedCategoricalCountProfileMechanismVaryingQ_iidRisk_eq_profileRisk
+#print axioms FormalDP.normalizedCategoricalCountProfileMechanismVaryingQ_iidRisk_tendsto_of_sampling_noise
+
+#print axioms FormalDP.normalizedCategoricalCount_profileRisk_scaledNoise_quadratic
+#print axioms FormalDP.normalizedCategoricalCount_profileRisk_scaledNoise_tendsto_of_sampling_noise
+#print axioms FormalDP.normalizedCategoricalCount_profileRisk_mapLinearScaledNoise_affine_quadratic
+#print axioms FormalDP.normalizedCategoricalCount_profileRisk_mapLinearScaledNoise_affine_tendsto_of_sampling_noise
+#print axioms FormalDP.normalizedCategoricalCount_profileRisk_scaledNoise_tendsto_of_eventually_sampling_noise
+
+#print axioms FormalDP.normalizedCategoricalCountVector_measurable
+#print axioms FormalDP.normalizedCategoricalCountProfileMechanism_apply
+#print axioms FormalDP.normalizedCategoricalCountProfileMechanism_iidRisk_eq_profileRisk
+#print axioms FormalDP.normalizedCategoricalCount_profileRisk_tendsto_of_sampling_noise
+#print axioms FormalDP.normalizedCategoricalCountProfileMechanism_iidRisk_tendsto_of_sampling_noise
+#print axioms FormalDP.normalizedCategoricalCountProfileMechanism_iidQuadraticRisk_tendsto_of_uniform_tail
+#print axioms FormalDP.normalizedCategoricalCountProfileMechanism_iidQuadraticRisk_tendsto_of_varying_output_weak_of_uniform_tail
+
+#print axioms FormalDP.ProfileKernel.reflected_kernel_apply
+#print axioms FormalDP.ProfileKernel.reflected_profile_event
+#print axioms FormalDP.ProfileKernel.reflected_reflected_kernel_apply
+#print axioms FormalDP.ProfileKernel.reflected_centered_secondMoment
+#print axioms FormalDP.ProfileKernel.reflected_centered_secondMoment_iSup_eq
+#print axioms FormalDP.reflectionFamily_apply
+#print axioms FormalDP.reflectionFamily_profile
+#print axioms FormalDP.reflectionAverage_kernel_apply
+
+#print axioms FormalDP.ProfileKernel.twoTranslationFamily_apply
+#print axioms FormalDP.ProfileKernel.twoTranslationFamily_profile
+#print axioms FormalDP.ProfileKernel.twoTranslationAverage_kernel_apply
+#print axioms FormalDP.ProfileKernel.twoTranslationAverage_profile_event
+#print axioms FormalDP.ProfileKernel.scalarCenteredSecondMoment_translated
+#print axioms FormalDP.ProfileKernel.scalarCenteredSecondMoment_twoTranslationAverage
+#print axioms FormalDP.ProfileKernel.scalarCenteredSecondMoment_twoTranslationAverage_eq
+#print axioms FormalDP.ProfileKernel.scalarCenteredSecondMoment_twoTranslationAverage_iSup_le
+#print axioms FormalDP.ProfileKernel.finiteTranslationFamily_apply
+#print axioms FormalDP.ProfileKernel.finiteTranslationFamily_profile
+#print axioms FormalDP.ProfileKernel.finiteTranslationAverage_kernel_apply
+#print axioms FormalDP.ProfileKernel.commonMixture_lintegral_apply
+#print axioms FormalDP.ProfileKernel.finiteTranslationAverage_lintegral
+#print axioms FormalDP.ProfileKernel.profileRisk_finiteTranslationAverage
+#print axioms FormalDP.ProfileKernel.profileRisk_finiteTranslationAverage_limsup_le_of_shiftwise
+#print axioms FormalDP.ProfileKernel.profileRisk_finiteTranslationAverage_le_iSup
+#print axioms FormalDP.ProfileKernel.scalarCenteredSecondMoment_finiteTranslationAverage_eq
+#print axioms FormalDP.ProfileKernel.scalarCenteredSecondMoment_finiteTranslationAverage_iSup_le
+
+#print axioms FormalDP.ScalarSymmetricAtomlessAdditiveProfile.centeredSecondMoment_eq_noise
+#print axioms FormalDP.ScalarSymmetricAtomlessAdditiveProfile.worstSecondMoment_eq_noise
+#print axioms FormalDP.ScalarSymmetricAtomlessAdditiveProfile.translated_kernel_eq
+#print axioms FormalDP.ScalarSymmetricAtomlessAdditiveProfile.finiteTranslationAverage_kernel_eq
+#print axioms FormalDP.ScalarSymmetricAtomlessAdditiveProfile.finiteTranslationAverage_worstSecondMoment_eq
+#print axioms FormalDP.scalarSymmetricAtomlessAdditiveMinimaxMoment_lower_bound
+#print axioms FormalDP.scalarSymmetricAtomlessAdditiveMinimaxMoment_eq_zero
+#print axioms FormalDP.scalarSymmetricAtomlessAdditiveMinimaxMoment_eq_one
+#print axioms FormalDP.scalarSymmetricAtomlessAdditiveMinimaxMoment_eq_interior
+#print axioms FormalDP.scalarSymmetricAtomlessAdditiveMinimaxMoment_eq
+#print axioms FormalDP.finiteTranslationAverage_event_le_of_probabilityTV_tendsto_additive
+#print axioms FormalDP.finiteTranslationAverage_profileRisk_toReal_tendsto_of_output_probabilityTV_additive
+
+#print axioms FormalDP.scalarSecondMoment_lower_bound_of_absSurvival
+#print axioms FormalDP.additiveProfile_secondMoment_lower_bound_of_absSurvival
+
+#print axioms FormalDP.InfiniteTranscript.ofSuppliedProjectiveLimit_marginal_isProjectiveMeasureFamily
+#print axioms FormalDP.ConditionalTranscript.measurable_stage_apply
+#print axioms FormalDP.ConditionalTranscript.measurable_carriedPrefix
+#print axioms FormalDP.ConditionalTranscript.measurable_dropDataset
+#print axioms FormalDP.ConditionalTranscript.measurable_dropPrefix
+#print axioms FormalDP.ConditionalTranscript.dropPrefix_comp_frestrictLe
+#print axioms FormalDP.ConditionalTranscript.carriedPrefixKernel_eq_partialTraj
+#print axioms FormalDP.ConditionalTranscript.prefixKernel_eq_carriedPrefix
+#print axioms FormalDP.ConditionalTranscript.carriedPrefixKernel_map
+#print axioms FormalDP.ConditionalTranscript.prefixKernel_map
+#print axioms FormalDP.ConditionalTranscript.fullKernel_prefix_map
+#print axioms FormalDP.ConditionalTranscript.fullKernel_marginal_eq_prefix
+#print axioms FormalDP.ConditionalTranscript.fullKernel_isProjectiveLimit
+#print axioms FormalDP.ConditionalTranscript.finiteMarginal_isApproxDP_of_prefix
+#print axioms FormalDP.ConditionalTranscript.fullKernel_isApproxDP_of_prefix
+
+#print axioms FormalDP.ConditionalTranscript.prefixMechanism_kernel_apply
+#print axioms FormalDP.ConditionalTranscript.fullMechanism_prefixRisk
+#print axioms FormalDP.ConditionalTranscript.fullMechanism_isApproxDP_of_prefix
+#print axioms FormalDP.ConditionalTranscript.fullMechanism_risk_limsup_le_of_prefix
+#print axioms FormalDP.InfiniteTranscript.prefixMechanism_kernel_eq_marginal
+#print axioms FormalDP.InfiniteTranscript.finiteMechanism_kernel_eq_marginal
+#print axioms FormalDP.InfiniteTranscript.fullMechanism_finiteRisk
+#print axioms FormalDP.InfiniteTranscript.prefixMechanism_isApproxDP_of_marginals
+#print axioms FormalDP.InfiniteTranscript.fullMechanism_isApproxDP_of_marginals
+#print axioms FormalDP.InfiniteTranscript.fullMechanism_prefixRisk
+#print axioms FormalDP.InfiniteTranscript.fullMechanism_risk_limsup_le_of_prefix
+#print axioms FormalDP.InfiniteTranscript.fullMechanism_risk_limsup_le_of_supplied_projective_limit
+#print axioms FormalDP.InfiniteTranscript.fullMechanism_risk_limsup_le_of_supplied_finite_coordinates
+#print axioms FormalDP.InfiniteTranscript.fullMechanism_isApproxDP_of_finite_prefix_budgets
+#print axioms FormalDP.InfiniteTranscript.isApproxDP_on_measurable_of_monotone_cylinder_prefix_budget_tendsto
+#print axioms FormalDP.InfiniteTranscript.isApproxDP_of_measurable_cylinder_prefix_budget_tendsto
+#print axioms FormalDP.InfiniteTranscript.isApproxDP_of_supplied_projective_limit_of_prefix_budget_tendsto
+
+#print axioms FormalDP.finiteHistogram_profileRisk_quadratic_of_query_residual
+#print axioms FormalDP.finiteHistogram_profileRisk_quadratic_le_of_query_residual
+#print axioms FormalDP.finitePartition_profileRisk_quadratic_of_source_query_residual
+#print axioms FormalDP.finitePartition_profileRisk_quadratic_le_of_source_factorized_residual
+#print axioms FormalDP.finitePartition_profileRisk_quadratic_le_of_source_iid_factorized_residual
+
+#print axioms FormalDP.C1DensityScoreModel.privateFisher_conditional_sub_norm_le_partitionResidual
+#print axioms FormalDP.C1DensityScoreModel.fixed_partition_uniform_privateFisher_error_of_residual
+
+#print axioms FormalDP.isApproxDP_finiteHistogramRelease
+#print axioms FormalDP.isApproxDP_finiteHistogramRelease_postprocess
+
+#print axioms FormalDP.approxDPMinimaxRisk_liminf_ge_recordContraction_pair_sequence
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_centralL1_tangent_pair
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_centralL1_tangent_pair_zero_share
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_centralL1_tangent_pair_full
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_centralL1_tangent_pair_full_zero_share
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_finset_centralL1_tangent_pairs_full
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_finset_centralL1_tangent_pairs_full_zero_share
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_finset_centralL1_tangent_pairs_full_family
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_finset_centralL1_tangent_pairs_full_family_zero_share
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_finset_centralL1_tangent_pairs
+#print axioms FormalDP.CentralL1DensityModel.iid_localPair_quadraticRisk_lower_tangent_sequence_finset_sup
+#print axioms FormalDP.approxDPMinimaxRisk_liminf_ge_finset_recordContraction_pair_sequences
+#print axioms FormalDP.approxDPMinimaxRisk_liminf_ge_profilePair_sequence
+#print axioms FormalDP.approxDP_localMinimax_liminf_of_profile_bayes_sequences
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_finset_centralL1_profilePair_sequences_full
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_finset_centralL1_profile_bayes_sequences_full
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_finset_centralL1_profile_bayes_sequences_full_indexed
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_finset_centralL1_tangent_pairs_full_family_common
+#print axioms FormalDP.CentralL1DensityModel.approxDPMinimaxRisk_liminf_ge_finset_centralL1_tangent_pairs_full_family_common_zero_share
+
+#print axioms FormalDP.approxDP_finiteHistogram_profile_attainment_bridge
+#print axioms FormalDP.approxDP_finiteHistogram_truncatedLaplaceProfileE1_attainment_bridge
+#print axioms FormalDP.approxDP_finiteHistogram_profile_attainment_bridge_of_eventually
+#print axioms FormalDP.approxDP_categoricalCountVectorMeanTruncatedLaplace_uniform_attainment_bridge
+
+#print axioms FormalDP.exists_mergeNullCells_categoricalCountVectorMeanTruncatedLaplace_minimax_limsup_le
+#print axioms FormalDP.categoricalCountVectorMeanTruncatedLaplaceRelease_mapRecords_isApproxDP_and_iidRisk
+
+#print axioms FormalDP.approxDP_finiteHistogram_centeredNoise_attainment_bridge
+
+#print axioms FormalDP.CategoricalCountProfile.Fixed.mechanism_apply
+#print axioms FormalDP.CategoricalCountProfile.Fixed.iidRisk_eq_profileRisk
+#print axioms FormalDP.CategoricalCountProfile.Fixed.profileRisk_tendsto_of_sampling_noise
+#print axioms FormalDP.CategoricalCountProfile.Fixed.iidRisk_tendsto_of_sampling_noise
+#print axioms FormalDP.CategoricalCountProfile.Fixed.profileRisk_sampling_tendsto_of_decomposition
+#print axioms FormalDP.CategoricalCountProfile.Fixed.iidRisk_sampling_tendsto_of_decomposition
+#print axioms FormalDP.CategoricalCountProfile.Varying.mechanism_apply
+#print axioms FormalDP.CategoricalCountProfile.Varying.isApproxDP_of_calibration
+#print axioms FormalDP.CategoricalCountProfile.Varying.iidRisk_eq_profileRisk
+#print axioms FormalDP.CategoricalCountProfile.Varying.profileRisk_tendsto_of_sampling_noise
+#print axioms FormalDP.CategoricalCountProfile.Varying.iidRisk_tendsto_of_sampling_noise
+#print axioms FormalDP.CategoricalCountProfile.Varying.profileRisk_sampling_tendsto_of_decomposition
+#print axioms FormalDP.CategoricalCountProfile.Varying.iidRisk_sampling_tendsto_of_decomposition
+#print axioms FormalDP.CategoricalCountProfile.Varying.iidQuadraticRisk_tendsto_of_weak_of_uniform_tail
+
+#print axioms FormalDP.normalizedCategoricalCountProfileMechanismVaryingQ_isApproxDP_of_calibration
+
+#print axioms FormalDP.dpProjectiveFiniteStageInf_le
+#print axioms FormalDP.dpProjectiveFiniteStageInf_tendsto_of_antitone
+#print axioms FormalDP.dpProjectiveCandidate_le_liminf_of_finite_stage_lower
+#print axioms FormalDP.dpProjectiveCandidate_le_liminf_of_eventual_finite_stage_lower
+#print axioms FormalDP.dpProjectiveCandidate_le_liminf_of_radius_lower
+#print axioms FormalDP.dpProjectiveCandidate_le_liminf_of_fixedPartitionProfileRisk
+#print axioms FormalDP.dpProjectiveCandidate_le_liminf_of_varying_fixedPartitionProfileRisk
+#print axioms FormalDP.dpProjectiveCandidate_le_liminf_of_sampling_profileRisk
+#print axioms FormalDP.dpProjectiveCandidate_le_liminf_of_varying_categorical_sampling_profileRisk
+#print axioms FormalDP.dpProjectiveCandidate_eq_nat_iSup_of_monotone
+#print axioms FormalDP.dpProjective_limsup_le_of_attaining_sequence
+#print axioms FormalDP.dpProjective_risk_tendsto_of_finite_stage_bounds
+#print axioms FormalDP.approxDPProjectiveNormalizedRisk_tendsto_of_finite_stage_bounds
+#print axioms FormalDP.approxDPProjectiveNormalizedRisk_tendsto_of_finite_stage_mechanism_bounds
+
+#print axioms FormalDP.DPBudget.gamma_eq
+#print axioms FormalDP.DPBudget.tau_eq
+#print axioms FormalDP.DPBudget.kappa_eq
+#print axioms FormalDP.DPBudget.lambda_eq
+#print axioms FormalDP.DPBudget.gamma_nonneg
+#print axioms FormalDP.DPBudget.gamma_zero_iff
+#print axioms FormalDP.DPBudget.gamma_pos_of_ne_zero
+#print axioms FormalDP.DPBudget.gamma_pos_iff
+#print axioms FormalDP.DPBudget.tau_nonneg
+#print axioms FormalDP.DPBudget.lambda_nonneg
+#print axioms FormalDP.DPBudget.tau_zero_iff
+#print axioms FormalDP.DPBudget.lambda_zero_iff
+#print axioms FormalDP.DPBudget.tau_pos_iff
+#print axioms FormalDP.DPBudget.lambda_pos_iff
+#print axioms FormalDP.DPBudget.kappa_nonneg
+#print axioms FormalDP.DPBudget.kappa_le_one
+#print axioms FormalDP.DPBudget.kappa_mul_gamma
+#print axioms FormalDP.DPBudget.kappa_eq_zero_iff
+#print axioms FormalDP.DPBudget.kappa_eq_one_iff_delta_eq_zero_of_epsilon_pos
+#print axioms FormalDP.DPBudget.zero_budget_coordinates
+#print axioms FormalDP.DPBudget.Sequence.gamma_tendsto_zero_iff
+#print axioms FormalDP.DPBudget.Sequence.eventually_zero_coordinates
+#print axioms FormalDP.dpSigmaSq_mul_nat_tendsto_atTop_of_lambda_zero
+#print axioms FormalDP.DPBudget.Sequence.sigmaSq_mul_nat_tendsto_atTop_of_lambda_zero
+
+-- Recent DP article interfaces
+#print axioms FormalDP.bernoulliProbability_probabilityTV
+#print axioms FormalDP.bernoulliProbability_probabilityTV_toReal
+#print axioms FormalDP.mixedIID_record_contraction_profile_event_le_of_weak_tendsto
+#print axioms FormalDP.ProfileKernel.scalarCenteredSecondMoment_reflected
+#print axioms FormalDP.ProfileKernel.scalarCenteredSecondMoment_reflectionAverage
+#print axioms FormalDP.ProfileKernel.scalarCenteredSecondMoment_reflectionAverage_iSup_le
+#print axioms FormalDP.CentralL1DensityModel.probabilityTV_tendsto_zero_of_tendsto_center
+
+-- Automatic profile transfer, moving counts and moment-controlled risk tails.
+#print axioms FormalDP.ProfileKernel.boundedLipschitzLift_apply
+#print axioms FormalDP.ProfileKernel.boundedLipschitzLift_integral_eq
+#print axioms FormalDP.ProfileKernel.boundedLipschitzLift_lipschitz
+#print axioms FormalDP.categoricalCenteredIndicator_norm_le_two
+#print axioms FormalDP.categoricalParameter_norm_le_one
+#print axioms FormalDP.lintegral_le_one_add_lintegral_sq
+#print axioms FormalDP.lintegral_sub_min_le_lintegral_sq_div
+#print axioms FormalDP.lintegral_sub_min_toReal_le_div
+#print axioms FormalDP.lintegral_sub_min_toReal_le_div_of_lintegral_sq_le
+#print axioms FormalDP.normalizedCategoricalCountLawVaryingShifted_tendsto_gaussian_of_parameter_tendsto
+#print axioms FormalDP.normalizedCategoricalCountLawVarying_tendsto_gaussian_of_parameter_tendsto
+#print axioms FormalDP.normalizedCategoricalCountProfileMechanismVaryingQ_iidQuadraticRisk_tendsto_of_profile_moment
+#print axioms FormalDP.normalizedCategoricalCountProfileMechanismVaryingQ_iidRisk_tendsto_of_profile
+#print axioms FormalDP.normalizedCategoricalCountProfileMechanismVaryingQ_isApproxDP_of_numeric_calibration
+#print axioms FormalDP.normalizedCategoricalCountVarying_profileOutputProbabilityMeasure_tendsto_of_profile
+#print axioms FormalDP.normalizedCategoricalCountVarying_profileRisk_toReal_tendsto_of_profile
+#print axioms FormalDP.normalizedCategoricalCountVectorVarying_adjacent_dist_le
+#print axioms FormalDP.normalizedCategoricalCount_profileQuadraticRisk_toReal_tendsto_of_uniform_lintegral_sq
+#print axioms FormalDP.profileKernelOutputProbabilityMeasure_tendsto
+#print axioms FormalDP.profileQuadraticRisk_toReal_tendsto_of_varying_output_weak_of_uniform_lintegral_sq
+#print axioms FormalDP.profileRisk_ne_top_of_output_lintegral_sq_le
+#print axioms FormalDP.profileRisk_truncation_toReal_le_of_output_lintegral_sq_le
+
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.bind_noiseKernel_fourthMoment_le
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.bind_noiseKernel_sub_fourthMoment_le
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.fourthMoment_def
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.lintegral_norm_four_le_of_ae_norm_le
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.memLp_four_of_ae_norm_le
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.noiseKernel_sub_fourthMoment_le
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.scaledLaw_lintegral_norm_four
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.scaledLaw_lintegral_norm_four_le
+#print axioms FormalDP.ProfileKernel.boundedLipschitzLift_lipschitzWith
+#print axioms FormalDP.bind_noiseKernel_quadraticLoss_sq_le
+#print axioms FormalDP.gaussianLinearImage_integrable_norm_four
+#print axioms FormalDP.gaussianLinearImage_lintegral_norm_four_ne_top
+#print axioms FormalDP.input_sub_fourthMoment_le_of_fourthMoment_le
+#print axioms FormalDP.laplaceLocationLaw_centered_fourthMoment
+#print axioms FormalDP.laplaceLocationLaw_integrable_centered_fourth
+#print axioms FormalDP.laplaceLocationLaw_lintegral_centered_fourth
+#print axioms FormalDP.normalizedCategoricalCountLawVarying_fourth_lintegral_le
+#print axioms FormalDP.normalizedCategoricalCountLaw_fourth_lintegral_le
+#print axioms FormalDP.normalizedCategoricalCountProfileNoise_iidQuadraticRisk_tendsto
+#print axioms FormalDP.normalizedCategoricalCountTruncatedLaplace_iidQuadraticRisk_tendsto
+#print axioms FormalDP.normalizedCategoricalCountVarying_profileOutputProbabilityMeasure_tendsto_of_varying_profile
+#print axioms FormalDP.normalizedCategoricalCountVectorVarying_fourth_lintegral_le
+#print axioms FormalDP.normalizedCategoricalCountVectorVarying_fourth_moment_le
+#print axioms FormalDP.normalizedCategoricalCountVector_fourth_lintegral_le
+#print axioms FormalDP.normalizedCategoricalCountVector_fourth_moment_le
+#print axioms FormalDP.profileKernelOutputProbabilityMeasure_tendsto_of_varying_kernel
+#print axioms FormalDP.profileKernelOutput_quadraticLoss_sq_le_of_input_fourth
+#print axioms FormalDP.profileKernelOutput_quadraticLoss_sq_le_of_raw_input_fourth
+#print axioms FormalDP.profileQuadraticRisk_toReal_tendsto_of_output_weak_of_fourth_moment
+#print axioms FormalDP.quadraticLoss_sq_le_operatorNorm_fourth
+#print axioms FormalDP.standardGaussianProfileNoise_memLp_four
+#print axioms FormalDP.standardLaplaceLaw_integrable_fourth
+#print axioms FormalDP.standardLaplaceLaw_integral_fourth
+#print axioms FormalDP.standardLaplaceLaw_lintegral_fourth
+#print axioms FormalDP.standardLaplacePDF_fourth_integrable
+#print axioms FormalDP.standardLaplacePDF_fourth_integral
+#print axioms FormalDP.truncatedLaplaceProfileNoise_lintegral_norm_four_le
+#print axioms FormalDP.truncatedLaplaceProfileNoise_memLp_four
+#print axioms FormalDP.uniformHalfLaw_integrable_fourth
+#print axioms FormalDP.uniformHalfLaw_integral_fourth
+#print axioms FormalDP.uniformHalfLaw_lintegral_fourth
+#print axioms FormalDP.uniformLocationLaw_centered_fourthMoment
+#print axioms FormalDP.uniformLocationLaw_integrable_centered_fourth
+#print axioms FormalDP.uniformLocationLaw_lintegral_centered_fourth
+#print axioms FormalDP.uniformProfileNoise_lintegral_norm_four_le
+#print axioms FormalDP.uniformProfileNoise_memLp_four
+
+#print axioms FormalDP.dpGamma_pos_of_epsilon_pos
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedLaw_coe
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedLaw_eq_parameters
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedLaw_tendsto
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedLaw_tendsto_one
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedLaw_tendsto_zero
+#print axioms FormalDP.dpTruncatedLaplace_normalized_parameters_tendsto
+#print axioms FormalDP.dpTruncatedLaplace_normalized_parameters_tendsto_one
+#print axioms FormalDP.dpTruncatedLaplace_normalized_parameters_tendsto_zero
+#print axioms FormalDP.dpTruncatedLaplace_scaled_fourthMoment_eventually_bounded
+#print axioms FormalDP.dpTruncatedLaplace_scaled_fourthMoment_uniformly_bounded
+#print axioms FormalDP.dpTruncatedLaplace_scaled_secondMoment_tendsto_one_of_share
+#print axioms FormalDP.integral_abs_sub_tendsto_zero_of_density_ae
+#print axioms FormalDP.laplaceRateProbabilityMeasure_coe
+#print axioms FormalDP.log_one_add_div_tendsto
+#print axioms FormalDP.probabilityMeasure_tendsto_of_density_ae
+#print axioms FormalDP.truncatedLaplaceLaw_integral_eq_pdf_integral
+#print axioms FormalDP.truncatedLaplaceLaw_lintegral_fourth_le
+#print axioms FormalDP.truncatedLaplaceLaw_lintegral_fourth_le_of_rate_scale_lower_bounds
+#print axioms FormalDP.truncatedLaplaceLaw_lintegral_fourth_le_of_support
+#print axioms FormalDP.truncatedLaplaceLaw_map_mul
+#print axioms FormalDP.truncatedLaplaceLaw_scaled_lintegral_fourth_le
+#print axioms FormalDP.truncatedLaplaceNormalizer_tendsto_zero
+#print axioms FormalDP.truncatedLaplacePDF_tendsto_uniformRadiusPDF
+#print axioms FormalDP.truncatedLaplaceProbabilityMeasure_coe
+#print axioms FormalDP.truncatedLaplaceProbabilityMeasure_tendsto
+#print axioms FormalDP.truncatedLaplaceProbabilityMeasure_tendsto_of_radius_tendsto_atTop
+#print axioms FormalDP.truncatedLaplaceProbabilityMeasure_tendsto_of_rate_tendsto_zero
+#print axioms FormalDP.truncatedLaplace_exp_ratio_tendsto_one
+#print axioms FormalDP.uniformRadiusPDF_integrable
+#print axioms FormalDP.uniformRadiusPDF_integral
+#print axioms FormalDP.uniformRadiusPDF_law
+#print axioms FormalDP.uniformRadiusPDF_measurable
+#print axioms FormalDP.uniformRadiusPDF_nonneg
+#print axioms FormalDP.uniformRadiusProbabilityMeasure_coe
+
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.mechanismRisk_eq_lintegral_bind
+#print axioms FormalDP.additiveNoiseBindProbabilityMeasure_coe
+#print axioms FormalDP.additiveNoiseBindProbabilityMeasure_eq_output
+#print axioms FormalDP.additiveNoiseBindProbabilityMeasure_eq_output_measure
+#print axioms FormalDP.additiveNoiseBindProbabilityMeasure_tendsto
+#print axioms FormalDP.additiveNoiseKernel_apply
+#print axioms FormalDP.additiveNoiseOutputProbabilityMeasure_tendsto
+#print axioms FormalDP.additiveOutputProbabilityMeasure_coe
+#print axioms FormalDP.centeredNoiseProbabilityMeasure_coe
+#print axioms FormalDP.dpTruncatedLaplaceCount_iidOutputLaw_tendsto
+#print axioms FormalDP.dpTruncatedLaplaceCount_iidQuadraticRisk_tendsto
+#print axioms FormalDP.dpTruncatedLaplaceCount_isApproxDP_of_numeric_calibration
+#print axioms FormalDP.dpTruncatedLaplaceLimitNoise_fourthMoment_ne_top
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedNoise_isApproxDP_of_sensitivity
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedNoise_law_eq
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedNoise_lintegral_norm_four_eq
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedNoise_lintegral_norm_four_eventually_bounded
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedNoise_lintegral_norm_four_uniformly_bounded
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedNoise_mechanism_eq_postprocess
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedNoise_tendsto
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedNoise_tendsto_limitNoise
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedNoise_tendsto_one
+#print axioms FormalDP.dpTruncatedLaplaceNormalizedNoise_tendsto_zero
+#print axioms FormalDP.laplaceRateProfileNoise_law_eq_scalarE1
+#print axioms FormalDP.laplaceRateProfileNoise_lintegral_norm_four_ne_top
+#print axioms FormalDP.noiseKernel_quadraticRisk_toReal_tendsto_of_fourth_moment
+#print axioms FormalDP.noiseKernel_quadraticRisk_toReal_tendsto_of_output_weak_of_fourth_moment
+#print axioms FormalDP.normalizedCategoricalCountNoiseMechanism_iidOutputLaw_eq_bind
+#print axioms FormalDP.normalizedCategoricalCountNoiseMechanism_iidOutputLaw_tendsto
+#print axioms FormalDP.normalizedCategoricalCountNoiseMechanism_iidQuadraticRisk_tendsto
+#print axioms FormalDP.normalizedCategoricalCountNoiseMechanism_iidRisk_eq_lintegral_bind
+#print axioms FormalDP.profileQuadraticRisk_toReal_tendsto_of_varying_noise_of_fourth_moment
+#print axioms FormalDP.quadraticLossTruncBCF_apply
+#print axioms FormalDP.quadraticLossTruncBCF_loss_eq
+#print axioms FormalDP.quadraticLossTruncBCF_nonneg
+#print axioms FormalDP.tendsto_of_uniform_truncation
+#print axioms FormalDP.translatedProbabilityMeasure_coe
+#print axioms FormalDP.translatedProbabilityMeasure_tendsto
+#print axioms FormalDP.truncatedLaplaceProfileNoise_law_eq_scalarE1
+#print axioms FormalDP.truncatedLaplaceProfileNoise_lintegral_norm_four_ne_top
+#print axioms FormalDP.uniformProfileNoise_law_eq_scalarE1
+#print axioms FormalDP.uniformProfileNoise_lintegral_norm_four_ne_top
+#print axioms FormalDP.dpBudgets_eventually_not_both_zero_of_dpTau_tendsto_atTop
+#print axioms FormalDP.dpFiniteBudgetCountMechanism_isApproxDP_of_numeric_calibration
+#print axioms FormalDP.dpFiniteBudgetCountMechanism_of_gamma_ne_zero
+#print axioms FormalDP.dpFiniteBudgetCountMechanism_zero_isApproxDP
+#print axioms FormalDP.dpFiniteBudgetNormalizedNoise_fourthMoment_ne_top
+#print axioms FormalDP.dpFiniteBudgetNormalizedNoise_fourthMoment_uniformly_bounded
+#print axioms FormalDP.dpFiniteBudgetNormalizedNoise_isApproxDP_of_sensitivity
+#print axioms FormalDP.dpFiniteBudgetNormalizedNoise_positive
+#print axioms FormalDP.dpFiniteBudgetNormalizedNoise_tendsto
+#print axioms FormalDP.dpFiniteBudgetNormalizedNoise_tendsto_of_eventually_gamma_ne_zero
+#print axioms FormalDP.dpFiniteBudgetNormalizedNoise_zero_delta
+#print axioms FormalDP.dpFiniteBudgetNormalizedNoise_zero_epsilon
+#print axioms FormalDP.dpGamma_eventually_ne_zero_of_dpTau_tendsto_atTop
+#print axioms FormalDP.dpGamma_eventually_pos_of_dpLambda_tendsto_atTop
+#print axioms FormalDP.dpGamma_eventually_pos_of_dpTau_tendsto_atTop
+#print axioms FormalDP.dpGamma_ne_zero_of_not_both_zero
+#print axioms FormalDP.dpPureLaplaceNormalizedLaw_coe
+#print axioms FormalDP.dpPureLaplaceNormalizedNoise_isApproxDP_of_sensitivity
+#print axioms FormalDP.dpPureLaplaceNormalizedNoise_law_eq
+#print axioms FormalDP.dpPureLaplaceNormalizedNoise_lintegral_norm_four_eq
+#print axioms FormalDP.dpPureLaplaceNormalizedNoise_lintegral_norm_four_uniformly_bounded
+#print axioms FormalDP.dpPureLaplaceNormalizedNoise_mechanism_eq_postprocess
+#print axioms FormalDP.dpPureLaplaceNormalizedNoise_tendsto
+#print axioms FormalDP.eventually_le_of_finite_color_strictMono_subsequences_ennreal
+#print axioms FormalDP.eventually_le_of_finite_color_strictMono_subsequences_real
+#print axioms FormalDP.eventually_of_finite_color_strictMono_subsequences
+#print axioms FormalDP.tendsto_of_finite_color_strictMono_subsequences
+#print axioms FormalDP.uniformEndpointNormalizedCount_isApproxDP_of_numeric_calibration
+#print axioms FormalDP.uniformEndpointNormalizedNoiseMechanism_eq_scaledRaw
+#print axioms FormalDP.uniformEndpointNormalizedNoiseMechanism_isApproxDP_of_scaledRaw
+#print axioms FormalDP.uniformEndpointNormalizedNoiseMechanism_isApproxDP_of_sensitivity
+#print axioms FormalDP.dpFiniteBudgetCountMechanism_iidOutputLaw_tendsto
+#print axioms FormalDP.dpFiniteBudgetCountMechanism_iidOutputLaw_tendsto_of_tau_atTop
+#print axioms FormalDP.dpFiniteBudgetCountMechanism_iidQuadraticRisk_tendsto
+#print axioms FormalDP.dpFiniteBudgetCountMechanism_iidQuadraticRisk_tendsto_of_tau_atTop
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.empiricalMean_noise_squaredRisk
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.scaledNoise_mechanism_eq_postprocess
+#print axioms FormalDP.dpFiniteBudgetMeanMechanism_eq_postprocess
+#print axioms FormalDP.dpFiniteBudgetMeanMechanism_isApproxDP
+#print axioms FormalDP.dpFiniteBudgetMeanMechanism_normalized_squaredRisk
+#print axioms FormalDP.dpFiniteBudgetMeanMechanism_normalized_squaredRisk_tendsto
+#print axioms FormalDP.dpFiniteBudgetMeanMechanism_normalized_squaredRisk_tendsto_sampling
+#print axioms FormalDP.dpFiniteBudgetMeanMechanism_of_positive_scale
+#print axioms FormalDP.dpFiniteBudgetMeanMechanism_squaredRisk
+#print axioms FormalDP.dpFiniteBudgetNormalizedNoise_isApproxDP_of_gamma_sensitivity
+#print axioms FormalDP.dpFiniteBudgetNormalizedNoise_secondMoment_tendsto
+#print axioms FormalDP.dpFiniteBudgetProjectedMeanMechanism_isApproxDP
+#print axioms FormalDP.dpFiniteBudgetProjectedMeanMechanism_squaredRisk_le
+#print axioms FormalDP.dpNoiseWeight_eq_one_sub_dpSamplingShare
+#print axioms FormalDP.dpNoiseWeight_tendsto_of_lambda
+#print axioms FormalDP.dpNoiseWeight_tendsto_zero_of_lambda_atTop
+#print axioms FormalDP.dpTruncatedLaplaceLimitNoise_secondMoment_eq_scalarProfileMoment
+#print axioms FormalDP.half_lt_dpTruncatedLaplaceRadius
+#print axioms FormalDP.isApproxDP_of_one_le_delta
+#print axioms FormalDP.isApproxDP_truncatedLaplaceRelease_of_dpRadius_unit
+#print axioms FormalDP.isApproxDP_truncatedLaplaceRelease_of_sensitivity_of_two_radius
+#print axioms FormalDP.laplaceRateProfileNoise_secondMoment
+#print axioms FormalDP.mechanismRisk_scalarIntervalProjection_le
+#print axioms FormalDP.scalarIntervalProjection_coord_mem_Icc
+#print axioms FormalDP.scalarIntervalProjection_eq_self
+#print axioms FormalDP.scalarIntervalProjection_measurable
+#print axioms FormalDP.scalarIntervalProjection_mem_image_Icc
+#print axioms FormalDP.scalarIntervalProjection_norm_sq_le
+#print axioms FormalDP.scalarIntervalProjection_quadraticLoss_le
+#print axioms FormalDP.boundedMeanUnitStatistic_mean_mem_Icc
+#print axioms FormalDP.dpFiniteBudgetBoundedMeanProjected_iSup_squaredRisk_le
+#print axioms FormalDP.dpFiniteBudgetBoundedMeanProjected_isApproxDP
+#print axioms FormalDP.dpFiniteBudgetBoundedMeanProjected_normalized_limsup_le
+#print axioms FormalDP.dpFiniteBudgetBoundedMeanProjected_normalized_limsup_le_sampling
+#print axioms FormalDP.dpFiniteBudgetBoundedMeanProjected_squaredRisk_le
+
+/-! Actual DP mean windows, interval transport, and projection error. -/
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.empiricalMean_noise_fourthRisk_le
+#print axioms FormalDP.bernoulliMeanStatistic_mean
+#print axioms FormalDP.bernoulliMeanStatistic_trace
+#print axioms FormalDP.boundedMeanIntervalStatistic_mean_mem_Icc
+#print axioms FormalDP.boundedMeanIntervalStatistic_mean_smul
+#print axioms FormalDP.boundedMeanInterval_mean_mem_Icc
+#print axioms FormalDP.boundedMeanInterval_projection_le
+#print axioms FormalDP.dpFiniteBudgetBernoulliMeanProjected_iSup_squaredRisk_le
+#print axioms FormalDP.dpFiniteBudgetBernoulliMeanProjected_normalized_bound
+#print axioms FormalDP.dpFiniteBudgetBernoulliMeanProjected_normalized_limsup_le
+#print axioms FormalDP.dpFiniteBudgetBernoulliMeanProjected_normalized_limsup_le_sampling
+#print axioms FormalDP.dpFiniteBudgetBernoulliMean_iSup_squaredRisk_le
+#print axioms FormalDP.dpFiniteBudgetBernoulliMean_normalized_bound
+#print axioms FormalDP.dpFiniteBudgetBernoulliMean_normalized_limsup_le
+#print axioms FormalDP.dpFiniteBudgetBernoulliMean_normalized_limsup_le_sampling
+#print axioms FormalDP.dpFiniteBudgetBoundedMeanIntervalProjected_iSup_squaredRisk_le
+#print axioms FormalDP.dpFiniteBudgetBoundedMeanIntervalProjected_isApproxDP
+#print axioms FormalDP.dpFiniteBudgetBoundedMeanIntervalProjected_normalized_limsup_le
+#print axioms FormalDP.dpFiniteBudgetBoundedMeanIntervalProjected_normalized_limsup_le_sampling
+#print axioms FormalDP.dpFiniteBudgetBoundedMeanIntervalProjected_squaredRisk_le
+#print axioms FormalDP.dpFiniteBudgetMeanMechanism_fourthRisk_le
+#print axioms FormalDP.dpFiniteBudgetMeanMechanism_fourthRisk_le_sigma
+#print axioms FormalDP.dpFiniteBudgetMeanMechanism_fourthRisk_uniformly_bounded
+#print axioms FormalDP.dpFiniteBudgetMeanMechanism_normalized_projectionRisk_sub_tendsto_zero
+#print axioms FormalDP.dpFiniteBudgetMeanMechanism_projectionRisk_sub_le
+#print axioms FormalDP.dpFiniteBudgetProjectedMeanMechanism_normalized_squaredRisk_tendsto
+#print axioms FormalDP.dpFiniteBudgetProjectedMeanMechanism_normalized_squaredRisk_tendsto_sampling
+#print axioms FormalDP.scalarIntervalProjection_quadraticLoss_sub_le_fourth_div
+#print axioms FormalDP.scalarIntervalProjection_quadraticRisk_toReal_sub_le
+
+/-! Full scalar profile class: averaging, compactness, weak closure and minimax. -/
+#print axioms FormalDP.ProfileKernel.additiveOfWeakLimit_kernel_apply
+#print axioms FormalDP.ProfileKernel.exists_additiveProfile_of_finite_worstSecondMoment
+#print axioms FormalDP.ProfileKernel.ofPointwiseWeakLimit_kernel
+#print axioms FormalDP.ProfileKernel.profileRisk_scalarProfileAverage
+#print axioms FormalDP.ProfileKernel.scalarCenteredSecondMoment_scalarProfileAverage_eq
+#print axioms FormalDP.ProfileKernel.scalarCenteredSecondMoment_scalarProfileAverage_eq_shift
+#print axioms FormalDP.ProfileKernel.scalarCenteredSecondMoment_scalarProfileAverage_iSup_le
+#print axioms FormalDP.ProfileKernel.scalarFolnerAverage_probabilityTV_le
+#print axioms FormalDP.ProfileKernel.scalarFolnerAverage_tendsto_additive_of_zero
+#print axioms FormalDP.ProfileKernel.scalarFolnerAverage_worstSecondMoment_le
+#print axioms FormalDP.ProfileKernel.scalarFolnerZeroLaw_secondMoment_le
+#print axioms FormalDP.ProfileKernel.scalarProfileAverageFamily_apply
+#print axioms FormalDP.ProfileKernel.scalarProfileAverageFamily_profile
+#print axioms FormalDP.ProfileKernel.scalarProfileAverage_kernel_apply
+#print axioms FormalDP.ProfileKernel.scalarProfileAverage_lintegral
+#print axioms FormalDP.ProfileKernel.scalarProfileAverage_probabilityTV_le
+#print axioms FormalDP.ProfileKernel.scalarProfileAverage_probabilityTV_le_shift
+#print axioms FormalDP.ProfileKernel.scalarProfileAverage_translated_eq_shifted
+#print axioms FormalDP.additiveProfile_secondMoment_lower_bound_of_symmetrization
+#print axioms FormalDP.exists_scalarProfileMoment_attaining_kernel
+#print axioms FormalDP.intervalTranslation_uniformLocationLaw_eq_smul_restrict
+#print axioms FormalDP.intervalTranslation_uniformLocationLaw_event_abs_le
+#print axioms FormalDP.intervalTranslation_uniformLocationLaw_event_le
+#print axioms FormalDP.intervalTranslation_uniformLocationLaw_event_le_of_ge
+#print axioms FormalDP.intervalTranslation_uniformLocationLaw_event_le_of_le
+#print axioms FormalDP.measure_affine_le_of_weak_tendsto
+#print axioms FormalDP.probabilityMeasure_exists_subseq_tendsto_of_uniform_secondMoment
+#print axioms FormalDP.probabilityMeasure_exists_subseq_tendsto_of_uniform_secondMoment_ennreal
+#print axioms FormalDP.probabilityMeasure_tendsto_of_varying_probabilityTV
+#print axioms FormalDP.scalarProfileMinimaxMoment_attained
+#print axioms FormalDP.scalarProfileMinimaxMoment_eq
+#print axioms FormalDP.scalarProfile_worstSecondMoment_lower_bound
+#print axioms FormalDP.uniformLocationLaw_probabilityTV_shift_le
+#print axioms FormalDP.uniformLocationLaw_probabilityTV_shift_le_min
+#print axioms FormalDP.uniformLocationLaw_probabilityTV_shift_tendsto_zero
+#print axioms FormalDP.uniformLocationLaw_shift_map_add
+
+/- Scalar location experiments, actual mixed-output compactness, and Gaussian normalization. -/
+#print axioms FormalDP.ProfileKernel.scalarFolnerAverage_mixture_secondMoment_le
+#print axioms FormalDP.ProfileKernel.scalarFolnerOutputProbabilityMeasure_coe
+#print axioms FormalDP.ProfileKernel.scalarFolnerOutputProbabilityMeasure_secondMoment_le
+#print axioms FormalDP.ProfileKernel.scalarFolnerOutputProbabilityMeasure_tendsto
+#print axioms FormalDP.ProfileKernel.scalarLocationRisk_additive
+#print axioms FormalDP.ProfileKernel.scalarLocationRisk_eq_profileRisk
+#print axioms FormalDP.ProfileKernel.scalarLocationRisk_postprocess_mul
+#print axioms FormalDP.ProfileKernel.scalarLocationRisk_postprocess_mul_iSup
+#print axioms FormalDP.ProfileKernel.scalarLocationRisk_scalarProfileAverage
+#print axioms FormalDP.ProfileKernel.scalarLocationRisk_scalarProfileAverage_iSup_le
+#print axioms FormalDP.ProfileKernel.scalarLocationRisk_translated
+#print axioms FormalDP.ProfileKernel.scalarLocationRisk_zero_eq_bind
+#print axioms FormalDP.ProfileKernel.scalarScaledLocationRisk_postprocess_div
+#print axioms FormalDP.additiveOutputProbabilityMeasure_integrable_secondMoment
+#print axioms FormalDP.additiveOutputProbabilityMeasure_integrable_secondMoment_of_finite
+#print axioms FormalDP.additiveOutputProbabilityMeasure_realSecondMoment_eq
+#print axioms FormalDP.additiveOutputProbabilityMeasure_realSecondMoment_eq_of_finite
+#print axioms FormalDP.centeredGaussian_lintegral_sq
+#print axioms FormalDP.centeredGaussian_map_sqrt_mul
+#print axioms FormalDP.centeredGaussian_smallBall_pos
+#print axioms FormalDP.exists_gaussianScaledLocationRisk_attaining_additive
+#print axioms FormalDP.exists_scalarLocationRisk_attaining_additive
+#print axioms FormalDP.exists_scalarProfileMoment_attaining_additive
+#print axioms FormalDP.gaussianLocationMinimaxRisk_eq
+#print axioms FormalDP.gaussianLocationProbabilityMeasure_coe
+#print axioms FormalDP.gaussianLocationProbabilityMeasure_mean
+#print axioms FormalDP.gaussianLocationProbabilityMeasure_secondMoment
+#print axioms FormalDP.gaussianLocationProbabilityMeasure_smallBall
+#print axioms FormalDP.gaussianScaledLocationMinimaxRisk_eq
+#print axioms FormalDP.limit_secondMoment_le_of_tendsto
+#print axioms FormalDP.probabilityMeasure_secondMoment_le_of_tendsto
+#print axioms FormalDP.profileKernelZeroProbabilityMeasure_coe
+#print axioms FormalDP.profileKernel_zero_exists_subseq_tendsto_of_bind_uniform_secondMoment
+#print axioms FormalDP.profileKernel_zero_exists_subseq_tendsto_of_bind_uniform_secondMoment_ennreal
+#print axioms FormalDP.profileKernel_zero_isTight_of_bind_isTight
+#print axioms FormalDP.profileKernel_zero_isTight_of_bind_uniform_secondMoment
+#print axioms FormalDP.profileKernel_zero_isTight_of_bind_uniform_secondMoment_ennreal
+#print axioms FormalDP.real_secondMoment_le_liminf_of_weak_tendsto
+#print axioms FormalDP.scalarLocationMinimaxRisk_attained
+#print axioms FormalDP.scalarLocationMinimaxRisk_eq
+#print axioms FormalDP.scalarLocationRisk_lower_bound
+#print axioms FormalDP.scalarProfileMoment_nonneg
+#print axioms FormalDP.scalarScaledLocationMinimaxRisk_eq
+#print axioms FormalDP.scalarScaledLocationMinimaxRisk_le
+#print axioms FormalDP.secondMoment_tight
+#print axioms FormalDP.exists_gaussianScaledLocationMinimaxRisk_attaining_additive
+#print axioms FormalDP.gaussianLocationProbabilityMeasure_eq_sqrt_map
+#print axioms FormalDP.gaussianLocationRisk_eq_sqrt_input
+#print axioms FormalDP.gaussianProfileMinimaxRisk_attained
+#print axioms FormalDP.gaussianProfileMinimaxRisk_eq
+#print axioms FormalDP.gaussianScaledCanonical_kernel_apply
+#print axioms FormalDP.gaussianScaledLocationRisk_eq_integral
+#print axioms FormalDP.ProfileKernel.cubeTranslationAverage_kernel
+#print axioms FormalDP.ProfileKernel.exists_additiveProfile_of_uniform_normSecondMoment_and_loss_locationRisk
+#print axioms FormalDP.ProfileKernel.exists_additiveProfile_of_uniform_normSecondMoment_locationRisk
+#print axioms FormalDP.ProfileKernel.exists_additiveProfile_of_uniform_normSecondMoment_locationRisk_euclidean
+#print axioms FormalDP.ProfileKernel.locationRisk_additive
+#print axioms FormalDP.ProfileKernel.locationRisk_eq_profileRisk
+#print axioms FormalDP.ProfileKernel.locationRisk_le_mul_of_loss_le
+#print axioms FormalDP.ProfileKernel.locationRisk_translated
+#print axioms FormalDP.ProfileKernel.locationRisk_translationAverage
+#print axioms FormalDP.ProfileKernel.locationRisk_translationAverage_iSup_le
+#print axioms FormalDP.ProfileKernel.postprocess_sub_additive_kernel
+#print axioms FormalDP.ProfileKernel.translatedVector_kernel_apply
+#print axioms FormalDP.ProfileKernel.translatedVector_profile_event
+#print axioms FormalDP.ProfileKernel.translationAverageAdditiveOfWeakLimit_kernel_apply
+#print axioms FormalDP.ProfileKernel.translationAverageFamily_apply
+#print axioms FormalDP.ProfileKernel.translationAverageFamily_profile
+#print axioms FormalDP.ProfileKernel.translationAverageOutputProbabilityMeasure_coe
+#print axioms FormalDP.ProfileKernel.translationAverageOutputProbabilityMeasure_loss_le
+#print axioms FormalDP.ProfileKernel.translationAverageOutputProbabilityMeasure_tendsto
+#print axioms FormalDP.ProfileKernel.translationAverage_fiber_tendsto_additive_of_zero
+#print axioms FormalDP.ProfileKernel.translationAverage_kernel_apply
+#print axioms FormalDP.ProfileKernel.translationAverage_lintegral
+#print axioms FormalDP.ProfileKernel.translationAverage_probabilityTV_le
+#print axioms FormalDP.ProfileKernel.translationAverage_probabilityTV_le_shift
+#print axioms FormalDP.ProfileKernel.translationAverage_profileRisk
+#print axioms FormalDP.ProfileKernel.translationAverage_translated_eq_shifted
+#print axioms FormalDP.additiveOutputProbabilityMeasure_integrable_norm_sq_right
+#print axioms FormalDP.additiveOutputProbabilityMeasure_integral_norm_sq
+#print axioms FormalDP.additiveOutputProbabilityMeasure_normSecondMoment_eq
+#print axioms FormalDP.additiveOutputProbabilityMeasure_normSecondMoment_eq_of_finite
+#print axioms FormalDP.centeredAdditiveProfile_location_upper
+#print axioms FormalDP.centeredGaussian_closedNormBall_pos
+#print axioms FormalDP.centeredGaussian_normBall_pos
+#print axioms FormalDP.cubeLocationLawEuclidean_probabilityTV_shift_le
+#print axioms FormalDP.cubeLocationLawEuclidean_probabilityTV_shift_tendsto_zero
+#print axioms FormalDP.cubeLocationLawMapShift_coe
+#print axioms FormalDP.cubeLocationLawMap_coe
+#print axioms FormalDP.cubeLocationLawMap_map_add
+#print axioms FormalDP.cubeLocationLawMap_probabilityTV_shift_le
+#print axioms FormalDP.cubeLocationLawMap_probabilityTV_shift_tendsto_zero
+#print axioms FormalDP.cubeLocationLawShift_coe
+#print axioms FormalDP.cubeLocationLaw_coe
+#print axioms FormalDP.cubeLocationLaw_map_add
+#print axioms FormalDP.cubeLocationLaw_probabilityTV_shift_le
+#print axioms FormalDP.cubeLocationLaw_probabilityTV_shift_tendsto_zero
+#print axioms FormalDP.gaussianProfileLocationMinimaxRisk_positiveDefinite_eq
+#print axioms FormalDP.gaussianProfileLocationMinimaxRisk_quadratic_eq
+#print axioms FormalDP.gaussian_normSecondMoment_ne_top
+#print axioms FormalDP.limit_norm_secondMoment_le_of_tendsto
+#print axioms FormalDP.linearEquivImage_normSecondMoment_ne_top_iff
+#print axioms FormalDP.linearImageProbabilityMeasure_additiveOutput
+#print axioms FormalDP.linearImageProbabilityMeasure_coe
+#print axioms FormalDP.linearImageProbabilityMeasure_integral_id
+#print axioms FormalDP.linearImageProbabilityMeasure_normMeanCentered_eq
+#print axioms FormalDP.linearImageProbabilityMeasure_normMeanCentered_normSecondMoment_le
+#print axioms FormalDP.linearImageProbabilityMeasure_normSecondMoment_eq_lintegral
+#print axioms FormalDP.linearImageProbabilityMeasure_normSecondMoment_le
+#print axioms FormalDP.linearImageProbabilityMeasure_normSecondMoment_ne_top
+#print axioms FormalDP.linearImageProbabilityMeasure_symm
+#print axioms FormalDP.linearImageProbabilityMeasure_weighted_additive_normSecondMoment_eq
+#print axioms FormalDP.meanCenteredProbabilityMeasure_coe
+#print axioms FormalDP.meanCenteredProbabilityMeasure_integral_id
+#print axioms FormalDP.meanCenteredProbabilityMeasure_integral_norm_sq
+#print axioms FormalDP.meanCenteredProbabilityMeasure_normSecondMoment
+#print axioms FormalDP.normMeanCenteredProbabilityMeasure_coe
+#print axioms FormalDP.normMeanCenteredProbabilityMeasure_integral_id
+#print axioms FormalDP.normMeanCenteredProbabilityMeasure_normSecondMoment_ne_top
+#print axioms FormalDP.normSecondMoment_eq_of_integrable
+#print axioms FormalDP.normSecondMoment_ne_top_iff_integrable
+#print axioms FormalDP.norm_secondMoment_le_liminf_of_weak_tendsto
+#print axioms FormalDP.norm_secondMoment_tight
+#print axioms FormalDP.positiveDefinite_exists_linearEquiv_norm_sq
+#print axioms FormalDP.probabilityMeasure_exists_subseq_tendsto_of_uniform_normSecondMoment
+#print axioms FormalDP.probabilityMeasure_exists_subseq_tendsto_of_uniform_normSecondMoment_ennreal
+#print axioms FormalDP.probabilityMeasure_normSecondMoment_le_of_tendsto
+#print axioms FormalDP.profileKernelBindProbabilityMeasure_coe
+#print axioms FormalDP.profileKernel_zero_exists_subseq_tendsto_of_bind_uniform_normSecondMoment
+#print axioms FormalDP.profileKernel_zero_exists_subseq_tendsto_of_bind_uniform_normSecondMoment_ennreal
+#print axioms FormalDP.profileKernel_zero_isTight_of_bind_uniform_normSecondMoment
+#print axioms FormalDP.profileKernel_zero_isTight_of_bind_uniform_normSecondMoment_ennreal
+#print axioms FormalDP.profileLocationMinimaxRisk_le_additive
+#print axioms FormalDP.profileLocationMinimaxRisk_quadratic_eq
+#print axioms FormalDP.profileLocationMinimaxRisk_quadratic_le
+#print axioms FormalDP.profileLocationRisk_norm_le_quadratic
+#print axioms FormalDP.profileLocationRisk_quadratic_lower_bound
+
+#print axioms FormalDP.DenseProfileKernelExtension.ofDenseLaws_law
+#print axioms FormalDP.DenseProfileKernelExtension.weak_tendsto_of_dense_approximation
+#print axioms FormalDP.ProfileKernel.ofLaws_kernel_apply
+#print axioms FormalDP.denseInput_exists_sequence
+#print axioms FormalDP.denseProfileLaws_approximant_probabilityTVCauchy
+#print axioms FormalDP.dpFiniteProfile_factor_defect_tendsto
+#print axioms FormalDP.dpRecordContraction_factor_defect_tendsto
+#print axioms FormalDP.exists_common_actual_iid_output_profile_subseq
+#print axioms FormalDP.exists_common_profile_subseq_dense_kernel
+#print axioms FormalDP.exists_common_profile_subseq_of_eventually_affine
+#print axioms FormalDP.exists_unique_profileKernel_of_denseLaws
+#print axioms FormalDP.finiteProfileDefect_bounds
+#print axioms FormalDP.finiteProfileDefect_eq_geom_sum
+#print axioms FormalDP.finiteProfileDefect_tendsto
+#print axioms FormalDP.finiteProfileDefect_tendsto_zero_share_of_tendsto
+#print axioms FormalDP.measure_affine_le_of_weak_tendsto_of_eventually
+#print axioms FormalDP.measure_affine_le_of_weak_tendsto_of_tendsto
+#print axioms FormalDP.onePointMap_affine_le
+#print axioms FormalDP.onePointMap_apply
+#print axioms FormalDP.onePointMap_cemetery
+#print axioms FormalDP.onePointMap_tendsto_of_tendsto
+#print axioms FormalDP.probabilityMeasure_exists_common_subseq_tendsto_of_compactSpace
+#print axioms FormalDP.probabilityMeasure_exists_common_subseq_tendsto_of_tight
+#print axioms FormalDP.probabilityMeasure_exists_common_subseq_tendsto_of_tight_on_countable
+#print axioms FormalDP.probabilityMeasure_exists_common_subseq_tendsto_of_uniform_normSecondMoment
+#print axioms FormalDP.probabilityMeasure_tendsto_of_double_weak_approximation
+#print axioms FormalDP.probabilityMeasure_tendsto_of_double_weak_approximation_of_limsup
+#print axioms FormalDP.profileLaws_continuous_event
+#print axioms FormalDP.profileLaws_probabilityTV_le
+#print axioms FormalDP.exists_common_actual_iid_output_profile_subseq_onePoint
+#print axioms FormalDP.probabilityMeasure_exists_probabilityTV_tendsto_of_cauchy
+
+#print axioms FormalDP.onePointSquaredLoss_coe
+#print axioms FormalDP.onePointSquaredLoss_infty
+#print axioms FormalDP.onePointSquaredLossCap_coe
+#print axioms FormalDP.onePointSquaredLossCap_infty
+#print axioms FormalDP.continuous_onePointSquaredLossCap
+#print axioms FormalDP.onePointSquaredLossCap_nonneg
+#print axioms FormalDP.onePointSquaredLossCap_le
+#print axioms FormalDP.onePointSquaredLoss_eq_iSup_cap
+#print axioms FormalDP.measurable_onePointSquaredLoss
+#print axioms FormalDP.onePointMap_squaredLoss
+#print axioms FormalDP.onePointSquaredLoss_le_liminf
+#print axioms FormalDP.onePointSquaredLoss_cemetery_eq_zero
+#print axioms FormalDP.onePointRestore_coe
+#print axioms FormalDP.onePointRestore_infty
+#print axioms FormalDP.measurable_onePointRestore
+#print axioms FormalDP.onePointRestore_squaredRisk_eq
+#print axioms FormalDP.onePointMap_squaredLoss_le_liminf
+#print axioms FormalDP.onePointRestore_squaredRisk_le_liminf
+#print axioms FormalDP.boundedLipschitz_integral_sub_le
+#print axioms FormalDP.integral_tendsto_of_varying_boundedLipschitz
+#print axioms FormalDP.kernelOutputProbabilityMeasure_tendsto_of_fiberwise
+
+#print axioms FormalDP.bernoulliDP_scalarE1_coord
+#print axioms FormalDP.bernoulliDP_scalarE1_eq_of_coord
+#print axioms FormalDP.bernoulliDP_norm_sub_scalarE1
+#print axioms FormalDP.bernoulliDPInteriorCenter_coord
+#print axioms FormalDP.bernoulliDPInteriorCenter_eq_scalarE1
+#print axioms FormalDP.bernoulliDP_interiorLaw_eq_closedLaw
+#print axioms FormalDP.bernoulliDP_open_mem_closedWindow
+#print axioms FormalDP.bernoulliDP_open_minimax_le_closed
+#print axioms FormalDP.bernoulliDP_sampling_window_wide
+#print axioms FormalDP.bernoulliDP_sampling_constant
+#print axioms FormalDP.bernoulliDP_sampling_approxDP_minimax_lower
+
+#print axioms FormalDP.ProfileKernel.gaussianLocationWindowMinimaxRisk_iSup_eq
+#print axioms FormalDP.ProfileKernel.scalarLocationRisk_average_le_of_window
+#print axioms FormalDP.ProfileKernel.scalarLocationWindowMinimaxRisk_iSup_eq
+#print axioms FormalDP.ProfileKernel.uniformLocationLaw_ae_mem_Icc_radius
+#print axioms FormalDP.bernoulliDP_sampling_approxDP_minimax_tendsto
+#print axioms FormalDP.bernoulliDP_sampling_projected_mechanism_tendsto
+#print axioms FormalDP.dpBernoulliCountOutputLaw_mixed_record_event_le
+#print axioms FormalDP.dpBernoulliLatticeProfile_false_frequency_error
+#print axioms FormalDP.dpBernoulliLatticeProfile_true_frequency_error
+#print axioms FormalDP.dpBernoulliLatticeProfile_val
+#print axioms FormalDP.dpBernoulliProbability_probabilityTV
+#print axioms FormalDP.dpBernoulliProbability_probabilityTV_toReal
+#print axioms FormalDP.dpBernoulliScaledCount_distance_tendsto_of_errors
+#print axioms FormalDP.dpBernoulliScaledCount_distance_tendsto_of_lattice
+#print axioms FormalDP.dpBernoulliScaledCount_lattice_error
+#print axioms FormalDP.dpBernoulliSimplex_one
+#print axioms FormalDP.dpBernoulliSimplex_zero
+#print axioms FormalDP.dpBernoulli_countProfileHalfL1_eq_true_difference
+#print axioms FormalDP.dpBernoulli_countProfile_sum
+#print axioms FormalDP.dpBernoulli_scaled_probabilityTV_eq_distance_eventually
+#print axioms FormalDP.exists_boundedLipschitz_extension
+#print axioms FormalDP.exists_common_dpBernoulli_count_profile_subseq_dense_kernel
+#print axioms FormalDP.exists_common_dpBernoulli_count_profile_subseq_onePoint
+#print axioms FormalDP.integral_tendsto_of_lattice_boundedLipschitz
+#print axioms FormalDP.ProfileKernel.gaussianScaledWindowMinimaxRisk_iSup_eq
+#print axioms FormalDP.ProfileKernel.scalarScaledLocationWindowMinimaxRisk_iSup_eq
+#print axioms FormalDP.exists_bernoulliDP_sampling_endpoint
+#print axioms FormalDP.kernelOutputProbabilityMeasure_tendsto_of_lattice
+#print axioms FormalDP.dpGroup_defect_tendsto
+#print axioms FormalDP.dpGroup_exponent_tendsto
+#print axioms FormalDP.dpGroup_factor_tendsto
+#print axioms FormalDP.onePointRestore_squaredRisk_le
+#print axioms FormalDP.onePointRestore_squaredRisk_le_liminf_of_weak_tendsto
+
+#print axioms FormalDP.Mechanism.countReadoutChannel_chain_bound
+#print axioms FormalDP.Mechanism.countReadoutChannel_probabilityTV_le_adjacent
+#print axioms FormalDP.Mechanism.countReadoutChannel_probabilityTV_le_bool_distance
+#print axioms FormalDP.Mechanism.countReadoutChannel_probabilityTV_le_of_bool_reach
+#print axioms FormalDP.Mechanism.countReadoutChannel_probabilityTV_toReal_le_scaled_distance
+#print axioms FormalDP.boolOptionFinOneEquiv_false
+#print axioms FormalDP.boolOptionFinOneEquiv_symm_none
+#print axioms FormalDP.boolOptionFinOneEquiv_symm_some
+#print axioms FormalDP.boolOptionFinOneEquiv_true
+#print axioms FormalDP.closedCategoricalLaw_map_boolOptionFinOneEquiv_symm
+#print axioms FormalDP.conditionalCountLaw_event_le_of_bool_distance_approx
+#print axioms FormalDP.conditionalCountLaw_event_le_of_shortest
+#print axioms FormalDP.countProfileReach_bool_shortest
+#print axioms FormalDP.dpBernoulliCanonicalCount_eventually
+#print axioms FormalDP.dpBernoulliCanonicalCount_state_tendsto
+#print axioms FormalDP.dpBernoulliCanonicalRadius_group_limits
+#print axioms FormalDP.dpBernoulliCanonicalRadius_mul_gamma_tendsto
+#print axioms FormalDP.dpBernoulliClosedParameter_coordinate
+#print axioms FormalDP.dpBernoulliProbability_map_boolOptionFinOneEquiv
+#print axioms FormalDP.dpBernoulliScaledCount_distance_eq_gamma_mul_natAbs
+#print axioms FormalDP.dpBernoulliScaledCount_measurableEmbedding
+#print axioms FormalDP.dpBernoulli_countRadius_mul_gamma_eq
+#print axioms FormalDP.dpBernoulli_natAbs_sub_cast_eq_abs_sub
+#print axioms FormalDP.exists_bernoulli_conditional_profile_kernel
+#print axioms FormalDP.exists_common_conditional_count_profile_subseq_dense_kernel
+#print axioms FormalDP.exists_common_conditional_count_profile_subseq_onePoint
+#print axioms FormalDP.exists_kernel_extension_of_measurableEmbedding
+#print axioms FormalDP.iidLaw_map_boolOptionFinOneEquiv
+#print axioms FormalDP.intNatAbs_sub_of_ge
+#print axioms FormalDP.intNatAbs_sub_of_le
+#print axioms FormalDP.mapRecords_iidLaw_kernel_eq_boolOptionFinOneEquiv
+#print axioms FormalDP.mapRecords_iidLaw_kernel_eq_bool_to_option
+#print axioms FormalDP.mapRecords_isApproxDP_boolOptionFinOneEquiv
+#print axioms FormalDP.mapRecords_isApproxDP_bool_to_option
+#print axioms FormalDP.mechanismRisk_mapRecords_iidLaw_eq_boolOptionFinOneEquiv
+#print axioms FormalDP.mechanismRisk_mapRecords_iidLaw_eq_bool_to_option
+#print axioms FormalDP.probabilityMeasure_tendsto_of_dense_weak_fiber_extension
+#print axioms FormalDP.bernoulli_scaled_count_kernel_probabilityTV_le
+#print axioms FormalDP.compactified_countReadoutChannel_iidLaw
+#print axioms FormalDP.exists_bernoulli_scaled_count_kernel
+#print axioms FormalDP.kernelOutputProbabilityMeasure_tendsto_of_embedded_lattice
+#print axioms FormalDP.bernoulliBoolScaledCountLaw_eq_iidCountLaw_map
+#print axioms FormalDP.bernoulliBoolScaledCountLaw_eq_iidCountLaw_map_apply
+#print axioms FormalDP.bernoulliBoolScaledCountLaw_map_equiv
+#print axioms FormalDP.bernoulliBoolScaledCountLaw_map_equiv_total
+#print axioms FormalDP.bernoulliBoolScaledCountLaw_tendsto_gaussian_of_local_alternative_eventually
+#print axioms FormalDP.bernoulliCenteredAtom_bound
+#print axioms FormalDP.bernoulliCenteredAtom_mean
+#print axioms FormalDP.bernoulliCenteredAtom_measurable
+#print axioms FormalDP.bernoulliCenteredAtom_secondMoment
+#print axioms FormalDP.bernoulliCountCategoricalParameter_coordinate
+#print axioms FormalDP.bernoulliCountCategoricalParameter_total_eq
+#print axioms FormalDP.bernoulliLocalParameterTotal_coordinate
+#print axioms FormalDP.bernoulliLocalProbabilityTotal_val
+#print axioms FormalDP.bernoulliScaledCountLaw_eq_shifted_sum
+#print axioms FormalDP.bernoulliScaledCountLaw_tendsto_gaussian
+#print axioms FormalDP.bernoulliScaledCountLaw_tendsto_gaussian_of_local_alternative
+#print axioms FormalDP.bernoulliScaledCountLaw_tendsto_gaussian_of_local_alternative_eventually
+#print axioms FormalDP.datasetCounts_boolOptionFinOneEquiv
+#print axioms FormalDP.datasetCounts_comp_equiv_for_transport
+#print axioms FormalDP.dpBernoulliBoolScaledCountLaw_tendsto_gaussian
+#print axioms FormalDP.dpBernoulliBoolScaledCountLaw_tendsto_gaussian_of_local_alternative_eventually
+#print axioms FormalDP.dpBernoulliScaledCountLaw_tendsto_gaussian_of_local_alternative
+#print axioms FormalDP.dpBernoulliScaledCountLaw_tendsto_gaussian_of_local_alternative_eventually
+#print axioms FormalDP.dpGamma_mul_nat_mul_sqrt_dpSigmaSq_tendsto
+#print axioms FormalDP.dpLambda_tendsto_limit_nonneg
+#print axioms FormalDP.exists_bernoulli_conditional_profile_kernel_all
+#print axioms FormalDP.measurable_onePointScalarReadout
+#print axioms FormalDP.scalarCenteredReadout_measurable
+#print axioms FormalDP.scalarCenteredReadout_squaredLoss
+#print axioms FormalDP.scalarCenteredReadout_squaredRisk
+#print axioms FormalDP.scalarScaledLocationRisk_le_liminf_of_compactified_output
+#print axioms FormalDP.scalarScaledLocationWindowMinimaxRisk_le_of_compactified_output
+#print axioms FormalDP.tendsto_nonneg_of_nat_mul_sq_tendsto_finite
+#print axioms FormalDP.scalarCenteredReadout_iidSquaredRisk
+#print axioms FormalDP.bernoulliDP_finite_approxDP_minimax_upper
+#print axioms FormalDP.bernoulliDP_finite_projected_mechanism_tendsto
+#print axioms FormalDP.tendsto_actual_bernoulli_count_output_onePoint_of_embedded_lattice
+#print axioms FormalDP.tendsto_actual_bernoulli_iid_output_onePoint_of_embedded_lattice
+#print axioms FormalDP.exists_bernoulli_conditional_profile_kernel_all_along
+#print axioms FormalDP.gaussianScaledConstant_le_of_compactified_output
+#print axioms FormalDP.exists_dpBernoulli_actual_iid_output_profile_subseq_of_preselected
+
+#print axioms FormalDP.bernoulliDP_finite_approxDP_minimax_lower
+#print axioms FormalDP.bernoulliDP_finite_approxDP_minimax_tendsto
+#print axioms FormalDP.bernoulli_finite_profile_lower_for_sequence
+#print axioms FormalDP.bernoulli_finite_profile_lower_for_sequence_core
+#print axioms FormalDP.bernoulli_normalized_finite_risk_le
+#print axioms FormalDP.exists_bernoulliDP_finite_endpoint
+#print axioms FormalDP.scalarE1_eq_of_coord_lower
+
+#print axioms FormalDP.CentralL1DensityModel.densityMap_affine_comparison_ratio
+#print axioms FormalDP.CentralL1DensityModel.densityMap_affine_comparison_scaled
+#print axioms FormalDP.norm_directional_affine_comparison_ratio_tendsto
+
+#print axioms FormalDP.tangentDensity_aemeasurable
+#print axioms FormalDP.tangentDensity_coe_of_valid
+#print axioms FormalDP.tangentLaw_eq_base_of_invalid
+#print axioms FormalDP.tangentLaw_isProbability
+#print axioms FormalDP.tangentPair_tv_scaled_eq
+#print axioms FormalDP.tangentPair_tv_scaled_tendsto
+#print axioms FormalDP.tangentProbabilityLaw_coe
+#print axioms FormalDP.tangentProbabilityLaw_eq_base_of_invalid
+
+#print axioms FormalDP.CentralL1DensityModel.norm_derivative_sub_weightedTangent
+#print axioms FormalDP.CentralL1DensityModel.probabilityTV_tangentLaw_eq_affine_norm
+#print axioms FormalDP.CentralL1DensityModel.probabilityTV_tangentLaw_scaled_tendsto
+#print axioms FormalDP.tangentDensity_measurable
+#print axioms FormalDP.tangentLaw_eq_withDensity_affine
+#print axioms FormalDP.tangentLaw_eq_withDensity_mul_nnreal
+#print axioms FormalDP.tangentWeightedL1_coeFn
+#print axioms FormalDP.tangentWeighted_integrable
+#print axioms FormalDP.withDensity_withDensity_eq_mul_nnreal
+
+#print axioms FormalDP.exists_common_actual_iid_output_profile_subseq_along
+#print axioms FormalDP.exists_common_actual_iid_output_profile_subseq_onePoint_along
+
+#print axioms FormalDP.centeredScaledReadout_iidQuadraticRisk
+#print axioms FormalDP.centeredScaledReadout_measurable
+#print axioms FormalDP.centeredScaledReadout_quadraticLoss
+#print axioms FormalDP.centeredScaledReadout_target_tendsto
+
+#print axioms FormalDP.exists_common_profile_subseq_dense_kernel_of_approximating_family
+#print axioms FormalDP.exists_common_profile_subseq_dense_kernel_of_approximating_family_along
+
+#print axioms FormalDP.measurable_movingSquaredLoss
+#print axioms FormalDP.movingSquaredRisk_target_perturbation
+#print axioms FormalDP.onePointRestore_squaredRisk_le_liminf_moving_target
+#print axioms FormalDP.probabilityTV_mixedIID_record_contraction_limsup_le_profileOmega
+
+#print axioms FormalDP.halfTangentCoordinate_dist
+#print axioms FormalDP.tangentProbabilityLaw_scaledTV_tendsto_dist
+
+#print axioms FormalDP.CentralL1DensityModel.probabilityTV_tangentLaw_scaled_tendsto_coordinate_dist
+#print axioms FormalDP.CentralL1DensityModel.scoreDirection_integrable
+#print axioms FormalDP.CentralL1DensityModel.scoreDirection_integral_zero
+
+#print axioms FormalDP.probabilityTV_iid_output_limsup_le_profileOmega
+#print axioms FormalDP.probabilityTV_iid_output_limsup_le_profileOmega_along
+#print axioms FormalDP.probabilityTV_iid_postprocessed_output_limsup_le_profileOmega
+#print axioms FormalDP.probabilityTV_iid_postprocessed_output_limsup_le_profileOmega_along
+
+#print axioms FormalDP.weighted_onePointMap_map_linearEquiv
+#print axioms FormalDP.weighted_movingSquaredRisk_map_linearEquiv
+#print axioms FormalDP.weighted_onePointRestore_risk_map_linearEquiv
+#print axioms FormalDP.onePointRestore_quadraticRisk_le_liminf_moving_target
+
+#print axioms FormalDP.exists_common_actual_tangent_profile_kernel_along
+#print axioms FormalDP.exists_common_actual_tangent_profile_kernel_onePoint_along
+
+#print axioms FormalDP.centeredProjection_coe
+#print axioms FormalDP.centeredProjection_dist_le
+#print axioms FormalDP.centeredProjection_on_tangent
+#print axioms FormalDP.centeredSimpleRep_bounded
+#print axioms FormalDP.centeredSimpleRep_integral_zero
+#print axioms FormalDP.centeredSimpleRep_measurable
+#print axioms FormalDP.centeredSimpleRep_memLp
+#print axioms FormalDP.centeredSimpleRep_toLp
+#print axioms FormalDP.centeredSimple_actual_rep
+#print axioms FormalDP.centeredSimple_integral_eq
+#print axioms FormalDP.dense_centeredSimpleRange
+#print axioms FormalDP.exists_countable_dense_actual_centered
+#print axioms FormalDP.exists_countable_dense_actual_half_centered
+#print axioms FormalDP.exists_countable_dense_centeredSimple
+
+#print axioms FormalDP.normalized_iid_quadraticRisk_liminf_of_compactified_output
+
+#print axioms FormalDP.exists_common_actual_tangent_profile_kernel_along_of_centralL1
+
+#print axioms FormalDP.normalized_iid_quadraticRisk_liminf_of_compactified_output_indexed
+
+#print axioms FormalDP.ambientProfileConstant_le_of_actual_iid_liminf
+#print axioms FormalDP.ambientProfileConstant_le_of_kernel_risk
+#print axioms FormalDP.ambientProfileConstant_le_of_restored_kernel
+#print axioms FormalDP.ambientProfileConstant_le_of_restored_kernel_liminf
+#print axioms FormalDP.ambientScoreSliceRisk_le_of_pointwise
+
+#print axioms FormalDP.CentralL1DensityModel.localLinePoint_mem_scoreHalfTangentWindow_eventually
+#print axioms FormalDP.CentralL1DensityModel.scoreHalfTangentCoordinate_norm
+#print axioms FormalDP.halfTangentCoordinate_norm
+
+#print axioms FormalDP.exists_actual_normalized_tangent_profile_kernel_risk_along
+
+#print axioms FormalDP.CentralL1DensityModel.ambientProfileConstant_le_sequence_liminf
+
+#print axioms FormalDP.CentralL1DensityModel.ambientProfileConstant_le_privacy_q0_minimax_liminf
+#print axioms FormalDP.CentralL1DensityModel.eventually_localLine_mem_scoreHalfTangentWindow
+
+#print axioms FormalDP.ambientScoreSliceRisk_query_transfer
+
+#print axioms FormalDP.C1DensityScoreModel.exists_option_positive_partition_categorical_of_center
+#print axioms FormalDP.C1DensityScoreModel.exists_option_positive_partition_categorical_of_center_uniform
+#print axioms FormalDP.C1DensityScoreModel.exists_option_positive_partition_categorical_of_center_no_merge
+#print axioms FormalDP.C1DensityScoreModel.exists_positive_partition_categorical_sequence_of_center
+#print axioms FormalDP.C1DensityScoreModel.exists_categoricalCountVectorMeanTruncatedLaplace_attainment_of_center
+#print axioms FormalDP.sum_cellIndicator
+#print axioms FormalDP.sum_abs_cellIndicator
+#print axioms FormalDP.histogramCellCount_coe_eq_sum
+#print axioms FormalDP.sum_histogramCellCount
+#print axioms FormalDP.histogramCellCount_sub_eq
+#print axioms FormalDP.sum_abs_histogramCellCount_sub_le_of_adjacent
+#print axioms FormalDP.histogramInput_measurable
+#print axioms FormalDP.histogramCellProfile_mul
+#print axioms FormalDP.histogramCellProfile_sub
+#print axioms FormalDP.abs_histogramCellProfile_sub_mul
+#print axioms FormalDP.half_integral_abs_histogramInput_sub_of_adjacent
+#print axioms FormalDP.half_integral_abs_histogramInput_sub_le_of_adjacent
+#print axioms FormalDP.half_integral_abs_histogramInput_sub_le_of_center
+#print axioms FormalDP.integral_comp_finite_fibers
+#print axioms FormalDP.sum_cellProb_eq_one
+#print axioms FormalDP.integral_histogramInput
+#print axioms FormalDP.integral_histogramInput_eq_zero
+#print axioms FormalDP.integrable_histogramInput
+#print axioms FormalDP.dist_histogramTangentInput_le_of_adjacent
+#print axioms FormalDP.dist_histogramTangentInput_le_of_center
+#print axioms FormalDP.measurable_histogramCellCount_coe
+#print axioms FormalDP.measurable_histogramCellProfile
+#print axioms FormalDP.measurable_histogramCellProfile_pi
+#print axioms FormalDP.integrable_comp_finite
+#print axioms FormalDP.cellProfileLpMap_apply
+#print axioms FormalDP.measurable_histogramInputL1
+#print axioms FormalDP.measurable_histogramTangentInput
+#print axioms FormalDP.isApproxDP_histogramInput_of_center
+#print axioms FormalDP.exp_le_chord
+#print axioms FormalDP.twoPointLaw_isProbability
+#print axioms FormalDP.twoPointLaw_integral_id
+#print axioms FormalDP.twoPointLaw_ae_mem
+#print axioms FormalDP.hoeffding_chord_bound
+#print axioms FormalDP.condExp_exp_le_of_mem_Icc
+#print axioms FormalDP.mcdiarmid
+#print axioms FormalDP.integral_histogramCellCount_iidLaw
+#print axioms FormalDP.integral_histogramInput_iidLaw
+#print axioms FormalDP.cellMean_add
+#print axioms FormalDP.cellMean_inner
+#print axioms FormalDP.cellMean_inner_add
+#print axioms FormalDP.integrable_cellMean_comp
+#print axioms FormalDP.cellMean_eq_condExp
+#print axioms FormalDP.integral_abs_cellMean_comp_le
+#print axioms FormalDP.partitionScoreDeviation_eq_conditional
+#print axioms FormalDP.partitionResidual_eq_partitionScoreDeviation
+#print axioms FormalDP.histogramBias_decomposition
+#print axioms FormalDP.histogramMeanFunction_eq_tau_mul_condExp
+#print axioms FormalDP.ambientNorm_histogramBias_le
+#print axioms FormalDP.ambientHistogramBias_le
+#print axioms FormalDP.measurable_histogramFluctuation
+#print axioms FormalDP.abs_histogramFluctuation_le
+#print axioms FormalDP.integrable_histogramFluctuation
+#print axioms FormalDP.abs_histogramFluctuation_sub_le_of_adjacent
+#print axioms FormalDP.abs_histogramFluctuation_update_sub_le
+#print axioms FormalDP.mcdiarmid_histogramFluctuation
+#print axioms FormalDP.cgf_histogramFluctuation
+#print axioms FormalDP.integral_histogramFluctuation_le
+#print axioms FormalDP.integral_abs_Lp_eq_norm
+#print axioms FormalDP.C1DensityScoreModel.frechetRemainder_isLittleO
+#print axioms FormalDP.C1DensityScoreModel.frechetRemainder_bound
+#print axioms FormalDP.C1DensityScoreModel.integrable_frechetRemainder
+#print axioms FormalDP.C1DensityScoreModel.integrable_density
+#print axioms FormalDP.C1DensityScoreModel.derivative_apply_ae
+#print axioms FormalDP.C1DensityScoreModel.densityWeightedScore_inner
+#print axioms FormalDP.C1DensityScoreModel.integrable_densityWeightedScore_inner
+#print axioms FormalDP.C1DensityScoreModel.density_mul_frechetResidualDensity
+#print axioms FormalDP.C1DensityScoreModel.setIntegral_score_eq
+#print axioms FormalDP.C1DensityScoreModel.setIntegral_frechetResidualDensity
+#print axioms FormalDP.C1DensityScoreModel.integrable_frechetResidualDensity
+#print axioms FormalDP.C1DensityScoreModel.integral_abs_frechetResidualDensity
+#print axioms FormalDP.C1DensityScoreModel.cellMass_frechetExpansion
+#print axioms FormalDP.C1DensityScoreModel.exists_frechetRemainder_le
+#print axioms FormalDP.C1DensityScoreModel.exists_norm_densityMap_le
+#print axioms FormalDP.C1DensityScoreModel.frechetRemainderRatioSet_bddAbove
+#print axioms FormalDP.C1DensityScoreModel.frechetRemainderModulus_nonneg
+#print axioms FormalDP.C1DensityScoreModel.frechetRemainderModulus_mono
+#print axioms FormalDP.C1DensityScoreModel.frechetRemainderModulus_tendsto
+#print axioms FormalDP.C1DensityScoreModel.frechetRemainderModulus_bound
+#print axioms FormalDP.C1DensityScoreModel.integral_abs_frechetResidualDensity_le_modulus
+#print axioms FormalDP.C1DensityScoreModel.ambientHistogramBias_le_of_model
+#print axioms FormalDP.exists_slowRadius
+#print axioms FormalDP.exists_slowRadius_index_diagonal
+#print axioms FormalDP.exists_slowIndex_of_eventual_window
+#print axioms FormalDP.mgf_le_exp_of_deviation_le
+#print axioms FormalDP.integral_dpProfileDelta_le_of_mgf_le
+#print axioms FormalDP.integral_dpProfileDelta_one_eq_zero
+#print axioms FormalDP.integral_dpProfileDelta_zero_le_of_integral_le
+#print axioms FormalDP.integral_dpProfileDelta_zero_eq_integral
+#print axioms FormalDP.histogramFluctuation_nonneg
+#print axioms FormalDP.measurable_histogramProfileDeviation
+#print axioms FormalDP.integrable_exp_histogramFluctuation
+#print axioms FormalDP.integrable_exp_histogramProfileDeviation
+#print axioms FormalDP.mgf_histogramFluctuation_le
+#print axioms FormalDP.mgf_histogramProfileDeviation_le
+#print axioms FormalDP.histogramProfileErrorBound_eq
+#print axioms FormalDP.histogramProfileErrorControl_mgf_le_of_le
+#print axioms FormalDP.integral_dpProfileDelta_histogramProfileDeviation_le
+#print axioms FormalDP.integral_dpProfileDelta_one_histogramProfileDeviation_eq_zero
+#print axioms FormalDP.integral_dpProfileDelta_zero_histogramProfileDeviation_eq
+#print axioms FormalDP.integral_histogramProfileDeviation_le
+#print axioms FormalDP.integral_dpProfileDelta_zero_histogramProfileDeviation_le
+#print axioms FormalDP.ambientNorm_add_le
+#print axioms FormalDP.ambientNorm_histogramInput_sub_mean_eq_fluctuation
+#print axioms FormalDP.ambientNorm_histogramInput_sub_scoreDirection_le
+#print axioms FormalDP.measurable_histogramCellProfile_comp_fst
+#print axioms FormalDP.measurable_histogramInput_comp
+#print axioms FormalDP.measurable_ambientScoreDirection_comp_snd
+#print axioms FormalDP.measurable_ambientNorm_histogramInput_sub_scoreDirection
+#print axioms FormalDP.histogramProfileErrorControl_mgf_of_histogramInput
+#print axioms FormalDP.histogramProfileErrorBound_mono_b
+#print axioms FormalDP.histogramProfileErrorControl_mgf_of_bias_le
+#print axioms FormalDP.histogramProfileErrorControl_mgf_of_model
+#print axioms FormalDP.exp_sub_one_le_mul_exp
+#print axioms FormalDP.tendsto_sq_mul_exp_sub_one_of_tendsto_mul
+#print axioms FormalDP.tendsto_histogramProfileErrorBound_of_summands
+#print axioms FormalDP.tendsto_sq_mul_exp_histogramProfileErrorBound_sub_one
+#print axioms FormalDP.measurable_profileFactor
+#print axioms FormalDP.measurable_profileDefect
+#print axioms FormalDP.one_le_readoutRadius
+#print axioms FormalDP.readoutRadius_pos
+#print axioms FormalDP.weightedNorm_le_readoutRadius
+#print axioms FormalDP.weightedNorm_le_readoutRadius_mul
+#print axioms FormalDP.quadraticLoss_of_scaled_argument
+#print axioms FormalDP.profileRisk_le_of_ambient_readout_transfer
+#print axioms FormalDP.profileRisk_ambient_projection_transfer
+#print axioms FormalDP.profileRisk_ambient_projection_transfer_readoutRadius
+#print axioms FormalDP.profileRisk_ambient_projection_transfer_scaled_input
+#print axioms FormalDP.lintegral_profileFactor_le_ofReal_exp_of_integral_le
+#print axioms FormalDP.integrable_dpProfileDelta_of_integrable_exp
+#print axioms FormalDP.lintegral_profileDefect_le_ofReal_of_integral_le
+#print axioms FormalDP.lintegral_profileDefect_zero_le_ofReal_of_integral_le
+#print axioms FormalDP.tendsto_twoTermRiskBound
+#print axioms FormalDP.tendsto_sq_mul_of_cube_mul
+#print axioms FormalDP.tendsto_sq_mul_ambientZeroBranchDefect
+#print axioms FormalDP.ambientNorm_nonneg
+#print axioms FormalDP.halfTangentCoordinate_dist_eq_ambientNorm
+#print axioms FormalDP.halfTangentCoordinate_const_mul
+#print axioms FormalDP.halfTangentCoordinate_dist_const_mul
+#print axioms FormalDP.ambientScoreDirection_smul
+#print axioms FormalDP.halfTangentCoordinate_scoreDirection_smul
+#print axioms FormalDP.limsup_profileRisk_le_of_slowDiagonal
+#print axioms FormalDP.limsup_profileRisk_le_of_kappa_pos_lt_one
+#print axioms FormalDP.limsup_profileRisk_le_of_kappa_eq_one
+#print axioms FormalDP.limsup_profileRisk_le_of_kappa_eq_zero
+#print axioms FormalDP.limsup_profileRisk_le_of_kappa_pos_lt_one_of_histogramProfileErrorBound
+#print axioms FormalDP.limsup_profileRisk_le_of_kappa_eq_zero_of_slowDiagonal
+#print axioms FormalDP.limsup_profileRisk_le_of_slowDiagonal_tangentL1
+#print axioms FormalDP.limsup_profileRisk_le_of_kappa_pos_lt_one_tangentL1
+#print axioms FormalDP.weightedNorm_sq
+#print axioms FormalDP.weightedNorm_neg
+#print axioms FormalDP.weightedNorm_add_le
+#print axioms FormalDP.weightedNorm_sub_le
+#print axioms FormalDP.quadraticLoss_eq_ofReal_weightedNorm_sq
+#print axioms FormalDP.quadraticLoss_smul_add
+#print axioms FormalDP.sq_add_le_one_add_mul_sq_add
+#print axioms FormalDP.lintegral_quadraticLoss_target_le
+#print axioms FormalDP.limsup_iSup_quadraticLoss_target_le
+#print axioms FormalDP.histogramTargetReconstruction_limsup_le
+#print axioms FormalDP.exists_tendsto_zero_gap_of_eventually_le
+#print axioms FormalDP.histogramTargetReconstruction_limsup_le_of_uniform
+#print axioms FormalDP.exists_targetWindow_uniformExpansion
+#print axioms FormalDP.histogramTargetReconstruction_limsup_le_of_differentiable
+#print axioms FormalDP.measurable_histogramEstimatorPostprocess
+#print axioms FormalDP.isApproxDP_histogramEstimator_of_center
+#print axioms FormalDP.isApproxDP_histogramEstimator_readoutRadius_of_center
+#print axioms FormalDP.isApproxDP_deterministic_const
+#print axioms FormalDP.isApproxDP_estimatorSequence_constFallback
+#print axioms FormalDP.measurable_quadraticLoss_readoutClip
+#print axioms FormalDP.href_of_profileRisk_window
+#print axioms FormalDP.estimatorRisk_limsup_le_of_slowDiagonal_tangentL1
+#print axioms FormalDP.windowRisk_limsup_le_of_slowDiagonal_tangentL1
+#print axioms FormalDP.windowRisk_limsup_le_of_euclideanWindow
+#print axioms FormalDP.exists_kernel_scoreSliceRisk_le_ambientProfileConstant_add
+#print axioms FormalDP.exists_kernel_estimatorRisk_limsup_le
+#print axioms FormalDP.exists_kernel_estimatorRisk_limsup_le_ambientProfileConstant
+#print axioms FormalDP.le_of_forall_pos_ofReal_add_le
+#print axioms FormalDP.limsup_le_of_forall_exists_le_ofReal_add
+#print axioms FormalDP.tendsto_of_le_liminf_of_limsup_le_ofReal_add
+#print axioms FormalDP.tendsto_of_le_liminf_of_forall_exists_limsup_le
+#print axioms FormalDP.liminf_eq_limsup_eq_of_le_liminf_of_forall_exists_limsup_le
+#print axioms FormalDP.positiveSemidefinite_of_positiveDefinite
+#print axioms FormalDP.ofReal_sq_mul_quadraticLoss_eq
+#print axioms FormalDP.ofReal_sq_mul_lintegral_eq_of_map_eq
+#print axioms FormalDP.limsup_windowSup_le_of_subset
+#print axioms FormalDP.CentralL1DensityModel.ofReal_sq_mul_worstCaseQuadraticRisk_le_windowSup
+#print axioms FormalDP.CentralL1DensityModel.scoreHalfTangentCoordinate_norm_smul
+#print axioms FormalDP.CentralL1DensityModel.scoreHalfTangentCoordinate_zero
+#print axioms FormalDP.CentralL1DensityModel.scoreWindowRadius_nonneg
+#print axioms FormalDP.CentralL1DensityModel.scoreHalfTangentCoordinate_eq_zero_of_norm_eq_zero
+#print axioms FormalDP.CentralL1DensityModel.norm_le_scoreWindowRadius_mul
+#print axioms FormalDP.CentralL1DensityModel.scoreBall_subset_euclideanBall
+#print axioms FormalDP.CentralL1DensityModel.limsup_scoreWindow_le_of_euclideanWindow
+#print axioms FormalDP.CentralL1DensityModel.privacyRegime_efficiency_tendsto
+#print axioms FormalDP.CentralL1DensityModel.privacyRegime_efficiency_tendsto_of_euclideanWindowDisplay
+#print axioms FormalDP.dpPartitionWindowRisk_mono
+#print axioms FormalDP.dpPartitionProfileConstant_mono
+#print axioms FormalDP.dpProjectiveProfileConstant_eq_nat_iSup
+#print axioms FormalDP.dpPartitionProfileConstant_le_of_coarsening
+#print axioms FormalDP.dpProjectiveProfileConstant_eq_dpProjectiveCandidate
+#print axioms FormalDP.dpProjectiveProfileConstant_le_liminf_of_finite_stage_lower
+#print axioms FormalDP.lambdaWeight_mem
+#print axioms FormalDP.lambdaWeight_zero
+#print axioms FormalDP.privacyWeight_zero
+#print axioms FormalDP.lambdaWeight_add_privacyWeight
+#print axioms FormalDP.privacyWeight_tendsto_zero
+#print axioms FormalDP.privacyWeight_antitone
+#print axioms FormalDP.lambdaWeight_eq_one_sub
+#print axioms FormalDP.lambdaWeight_monotone
+#print axioms FormalDP.lambdaWeight_tendsto_one
+#print axioms FormalDP.mobiusProfile_eq_weighted
+#print axioms FormalDP.mobiusProfile_eq_sub
+#print axioms FormalDP.mobiusProfile_zero
+#print axioms FormalDP.mobiusProfile_tendsto
+#print axioms FormalDP.mobiusProfile_monotone
+#print axioms FormalDP.ofReal_mobiusProfile_tendsto
+#print axioms FormalDP.ofReal_mobiusProfile_zero
+#print axioms FormalDP.lambdaWeight_subtype_tendsto_one
+#print axioms FormalDP.gaussianProfileMinimaxRisk_tendsto_sampling
+#print axioms FormalDP.gaussianProfileMinimaxRisk_lambda_zero
+#print axioms FormalDP.unifiedEfficiencyConstant_sampling_endpoint_of_tendsto_one
+#print axioms FormalDP.unifiedEfficiencyConstant_lambda_sampling_endpoint
+#print axioms FormalDP.unifiedEfficiencyConstant_lambda_privacy_endpoint
+#print axioms FormalDP.unifiedEfficiencyConstant_lambda_antitone
+#print axioms FormalDP.unifiedEfficiencyConstant_lambda_le_privacy_endpoint
+#print axioms FormalDP.trace_target_inverse_cycle
+#print axioms FormalDP.finiteInverseLoss_pullback_eq_target_trace
+#print axioms FormalDP.unifiedEfficiencyConstant_target_sampling_endpoint
+#print axioms FormalDP.C1DensityScoreModel.toCentralL1_center
+#print axioms FormalDP.C1DensityScoreModel.toCentralL1_density
+#print axioms FormalDP.C1DensityScoreModel.toCentralL1_densityMap
+#print axioms FormalDP.C1DensityScoreModel.toCentralL1_score
+#print axioms FormalDP.C1DensityScoreModel.toCentralL1_derivative
+#print axioms FormalDP.C1DensityScoreModel.privacyRegime_efficiency_tendsto_of_C1
+#print axioms FormalDP.dpProjectiveConditionalRisk_zero
+#print axioms FormalDP.dpPartitionWindowRisk_zero
+#print axioms FormalDP.dpPartitionProfileConstant_zero
+#print axioms FormalDP.dpProjectiveProfileConstant_zero_eq
+#print axioms FormalDP.dpPartitionProfileConstant_zero_le_ambientProfileConstant
+#print axioms FormalDP.dpProjectiveProfileConstant_zero_le_ambientProfileConstant
+#print axioms FormalDP.dpProjectiveProfileConstant_zero_le_ambientProfileConstant_of_witness
+#print axioms FormalDP.dpPartitionHalfNorm_eq
+#print axioms FormalDP.dpPartitionNorm_eq_two_mul_halfNorm
+#print axioms FormalDP.dpPartitionDist_eq_two_mul_halfNorm
+#print axioms FormalDP.dpPartitionHalfTangentCoordinate_norm
+#print axioms FormalDP.dpPartitionIntegrableCount
+#print axioms FormalDP.dpPartitionHalfTangentCoordinate_norm_count
+#print axioms FormalDP.dpPartitionHalfTangentCoordinate_dist_count
+#print axioms FormalDP.dpPartitionRawCoordinate_coe
+#print axioms FormalDP.dpPartitionRawCoordinate_eq_two_smul
+#print axioms FormalDP.dpPartitionRawCoordinate_dist
+#print axioms FormalDP.dpHalfTangentCoordinate_add
+#print axioms FormalDP.dpHalfTangentCoordinate_add_apply
+#print axioms FormalDP.dpHalfTangentCoordinate_mul
+#print axioms FormalDP.dpHalfTangentCoordinate_congr
+#print axioms FormalDP.dpPartitionCellScoreVector_pairing
+#print axioms FormalDP.dpPartitionCellScoreFunction_sum_zero
+#print axioms FormalDP.dpPartitionCellScoreFunction_add
+#print axioms FormalDP.dpPartitionCellScoreFunction_smul
+#print axioms FormalDP.dpZeroSumCells_mem
+#print axioms FormalDP.dpPartitionCellScoreFunction_mem
+#print axioms FormalDP.dpPartitionScoreCore_apply
+#print axioms FormalDP.dpPartitionScoreCore_norm_le
+#print axioms FormalDP.dpPartitionScoreMap_apply
+#print axioms FormalDP.dpPartitionScoreMap_dist
+#print axioms FormalDP.dpPartitionScoreMapRaw_eq_two_smul
+#print axioms FormalDP.dpPartitionScoreMapRaw_apply
+#print axioms FormalDP.dpPartitionScoreMapRaw_dist
+#print axioms FormalDP.dpAmbientScoreDirection_integral_zero
+#print axioms FormalDP.dpAmbientScoreMap_norm
+#print axioms FormalDP.dpPartitionAmbientScoreMap_dist
+#print axioms FormalDP.dpPartitionCellCovariance_apply
+#print axioms FormalDP.dpPartitionCellCovariance_mulVec_one_eq_zero
+#print axioms FormalDP.dpPartitionCellCovariance_nonbaseline_block
+#print axioms FormalDP.dpPartitionStateLaw_coe
+#print axioms FormalDP.dpPartitionStateLaw_map_two_smul
+#print axioms FormalDP.dpPartitionProfileSpace_norm_conversion
+#print axioms FormalDP.dpProjectivePartitionConstant_eq
+#print axioms FormalDP.dpProjectivePartitionConstant_concreteScore
+#print axioms FormalDP.dpProjectivePartitionConstant_le_liminf
+#print axioms FormalDP.dpPartitionCellScoreFunction_mergeNullCells
+#print axioms FormalDP.dpPartitionScoreMap_mergeNullCells
+#print axioms FormalDP.dpPartitionMergeNullCells_map_eq
+#print axioms FormalDP.dpPartition_exists_categoricalParameter
+#print axioms FormalDP.dpPartitionDist_two_smul
+#print axioms FormalDP.dpAmbientScoreMapRaw_eq_two_smul
+#print axioms FormalDP.dpAmbientScoreMapRaw_dist
+#print axioms FormalDP.dpProjectivePartitionConstant_zero_eq
+#print axioms FormalDP.dpProjectivePartitionConstant_zero_le_ambientProfileConstant
+#print axioms FormalDP.dpPartitionWindowRisk_zero_eq_zeroWindowSliceRisk
+#print axioms FormalDP.zeroWindowSliceRisk_iSup
+#print axioms FormalDP.ambientProfileConstant_eq_iInf_iSup_zeroWindowSliceRisk
+#print axioms FormalDP.dpProjectiveProfileConstant_zero_eq_iSup_iInf_iSup
+#print axioms FormalDP.Measure.pi_update_lintegral
+#print axioms FormalDP.Mechanism.countReadoutChannel_probabilityTV_le_modulus
+#print axioms FormalDP.approxDPDefect_geom_le
+#print axioms FormalDP.categoricalCovariance_row_sum
+#print axioms FormalDP.dpPartitionFullMassMatrix_covariance
+#print axioms FormalDP.dpCountPartitionCoordinate_dist
+#print axioms FormalDP.dpCountPartitionCoordinate_isometry
+#print axioms FormalDP.dpCountPartitionCoordinate_measurable
+#print axioms FormalDP.dpPartitionCountCoordinate_countPartition
+#print axioms FormalDP.dpCountPartitionCoordinate_partitionCount
+#print axioms FormalDP.dpPartitionCountCoordinate_dist
+#print axioms FormalDP.dpPartitionCountCoordinate_measurable
+#print axioms FormalDP.dpCountPartitionCoordinate_countState
+#print axioms FormalDP.countStateLimitLaw_map_partition
+#print axioms FormalDP.dpCountPartitionKernel_inverse
+#print axioms FormalDP.dpCountPartitionKernel_risk
+#print axioms FormalDP.countWindowValue_le_partitionProfileConstant
+#print axioms FormalDP.countWindowValue_eq_partitionProfileConstant
+#print axioms FormalDP.CentralL1DensityModel.countPartitionDerivative_eq_scoreMap
+#print axioms FormalDP.CentralL1DensityModel.partitionProfile_minimax_limsup_le
+#print axioms FormalDP.CentralL1DensityModel.exists_partitionProfile_expanding_attainment
+#print axioms FormalDP.categoricalMechanism_apply_event
+#print axioms FormalDP.categoricalMechanism_bind_iidLaw
+#print axioms FormalDP.categoricalMechanism_kernel
+#print axioms FormalDP.countKernel_apply
+#print axioms FormalDP.countKernel_factor
+#print axioms FormalDP.countProfileHalfL1_comm
+#print axioms FormalDP.countProfileHalfL1_countShift_add_one
+#print axioms FormalDP.countProfileHalfL1_le_of_reach
+#print axioms FormalDP.countProfileHalfL1_self
+#print axioms FormalDP.countProfileReach_countSurplus
+#print axioms FormalDP.countSurplus_cast_eq_halfL1
+#print axioms FormalDP.countSurplus_countShift_succ
+#print axioms FormalDP.countSurplus_eq_zero_iff
+#print axioms FormalDP.countSurplus_self
+#print axioms FormalDP.dpPartitionCellHalfNorm_eq_zero_iff
+#print axioms FormalDP.dpPartitionFreeCellsLinearMap_apply
+#print axioms FormalDP.dpPartitionFreeHalfNorm_eq
+#print axioms FormalDP.dpPartitionFullMassCellsEquiv_apply
+#print axioms FormalDP.dpPartitionFullMassCellsLinearMap_apply
+#print axioms FormalDP.dpPartitionFullMassCellsLinearMap_injective
+#print axioms FormalDP.dpPartitionFullMassCellsLinearMap_left_inv
+#print axioms FormalDP.dpPartitionFullMassCellsLinearMap_right_inv
+#print axioms FormalDP.dpPartitionFullMassCellsLinearMap_surjective
+#print axioms FormalDP.dpPartitionFullMassCoordinate_add
+#print axioms FormalDP.dpPartitionFullMassCoordinate_eq_zero_iff
+#print axioms FormalDP.dpPartitionFullMassCoordinate_injective
+#print axioms FormalDP.dpPartitionFullMassCoordinate_none
+#print axioms FormalDP.dpPartitionFullMassCoordinate_smul
+#print axioms FormalDP.dpPartitionFullMassCoordinate_some
+#print axioms FormalDP.dpPartitionFullMassCoordinate_sub
+#print axioms FormalDP.dpPartitionFullMassCoordinate_sum_zero
+#print axioms FormalDP.dpPartitionFullMassEmbedding_apply
+#print axioms FormalDP.dpPartitionFullMassEmbedding_injective
+#print axioms FormalDP.dpPartitionFullMassEmbedding_isometry
+#print axioms FormalDP.dpPartitionFullMassEmbedding_two_smul
+#print axioms FormalDP.dpPartitionFullMassMatrix_none
+#print axioms FormalDP.dpPartitionFullMassMatrix_some
+#print axioms FormalDP.dpPartitionGaussianEmbedding_apply
+#print axioms FormalDP.dpPartitionGaussianEmbedding_dist_eq
+#print axioms FormalDP.dpPartitionGaussianEmbedding_eq_zero_iff
+#print axioms FormalDP.dpPartitionGaussianEmbedding_injective
+#print axioms FormalDP.dpPartitionGaussianEmbedding_isometry
+#print axioms FormalDP.dpPartitionGaussianEmbedding_two_smul_eq_raw
+#print axioms FormalDP.dpPartitionMergeNullCells_exists_categoricalParameter
+#print axioms FormalDP.dpPartitionProfileConstant_zero_le_ambient_add_modulus
+#print axioms FormalDP.dpPartitionProfileConstant_zero_le_of_ambient_kernel_profile
+#print axioms FormalDP.dpPartitionRawFullMassEmbedding_apply
+#print axioms FormalDP.dpPartitionRawGaussianEmbedding_apply
+#print axioms FormalDP.dpPartitionRawGaussianEmbedding_eq_two_smul
+#print axioms FormalDP.dpPartitionStateLaw_gaussianEmbedding_map_two_smul
+#print axioms FormalDP.dpPartition_exists_categoricalParameter_range
+#print axioms FormalDP.dpPartition_mergeNullCells_exists_categoricalParameter
+#print axioms FormalDP.dpProfileDelta_le_mul_exp
+#print axioms FormalDP.dpProfileKernelPrecompose_kernel
+#print axioms FormalDP.dpZeroSumCellsToTangent_injective
+#print axioms FormalDP.dpZeroSumCellsToTangent_norm
+#print axioms FormalDP.exists_countProfileReach_halfL1
+#print axioms FormalDP.exists_gt_of_countSurplus_pos
+#print axioms FormalDP.exists_lt_of_countSurplus_pos
+#print axioms FormalDP.exp_natCast_mul_le_of_le_two
+#print axioms FormalDP.halfL1_centeredCountVector
+#print axioms FormalDP.iSup_refiningMeasurableSpace
+#print axioms FormalDP.integral_condExp_sq_mono
+#print axioms FormalDP.integral_sq_coeFn_eq_norm_sq
+#print axioms FormalDP.isApproxDPKernel_countKernel
+#print axioms FormalDP.isApproxDP_categoricalMechanism
+#print axioms FormalDP.isApproxDP_symmetrize
+#print axioms FormalDP.lintegral_pi_update
+#print axioms FormalDP.measurable_permute_dataset
+#print axioms FormalDP.measurable_symmetrizeOutput
+#print axioms FormalDP.natCast_mul_le_two_mul
+#print axioms FormalDP.permWeight_mix
+#print axioms FormalDP.permWeight_sum
+#print axioms FormalDP.permuteMechanism_apply_event
+#print axioms FormalDP.permuteMechanism_kernel
+#print axioms FormalDP.probabilityTV_le_of_chain_bounds
+#print axioms FormalDP.refiningMeasurableSpace_countablyGenerated
+#print axioms FormalDP.refiningMeasurableSpace_generating_finite
+#print axioms FormalDP.refiningMeasurableSpace_le
+#print axioms FormalDP.refiningMeasurableSpace_mono
+#print axioms FormalDP.symmetrizeOutput_univ
+#print axioms FormalDP.symmetrize_apply_event
+#print axioms FormalDP.symmetrize_bind_iidLaw
+#print axioms FormalDP.symmetrize_kernel
+#print axioms FormalDP.symmetrize_kernel_eq_of_counts_eq
+#print axioms FormalDP.symmetrize_permute
+#print axioms FormalDP.tendsto_approxDPGeom_of_tendsto
+#print axioms FormalDP.tendsto_approxDPGeom_of_tendsto_of_delta_ratio
+#print axioms FormalDP.tendsto_condExp_gram
+#print axioms FormalDP.tendsto_condExp_inner
+#print axioms FormalDP.tendsto_condExp_sq
+#print axioms FormalDP.tendsto_delta_ratio_of_tendsto_kappa
+#print axioms FormalDP.tendsto_natCast_mul_of_tendsto
+#print axioms FormalDP.CountChannelCentered.abs_apply_sub_le
+#print axioms FormalDP.CountChannelCentered.dist_eq_halfL1
+#print axioms FormalDP.CountChannelCentered.norm_eq_halfL1Norm
+#print axioms FormalDP.CountChannelCentered.sum_eq_zero
+#print axioms FormalDP.CountChannelCentered.zero_apply
+#print axioms FormalDP.CountChannelVector.dist_eq_halfL1
+#print axioms FormalDP.CountChannelVector.halfL1Norm_eq_zero_iff
+#print axioms FormalDP.CountChannelVector.halfL1Norm_nonneg
+#print axioms FormalDP.CountChannelVector.halfL1Norm_smul
+#print axioms FormalDP.CountChannelVector.halfL1Norm_triangle
+#print axioms FormalDP.CountChannelVector.norm_eq_halfL1Norm
+#print axioms FormalDP.CountChannelVector.seminormedSpaceCore
+#print axioms FormalDP.CountLatticeShadowing.shadow_finset_le
+#print axioms FormalDP.DQMComparisonData.aemeasurable_iidDensity
+#print axioms FormalDP.DQMComparisonData.densityL1Map_coe
+#print axioms FormalDP.DQMComparisonData.frozenProduct_tv_limsup_le
+#print axioms FormalDP.DQMComparisonData.iidComparisonData_density
+#print axioms FormalDP.DQMComparisonData.iidComparisonData_law
+#print axioms FormalDP.DQMComparisonData.iidComparisonData_sqrtMap
+#print axioms FormalDP.DQMComparisonData.iidComparisonData_tangent
+#print axioms FormalDP.DQMComparisonData.iidDensity_zero
+#print axioms FormalDP.DQMComparisonData.iidLaw_withDensity
+#print axioms FormalDP.DQMComparisonData.iidSqrtMap_distance_le
+#print axioms FormalDP.DQMComparisonData.iidSqrtMap_distance_sq_le
+#print axioms FormalDP.DQMComparisonData.iidSqrtMap_eq
+#print axioms FormalDP.DQMComparisonData.iidSqrtMap_hasFDerivAt
+#print axioms FormalDP.DQMComparisonData.iidSqrtMap_inner
+#print axioms FormalDP.DQMComparisonData.iidSqrtMap_norm
+#print axioms FormalDP.DQMComparisonData.iidSqrtMap_norm_sq
+#print axioms FormalDP.DQMComparisonData.iidSqrtMap_succ
+#print axioms FormalDP.DQMComparisonData.iidSqrtMap_zero
+#print axioms FormalDP.DQMComparisonData.iidTangent_succ
+#print axioms FormalDP.DQMComparisonData.iidTangent_zero
+#print axioms FormalDP.DQMComparisonData.iid_probabilityTV_eventually_le_of_commonCenter
+#print axioms FormalDP.DQMComparisonData.iid_probabilityTV_eventually_le_of_windowRadius
+#print axioms FormalDP.DQMComparisonData.iid_probabilityTV_le_sqrtMap_distance
+#print axioms FormalDP.DQMComparisonData.iid_probabilityTV_le_sqrtMap_distance_law
+#print axioms FormalDP.DQMComparisonData.law_def
+#print axioms FormalDP.DQMComparisonData.probabilityTV_le_sqrtMap_distance
+#print axioms FormalDP.DQMComparisonData.remainder_isLittleO
+#print axioms FormalDP.DQMComparisonData.sqrtMap_diff_eventually_le
+#print axioms FormalDP.DQMComparisonData.sqrtMap_diff_uniform_directions
+#print axioms FormalDP.DQMComparisonData.sqrtMap_inner_nonneg
+#print axioms FormalDP.DQMComparisonData.sqrtMap_norm
+#print axioms FormalDP.DQMComparisonData.sqrtMap_norm_sq
+#print axioms FormalDP.DQMDensityModel.aemeasurable_frozenDensity
+#print axioms FormalDP.DQMDensityModel.cellMassReal_coe
+#print axioms FormalDP.DQMDensityModel.cellMassReal_hasFDerivAt
+#print axioms FormalDP.DQMDensityModel.cellMassReal_ne_zero_iff
+#print axioms FormalDP.DQMDensityModel.cellScore_comp_eq_partitionScore
+#print axioms FormalDP.DQMDensityModel.cellTerm_hasFDerivAt
+#print axioms FormalDP.DQMDensityModel.cellTerm_hasFDerivAt_of_not_mem_range
+#print axioms FormalDP.DQMDensityModel.cellVector_coe
+#print axioms FormalDP.DQMDensityModel.cellVector_memLp
+#print axioms FormalDP.DQMDensityModel.cellWeightReal_coe
+#print axioms FormalDP.DQMDensityModel.cellWeightReal_hasFDerivAt
+#print axioms FormalDP.DQMDensityModel.frozenCellMass_coe
+#print axioms FormalDP.DQMDensityModel.frozenCellMass_ne_zero_iff
+#print axioms FormalDP.DQMDensityModel.frozenCellWeight_le_sum
+#print axioms FormalDP.DQMDensityModel.frozenCellWeight_memLp_top
+#print axioms FormalDP.DQMDensityModel.frozenCellWeight_nonneg
+#print axioms FormalDP.DQMDensityModel.frozenComparisonData_sqrtMap_center
+#print axioms FormalDP.DQMDensityModel.frozenDQM_law
+#print axioms FormalDP.DQMDensityModel.frozenDensity_coe
+#print axioms FormalDP.DQMDensityModel.frozenDensity_coe_eq_sum
+#print axioms FormalDP.DQMDensityModel.frozenDensity_self
+#print axioms FormalDP.DQMDensityModel.frozenDensity_self_of_range
+#print axioms FormalDP.DQMDensityModel.frozenProduct_tv_limsup_le
+#print axioms FormalDP.DQMDensityModel.frozenSqrtDensity_ae_eq_center
+#print axioms FormalDP.DQMDensityModel.frozenSqrtDensity_eq_cellWeight
+#print axioms FormalDP.DQMDensityModel.frozenSqrtDensity_memLp
+#print axioms FormalDP.DQMDensityModel.frozenSqrtDensity_memLp_of
+#print axioms FormalDP.DQMDensityModel.frozenSqrtExtension_coe
+#print axioms FormalDP.DQMDensityModel.frozenSqrtExtension_eq_frozenSqrtMapAt
+#print axioms FormalDP.DQMDensityModel.frozenSqrtExtension_hasFDerivAt
+#print axioms FormalDP.DQMDensityModel.frozenSqrtMapAt_center
+#print axioms FormalDP.DQMDensityModel.frozenSqrtMapAt_coe
+#print axioms FormalDP.DQMDensityModel.frozenSqrtMapAt_coe_eq_weight
+#print axioms FormalDP.DQMDensityModel.frozenSqrtMap_eq_sqrtDensityMap
+#print axioms FormalDP.DQMDensityModel.frozenTangent_apply_coe
+#print axioms FormalDP.DQMDensityModel.frozen_isDQM
+#print axioms FormalDP.DQMDensityModel.iid_probabilityTV_eventually_le_of_windowRadius
+#print axioms FormalDP.DQMDensityModel.isProbabilityMeasure_cond_of_frozenCellMass_ne_zero
+#print axioms FormalDP.DQMDensityModel.isProbabilityMeasure_withDensity_frozenDensity
+#print axioms FormalDP.DQMDensityModel.isProbabilityMeasure_withDensity_frozenDensity_of_range
+#print axioms FormalDP.DQMDensityModel.lintegral_frozenDensity_eq_one
+#print axioms FormalDP.DQMDensityModel.lintegral_frozenDensity_eq_one_of_range
+#print axioms FormalDP.DQMDensityModel.partitionScore_eq_cellMean
+#print axioms FormalDP.DQMDensityModel.sqrtDensity_diff_eventually_le
+#print axioms FormalDP.DQMDensityModel.sqrtDensity_diff_uniform_directions
+#print axioms FormalDP.DQMDensityModel.tangent_gap_eq
+#print axioms FormalDP.DQMDensityModel.withDensity_frozenDensity_eq_frozenLaw
+#print axioms FormalDP.Mechanism.countReadoutChannel_event_le_of_chain
+#print axioms FormalDP.Mechanism.countReadoutChannel_probabilityTV_le_sharp
+#print axioms FormalDP.ProfileKernel.integral_test_tendsto_of_tendsto_smul
+#print axioms FormalDP.abs_integral_sub_le_probabilityTV_bdd
+#print axioms FormalDP.abs_projectedInner_sub_le
+#print axioms FormalDP.abs_weightedNorm_sq_sub_le
+#print axioms FormalDP.abs_weightedNorm_sub_le
+#print axioms FormalDP.countStateCenteredIndicator_secondMoment_quadratic
+#print axioms FormalDP.countStateLaw_center_eq
+#print axioms FormalDP.countStateLaw_self
+#print axioms FormalDP.countStateVector_center_eq
+#print axioms FormalDP.countStateCenteredIndicator_secondMoment_operator
+#print axioms FormalDP.countStateLocalParameter_sub_of_mem
+#print axioms FormalDP.countStateLocalParameter_val_of_mem
+#print axioms FormalDP.countStateLocalParameter_val_of_not_mem
+#print axioms FormalDP.cellRedrawKernel_apply
+#print axioms FormalDP.cellRedrawKernel_isMarkov
+#print axioms FormalDP.charFun_countStateLaw_self
+#print axioms FormalDP.charFun_countStateLaw_shift
+#print axioms FormalDP.countStateCovarianceOperator_quadratic_continuous
+#print axioms FormalDP.continuous_radialClipFactor
+#print axioms FormalDP.continuous_weightedRadialClip
+#print axioms FormalDP.countChannelLatticeIndex_spec
+#print axioms FormalDP.countChannelLatticePoint_dist
+#print axioms FormalDP.countChannelLatticePoint_mem
+#print axioms FormalDP.countChannelLatticePoint_val
+#print axioms FormalDP.countChannelLatticeProfile_spec
+#print axioms FormalDP.countChannelModulus_continuous
+#print axioms FormalDP.countChannelModulus_monoOn
+#print axioms FormalDP.countChannelModulus_mul_sub_one_tendsto_zero
+#print axioms FormalDP.countChannelModulus_tendsto_zero
+#print axioms FormalDP.countChannelModulus_zero
+#print axioms FormalDP.countChannelProjection_loss_uniform_bound
+#print axioms FormalDP.countChannelProjection_no_loss_increase
+#print axioms FormalDP.countChannelQuery_apply
+#print axioms FormalDP.countChannelQuery_eq_centeredCountVector
+#print axioms FormalDP.countChannelQuery_eq_ratio_smul
+#print axioms FormalDP.countChannelQuery_eq_smul_one
+#print axioms FormalDP.countChannelQuery_mem_countChannelCentered
+#print axioms FormalDP.countChannelRelease_apply
+#print axioms FormalDP.countChannelRelease_isMarkovKernel
+#print axioms FormalDP.countChannelRelease_outputLaw_tendsto_of_state
+#print axioms FormalDP.countChannelRelease_projectedRisk_le_of_outputWeak
+#print axioms FormalDP.countChannelRoundedProfile_val
+#print axioms FormalDP.countChannelShadow_dist_le
+#print axioms FormalDP.countChannelShadow_eventually_close
+#print axioms FormalDP.countChannelShadow_mem_lattice
+#print axioms FormalDP.countChannelShadow_val
+#print axioms FormalDP.countChannelTarget_zero
+#print axioms FormalDP.countReadoutChannel_coefficients_tendsto
+#print axioms FormalDP.countReadoutChannel_coefficients_tendsto_kappa_zero
+#print axioms FormalDP.countReadoutLaw_coe
+#print axioms FormalDP.countChannelLatticeReadoutLaw_probabilityTV_le_modulus
+#print axioms FormalDP.countChannelLatticeReadoutLaw_readout
+#print axioms FormalDP.countSurplus_comm
+#print axioms FormalDP.dist_countChannelLatticePoint_scaled
+#print axioms FormalDP.dist_countChannelQuery_of_adjacent
+#print axioms FormalDP.dist_countChannelQuery_ratio
+#print axioms FormalDP.dist_countChannelQuery_scaled
+#print axioms FormalDP.dpCalibratedEta_div_dpGamma_tendsto_one
+#print axioms FormalDP.dpHalfTangentCoordinate_coeFn
+#print axioms FormalDP.dpPartitionAeCountIff
+#print axioms FormalDP.dpPartitionCellFunction_add
+#print axioms FormalDP.dpPartitionCellFunction_eq_sum
+#print axioms FormalDP.dpPartitionCellFunction_integrable
+#print axioms FormalDP.dpPartitionCellFunction_integral
+#print axioms FormalDP.dpPartitionCellFunction_integral_zero
+#print axioms FormalDP.dpPartitionCellFunction_measurable
+#print axioms FormalDP.dpPartitionCellFunction_neg
+#print axioms FormalDP.dpPartitionCellFunction_norm_integral
+#print axioms FormalDP.dpPartitionCellFunction_setIntegral
+#print axioms FormalDP.dpPartitionCellFunction_smul
+#print axioms FormalDP.dpPartitionCellFunction_zero
+#print axioms FormalDP.dpPartitionCellMass_eq_categoricalLaw_apply
+#print axioms FormalDP.dpPartitionCellMass_eq_categoricalWeight
+#print axioms FormalDP.dpPartitionCellMass_eq_zero_iff
+#print axioms FormalDP.dpPartitionCellMass_eq_zero_of_notMem_range
+#print axioms FormalDP.dpPartitionCellMass_ne_zero_iff
+#print axioms FormalDP.dpPartitionCellMass_ne_zero_of_mem_range
+#print axioms FormalDP.dpPartitionCellMass_nonneg
+#print axioms FormalDP.dpPartitionCellMass_sum
+#print axioms FormalDP.dpPartitionCoeFn_add
+#print axioms FormalDP.dpPartitionCoeFn_smul
+#print axioms FormalDP.dpPartitionCoeFn_zero
+#print axioms FormalDP.dpPartitionEmbeddingCLM_apply
+#print axioms FormalDP.dpPartitionEmbeddingFun_apply
+#print axioms FormalDP.dpPartitionEmbeddingFun_coeFn
+#print axioms FormalDP.dpPartitionEmbedding_apply
+#print axioms FormalDP.dpPartitionEmbedding_dist_eq
+#print axioms FormalDP.dpPartitionEmbedding_measurable
+#print axioms FormalDP.dpPartitionEmbedding_norm
+#print axioms FormalDP.dpPartitionLpIntegral_eq_zero
+#print axioms FormalDP.dpPartitionProfileConstant_zero_le_of_ambient_kernel_profile_embedding
+#print axioms FormalDP.dpPartitionRawCellCoordinate_apply
+#print axioms FormalDP.dpPartitionRawCellFunction_add
+#print axioms FormalDP.dpPartitionRawCellFunction_apply
+#print axioms FormalDP.dpPartitionRawCellFunction_halfTangentCoordinate
+#print axioms FormalDP.dpPartitionRawCellFunction_injective
+#print axioms FormalDP.dpPartitionRawCellFunction_mem
+#print axioms FormalDP.dpPartitionRawCellFunction_smul
+#print axioms FormalDP.dpPartitionRawCellFunction_sum_zero
+#print axioms FormalDP.dpPartitionRawCellFunction_zero
+#print axioms FormalDP.dpProfileOmega_continuousAt
+#print axioms FormalDP.dpProfileOmega_eq_min_phi
+#print axioms FormalDP.dpProfileOmega_le_countChannelModulus
+#print axioms FormalDP.dpProfileOmega_monoOn
+#print axioms FormalDP.dpProfileOmega_zero
+#print axioms FormalDP.dpZeroSumCellsToTangent_rawCellCoordinate
+#print axioms FormalDP.eq_of_eq_on_dense_of_modulus
+#print axioms FormalDP.eq_of_profileKernel_of_denseLaws
+#print axioms FormalDP.eventually_forall_le_of_countLatticeShadowing
+#print axioms FormalDP.eventually_forall_le_of_countReadoutChannel
+#print axioms FormalDP.eventually_forall_le_of_lattice_shadowing
+#print axioms FormalDP.countState_eventually_forall_mem_openCategoricalSimplex
+#print axioms FormalDP.countState_eventually_forall_mem_openCategoricalSimplex_of_tendsto
+#print axioms FormalDP.eventually_weightedNorm_le_of_uniform_margin
+#print axioms FormalDP.countState_exists_ball_subset_openCategoricalSimplex
+#print axioms FormalDP.exists_common_profile_subseq_dense_kernel_of_countReadoutChannel
+#print axioms FormalDP.exists_common_profile_subseq_dense_kernel_of_countReadoutChannel_kappa_zero
+#print axioms FormalDP.exists_datasetCountProfile_of_sum_equiv
+#print axioms FormalDP.exp_sub_one_mul_sum_exp
+#print axioms FormalDP.frozenLaw_apply
+#print axioms FormalDP.frozenLaw_eq_bind
+#print axioms FormalDP.frozenLaw_eq_comp
+#print axioms FormalDP.frozenLaw_isProbability
+#print axioms FormalDP.frozenLaw_self
+#print axioms FormalDP.frozenLaw_toFinite_eq_self
+#print axioms FormalDP.gaussianKernelOutputMixture_integral_tendsto
+#print axioms FormalDP.gaussianKernelOutputMixture_profileRisk_tendsto
+#print axioms FormalDP.halfL1_countChannelQuery_of_adjacent
+#print axioms FormalDP.halfL1_error_countLatticeCountsEquiv
+#print axioms FormalDP.iidSqrtMapZero_coe
+#print axioms FormalDP.iidSqrtMapZero_inner_self
+#print axioms FormalDP.isApproxDP_countChannelRelease
+#print axioms FormalDP.isApproxDP_countChannelRelease_calibratedQuery
+#print axioms FormalDP.isApproxDP_countChannelRelease_const
+#print axioms FormalDP.isApproxDP_countChannelRelease_constFallback
+#print axioms FormalDP.isApproxDP_countChannelRelease_countQuery
+#print axioms FormalDP.isApproxDP_countChannelRelease_of_le
+#print axioms FormalDP.isApproxDP_countChannelRelease_postprocess
+#print axioms FormalDP.isApproxDP_countChannelRelease_weightedRadialClip
+#print axioms FormalDP.limsup_probabilityTV_countReadoutChannel_le_profileOmega
+#print axioms FormalDP.limsup_probabilityTV_countReadoutChannel_le_profileOmega_of_tendsto
+#print axioms FormalDP.limsup_probabilityTV_countReadoutChannel_le_profileOmega_of_tendsto_kappa_zero
+#print axioms FormalDP.limsup_probabilityTV_countReadout_le_modulus
+#print axioms FormalDP.measurable_countChannelEstimatorPostprocess
+#print axioms FormalDP.measurable_countChannelQuery
+#print axioms FormalDP.measure_eq_of_probabilityTV_eq_zero
+#print axioms FormalDP.countStateNorm_cexp_sub_cexp_le
+#print axioms FormalDP.countStateNorm_pow_sub_cexp_le
+#print axioms FormalDP.normalizedCategoricalCountLawVaryingScaledShifted_coe
+#print axioms FormalDP.normalizedCategoricalCountLawVaryingScaledShifted_inv_sqrt
+#print axioms FormalDP.normalizedCategoricalCountLawVaryingScaledShifted_tendsto_gaussian
+#print axioms FormalDP.normalizedCategoricalCountLawVaryingScaledShifted_tendsto_gaussian_of_parameter_tendsto
+#print axioms FormalDP.ofReal_toReal_profileFactor_sub_one_add_profileDefect
+#print axioms FormalDP.piFinSuccAbove_zero_fst
+#print axioms FormalDP.piFinSuccAbove_zero_snd
+#print axioms FormalDP.probabilityTV_congr_measure
+#print axioms FormalDP.probabilityTV_eq_zero_of_measure_eq
+#print axioms FormalDP.probabilityTV_le_of_chain_bounds_sharp
+#print axioms FormalDP.profileDefect_eq_ofReal_dpProfileDelta
+#print axioms FormalDP.profileFactor_eq_ofReal_exp
+#print axioms FormalDP.profileKernelOutputProbabilityMeasure_scaledShifted_integral_tendsto
+#print axioms FormalDP.profileKernelOutputProbabilityMeasure_scaledShifted_tendsto
+#print axioms FormalDP.profileKernelOutputProbabilityMeasure_scaledShifted_tendsto_of_lambda
+#print axioms FormalDP.profileKernelOutputProbabilityMeasure_scaledShifted_tendsto_of_profile
+#print axioms FormalDP.radialClipFactor_eq_div_max
+#print axioms FormalDP.sum_countChannelRoundedCounts
+#print axioms FormalDP.sum_countChannelTarget
+#print axioms FormalDP.sum_countLatticeCountsEquiv
+#print axioms FormalDP.countStateCenteredIndicator_secondMoment_tendstoUniformlyOn
+#print axioms FormalDP.countStateLocalParameter_tendstoUniformlyOn
+#print axioms FormalDP.countState_tendstoUniformlyOn_cexp
+#print axioms FormalDP.countState_tendstoUniformlyOn_cexp_phase
+#print axioms FormalDP.countState_tendstoUniformlyOn_comp_continuousAt
+#print axioms FormalDP.countState_mean_tendstoUniformlyOn
+#print axioms FormalDP.countState_tendstoUniformlyOn_nat_mul_charFun_centered_sub_one
+#print axioms FormalDP.countState_tendstoUniformlyOn_nat_mul_charFun_sub_one
+#print axioms FormalDP.countState_tendstoUniformlyOn_pow_of_nat_mul_sub_one
+#print axioms FormalDP.tendsto_approxDPDefect_geom
+#print axioms FormalDP.tendsto_approxDPDefect_geom_kappa_zero
+#print axioms FormalDP.tendsto_approxDPFactor_pow
+#print axioms FormalDP.tendsto_countChannelShadow
+#print axioms FormalDP.tendsto_delta_mul_sum_exp_of_exp_ratio_zero
+#print axioms FormalDP.tendsto_div_of_exp_ratio
+#print axioms FormalDP.tendsto_mul_sum_exp_of_mul_tendsto
+#print axioms FormalDP.tendsto_sSup_uniform_integral_sub_of_lattice_shadowing
+#print axioms FormalDP.tendsto_self_div_exp_sub_one
+#print axioms FormalDP.tendsto_zero_of_tendsto_exp_ratio
+#print axioms FormalDP.translatedCategoricalGaussianLaw_smul_sqrt_coe
+#print axioms FormalDP.translatedCategoricalGaussianLaw_sqrt_smul_eq_affine
+#print axioms FormalDP.CountChannelVector.borel_eq_instMeasurableSpace
+#print axioms FormalDP.CountChannelVector.continuous_apply_halfL1
+#print axioms FormalDP.CountChannelVector.dist_apply_le_two_mul
+#print axioms FormalDP.CountChannelVector.dist_apply_le_two_mul_halfL1
+#print axioms FormalDP.CountChannelVector.halfL1Ball_subset_piBall
+#print axioms FormalDP.CountChannelVector.halfL1Dist_eq_halfL1
+#print axioms FormalDP.CountChannelVector.halfL1Topology_eq_inst
+#print axioms FormalDP.CountChannelVector.halfL1_le_card_div_two_mul_piDist
+#print axioms FormalDP.CountChannelVector.halfL1_nonneg
+#print axioms FormalDP.CountChannelVector.isOpen_iff_isOpen_pi
+#print axioms FormalDP.CountChannelVector.isOpen_iff_isOpen_pi_inst
+#print axioms FormalDP.CountChannelVector.mem_ball_halfL1
+#print axioms FormalDP.CountChannelVector.mem_ball_pi
+#print axioms FormalDP.CountChannelVector.piBall_subset_halfL1Ball
+#print axioms FormalDP.CountChannelVector.piDist_le_iff
+#print axioms FormalDP.CountChannelVector.piDist_le_two_mul_halfL1
+#print axioms FormalDP.CountChannelVector.piDist_nonneg
+#print axioms FormalDP.CountChannelVector.piTopology_eq_pi
+#print axioms FormalDP.CountChannelVector.pi_le_borel
+#print axioms FormalDP.DQMDensityModel.frozenComparison_derivative_sub_frozenTangent_opNorm_le
+#print axioms FormalDP.DQMDensityModel.frozenComparison_integral_sq_mul_sqrtDensity_eq
+#print axioms FormalDP.DQMDensityModel.frozenIID_frozenProduct_tv_limsup_le_scoreResidual
+#print axioms FormalDP.charFun_countStateLimitLaw
+#print axioms FormalDP.charFun_countStateLimitLaw_covariance
+#print axioms FormalDP.charFun_countState_stdGaussian_map
+#print axioms FormalDP.countChannelReleaseUniform_abs_integral_sub_le_of_norm_le
+#print axioms FormalDP.countChannelReleaseUniform_projectedInner_continuous
+#print axioms FormalDP.countChannelReleaseUniform_projectedInner_testCompare
+#print axioms FormalDP.countChannelReleaseUniform_projectedLossBCFAny_apply
+#print axioms FormalDP.countChannelReleaseUniform_projectedLossBCFAny_congr
+#print axioms FormalDP.countChannelReleaseUniform_projectedLossBCF_apply
+#print axioms FormalDP.countChannelReleaseUniform_projectedLoss_nonneg_le
+#print axioms FormalDP.countChannelReleaseUniform_projectedRisk_le
+#print axioms FormalDP.countChannelReleaseUniform_projectedRisk_le_of_target_deriv
+#print axioms FormalDP.countChannelReleaseUniform_projectedTest_of_fixedTest_of_equicontinuous
+#print axioms FormalDP.countChannelReleaseUniform_targetDeriv_lipschitz
+#print axioms FormalDP.countChannelReleaseUniform_targetRemainder_tendstoUniformlyOn
+#print axioms FormalDP.countChannelReleaseUniform_weightedNorm_tendstoUniformlyOn_zero
+#print axioms FormalDP.countChannelReleaseUniform_weightedRadialClip_eq_self
+#print axioms FormalDP.countChannelReleaseUniform_outputEquicontinuity_of_local_alternative
+#print axioms FormalDP.countChannelReleaseUniform_outputTest_of_input
+#print axioms FormalDP.countChannelReleaseUniform_outputTest_of_local_alternative
+#print axioms FormalDP.countChannelReleaseUniform_output_integral_sub_le
+#print axioms FormalDP.countChannelReleaseUniform_projectedRisk_le_of_local_alternative
+#print axioms FormalDP.countChannelReleaseUniform_projectedTest_of_local_alternative
+#print axioms FormalDP.countChannelReleaseUniform_targetRemainder_tendstoUniformlyOn_of_eventually_pos
+#print axioms FormalDP.countStateLaw_boundedLipschitzDist_tendsto_of_local_alternative
+#print axioms FormalDP.countStateLaw_charFun_sub_tendstoUniformlyOn
+#print axioms FormalDP.countStateLaw_charFun_tendstoUniformlyOn
+#print axioms FormalDP.countStateLaw_integral_sub_le
+#print axioms FormalDP.countStateLaw_tendsto_of_local_alternative
+#print axioms FormalDP.countStateLaw_uniformLipschitzTest_of_local_alternative
+#print axioms FormalDP.countStateNorm_adjoint_smul_sq
+#print axioms FormalDP.countStateVector_update_sub
+#print axioms FormalDP.countState_categoricalCountVector_update_sub
+#print axioms FormalDP.countState_categoricalLaw_integral_sub_le
+#print axioms FormalDP.countState_categoricalWeight_l1_le_norm
+#print axioms FormalDP.countState_charFun_tendstoUniformlyOn_of_uniformTest
+#print axioms FormalDP.countState_iidLaw_integral_sub_le_of_step
+#print axioms FormalDP.countState_isBounded_of_isCompact
+#print axioms FormalDP.countState_measurable_update
+#print axioms FormalDP.countState_tendstoUniformlyOn_mul
+#print axioms FormalDP.countState_tendstoUniformlyOn_of_isCompact_of_equicontinuous
+#print axioms FormalDP.countState_tendstoUniformlyOn_sub_const_of_tendstoUniformlyOn
+#print axioms FormalDP.countState_tendsto_zero_of_nat_mul_sq_tendsto
+#print axioms FormalDP.countState_uniformLipschitzTest_of_uniformTest
+#print axioms FormalDP.dpCountChannelComposition_bind_lintegral
+#print axioms FormalDP.dpCountChannelComposition_fibre_le
+#print axioms FormalDP.dpCountChannelComposition_fibre_le_ofReal_norm
+#print axioms FormalDP.dpCountChannelComposition_lintegral_split
+#print axioms FormalDP.dpCountChannelComposition_lower_le
+#print axioms FormalDP.dpCountChannelComposition_outputLaw_lintegral
+#print axioms FormalDP.dpCountChannelComposition_tail_le
+#print axioms FormalDP.dpCountChannelComposition_upper_le
+#print axioms FormalDP.dpExpandingWindowFiber_coe
+#print axioms FormalDP.dpExpandingWindowInputGaussian_coe
+#print axioms FormalDP.dpExpandingWindowOutputLaw_coe
+#print axioms FormalDP.dpExpandingWindowPointRisk_le_risk
+#print axioms FormalDP.dpExpandingWindowRisk_mono
+#print axioms FormalDP.dpExpandingWindowValue_mono
+#print axioms FormalDP.dpExpandingWindow_bind_map
+#print axioms FormalDP.dpExpandingWindow_bind_tendsto
+#print axioms FormalDP.dpExpandingWindow_exists_risk_lt
+#print axioms FormalDP.dpExpandingWindow_fiber_tendsto_of_dense
+#print axioms FormalDP.dpExpandingWindow_hasCaps_of_capFamily
+#print axioms FormalDP.dpExpandingWindow_iSup_window_eq_iInf
+#print axioms FormalDP.dpExpandingWindow_iSup_window_eq_iInf_gaussian
+#print axioms FormalDP.dpExpandingWindow_iSup_window_eq_iInf_onePoint
+#print axioms FormalDP.dpExpandingWindow_iSup_window_eq_iInf_onePoint_nonempty
+#print axioms FormalDP.dpExpandingWindow_liminf_le_of_eventually_le
+#print axioms FormalDP.dpExpandingWindow_lintegral_le_liminf_of_caps
+#print axioms FormalDP.dpExpandingWindow_onePointSquaredLossCap_mono
+#print axioms FormalDP.dpExpandingWindow_onePointSquaredLoss_emb
+#print axioms FormalDP.dpExpandingWindow_onePointSquaredLoss_hasCaps
+#print axioms FormalDP.dpExpandingWindow_onePointSquaredLoss_restore_le
+#print axioms FormalDP.dpExpandingWindow_pointRisk_compactify
+#print axioms FormalDP.dpExpandingWindow_pointRisk_restore
+#print axioms FormalDP.dpExpandingWindow_squaredLoss_measurable
+#print axioms FormalDP.dpPartitionEmbeddingAe_ambientScoreMap_coeFn
+#print axioms FormalDP.dpPartitionEmbeddingAe_cellFunction_condExp
+#print axioms FormalDP.dpPartitionEmbeddingAe_coeFn_condExp
+#print axioms FormalDP.dpPartitionEmbeddingAe_coeFn_condExp_scoreSheet
+#print axioms FormalDP.dpPartitionEmbeddingAe_dist_ambientScoreMap
+#print axioms FormalDP.dpPartitionEmbeddingAe_dist_ambientScoreMap_eq_half_integral
+#print axioms FormalDP.dpPartitionEmbeddingAe_dist_ambientScoreMap_eq_half_integral_sub
+#print axioms FormalDP.dpPartitionEmbeddingAe_dist_le_windowRadius_mul
+#print axioms FormalDP.dpPartitionEmbeddingAe_exists_positive_partition
+#print axioms FormalDP.dpPartitionEmbeddingAe_inner_scoreSheet
+#print axioms FormalDP.dpPartitionEmbeddingAe_inner_sub_scoreSheet
+#print axioms FormalDP.dpPartitionEmbeddingAe_integral_abs_le_norm_scoreResidualDirection
+#print axioms FormalDP.dpPartitionEmbeddingAe_norm_scoreResidualDirection_le
+#print axioms FormalDP.dpPartitionEmbeddingAe_norm_scoreResidualDirection_le_windowRadius
+#print axioms FormalDP.dpPartitionEmbeddingAe_rawCellFunction
+#print axioms FormalDP.dpPartitionEmbeddingAe_scoreResidualDirection_apply
+#print axioms FormalDP.dpPartitionEmbeddingAe_scoreResidualDirection_norm
+#print axioms FormalDP.dpPartitionEmbeddingAe_scoreResidual_apply
+#print axioms FormalDP.dpPartitionEmbeddingAe_scoreResidual_norm
+#print axioms FormalDP.dpPartitionEmbeddingAe_scoreSheet_memLp
+#print axioms FormalDP.dpPartitionEmbeddingAe_scoreSheet_memLp_of_score
+#print axioms FormalDP.dpPartitionEmbeddingAe_windowRadius_spec
+#print axioms FormalDP.dpPartitionProfileConstant_zero_le_ambient_add_modulus_embedding
+#print axioms FormalDP.finiteWindow_countChannel_isApproxDP
+#print axioms FormalDP.finiteWindow_countReadout_risk_eq
+#print axioms FormalDP.finiteWindow_latticeIndex_surplus_tendsto
+#print axioms FormalDP.finiteWindow_surplus_tendsto_of_lattice_shadow
+#print axioms FormalDP.finiteWindow_value_le_liminf_of_extractedKernel
+#print axioms FormalDP.finiteWindow_value_le_liminf_of_outputTendsto
+#print axioms FormalDP.finiteWindow_value_le_liminf_onePoint_of_outputTendsto
+#print axioms FormalDP.finiteWindow_windowRisk_le_liminf_of_outputTendsto
+#print axioms FormalDP.fixedPartition_categoricalRisk_abs_le
+#print axioms FormalDP.fixedPartition_categoricalRisk_eq_frozenRisk
+#print axioms FormalDP.fixedPartition_categoricalRisk_fixedTarget_sub_le
+#print axioms FormalDP.fixedPartition_continuous_weightedRadialClip
+#print axioms FormalDP.fixedPartition_fixedTargetCategoricalRisk_abs_le
+#print axioms FormalDP.fixedPartition_frozenRisk_le_quadraticRisk_add
+#print axioms FormalDP.fixedPartition_iSup_sub_le
+#print axioms FormalDP.fixedPartition_isBoundedUnder_of_abs_le
+#print axioms FormalDP.fixedPartition_isCoboundedUnder_of_abs_le
+#print axioms FormalDP.fixedPartition_liminf_categoricalRisk_ge_of_fixedTarget
+#print axioms FormalDP.fixedPartition_liminf_ge_of_finite_subsequence
+#print axioms FormalDP.fixedPartition_liminf_ge_sub_of_eventually_le
+#print axioms FormalDP.fixedPartition_liminf_le_liminf_of_le_add
+#print axioms FormalDP.fixedPartition_liminf_projectedWindowRisk_ge_sub
+#print axioms FormalDP.fixedPartition_mechanismRisk_categorical_eq_frozen
+#print axioms FormalDP.fixedPartition_mechanismRisk_toReal_sub_le
+#print axioms FormalDP.fixedPartition_projectedWindowRisk_le
+#print axioms FormalDP.fixedPartition_projectedWindowRisk_le_bound
+#print axioms FormalDP.fixedPartition_projectedWindowRisk_sub_le
+#print axioms FormalDP.fixedPartition_quadratic_difference
+#print axioms FormalDP.fixedPartition_toReal_liminf_le_liminf_toReal
+#print axioms FormalDP.fixedPartition_windowRisk_categorical_eq_frozen
+#print axioms FormalDP.fixedPartition_windowRisk_toReal_sub_le
+#print axioms FormalDP.fixedPartition_windowTarget_mem_ball
+#print axioms FormalDP.frozenIID_halfTangentCoordinate_dist_zero_le
+#print axioms FormalDP.weightedNorm_cauchySchwarz
+#print axioms FormalDP.weightedNorm_even
+#print axioms FormalDP.weightedNorm_triangle
+#print axioms FormalDP.dpCountChannelComposition_lintegral_tendsto
+#print axioms FormalDP.dpCountChannelComposition_target
+#print axioms FormalDP.dpPartitionEmbeddingAe_bddAbove_window_of_bddAbove_unitBall
+#print axioms FormalDP.dpPartitionEmbeddingAe_dist_le_scoreWindowRadius_mul
+#print axioms FormalDP.dpPartitionEmbeddingAe_eq_zero_of_norm_apply_eq_zero
+#print axioms FormalDP.dpPartitionEmbeddingAe_norm_le_scoreWindowRadius_mul
+#print axioms FormalDP.dpPartitionEmbeddingAe_norm_scoreResidualDirection_le_scoreWindowRadius
+#print axioms FormalDP.dpPartitionEmbeddingAe_profileConstant_zero_le_ambient_add_modulus
+#print axioms FormalDP.dpPartitionEmbeddingAe_scoreBall_subset_euclideanBall
+#print axioms FormalDP.dpPartitionEmbeddingAe_scoreWindowRadius_nonneg
+
+#print axioms FormalDP.dpTau_mul_sqrt_dpSigmaSq_tendsto_of_lambda
+#print axioms FormalDP.countChannelReleaseUniform_projectedRisk_le_of_budget
+
+-- Calibrated categorical state and uniform risk.
+#print axioms FormalDP.countChannelReleaseUniform_outputEquicontinuity_of_scales
+#print axioms FormalDP.countChannelReleaseUniform_outputTest_of_calibrated_budget
+#print axioms FormalDP.countChannelReleaseUniform_projectedRisk_le_of_calibrated_budget
+#print axioms FormalDP.countChannelReleaseUniform_projectedTest_of_calibrated_budget
+#print axioms FormalDP.countStateLaw_tendsto_of_local_alternative_scales
+#print axioms FormalDP.countStateLaw_uniformLipschitzTest_of_local_alternative_scales
+#print axioms FormalDP.dpCalibratedEta_scale_limits
+
+-- Original half-L1 input, actual private estimator and normalized risk.
+#print axioms FormalDP.ProfileKernel.boundedLipschitzLift_integral_map_eq
+#print axioms FormalDP.countChannelEstimatorPostprocess_normalizedRisk
+#print axioms FormalDP.countChannelReleaseUniform_outputEquicontinuity_of_scales_map
+#print axioms FormalDP.countChannelReleaseUniform_outputTest_of_calibrated_budget_map
+#print axioms FormalDP.countChannelReleaseUniform_outputTest_of_input_map
+#print axioms FormalDP.countChannelReleaseUniform_output_integral_sub_le_map
+#print axioms FormalDP.countChannelReleaseUniform_projectedRisk_le_of_calibrated_budget_map
+#print axioms FormalDP.countChannelReleaseUniform_projectedTest_of_calibrated_budget_map
+#print axioms FormalDP.countStateCenteredEmbedding_adjacent_dist
+#print axioms FormalDP.countStateCenteredEmbedding_countStateVector
+#print axioms FormalDP.countStateCenteredEmbedding_dist
+#print axioms FormalDP.countStateCenteredEmbedding_lipschitz
+#print axioms FormalDP.countStateCenteredEmbedding_measurable
+#print axioms FormalDP.countStateCenteredEstimator_isApproxDP
+#print axioms FormalDP.countStateCenteredEstimator_uniform_normalizedRisk
+#print axioms FormalDP.countStateCenteredRelease_isApproxDP
+#print axioms FormalDP.countStateCenteredRelease_mechanismRisk
+#print axioms FormalDP.countStateCenteredRelease_uniform_projectedRisk
+#print axioms FormalDP.CountChannelReleaseUniformOutputTest.comp_tendstoUniformlyOn
+#print axioms FormalDP.CountChannelReleaseUniformOutputEquicontinuity.comp_tendstoUniformlyOn
+#print axioms FormalDP.countChannelModel_exists_compact_directions
+#print axioms FormalDP.countChannelModelDirection_reconstruct
+#print axioms FormalDP.countChannelModel_uniform_output
+#print axioms FormalDP.countChannelModel_uniform_projectedRisk
+#print axioms FormalDP.countStateCenteredEstimator_uniform_normalizedRisk_of_model
+#print axioms FormalDP.countChannelModelEstimator_isApproxDP
+#print axioms FormalDP.countChannelModelEstimator_quadraticRisk
+#print axioms FormalDP.countChannelModelEstimator_uniform_normalizedRisk
+#print axioms FormalDP.countChannelModelEstimator_worstCase_limsup_le
+#print axioms FormalDP.countChannelModel_minimax_limsup_le
+
+-- Central density models supply the actual finite-partition upper bound.
+#print axioms FormalDP.CentralL1DensityModel.cellMass_eq
+#print axioms FormalDP.CentralL1DensityModel.countCenteredDerivative_apply
+#print axioms FormalDP.CentralL1DensityModel.countChannelEstimator_uniform_normalizedRisk
+#print axioms FormalDP.CentralL1DensityModel.countChannel_minimax_limsup_le
+#print axioms FormalDP.CentralL1DensityModel.countWindow_eventually_subset
+#print axioms FormalDP.CentralL1DensityModel.modelProbability_coe_center
+#print axioms FormalDP.CentralL1DensityModel.modelProbability_coe_of_mem
+#print axioms FormalDP.CentralL1DensityModel.partitionCoordinates_eq
+#print axioms FormalDP.CentralL1DensityModel.partitionCoordinates_eventually_mem
+#print axioms FormalDP.CentralL1DensityModel.partitionCoordinates_hasFDerivAt
+#print axioms FormalDP.CentralL1DensityModel.partitionCoordinates_law
+#print axioms FormalDP.CentralL1DensityModel.partitionCoordinates_mem
+#print axioms FormalDP.CentralL1DensityModel.partitionDerivative_apply
+#print axioms FormalDP.CentralL1DensityModel.partitionParameter_eventually_law
+#print axioms FormalDP.CentralL1DensityModel.partitionParameter_eventually_val
+#print axioms FormalDP.CentralL1DensityModel.partitionParameter_hasFDerivAt
+#print axioms FormalDP.CentralL1DensityModel.partitionParameter_val_center
+#print axioms FormalDP.DQMDensityModel.countChannel_minimax_limsup_le
+#print axioms FormalDP.categoricalCountCovarianceFactor_spec
+#print axioms FormalDP.categoricalCountCovarianceOperator_exists_factor
+
+-- The same calibrated count estimator on a jointly selected expanding window.
+#print axioms FormalDP.CentralL1DensityModel.countChannelEstimator_worstCase_limsup_le
+#print axioms FormalDP.CentralL1DensityModel.exists_countChannel_expanding_attainment
+
+#print axioms FormalDP.closedCategoricalCovarianceOperator_eq_secondMoment
+#print axioms FormalDP.closedCategoricalCovarianceOperator_quadratic
+#print axioms FormalDP.closedCategoricalCovarianceOperator_exists_factor
+#print axioms FormalDP.closedCategoricalCovarianceFactor_spec
+#print axioms FormalDP.charFun_closedCategoricalGaussian
+#print axioms FormalDP.closedCategoricalGaussian_interior
+#print axioms FormalDP.closedCategoricalGaussian_map_of_covariance
+#print axioms FormalDP.categoricalCellMap_apply
+#print axioms FormalDP.categoricalCellMap_indicator
+#print axioms FormalDP.categoricalCellMap_mean
+#print axioms FormalDP.categoricalCellMap_centered
+#print axioms FormalDP.closedCategoricalGaussian_map_cells
+
+-- Actual finite-partition transport and positive-cell normal forms.
+#print axioms FormalDP.closedCategoricalLaw_parameterOfLaw
+#print axioms FormalDP.closedCategoricalParameterOfLaw_law
+#print axioms FormalDP.dpCanonicalPartitionConstant_eq_of_equivalent
+#print axioms FormalDP.dpCanonicalPartitionConstant_exists_positive
+#print axioms FormalDP.dpCanonicalPartitionConstant_iInf_eq_positive
+#print axioms FormalDP.dpCanonicalPartitionConstant_le_of_coarsening
+#print axioms FormalDP.dpCanonicalProjectiveConstant_eq_positive
+#print axioms FormalDP.dpCellMerge_fullMass
+#print axioms FormalDP.dpCellMerge_fullMass_some
+#print axioms FormalDP.dpCellMerge_halfNorm_le
+#print axioms FormalDP.dpCellMerge_sum
+#print axioms FormalDP.dpPartitionCellMapCore_norm_le
+#print axioms FormalDP.dpPartitionCellMap_gaussianEmbedding
+#print axioms FormalDP.dpPartitionCellMap_norm_le
+#print axioms FormalDP.dpPartitionCellMap_raw
+#print axioms FormalDP.dpPartitionCellScoreFunction_ae_eq
+#print axioms FormalDP.dpPartitionCellScoreFunction_comp
+#print axioms FormalDP.dpPartitionClosedParameter_ae_eq
+#print axioms FormalDP.dpPartitionClosedParameter_law
+#print axioms FormalDP.dpPartitionClosedParameter_of_law
+#print axioms FormalDP.dpPartitionGaussianLaw_ae_eq
+#print axioms FormalDP.dpPartitionGaussianLaw_comp
+#print axioms FormalDP.dpPartitionGaussianLaw_of_law
+#print axioms FormalDP.dpPartitionScoreMap_ae_eq
+#print axioms FormalDP.dpPartitionScoreMap_comp
+#print axioms FormalDP.dpPartition_exists_positive_equivalent
+#print axioms FormalDP.DPFinitePartition.refinesAE_refl
+#print axioms FormalDP.DPFinitePartition.RefinesAE.trans
+#print axioms FormalDP.DPFinitePartition.exists_positive_common_refinement
+#print axioms FormalDP.DPFinitePartition.exists_positive_refining_sequence
+
+-- Canonical score windows and full-partition actual attainment.
+#print axioms FormalDP.CentralL1DensityModel.exists_partitionProfile_expanding_attainment_of_partitions
+#print axioms FormalDP.CentralL1DensityModel.exists_canonicalProjective_expanding_attainment
+#print axioms FormalDP.DQMDensityModel.exists_canonicalProjective_expanding_attainment
+#print axioms FormalDP.dpAmbientScoreMap_bddAbove_unitBall
+#print axioms FormalDP.dpAmbientScoreMap_injective_of_fisher_pos
+#print axioms FormalDP.dpAmbientScoreMap_isCompact_ball
+#print axioms FormalDP.dpAmbientScoreMap_isCompact_ball_of_fisher_pos
+
+#print axioms FormalDP.ambientProfileConstant_eq_iSup_window
+#print axioms FormalDP.ambientProfileConstant_le_canonicalProjective_zero
+#print axioms FormalDP.ambientWindowProfileConstant_le_canonicalPartition_zero
+#print axioms FormalDP.canonicalPartition_iInf_zero_le_ambientScoreSliceRisk
+#print axioms FormalDP.canonicalProjective_zero_eq_ambientProfileConstant
+#print axioms FormalDP.canonicalProjective_zero_eq_ambientProfileConstant_of_fisher_pos
+#print axioms FormalDP.canonicalProjective_zero_le_ambientProfileConstant
+#print axioms FormalDP.dpExpandingWindow_iSup_window_eq_iInf_quadratic
+#print axioms FormalDP.dpPartitionEmbedding_dist_le_L1_residual
+#print axioms FormalDP.dpPartitionFullMassCoordinate_massOperator
+#print axioms FormalDP.dpPartitionMassMap_norm_le
+#print axioms FormalDP.dpPartitionMassMap_raw
+#print axioms FormalDP.dpPartitionMassMap_score
+#print axioms FormalDP.dpPartitionProfileConstant_zero_le_projected_ambient
+#print axioms FormalDP.CentralL1DensityModel.exists_privacyRegime_efficiency_attaining_sequence
+#print axioms FormalDP.CountChannelVector.halfL1Topology_eq_piTopology
+#print axioms FormalDP.Mechanism.countReadoutChannel_probabilityTV_le_halfL1
+#print axioms FormalDP.Mechanism.countReadoutChannel_probabilityTV_le_of_reach
+#print axioms FormalDP.countChannelLatticePoint_injective
+#print axioms FormalDP.countChannelLatticePoint_measurableEmbedding
+#print axioms FormalDP.countChannelReadout_probabilityTV_le_dist
+#print axioms FormalDP.countChannelShadow_eventually_close_of_tendsto
+#print axioms FormalDP.countChannelShadow_group_limits
+#print axioms FormalDP.countChannelStateLaw_eq_countStateLaw_map
+#print axioms FormalDP.countChannelStateLaw_tendsto_of_differentiable_model
+#print axioms FormalDP.countStateLaw_tendsto_of_parameter_and_shift
+#print axioms FormalDP.exists_countChannel_actual_iid_output_profile_subseq_of_preselected
+#print axioms FormalDP.exists_countChannel_model_iid_output_onePoint_profile_subseq
+#print axioms FormalDP.exists_countChannel_model_iid_output_profile_subseq
+#print axioms FormalDP.exists_countChannel_profile_kernel_all_along
+#print axioms FormalDP.tendsto_actual_countChannel_iid_output_of_fibers
+#print axioms FormalDP.tendsto_countChannelShadow_of_tendsto
+
+#print axioms FormalDP.approxDPMinimaxRisk_congr_law
+#print axioms FormalDP.countChannelModel_minimax_liminf_ge
+#print axioms FormalDP.countChannelModel_minimax_tendsto
+#print axioms FormalDP.countChannelModel_minimax_tendsto_of_localLaw
+#print axioms FormalDP.countChannelModel_value_le_sequence_liminf
+#print axioms FormalDP.exists_countChannel_model_profile_risk_subseq
+
+#print axioms FormalDP.HasFDerivAt.exists_fixedRadius_normalized_error
+#print axioms FormalDP.countChannelModel_fixedTarget_value_le_sequence_liminf
+#print axioms FormalDP.fixedPartition_categorical_lower_of_model
+#print axioms FormalDP.fixedPartition_fixedTarget_lower_of_model
+
+#print axioms FormalDP.DQMDensityModel.fixedPartition_modelRisk_lower
+#print axioms FormalDP.DQMDensityModel.partition_frozen_windowTV_limsup_le
+#print axioms FormalDP.fixedPartition_categorical_extended_lower_of_model
+#print axioms FormalDP.fixedPartition_fixedTarget_extended_lower_of_model
+#print axioms FormalDP.fixedPartition_liminf_windowRisk_le_add_tv
+#print axioms FormalDP.fixedPartition_modelRisk_lower_of_tv
+#print axioms FormalDP.fixedPartition_normalizedWindowRisk_eq
+#print axioms FormalDP.fixedPartition_projectedWindowRisk_le_quadratic_add
+#print axioms FormalDP.fixedPartition_windowRisk_le_add
+#print axioms FormalDP.fixedPartition_windowTarget_eventually_mem_ball_of_deriv
+
+#print axioms FormalDP.DQMDensityModel.fixedPartition_q0Risk_lower
+
+#print axioms FormalDP.exists_finite_positive_partition_L2
+#print axioms FormalDP.exists_option_positive_partition_L2
+#print axioms FormalDP.exists_option_positive_partition_cellMean_L2
+#print axioms FormalDP.exists_positive_partition_conditional_L2
+#print axioms FormalDP.exists_simpleFunc_positive_fibers_L2
+#print axioms FormalDP.partition_residual_L2_le_twice
+
+#print axioms FormalDP.DQMDensityModel.canonicalProjective_le_q0_minimax_liminf
+#print axioms FormalDP.DQMDensityModel.canonicalProjective_le_q0_sequence_liminf
+#print axioms FormalDP.DQMDensityModel.exists_transition_efficiency_attaining_sequence
+
+#print axioms FormalDP.DQMDensityModel.exists_projective_efficiency_attaining_sequence
+
+#print axioms FormalDP.conditionalScore_eq_of_observation_equiv_ae
+#print axioms FormalDP.dpPartitionCellScoreVector_information
+#print axioms FormalDP.exists_positive_finite_partition_equivalent
+#print axioms FormalDP.exists_positive_refining_partition_sequence
+#print axioms FormalDP.exists_score_approximating_positive_partitions
+#print axioms FormalDP.finitePartitionInformationMatrix_posSemidef
+#print axioms FormalDP.finitePartitionScore_eq_conditionalScore
+#print axioms FormalDP.finitePartitionScore_fisherMatrix
+#print axioms FormalDP.fisherInformation_congr_ae
+#print axioms FormalDP.refiningPartitionMap_comap
+#print axioms FormalDP.refiningPartitionMap_measurable
+#print axioms FormalDP.refiningPartitionMap_refines
+#print axioms FormalDP.refining_conditionalScore_L2_tendsto
+#print axioms FormalDP.refining_conditionalScore_coord
+#print axioms FormalDP.refining_conditionalScore_fisherMatrix_tendsto
+#print axioms FormalDP.refining_conditionalScore_fisher_mono
+
+#print axioms FormalDP.exists_nonsingular_score_partitions
+
+#print axioms FormalDP.finitePartitionEmpiricalInfluence_covariance
+#print axioms FormalDP.finitePartitionEmpiricalInfluence_covariance_center
+#print axioms FormalDP.finitePartitionEmpiricalInfluence_eq_readout
+#print axioms FormalDP.finitePartitionEmpiricalInfluence_error_memLp
+#print axioms FormalDP.finitePartitionEmpiricalInfluence_integral
+#print axioms FormalDP.finitePartitionInfluence_centered
+#print axioms FormalDP.finitePartitionInfluence_centered_counts
+#print axioms FormalDP.finitePartitionInfluence_counts
+#print axioms FormalDP.finitePartitionInfluence_covariance
+#print axioms FormalDP.finitePartitionInfluence_eq_cellScore
+#print axioms FormalDP.finitePartitionInfluence_integral
+#print axioms FormalDP.finitePartitionInfluence_measurable
+#print axioms FormalDP.finitePartitionInfluence_memLp
+#print axioms FormalDP.finitePartitionInfluence_norm_le
+#print axioms FormalDP.finitePartitionInfluence_secondMoment
+#print axioms FormalDP.finitePartitionInfluence_secondMoment_center
+#print axioms FormalDP.finitePartitionReadout_centered
+#print axioms FormalDP.finitePartitionReadout_covariance
+#print axioms FormalDP.finitePartitionReadout_mul_mass
+#print axioms FormalDP.finitePartitionReadout_score
+#print axioms FormalDP.finitePartitionReadout_secondMoment
+#print axioms FormalDP.finitePartitionScoreMatrix_sum
+
+#print axioms FormalDP.Kernel.finiteProd_apply_eq_pi
+#print axioms FormalDP.event_le_add_of_pure_two_distance
+#print axioms FormalDP.exists_linear_profile_noise
+#print axioms FormalDP.exists_linear_profile_noise_of_finiteDimensional
+#print axioms FormalDP.laplaceLocationLaw_zero_memLp_two
+#print axioms FormalDP.linearProfileKernel_apply
+#print axioms FormalDP.linearProfileKernel_mechanism_eq_noise
+#print axioms FormalDP.linearProfileNoiseRate_pos
+#print axioms FormalDP.linearProfileNoise_event
+#print axioms FormalDP.linearProfileNoise_mechanism_isApproxDP
+#print axioms FormalDP.linearQueryLaplaceNoise_kernel_eq_product
+#print axioms FormalDP.linearQueryLaplaceNoise_pure
+#print axioms FormalDP.linearQueryRow_apply
+#print axioms FormalDP.vectorLaplaceLaw_centered
+#print axioms FormalDP.vectorLaplaceLaw_memLp_two
+#print axioms FormalDP.vectorLaplaceNoise_translatedLaw
+
+/- Actual finite-partition influence risk and weighted moments. -/
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.mechanismRisk_scaled_noise_quadratic_of_mean
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.weightedSecondMoment_eq_trace
+#print axioms FormalDP.finitePartitionEmpiricalInfluence_measurable
+#print axioms FormalDP.finitePartitionEmpiricalInfluence_memLp
+#print axioms FormalDP.finitePartitionInfluenceRelease_kernel_centered_counts
+#print axioms FormalDP.finitePartitionInfluenceRelease_risk
+#print axioms FormalDP.finitePartitionInfluenceRelease_risk_center
+#print axioms FormalDP.finitePartitionInfluenceRelease_risk_centered_counts
+#print axioms FormalDP.integral_quadratic_centered_affine
+#print axioms FormalDP.memLp_two_integrable_quadratic
+#print axioms FormalDP.secondMoment_weighted_trace
+
+#print axioms FormalDP.CountChannelVector.normedSpaceCore
+#print axioms FormalDP.CountChannelVector.readout_apply
+#print axioms FormalDP.dist_countChannelQuery_comp_le_of_adjacent
+#print axioms FormalDP.dpCalibratedNoiseWeight_eq
+#print axioms FormalDP.dpCalibratedNoiseWeight_tendsto_zero
+#print axioms FormalDP.dpCalibratedScale_eventually_pos
+#print axioms FormalDP.dpPartitionInfluenceEstimator_isApproxDP
+#print axioms FormalDP.dpPartitionInfluenceEstimator_kernel_of_zero
+#print axioms FormalDP.dpPartitionInfluenceEstimator_normalizedRisk
+#print axioms FormalDP.dpPartitionInfluenceNoise_weightedTerm_tendsto_zero
+#print axioms FormalDP.dpPartitionInfluenceNormalized_budget_risk
+#print axioms FormalDP.dpPartitionInfluenceNormalized_eq_constant
+#print axioms FormalDP.dpPartitionInfluenceNormalized_eq_release
+#print axioms FormalDP.dpPartitionInfluenceNormalized_eventually_eq_release
+#print axioms FormalDP.dpPartitionInfluenceNormalized_isApproxDP
+#print axioms FormalDP.dpPartitionInfluenceNormalized_risk
+#print axioms FormalDP.dpPartitionInfluenceNormalized_risk_of_zero
+#print axioms FormalDP.dpPartitionInfluenceQuery_measurable
+#print axioms FormalDP.dpPartitionInfluenceQuery_readout
+#print axioms FormalDP.dpPartitionInfluenceQuery_sensitivity
+#print axioms FormalDP.dpPartitionInfluenceRaw_isApproxDP
+
+#print axioms FormalDP.CentralL1DensityModel.dpPartitionInfluenceEstimator_uniform_normalizedRisk
+#print axioms FormalDP.CentralL1DensityModel.finitePartitionInfluence_covariance_tendstoUniformlyOn
+#print axioms FormalDP.CentralL1DensityModel.finitePartitionInfluence_mean_hasFDerivAt
+#print axioms FormalDP.CentralL1DensityModel.finitePartitionInfluence_targetBias_tendstoUniformlyOn
+#print axioms FormalDP.CentralL1DensityModel.fullPartitionMass_derivative_apply
+#print axioms FormalDP.CentralL1DensityModel.fullPartitionMass_derivative_eq_score
+#print axioms FormalDP.CentralL1DensityModel.fullPartitionMass_hasFDerivAt
+#print axioms FormalDP.ContinuousAt.affineWindow_tendstoUniformlyOn
+#print axioms FormalDP.HasFDerivAt.normalized_affineWindow_tendstoUniformlyOn
+#print axioms FormalDP.tendstoUniformlyOn_comp_of_continuousAt
+#print axioms FormalDP.tendstoUniformlyOn_pair
+
+#print axioms FormalDP.CentralL1DensityModel.exists_sampling_influence_attaining_sequence
+#print axioms FormalDP.DQMDensityModel.exists_sampling_influence_attaining_sequence
+
+#print axioms FormalDP.DQMDensityModel.sampling_fixedRadius_target_risk_liminf
+#print axioms FormalDP.DQMDensityModel.sampling_expandingWindow_target_risk_liminf
+#print axioms FormalDP.DQMDensityModel.sampling_fixedRadius_target_approxDP_minimax_lower
+#print axioms FormalDP.DQMDensityModel.sampling_expandingWindow_target_approxDP_minimax_lower
+
+#print axioms FormalDP.DQMDensityModel.sampling_q0_sequence_liminf
+#print axioms FormalDP.DQMDensityModel.sampling_q0_minimax_liminf
+#print axioms FormalDP.DQMDensityModel.exists_sampling_efficiency_attaining_sequence
+
+#print axioms FormalDP.exists_finite_transition_budget_sequence
+#print axioms FormalDP.DQMDensityModel.q0_sequence_fisher_liminf_of_samplingShare
+#print axioms FormalDP.DQMDensityModel.canonicalProjective_fisher_lower
+#print axioms FormalDP.DQMDensityModel.canonicalProjective_sampling_liminf
+
+#print axioms FormalDP.dpCalibratedNoiseWeight_tendsto_of_lambda
+#print axioms FormalDP.dpPartitionInfluenceNoise_weightedTerm_tendsto_of_lambda
+#print axioms FormalDP.CentralL1DensityModel.dpPartitionInfluenceEstimator_uniform_normalizedRisk_finiteLambda
+#print axioms FormalDP.DQMDensityModel.canonicalProjective_partition_upper
+#print axioms FormalDP.DQMDensityModel.canonicalProjective_sampling_tendsto
+
+#print axioms FormalDP.DQMDensityModel.allRegimeEfficiencyConstant_coe
+#print axioms FormalDP.DQMDensityModel.allRegimeEfficiencyConstant_top
+#print axioms FormalDP.DQMDensityModel.allRegimeEfficiencyConstant_sampling_tendsto
+#print axioms FormalDP.DQMDensityModel.allRegimeEfficiencyConstant_zero
+#print axioms FormalDP.DQMDensityModel.exists_allRegime_efficiency_attaining_sequence
+
+#print axioms FormalDP.le_iSup_liminf_of_diverging_diagonal_lower
+#print axioms FormalDP.DQMDensityModel.allRegime_q0_sequence_liminf
+#print axioms FormalDP.DQMDensityModel.allRegime_q0_minimax_liminf
+#print axioms FormalDP.DQMDensityModel.allRegime_fixedWindow_minimax_characterization
+
+#print axioms FormalDP.approxDPMinimaxRisk_embedding_le
+#print axioms FormalDP.truncatedLaplaceLaw_integral_sq_pos
+#print axioms FormalDP.scalarProfileMoment_pos
+#print axioms FormalDP.boundedMeanDP_bernoulli_minimax_le
+#print axioms FormalDP.boundedMeanDP_minimax_le_projected
+#print axioms FormalDP.boundedMeanDP_finite_minimax_lower
+#print axioms FormalDP.boundedMeanDP_sampling_minimax_lower
+#print axioms FormalDP.boundedMeanDP_global_efficiency
+#print axioms FormalDP.boundedMeanDPEfficiencyConstant_pos
+#print axioms FormalDP.boundedMeanDPEfficiencyConstant_ne_top
+#print axioms FormalDP.boundedMeanDP_benchmark_tendsto
+#print axioms FormalDP.boundedMeanDP_global_risk_asymptotic
+
+#print axioms FormalDP.boundedFunctionDPMechanism_isApproxDP
+#print axioms FormalDP.boundedFunctionDP_risk_sandwich
+#print axioms FormalDP.boundedFunctionDP_bernoulli_minimax_le
+#print axioms FormalDP.boundedFunctionDP_global_efficiency
+#print axioms FormalDP.boundedFunctionDP_global_risk_asymptotic
+#print axioms FormalDP.boundedFunctionMean_eq_scalar_integral
+
+#print axioms FormalDP.vectorLaplaceLaw_memLp_four
+#print axioms FormalDP.vectorLaplaceNoise_fourthMoment_ne_top
+#print axioms FormalDP.dpPilotMeanNoise_fourthMoment_ne_top
+#print axioms FormalDP.dpPilotMeanRaw_isApproxDP
+#print axioms FormalDP.dpPilotMeanMechanism_isApproxDP
+#print axioms FormalDP.dpPilotMeanMechanism_eq_noisyMean
+#print axioms FormalDP.dpPilotMeanMechanism_fourthRisk_le
+#print axioms FormalDP.exists_dpPilot_readout
+#print axioms FormalDP.dpPilot_readout_fourthRisk_le
+#print axioms FormalDP.dpPilot_calibratedScale_eventually
+#print axioms FormalDP.exists_dpCompact_pilot_of_unitDiameter
+#print axioms FormalDP.exists_dpCompact_pilot_of_bounded
+#print axioms FormalDP.exists_dpCompact_categorical_pilot
+
+#print axioms FormalDP.scaled_localRisk_le_dpCompactRelativeMaxRisk
+#print axioms FormalDP.scaled_localMinimax_le_dpCompactRelativeMinimax
+#print axioms FormalDP.DQMDensityModel.dpCompactMinimax_lower_at_interior
+#print axioms FormalDP.DQMDensityModel.dpCompactRelativeMinimax_lower_at_interior
+#print axioms FormalDP.DQMDensityModel.exists_dpCompactMinimax_lower_max
+#print axioms FormalDP.DQMDensityModel.dpCompactRelativeMinimax_lower
+
+#print axioms FormalDP.boundedLipschitzDist_comm
+#print axioms FormalDP.boundedLipschitzDist_tendsto_zero_of_common_limit
+#print axioms FormalDP.bounded_triangular_charFun_pow_tendsto_of_rowSize
+#print axioms FormalDP.categoricalIIDSumLaw_tendsto_gaussian_of_rowSize
+#print axioms FormalDP.complex_one_add_pow_tendsto_of_rowSize
+#print axioms FormalDP.countStateLaw_tendsto_of_moving_center_and_rowSize
+#print axioms FormalDP.countStateLaw_uniform_map_of_contDiffOn
+#print axioms FormalDP.countStateLaw_uniform_of_contDiffOn
+#print axioms FormalDP.countStateLaw_uniform_of_parameter_and_shift
+#print axioms FormalDP.countStateLimitLaw_tendsto_of_parameter_and_mean
+#print axioms FormalDP.dpBlock_scale_limits
+#print axioms FormalDP.dpCalibratedEta_block_scale_limits
+#print axioms FormalDP.dpCompact_countChannelState_uniform
+#print axioms FormalDP.dpCompact_countState_uniform
+#print axioms FormalDP.strictFDerivAt_scaled_moving_increment_tendsto
+#print axioms FormalDP.tendstoUniformlyOn_zero_of_compact_subsequences
+#print axioms FormalDP.vectorIIDSumLaw_tendsto_scaled_gaussian_of_rowSize
+
+#print axioms FormalDP.additiveOutputProbabilityMeasure_dirac_zero
+#print axioms FormalDP.additiveOutputProbabilityMeasure_map
+#print axioms FormalDP.boundedLipschitzDist_additive_le
+#print axioms FormalDP.boundedLipschitzDist_additive_tendstoUniformlyOn
+#print axioms FormalDP.boundedLipschitzDist_map_le
+#print axioms FormalDP.boundedLipschitzDist_map_tendstoUniformlyOn
+#print axioms FormalDP.charFun_translatedCategoricalGaussianLaw_scaled
+#print axioms FormalDP.countStateCenteredEmbedding_add
+#print axioms FormalDP.countStateCompletedLaw_dist_le
+#print axioms FormalDP.countStateCompletedLaw_map_eq
+#print axioms FormalDP.countStateCompletedLaw_one
+#print axioms FormalDP.countStateCompletedLaw_zero
+#print axioms FormalDP.countStateLimitLaw_add_completion
+#print axioms FormalDP.countStateLimitLaw_completed_mean
+#print axioms FormalDP.dpBlockOutputScale_mean
+#print axioms FormalDP.dpBlockOutputScale_mul_sqrt
+#print axioms FormalDP.dpBlockOutputScale_one
+#print axioms FormalDP.dpBlockOutputScale_pos
+#print axioms FormalDP.dpBlockOutputScale_sq
+#print axioms FormalDP.dpBlockOutputScale_sq_tendsto
+#print axioms FormalDP.dpBlockOutputScale_target
+#print axioms FormalDP.dpBlockOutputScale_zero
+#print axioms FormalDP.dpCompact_countChannelState_completed_uniform
+#print axioms FormalDP.dpCompact_countState_completed_uniform
+#print axioms FormalDP.profileRisk_postprocess_smul
+#print axioms FormalDP.translatedCategoricalGaussianLaw_add
+#print axioms FormalDP.translatedCategoricalGaussianLaw_zero
+#print axioms FormalDP.ProfileKernel.boundedLipschitzLift_norm_le
+#print axioms FormalDP.ProfileKernel.integral_sub_le_boundedLipschitzDist
+#print axioms FormalDP.dpCompactCountInput_continuous
+#print axioms FormalDP.dpCompactProjectedKernel_ae_ball
+#print axioms FormalDP.dpCompactProjectedLoss_norm_le
+#print axioms FormalDP.dpCompactProjectedRisk_continuous
+#print axioms FormalDP.dpCompactProjectedRisk_le_original
+#print axioms FormalDP.dpCompactProjectedRisk_nonneg
+#print axioms FormalDP.dpCompactProjectedRisk_ofReal
+#print axioms FormalDP.dpCompactProjectedRisk_target_sub_le
+#print axioms FormalDP.dpCompactProjectedRisk_tendstoUniformlyOn
+#print axioms FormalDP.dpCompact_countChart_risk_uniform
+#print axioms FormalDP.exists_dpCompact_count_charts
+#print axioms FormalDP.exists_dpCompact_count_charts_with_sample_risk
+#print axioms FormalDP.exists_dpCompact_projected_charts
+#print axioms FormalDP.profileKernel_integral_sub_tendstoUniformlyOn
+
+#print axioms FormalDP.adaptiveBlockMechanism_apply
+#print axioms FormalDP.adaptiveParallelKernel_apply
+#print axioms FormalDP.adjacent_split_blocks
+#print axioms FormalDP.continuousProbabilityKernel_apply
+#print axioms FormalDP.countStateGaussianKernel_apply
+#print axioms FormalDP.countStateGaussianLaw_continuous
+#print axioms FormalDP.dpCompactCountQuery_measurable
+#print axioms FormalDP.dpCompactCountRelease_apply
+#print axioms FormalDP.dpCompactCountRelease_isApproxDP
+#print axioms FormalDP.dpCompactGaussianCountRelease_apply
+#print axioms FormalDP.dpCompactGaussianCountRelease_iidLaw
+#print axioms FormalDP.dpCompactGaussianCountRelease_mechanismRisk
+#print axioms FormalDP.dpCompactTwoStageEstimator_isApproxDP
+#print axioms FormalDP.dpCompact_exists_measurable_chart_selection
+#print axioms FormalDP.isApproxDPKernel_adaptiveParallel
+#print axioms FormalDP.isApproxDP_adaptiveBlockMechanism
+#print axioms FormalDP.isApproxDP_adaptiveBlockMechanism_sameBudget
+#print axioms FormalDP.probabilityMeasure_measurable_of_continuous
+
+#print axioms FormalDP.adaptiveBlockMechanism_iid_lintegral
+#print axioms FormalDP.countStateCenteredEmbedding_smul
+#print axioms FormalDP.dpBlockOutputScale_sq_le_two
+#print axioms FormalDP.dpCompactProjectedRisk_affine_le
+#print axioms FormalDP.dpCompactTwoStageEstimator_mechanismRisk
+#print axioms FormalDP.dpCompactTwoStageEstimator_projected_risk_le
+#print axioms FormalDP.dpCompact_completed_countChart_risk_uniform
+#print axioms FormalDP.dpCompact_profile_affine_target_risk_le
+#print axioms FormalDP.exists_dpCompact_completed_count_charts
+#print axioms FormalDP.lintegral_le_localRisk_add_fourthMoment
+#print axioms FormalDP.lintegral_quadratic_tail_le_fourthMoment
+#print axioms FormalDP.one_le_dpBlockOutputScale
+
+#print axioms FormalDP.compact_contDiff_lipschitzOn
+#print axioms FormalDP.compact_contDiff_normalized_remainder
+#print axioms FormalDP.dpCompact_count_derivative_bound
+#print axioms FormalDP.dpCompact_target_lipschitz
+#print axioms FormalDP.dpCompact_target_remainder
+#print axioms FormalDP.exists_dpCompact_categorical_pilot_with_constant
+#print axioms FormalDP.exists_dpCompact_completed_target_charts
+#print axioms FormalDP.lintegral_continuous_difference_le_fourthMoment
+#print axioms FormalDP.lintegral_continuous_difference_uniform_of_fourthMoment
+#print axioms FormalDP.lintegral_continuous_le_of_fourthMoment
+
+#print axioms FormalDP.Mechanism.castSize_iidRisk
+#print axioms FormalDP.dpCompact_twoStage_tail_le
+#print axioms FormalDP.dpMainBlock_fraction_tendsto
+#print axioms FormalDP.dpPilotBlock_add_mainBlock
+#print axioms FormalDP.dpPilotBlock_fraction_tendsto
+#print axioms FormalDP.dpPilotBlock_le
+#print axioms FormalDP.dpPilot_fourthMoment_scale_bound
+#print axioms FormalDP.exists_dpCompact_fixedSplit_risk_bound
+#print axioms FormalDP.exists_dpCompact_twoStage_risk_bound
+#print axioms FormalDP.exists_dpCompact_twoStage_uniform_bound
+
+#print axioms FormalDP.dpBlock_varianceRatio_mul_outputScale
+#print axioms FormalDP.dpBlock_varianceRatio_tendsto
+#print axioms FormalDP.dpCompactRelativeMaxRisk_le_of_pointwise
+#print axioms FormalDP.dpCompact_scaled_maxRisk_le_of_pointwise
+#print axioms FormalDP.exists_dpCompact_finite_limsup_upper
+#print axioms FormalDP.exists_dpCompact_finite_maxRisk_upper
+#print axioms FormalDP.exists_dpCompact_finite_uniform_upper
+
+#print axioms FormalDP.dpCompactFinite_minimax_lower_of_mem_nhds
+#print axioms FormalDP.dpCompactFinite_minimax_lower_on_closure
+#print axioms FormalDP.dpCompactFinite_relative_lower_at_interior
+#print axioms FormalDP.exists_dpCompactFinite_efficiency
+
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.mechanismRisk_affine_noise_quadratic_of_mean
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.weightedSecondMoment_le_opNorm
+#print axioms FormalDP.categoricalCountReadout_covariance
+#print axioms FormalDP.categoricalCountReadout_mean
+#print axioms FormalDP.categoricalCountReadout_memLp
+#print axioms FormalDP.countStateCenteredLinearEmbedding_apply
+#print axioms FormalDP.dpCalibratedNoiseWeight_block_tendsto_zero
+#print axioms FormalDP.dpCompactInfluenceNoise_sampling_uniform
+#print axioms FormalDP.dpCompactInfluenceNoise_uniform
+#print axioms FormalDP.dpCompactInfluenceRelease_apply
+#print axioms FormalDP.dpCompactInfluenceRelease_isApproxDP
+#print axioms FormalDP.dpCompactInfluenceRelease_risk
+#print axioms FormalDP.dpCompactSamplingEstimator_isApproxDP
+#print axioms FormalDP.dpCompactSamplingEstimator_physical_risk
+#print axioms FormalDP.dpCompactSamplingEstimator_risk
+#print axioms FormalDP.linearProfileFamilyKernel_apply
+#print axioms FormalDP.linearProfileFamilyKernel_event
+#print axioms FormalDP.linearProfileNoise_secondMoment
+#print axioms FormalDP.linearProfileNoise_secondMoment_continuous
+#print axioms FormalDP.linearProfileNoise_weightedSecondMoment_bounded_on_compact
+#print axioms FormalDP.linearQueryLaplaceScales_continuous
+#print axioms FormalDP.vectorLaplaceLaw_coordinate_secondMoment
+#print axioms FormalDP.vectorLaplaceLocationKernel_apply
+#print axioms FormalDP.vectorLaplaceNoise_secondMoment
+#print axioms FormalDP.vectorLaplaceNoise_translatedLaw_eq_standard_map
+#print axioms FormalDP.CountChannelCentered.readout_apply
+#print axioms FormalDP.CountChannelCentered.readout_continuous
+#print axioms FormalDP.CountChannelVector.readout_continuous
+#print axioms FormalDP.categoricalBaselineMatrix_covariance
+#print axioms FormalDP.categoricalBaselineMatrix_mulVec
+#print axioms FormalDP.categoricalBaselineMatrix_none
+#print axioms FormalDP.categoricalBaselineMatrix_some
+#print axioms FormalDP.countStateCenteredEmbedding_val
+#print axioms FormalDP.countStateCenteredReadout_matrix
+#print axioms FormalDP.dpCompactDerivative_injective_of_bound
+#print axioms FormalDP.dpCompactEfficientInformation_posDef
+#print axioms FormalDP.dpCompactEfficientReadout_continuous
+#print axioms FormalDP.dpCompactEfficientReadout_covariance
+#print axioms FormalDP.dpCompactEfficientReadout_derivative
+#print axioms FormalDP.dpCompactModelReadout_continuous
+#print axioms FormalDP.dpCompactModelReadout_derivative
+#print axioms FormalDP.dpCompactModelReadout_noise_sampling_uniform
+#print axioms FormalDP.dpCompactModelSamplingCovariance_continuous
+#print axioms FormalDP.dpCompactModelSamplingCovariance_diagonal
+#print axioms FormalDP.dpCompactModelSamplingCovariance_uniform
+#print axioms FormalDP.dpCompactModelSamplingEstimator_isApproxDP
+#print axioms FormalDP.dpCompactModelSamplingEstimator_risk
+#print axioms FormalDP.dpCompactProbabilityDerivative_injective
+#print axioms FormalDP.dpCompactProbabilityDerivative_mulVec
+#print axioms FormalDP.dpCompactProbabilityDerivative_sum
+#print axioms FormalDP.finiteProbabilityInformation_posDef
+#print axioms FormalDP.finiteProbabilityReadout_centered
+#print axioms FormalDP.finiteProbabilityReadout_continuous
+#print axioms FormalDP.finiteProbabilityReadout_covariance
+#print axioms FormalDP.finiteProbabilityReadout_derivative
+#print axioms FormalDP.finiteProbabilityReadout_mul_mass
+#print axioms FormalDP.rectangularOperatorMatrix_apply
+#print axioms FormalDP.rectangularOperatorMatrix_continuous
+#print axioms FormalDP.rectangularOperatorMatrix_mulVec
+
+#print axioms FormalDP.compact_contDiff_lipschitzOn_normed
+#print axioms FormalDP.compact_contDiff_quadratic_remainder
+#print axioms FormalDP.dpCompactModelSamplingBias_loss_le
+#print axioms FormalDP.dpCompactModelSamplingBias_pilot_risk
+#print axioms FormalDP.dpCompactModelSamplingBias_quadratic
+#print axioms FormalDP.dpCompactModelSamplingCovariance_pilot_uniform
+#print axioms FormalDP.dpCompactModelSamplingCovariance_trace_nonneg
+#print axioms FormalDP.dpCompactModelSamplingEstimator_risk_le
+#print axioms FormalDP.lintegral_continuous_diagonal_difference_le_fourthMoment
+#print axioms FormalDP.lintegral_continuous_diagonal_difference_uniform_of_fourthMoment
+#print axioms FormalDP.lintegral_continuous_diagonal_le_fourthMoment
+
+#print axioms FormalDP.dpBlock_resources_tendsto
+#print axioms FormalDP.dpBlock_samplingRiskWeights
+#print axioms FormalDP.dpPilot_fourthMoment_normalized_tendsto
+#print axioms FormalDP.dpRemainingBlock_fraction_tendsto
+#print axioms FormalDP.exists_dpCompact_categorical_pilot_negligible
+#print axioms FormalDP.exists_dpPilot_negligible_fourthMoment
+
+#print axioms FormalDP.exists_dpCompact_sampling_limsup_upper
+#print axioms FormalDP.exists_dpCompact_sampling_maxRisk_upper
+#print axioms FormalDP.exists_dpCompact_sampling_uniform_upper
+
+-- Actual categorical submodels and compact sampling efficiency.
+#print axioms FormalDP.approxDPMinimaxRisk_subtype
+#print axioms FormalDP.categoricalBaselineMatrix_information
+#print axioms FormalDP.categoricalProbabilityInformation_eq
+#print axioms FormalDP.categoricalSubmodelDQM_densityL1_contDiff
+#print axioms FormalDP.categoricalSubmodelDQM_fisher
+#print axioms FormalDP.categoricalSubmodelDQM_fisher_posDef
+#print axioms FormalDP.categoricalSubmodelDQM_law
+#print axioms FormalDP.dpCompactRelativeMaxRisk_subtype
+#print axioms FormalDP.dpCompactRelativeMinimaxRisk_subtype
+#print axioms FormalDP.dpCompactSamplingConstant_eq_allRegime
+#print axioms FormalDP.exists_dpCompactSampling_efficiency
+#print axioms FormalDP.exists_dpCompactFiniteAlphabet_efficiency
+
+-- Actual smooth finite-partition sampling charts.
+#print axioms FormalDP.C1DensityScoreModel.exists_partitionParameter_chart
+#print axioms FormalDP.C1DensityScoreModel.exists_sampling_partition_chart
+#print axioms FormalDP.C1DensityScoreModel.exists_sampling_partition_charts
+#print axioms FormalDP.C1DensityScoreModel.partitionCoordinates_contDiff_of_density
+#print axioms FormalDP.C1DensityScoreModel.partitionCoordinates_derivative_injective
+#print axioms FormalDP.C1DensityScoreModel.partitionCoordinates_full_derivative
+#print axioms FormalDP.C1DensityScoreModel.partitionCoordinates_weights
+#print axioms FormalDP.C1DensityScoreModel.partitionInformation_continuousAt
+#print axioms FormalDP.C1DensityScoreModel.partitionInformation_eq
+#print axioms FormalDP.C1DensityScoreModel.partitionInformation_eventually_posDef
+#print axioms FormalDP.C1DensityScoreModel.partitionParameter_information_eq
+#print axioms FormalDP.C1DensityScoreModel.partitionTargetRisk_continuousAt
+
+-- Actual moving score-window geometry.
+#print axioms FormalDP.C1DensityScoreModel.density_derivative_injective
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_continuousOn
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_continuous_restrict
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_eq
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_eq_central
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_eventually_lt
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_isCompact_windows
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_nonneg
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_sub_le
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_target_bound
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_uniform_equivalence
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_uniform_radius
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_uniform_relative
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_uniform_window_inclusion
+#print axioms FormalDP.compact_linearFamily_lower_bound
+
+-- Actual general-model finite-profile partition charts and releases.
+#print axioms FormalDP.C1DensityScoreModel.countChart_value_eq_canonicalPartition
+#print axioms FormalDP.C1DensityScoreModel.countProfile_chart_neighborhood
+#print axioms FormalDP.C1DensityScoreModel.countProfile_chart_risk_uniform
+#print axioms FormalDP.C1DensityScoreModel.exists_finiteProfile_partition_chart
+#print axioms FormalDP.C1DensityScoreModel.exists_finiteProfile_partition_charts
+#print axioms FormalDP.C1DensityScoreModel.exists_finiteProfile_partition_charts_with_sample_risk
+#print axioms FormalDP.C1DensityScoreModel.exists_finiteProfile_partition_releases
+#print axioms FormalDP.C1DensityScoreModel.scoreTangentNorm_eventually_add_mem
+#print axioms FormalDP.DQMDensityModel.exists_compact_finiteProfile_partition_releases
+#print axioms FormalDP.dpCompactCountInput_continuousAt
+#print axioms FormalDP.dpCompactPartitionRelease_isApproxDP
+#print axioms FormalDP.dpCompactPartitionRelease_quadraticRisk
+#print axioms FormalDP.dpCompactProjectedRisk_continuousAt
+
+-- General-model heterogeneous partition releases and full iid risk.
+#print axioms FormalDP.Mechanism.ext
+#print axioms FormalDP.countChannelCompletedLaw_categorical
+#print axioms FormalDP.countChannelStateLaw_eq_iidMap
+#print axioms FormalDP.dpCompactGaussianCountRelease_iidLaw_of_probability
+#print axioms FormalDP.dpCompactGeneralTwoStageEstimator_isApproxDP
+#print axioms FormalDP.dpCompactGeneralTwoStageEstimator_mechanismRisk
+#print axioms FormalDP.dpCompactGeneralTwoStageEstimator_projected_risk_le
+#print axioms FormalDP.dpCompactPartitionFamilyRelease_atHistory
+#print axioms FormalDP.dpCompactPartitionFamilyRelease_isApproxDP
+#print axioms FormalDP.dpCompactPartitionFamilyRelease_mechanismRisk
+#print axioms FormalDP.dpCompactPartitionGaussianRelease_atHistory
+#print axioms FormalDP.dpCompactPartitionGaussianRelease_isApproxDP
+#print axioms FormalDP.dpCompactPartitionGaussianRelease_mechanismRisk
+#print axioms FormalDP.dpCompact_measurable_partition_centers
+#print axioms FormalDP.selectedKernel_apply
+
+-- Gaussian-completed general-model charts and nonlinear targets.
+#print axioms FormalDP.C1DensityScoreModel.countProfile_completed_chart_risk_uniform
+#print axioms FormalDP.C1DensityScoreModel.exists_finiteProfile_partition_charts_with_completed_risk
+#print axioms FormalDP.C1DensityScoreModel.exists_finiteProfile_partition_charts_with_target_risk
+
+-- Actual general-model compact risk assembly.
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_fixedSplit_risk_bound
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_twoStage_risk_bound
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_twoStage_uniform_bound
+#print axioms FormalDP.exists_dpCompact_pilot_of_bounded_with_constant
+
+-- General-model finite-regime compact efficiency and shared diagonal.
+#print axioms FormalDP.exists_dpCompact_uniform_upper_of_fixedSplit
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_finite_uniform_upper
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_finite_maxRisk_upper
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_finite_limsup_upper
+#print axioms FormalDP.DQMDensityModel.exists_compact_finite_efficiency
+
+-- Actual heterogeneous sampling release and zero-cell risk.
+#print axioms FormalDP.closedCategoricalCountReadout_covariance
+#print axioms FormalDP.closedCategoricalCountReadout_mean
+#print axioms FormalDP.closedCategoricalCountReadout_memLp
+#print axioms FormalDP.dpCompactGeneralSamplingEstimator_isApproxDP
+#print axioms FormalDP.dpCompactGeneralSamplingEstimator_physical_risk
+#print axioms FormalDP.dpCompactGeneralSamplingEstimator_risk
+#print axioms FormalDP.dpCompactMeasurableInfluenceRelease_apply
+#print axioms FormalDP.dpCompactMeasurableInfluenceRelease_isApproxDP
+#print axioms FormalDP.dpCompactMeasurableInfluenceRelease_risk_closed
+#print axioms FormalDP.dpCompactPartitionInfluenceFamilyRelease_atHistory
+#print axioms FormalDP.dpCompactPartitionInfluenceFamilyRelease_isApproxDP
+#print axioms FormalDP.dpCompactPartitionInfluenceRelease_atHistory
+#print axioms FormalDP.dpCompactPartitionInfluenceRelease_isApproxDP
+#print axioms FormalDP.dpCompactPartitionInfluenceRelease_risk
+#print axioms FormalDP.linearProfileMeasurableFamilyKernel_apply
+
+#print axioms FormalDP.dpCompactModelReadout_continuousOn
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_sampling_readouts
+#print axioms FormalDP.continuous_difference_le_fourthPower
+#print axioms FormalDP.dpCompactSamplingReadoutCovariance_variation
+#print axioms FormalDP.dpCompactSampling_readout_components
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_sampling_risk_family
+
+#print axioms FormalDP.exists_dpCompact_pilot_negligible_of_bounded
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_sampling_fixedTolerance_upper
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_sampling_uniform_upper
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_sampling_maxRisk_upper
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_sampling_limsup_upper
+#print axioms FormalDP.DQMDensityModel.exists_compact_sampling_efficiency
+#print axioms FormalDP.DQMDensityModel.exists_compact_general_efficiency
+
+-- Categorical vector profile constant and parameter-free centered near-optimal noises.
+#print axioms FormalDP.ProfileKernel.coordinateScaledLocationRisk_postprocess
+#print axioms FormalDP.ProfileKernel.coordinateScaledLocationRisk_postprocess_inv
+#print axioms FormalDP.coordinateScaledLocationMinimaxRisk_eq
+#print axioms FormalDP.gaussianCoordinateScaledLocationMinimaxRisk_eq
+#print axioms FormalDP.countStateCenteredEquiv_apply
+#print axioms FormalDP.countStateCenteredEquiv_symm_apply
+#print axioms FormalDP.dpCategorical_finiteConfiguration_value
+#print axioms FormalDP.centeredAdditiveProfileValue_quadratic_ne_top
+#print axioms FormalDP.dpCategoricalAdditiveNoiseValue_ne_top
+#print axioms FormalDP.CenteredAdditiveProfile.quadraticMoment_ne_top
+#print axioms FormalDP.exists_dpCategorical_nearOptimalNoise
+#print axioms FormalDP.categoricalBaselineMatrix_weightedTrace
+
+#print axioms FormalDP.weightedCompactProjection_mem
+#print axioms FormalDP.weightedCompactProjection_eq_self
+#print axioms FormalDP.weightedCompactProjection_continuous
+#print axioms FormalDP.weightedCompactProjection_quadraticLoss_le
+#print axioms FormalDP.mechanismRisk_weightedCompactProjection_le
+#print axioms FormalDP.closedCategoricalSimplex_nonempty
+#print axioms FormalDP.closedCategoricalSimplex_convex
+#print axioms FormalDP.closedCategoricalParameter_norm_le_one
+#print axioms FormalDP.closedCategoricalSimplex_isCompact
+#print axioms FormalDP.closedCategoricalCountVector_memLp
+#print axioms FormalDP.closedCategoricalCountVector_mean
+#print axioms FormalDP.closedCategoricalCountVector_covariance
+#print axioms FormalDP.closedCategoricalCountVector_uncentered_memLp
+#print axioms FormalDP.CenteredAdditiveProfile.linearNoise_kernel
+#print axioms FormalDP.CenteredAdditiveProfile.linearNoise_weightedMoment
+#print axioms FormalDP.dpCategoricalHistogramRaw_apply
+#print axioms FormalDP.dpCategoricalHistogramRaw_isApproxDP
+#print axioms FormalDP.dpCategoricalHistogramRaw_risk
+#print axioms FormalDP.dpCategoricalHistogram_isApproxDP
+#print axioms FormalDP.dpCategoricalHistogram_risk_le
+#print axioms FormalDP.dpCategoricalHistogram_output_simplex
+#print axioms FormalDP.dpCategoricalHistogramRaw_zero_scale
+
+#print axioms FormalDP.dpLimitSamplingShare_nonneg
+#print axioms FormalDP.dpLimitSamplingShare_le_one
+#print axioms FormalDP.dpCalibratedRiskWeights_tendsto
+#print axioms FormalDP.categoricalWeightedCovarianceTrace_continuous
+#print axioms FormalDP.categoricalWeightedCovarianceTrace_nonneg
+#print axioms FormalDP.categoricalWeightedCovarianceTrace_pos
+#print axioms FormalDP.dpCategoricalEfficiencyConstant_continuous
+#print axioms FormalDP.dpCategoricalEfficiencyConstant_finite
+#print axioms FormalDP.dpCategoricalEfficiencyConstant_sampling
+#print axioms FormalDP.dpCategoricalHistogramRaw_normalizedRisk
+#print axioms FormalDP.exists_dpCategorical_nearOptimalNoise_real
+#print axioms FormalDP.dpCategoricalHistogramRaw_uniformRisk
+#print axioms FormalDP.dpCategoricalHistogram_uniform_upper
+#print axioms FormalDP.dpCategorical_finiteConfiguration_constant
+#print axioms FormalDP.exists_dpCategoricalHistogram_uniform_upper
+
+#print axioms FormalDP.dpCategoricalHistogramRaw_risk_ne_top
+#print axioms FormalDP.dpCategoricalHistogram_risk_ne_top
+
+#print axioms FormalDP.CenteredAdditiveProfile.normSecondMoment_lower_bound
+#print axioms FormalDP.centeredAdditiveProfileValue_norm_sq_lower_bound
+#print axioms FormalDP.centeredAdditiveProfileValue_quadratic_pos
+#print axioms FormalDP.dpCategoricalAdditiveNoiseValue_pos
+#print axioms FormalDP.dpCategoricalEfficiencyConstant_pos
+
+#print axioms FormalDP.categoricalParameterAt_apply
+#print axioms FormalDP.categoricalParameterAt_hasFDerivAt
+#print axioms FormalDP.dpCategorical_sampling_constant
+#print axioms FormalDP.dpCategorical_minimax_lower_at_interior
+#print axioms FormalDP.dpCategorical_minimax_lower_on_closure
+#print axioms FormalDP.dpCategorical_relative_minimax_lower
+#print axioms FormalDP.exists_dpCategoricalHistogram_compact_efficiency
+#print axioms FormalDP.dpCategoricalAdditiveNoiseValue_zero_dim
+#print axioms FormalDP.dpCategoricalEfficiencyConstant_zero_dim
+#print axioms FormalDP.dpCategoricalMinimaxRisk_zero_dim
+#print axioms FormalDP.dpCategoricalRelativeMinimaxRisk_zero_dim
+
+-- Finite-dimensional slice duality and the full scalar ambient profile value.
+#print axioms FormalDP.scalarSliceDualNorm_duality
+#print axioms FormalDP.scalarSliceDualNorm_eq_zero_iff
+#print axioms FormalDP.scalarSliceDualNorm_pos
+#print axioms FormalDP.exists_ambientProfileConstant_scalar_attaining
+#print axioms FormalDP.ambientProfileConstant_scalar_eq
+
+-- Actual central-L1 scalar DP sensitivity and minimax efficiency.
+#print axioms FormalDP.CentralL1DensityModel.scalarDPSensitivity_eq_support
+#print axioms FormalDP.CentralL1DensityModel.scalarDPSensitivity_pos
+#print axioms FormalDP.CentralL1DensityModel.scalarDP_ambient_constant
+#print axioms FormalDP.CentralL1DensityModel.scalarDP_minimax_liminf
+#print axioms FormalDP.CentralL1DensityModel.exists_scalarDP_efficiency_sequence
+
+-- Real L1 functionals have globally bounded measurable representatives.
+#print axioms FormalDP.exists_bounded_l1Functional_representation
+#print axioms FormalDP.exists_bounded_l1Functional_representation_integrable
+
+-- Global oscillation and the actual minimum-sensitivity score statistic.
+#print axioms FormalDP.scalarOscillation_nonneg
+#print axioms FormalDP.diameterLE_scalarOscillation
+#print axioms FormalDP.scalarOscillation_le_of_diameterLE
+#print axioms FormalDP.abs_integral_mul_le_half_diameter_of_integrable
+#print axioms FormalDP.CentralL1DensityModel.exists_scalarDP_bounded_calibrated
+#print axioms FormalDP.CentralL1DensityModel.scalarDPCalibratedStatistic_iff_vector_moment
+#print axioms FormalDP.CentralL1DensityModel.scalarDPSensitivity_le_oscillation
+#print axioms FormalDP.CentralL1DensityModel.exists_scalarDP_minimum_sensitivity
+#print axioms FormalDP.CentralL1DensityModel.scalarDPSensitivity_isLeast_oscillation
+#print axioms FormalDP.CentralL1DensityModel.exists_scalarDP_extremal_statistic
+
+-- Bounded-query differentiation and the same actual scalar release risk.
+#print axioms FormalDP.CentralL1DensityModel.hasFDerivAt_integral_of_bounded
+#print axioms FormalDP.FiniteDimensionalCenteredNoise.empiricalMean_affine_noise_squaredRisk
+#print axioms FormalDP.dpFiniteBudgetAffineMeanMechanism_isApproxDP
+#print axioms FormalDP.dpFiniteBudgetAffineMeanMechanism_squaredRisk
+#print axioms FormalDP.dpUnitScalarStatistic_mean
+#print axioms FormalDP.dpUnitScalarStatistic_trace
+#print axioms FormalDP.dpUnitScalarStatistic_variance_le
+#print axioms FormalDP.CentralL1DensityModel.scalarDPQueryMechanism_eq_centered_readout
+#print axioms FormalDP.CentralL1DensityModel.scalarDPQueryMechanism_isApproxDP
+#print axioms FormalDP.CentralL1DensityModel.scalarDPQueryMechanism_squaredRisk
+#print axioms FormalDP.CentralL1DensityModel.scalarDPQueryMechanism_squaredRisk_le
+#print axioms FormalDP.CentralL1DensityModel.scalarDPQueryBias_center
+#print axioms FormalDP.CentralL1DensityModel.scalarDPQueryBias_hasFDerivAt
+#print axioms FormalDP.CentralL1DensityModel.scalarDPQueryBias_isLittleO
+
+-- Same original score window for the actual bounded query bias.
+#print axioms FormalDP.CentralL1DensityModel.exists_scalarDPQuery_slowWindow
+
+-- Exact efficiency of the same original scalar bounded query.
+#print axioms FormalDP.CentralL1DensityModel.scalarDPQuery_risk_limsup_of_uniform_bias
+#print axioms FormalDP.CentralL1DensityModel.scalarDPQuery_efficiency_of_uniform_bias
+#print axioms FormalDP.CentralL1DensityModel.exists_scalarDPQuery_efficiency_window
+
+-- Every admissible quadratic-bias window for the same scalar query.
+#print axioms FormalDP.CentralL1DensityModel.scalarDPQuery_quadratic_bias_window
+#print axioms FormalDP.CentralL1DensityModel.scalarDPQuery_efficiency_of_quadratic_bias
+
+-- Minimum-sensitivity centered linear releases, their laws and exact risks.
+#print axioms FormalDP.CentralL1DensityModel.scalarDPLinearStatistic_calibrated_minimum
+#print axioms FormalDP.CentralL1DensityModel.scalarDPLinearStatistic_bias
+#print axioms FormalDP.CentralL1DensityModel.scalarDPLinearStatistic_squaredRisk
+#print axioms FormalDP.CentralL1DensityModel.scalarDPLinearStatistic_release_law
+#print axioms FormalDP.CentralL1DensityModel.exists_scalarDPLinear_query_of_minimizer
+#print axioms FormalDP.CentralL1DensityModel.scalarDPLinearStatistic_variance_le
+#print axioms FormalDP.CentralL1DensityModel.exists_scalarDPLinear_efficiency_window
+
+-- Actual categorical scalar contrasts and global coefficient ranges.
+#print axioms FormalDP.categoricalContrastDerivative_apply
+#print axioms FormalDP.categoricalContrast_affine
+#print axioms FormalDP.categoricalContrast_hasFDerivAt
+#print axioms FormalDP.categoricalContrast_mean
+#print axioms FormalDP.categoricalContrast_score_pairing
+#print axioms FormalDP.categoricalContrastDerivative_basis
+#print axioms FormalDP.categoricalContrast_centered_unique
+#print axioms FormalDP.categoricalContrast_centered_calibration
+#print axioms FormalDP.categoricalContrast_variance
+#print axioms FormalDP.categoricalContrast_centered_oscillation
+#print axioms FormalDP.categoricalContrast_oscillation_nonneg
+#print axioms FormalDP.categoricalContrast_oscillation_eq_zero_iff
+#print axioms FormalDP.categoricalContrastDerivative_eq_zero_iff
+#print axioms FormalDP.categoricalContrastNormalized_abs_le
+#print axioms FormalDP.categoricalContrastNormalized_restore
+#print axioms FormalDP.categoricalContrastNormalized_mean
+#print axioms FormalDP.categoricalContrastNormalized_score_pairing
+#print axioms FormalDP.categoricalContrast_oscillation_of_endpoints
+#print axioms FormalDP.categoricalContrast_indicator_oscillation
+#print axioms FormalDP.categoricalContrast_difference_oscillation
+
+#print axioms FormalDP.categoricalDPCentral_law
+#print axioms FormalDP.categoricalDPCentral_identifiable
+#print axioms FormalDP.dpCategoricalContrast_sensitivity
+#print axioms FormalDP.dpCategoricalContrastMechanism_isApproxDP
+#print axioms FormalDP.dpCategoricalContrastMechanism_eq_scalarQuery
+#print axioms FormalDP.dpCategoricalContrast_bias_zero
+#print axioms FormalDP.dpCategoricalContrast_variance_restore
+#print axioms FormalDP.dpCategoricalContrastMechanism_squaredRisk
+#print axioms FormalDP.dpCategoricalContrastMechanism_release_law
+#print axioms FormalDP.exists_dpCategoricalContrast_efficiency_window
+#print axioms FormalDP.dpCategoricalContrastMechanism_eq_constant
+#print axioms FormalDP.dpCategoricalContrastMechanism_risk_zero
+#print axioms FormalDP.dpCategoricalContrast_minimax_zero
+#print axioms FormalDP.categoricalDPCentral_score_norm
+#print axioms FormalDP.dpCategoricalContrast_variance_le
+#print axioms FormalDP.dpCategoricalContrastMechanism_squaredRisk_le
+#print axioms FormalDP.dpCategoricalContrast_indicator_constant
+#print axioms FormalDP.dpCategoricalContrast_difference_constant
+
+#print axioms FormalDP.gaussianLinearLocationReference_preserving
+#print axioms FormalDP.gaussianLinearLocationDQM_law
+#print axioms FormalDP.gaussianLinearLocationDQM_score
+#print axioms FormalDP.gaussianLinearLocation_standardized_law
+#print axioms FormalDP.gaussianLinearLocationDQM_fisher
+#print axioms FormalDP.gaussianLinearLocationDQM_fisher_posDef
+#print axioms FormalDP.gaussianLinearLocationDQM_sqrtDensity_contDiff
+#print axioms FormalDP.gaussianLinearLocationDQM_densityL1_contDiff
+#print axioms FormalDP.gaussianLinearLocationLaw_mean
+#print axioms FormalDP.gaussianLinearLocationLaw_injective
+#print axioms FormalDP.gaussianLinearLocationCovariance_quadratic
+#print axioms FormalDP.gaussianLinearLocation_projection_law
+#print axioms FormalDP.gaussianLinearLocation_variance
+#print axioms FormalDP.exists_gaussianLinearLocation_covarianceFactor
+#print axioms FormalDP.gaussianLinearLocationCovariance_posDef
+#print axioms FormalDP.gaussianLinearLocationDQM_fisher_inverse
+#print axioms FormalDP.gaussianLinearLocationDQM_fisher_continuous
+
+#print axioms FormalDP.standardGaussian_inner_abs_mean
+#print axioms FormalDP.standardGaussian_sign_mean
+#print axioms FormalDP.standardGaussian_sign_pairing
+#print axioms FormalDP.standardNormal_abs_mean_pos
+#print axioms FormalDP.standardGaussian_sign_pairing_normalized
+
+#print axioms FormalDP.gaussianLinearContrastScale_nonneg
+#print axioms FormalDP.gaussianLinearContrastScale_eq_sqrt
+#print axioms FormalDP.gaussianLinearContrastStatistic_measurable
+#print axioms FormalDP.gaussianLinearContrastStatistic_abs_le
+#print axioms FormalDP.gaussianLinearContrastStatistic_mean
+#print axioms FormalDP.gaussianLinearContrastStatistic_score_pairing
+#print axioms FormalDP.gaussianLinearLocationDQM_score_abs_mean
+#print axioms FormalDP.gaussianLinearContrastStatistic_oscillation
+
+#print axioms FormalDP.gaussianDPCentral_law
+#print axioms FormalDP.gaussianDPCentral_identifiable
+#print axioms FormalDP.gaussianDPCentral_score_norm
+#print axioms FormalDP.gaussianDPContrast_statistic_calibrated
+#print axioms FormalDP.gaussianDPContrast_sensitivity
+#print axioms FormalDP.gaussianDPContrast_sensitivity_sq
+#print axioms FormalDP.gaussianDPCentral_score_norm_explicit
+#print axioms FormalDP.gaussianDPContrast_sensitivity_eq_sqrt
+#print axioms FormalDP.gaussianDPContrast_constant
+#print axioms FormalDP.gaussianDPContrast_statistic_minimizes
+
+#print axioms FormalDP.gaussianDPContrastQuery_measurable
+#print axioms FormalDP.gaussianDPContrastQuery_abs_le
+#print axioms FormalDP.gaussianDPContrastQuery_mean
+#print axioms FormalDP.gaussianDPContrastQuery_restore
+#print axioms FormalDP.gaussianDPContrastQuery_linearStatistic
+#print axioms FormalDP.gaussianDPContrastMechanism_isApproxDP
+#print axioms FormalDP.gaussianDPContrastMechanism_eq_scalarQuery
+#print axioms FormalDP.gaussianDPContrastMechanism_release_law
+#print axioms FormalDP.gaussianDPContrastMechanism_squaredRisk
+#print axioms FormalDP.gaussianDPContrastStatistic_variance_le
+#print axioms FormalDP.gaussianDPContrastQuery_calibration
+#print axioms FormalDP.exists_gaussianDPContrast_efficiency_window
+#print axioms FormalDP.gaussianDPContrastMechanism_zero
+#print axioms FormalDP.gaussianDPContrastMechanism_risk_zero
+#print axioms FormalDP.gaussianDPContrast_minimax_zero
+#print axioms FormalDP.gaussianDPContrastMechanism_fallback
+#print axioms FormalDP.gaussianDPContrastMechanism_squaredRisk_le
+#print axioms FormalDP.gaussianDPContrast_pure_constant
+
+#print axioms FormalDP.CentralL1DensityModel.oneDimensional_score_norm
+#print axioms FormalDP.CentralL1DensityModel.scalarDPSensitivity_oneDimensional
+#print axioms FormalDP.laplaceDPCentral_law
+#print axioms FormalDP.logisticDPCentral_law
+#print axioms FormalDP.laplaceDPCentral_identifiable
+#print axioms FormalDP.logisticDPCentral_identifiable
+#print axioms FormalDP.laplaceDPCentral_unit_score_norm
+#print axioms FormalDP.logisticDPCentral_unit_score_norm
+#print axioms FormalDP.laplaceDPCentral_sensitivity
+#print axioms FormalDP.logisticDPCentral_sensitivity
+#print axioms FormalDP.laplaceDP_constant
+#print axioms FormalDP.logisticDP_constant
+#print axioms FormalDP.exists_laplaceDP_efficiency_sequence
+#print axioms FormalDP.laplaceDP_location_constant
+#print axioms FormalDP.laplaceDP_location_pure_constant
+#print axioms FormalDP.exists_logisticDP_efficiency_sequence
+#print axioms FormalDP.logisticDP_location_constant
+#print axioms FormalDP.logisticDP_location_pure_constant
+#print axioms FormalDP.laplaceDPCentral_unit_score_norm_eq_density
+#print axioms FormalDP.logisticDPCentral_unit_score_norm_eq_density
+
+#print axioms FormalDP.unimodal_deriv_nonneg_left
+#print axioms FormalDP.unimodal_deriv_nonpos_right
+#print axioms FormalDP.unimodal_intervalIntegral_abs_deriv
+#print axioms FormalDP.unimodal_integrable_deriv
+#print axioms FormalDP.unimodal_integral_abs_deriv
+#print axioms FormalDP.unimodal_integral_deriv_zero
+#print axioms FormalDP.locallyAbsolutelyContinuous_continuous
+#print axioms FormalDP.locallyAbsolutelyContinuous_ae_differentiableAt
+#print axioms FormalDP.nonnegative_deriv_eq_zero_of_zero
+
+#print axioms FormalDP.UnimodalLocationDensity.continuous
+#print axioms FormalDP.UnimodalLocationDensity.integrable
+#print axioms FormalDP.UnimodalLocationDensity.integrable_deriv
+#print axioms FormalDP.UnimodalLocationDensity.mode_pos
+#print axioms FormalDP.UnimodalLocationDensity.density_measurable
+#print axioms FormalDP.UnimodalLocationDensity.score_measurable
+#print axioms FormalDP.UnimodalLocationDensity.density_mul_score
+#print axioms FormalDP.UnimodalLocationDensity.density_mul_abs_score
+#print axioms FormalDP.UnimodalLocationDensity.score_integrable
+#print axioms FormalDP.UnimodalLocationDensity.score_mean
+#print axioms FormalDP.UnimodalLocationDensity.score_abs_mean
+#print axioms FormalDP.UnimodalLocationDensity.density_hasDerivAt_location
+#print axioms FormalDP.UnimodalLocationDensity.logDensity_hasDerivAt_location
+#print axioms FormalDP.UnimodalLocationDensity.ae_differentiableAt_shift
+#print axioms FormalDP.UnimodalLocationDensity.ae_logDensity_hasDerivAt_location
+#print axioms FormalDP.UnimodalLocationDensity.central_derivative_eq
+#print axioms FormalDP.UnimodalLocationDensity.central_derivative_norm
+#print axioms FormalDP.UnimodalLocationDensity.central_modelLaw_eq
+#print axioms FormalDP.UnimodalLocationDensity.central_score_norm
+#print axioms FormalDP.UnimodalLocationDensity.central_identifiable
+#print axioms FormalDP.UnimodalLocationDensity.central_unit_score_norm
+#print axioms FormalDP.UnimodalLocationDensity.central_sensitivity
+#print axioms FormalDP.UnimodalLocationDensity.dp_constant
+#print axioms FormalDP.UnimodalLocationDensity.central_score_window
+#print axioms FormalDP.UnimodalLocationDensity.dp_minimax_liminf
+#print axioms FormalDP.UnimodalLocationDensity.exists_dp_efficiency_sequence
+
+#print axioms FormalDP.binomialThreeQueryExtension_integral
+#print axioms FormalDP.binomialThreeQueryExtension_secondMoment
+#print axioms FormalDP.binomialThreeQueryExtension_response
+#print axioms FormalDP.binomialThreeQuery_centered
+#print axioms FormalDP.binomialThreeQuery_response
+#print axioms FormalDP.binomialThreeQuery_secondMoment
+#print axioms FormalDP.binomialThreeClosed_integral
+#print axioms FormalDP.binomialThreeQuery_mean
+#print axioms FormalDP.binomialThreeQueryValues_abs_le
+#print axioms FormalDP.binomialThreeQuery_abs_le
+#print axioms FormalDP.binomialThreeQueryValues_oscillation
+#print axioms FormalDP.binomialThreeQueryExtension_secondMoment_lower
+#print axioms FormalDP.binomialThreeQuery_memLp
+#print axioms FormalDP.binomialThreeQuery_secondMoment_at
+#print axioms FormalDP.binomialThreeQuery_variance
+#print axioms FormalDP.binomialThreeQuery_variance_center
+#print axioms FormalDP.binomialThreeQuery_oscillation
+#print axioms FormalDP.binomialDPOptimalQueryScale_mem
+#print axioms FormalDP.binomialDPOptimalQueryScale_low
+#print axioms FormalDP.binomialDPOptimalQueryScale_high
+#print axioms FormalDP.binomialDPQueryBound_eq_optimal
+#print axioms FormalDP.binomialDPQueryBound_le
+#print axioms FormalDP.binomialDPQueryObjective_odd
+#print axioms FormalDP.binomialDPQueryObjective_lower
+#print axioms FormalDP.binomialDPQueryObjective_isLeast
+#print axioms FormalDP.binomialDPQueryObjective_sInf
+#print axioms FormalDP.binomialDPRawMechanism_isApproxDP
+#print axioms FormalDP.binomialDPMechanism_isApproxDP
+#print axioms FormalDP.binomialDPStatistic_scaled_mean
+#print axioms FormalDP.binomialDPStatistic_scaled_variance
+#print axioms FormalDP.binomialDPRawMechanism_release_law
+#print axioms FormalDP.binomialDPMechanism_release_law
+#print axioms FormalDP.binomialDPRawMechanism_fallback
+#print axioms FormalDP.binomialDPMechanism_fallback
+#print axioms FormalDP.binomialDPRawMechanism_squaredRisk
+#print axioms FormalDP.binomialDPMechanism_squaredRisk_le
+#print axioms FormalDP.binomialDPQuery_minimum
+#print axioms FormalDP.binomialDPQueryBound_high_gaps
+#print axioms FormalDP.binomialDPQueryBound_strict_improvement
+#print axioms FormalDP.binomialDPQueryBound_zero
+#print axioms FormalDP.binomialDPOptimalMechanism_isApproxDP
+
+-- Prescribed Binomial DP release on every source-admissible expanding window.
+#print axioms FormalDP.binomialDPStatistic_mean_center
+#print axioms FormalDP.binomialDPRawMechanism_fourthRisk_center_le
+#print axioms FormalDP.binomialDPMechanism_projectionRisk_center_sub_le
+#print axioms FormalDP.binomialDPWindowRisk_le
+#print axioms FormalDP.binomialDPRawMechanism_normalized_center_tendsto
+#print axioms FormalDP.binomialDPMechanism_normalized_projection_center_tendsto_zero
+#print axioms FormalDP.binomialDPMechanism_normalized_center_tendsto
+#print axioms FormalDP.binomialDPWindowRisk_normalized_le
+#print axioms FormalDP.binomialDPWindow_squaredRadius_tendsto_zero
+#print axioms FormalDP.binomialDPWindowRisk_normalized_limsup_le
+#print axioms FormalDP.binomialDPWindowRisk_normalized_tendsto
+#print axioms FormalDP.binomialDPOptimalMechanism_windowRisk_tendsto
+
+-- Actual Binomial model, canonical DP constants and privacy-endpoint efficiency.
+#print axioms FormalDP.binomialDPCentral_law
+#print axioms FormalDP.binomialDPCentral_centerLaw
+#print axioms FormalDP.binomialDPCentral_score
+#print axioms FormalDP.binomialDPCentral_identifiable
+#print axioms FormalDP.binomialDPCentral_score_norm
+#print axioms FormalDP.binomialDPCentral_sensitivity
+#print axioms FormalDP.binomialDPModelConstant_zero
+#print axioms FormalDP.binomialDP_fisher_center
+#print axioms FormalDP.binomialDPModelConstant_top
+#print axioms FormalDP.binomialDPModelConstant_sampling_tendsto
+#print axioms FormalDP.binomialDPModelWindow_eq_scoreWindow
+#print axioms FormalDP.binomialDPModelConstant_le_sequence_liminf
+#print axioms FormalDP.binomialDPModelConstant_le_minimax_liminf
+#print axioms FormalDP.binomialDPMechanism_modelRisk_le
+#print axioms FormalDP.binomialDP_exists_admissible_window
+#print axioms FormalDP.binomialDPModelConstant_le_queryBound
+#print axioms FormalDP.binomialDPModel_minimax_limsup_le_queryBound
+#print axioms FormalDP.binomialDPModel_private_minimax_tendsto
+#print axioms FormalDP.binomialDPOptimalMechanism_private_modelRisk_tendsto
+#print axioms FormalDP.binomialDPModelConstant_fisher_lower
+#print axioms FormalDP.binomialDPModelConstant_pos
+#print axioms FormalDP.binomialDPModelConstant_ne_top
+
+#print axioms FormalDP.dpCanonicalPartitionConstant_iInf_eq_of_recoverable
+#print axioms FormalDP.dpCanonicalProjectiveConstant_eq_iSup_of_recoverable
+#print axioms FormalDP.dpExpandingWindow_iSup_radius_eq_univ_quadratic
+#print axioms FormalDP.CentralL1DensityModel.canonicalProjectiveConstant_eq_countValue_of_recoverable
+#print axioms FormalDP.binomialThreeCell_measurable
+#print axioms FormalDP.binomialThreeCellDecode_ae
+#print axioms FormalDP.binomialThreeCell_centerLaw
+#print axioms FormalDP.binomialThreeCountDerivative_apply
+#print axioms FormalDP.binomialDPCentral_countDerivative
+#print axioms FormalDP.binomialDPCountDerivative_full
+#print axioms FormalDP.binomialDPCountConstant_eq_model
+#print axioms FormalDP.binomialDPCountConstant_zero
+#print axioms FormalDP.binomialDPCountConstant_sampling_tendsto
+#print axioms FormalDP.binomialDPCountConstant_le_queryBound
+
+#print axioms FormalDP.additiveProfile_absTail_eq_of_minimal_secondMoment
+#print axioms FormalDP.additiveProfile_absTail_lower_bound
+#print axioms FormalDP.additiveProfile_continuous_tails
+#print axioms FormalDP.additiveProfile_half_of_minimal_secondMoment
+#print axioms FormalDP.additiveProfile_half_of_minimal_secondMoment_of_lt_one
+#print axioms FormalDP.additiveProfile_negative_survival_lower_bound_of_mass
+#print axioms FormalDP.additiveProfile_noise_eq_of_minimal_secondMoment
+#print axioms FormalDP.additiveProfile_pure_tails_of_minimal_secondMoment
+#print axioms FormalDP.additiveProfile_secondMoment_eq_iff_optimalLaw
+#print axioms FormalDP.additiveProfile_survival_lower_bound_of_mass
+#print axioms FormalDP.additiveProfile_tails_of_minimal_secondMoment
+#print axioms FormalDP.exists_scalarProfileMoment_attaining_additive_eq_optimalLaw
+#print axioms FormalDP.scalarProfileAbsTail_continuous
+#print axioms FormalDP.scalarProfileAbsTail_integral
+#print axioms FormalDP.scalarProfileInterior_tail_delta_at_radius
+#print axioms FormalDP.scalarSecondMoment_absSurvival_eq_of_sharp
+#print axioms FormalDP.scalarSecondMoment_eq_absSurvival_integral
+
+#print axioms FormalDP.binomialDPCountCoordinates_apply
+#print axioms FormalDP.binomialDPCountCoordinates_from
+#print axioms FormalDP.binomialDPCountCoordinates_score
+#print axioms FormalDP.binomialDPCountFiberLine_isometry
+#print axioms FormalDP.binomialDPCountFromCoordinates_fiber_dist
+#print axioms FormalDP.binomialDPCountFrom_coordinates
+#print axioms FormalDP.binomialDPCountReadout_replacement
+#print axioms FormalDP.binomialDPCountReplacementLine_isometry
+#print axioms FormalDP.binomialDPCountResidualLaw_continuous_event
+#print axioms FormalDP.binomialDPCountResidualLaw_not_all_optimal
+#print axioms FormalDP.binomialDPCount_conditionalNoise_eq_iff
+#print axioms FormalDP.binomialDPCount_conditionalNoise_lower
+#print axioms FormalDP.binomialDPCount_equivariantResidualRisk_strict
+#print axioms FormalDP.binomialDPCount_optimalScaledNoise_not_feasible
+#print axioms FormalDP.not_additiveProfile_of_secondMoment_lt
+#print axioms FormalDP.not_profile_linearReadout_of_scaled_optimalLaw
+#print axioms FormalDP.scalarProfileOptimalLaw_scaled_not_additiveProfile
+#print axioms FormalDP.scalarSecondMoment_map_mul
+#print axioms FormalDP.scaledAdditiveProfile_secondMoment_eq_iff_optimalLaw
+#print axioms FormalDP.scaledAdditiveProfile_secondMoment_lower_bound
+
+#print axioms FormalDP.binomialDPCountConstant_attained
+#print axioms FormalDP.dpExpandingWindow_exists_risk_le_iSup_window
+#print axioms FormalDP.dpExpandingWindow_value_attained
+#print axioms FormalDP.dpExpandingWindow_value_attained_quadratic
+
+#print axioms FormalDP.additiveOutputProbabilityMeasure_realSecondMoment_eq_extended
+#print axioms FormalDP.binomialDPAncillaryGaussianLaw_isOpenPosMeasure
+#print axioms FormalDP.binomialDPCountCoordinates_covariance
+#print axioms FormalDP.binomialDPCountCoordinates_gaussianLaw
+#print axioms FormalDP.binomialDPCountGaussianLaw_charFun
+#print axioms FormalDP.binomialDPCountGaussianLaw_isOpenPosMeasure
+#print axioms FormalDP.binomialDPCountGaussianLaw_map_blocks
+#print axioms FormalDP.binomialDPCountInput_equivariantRisk
+#print axioms FormalDP.binomialDPCountInput_equivariantRisk_strict
+#print axioms FormalDP.binomialDPCountInput_gaussianLaw
+#print axioms FormalDP.binomialDPCountInput_isOpenPosMeasure
+#print axioms FormalDP.binomialDPCount_equivariantGaussianRisk
+#print axioms FormalDP.binomialDPCount_equivariantGaussianRisk_strict
+#print axioms FormalDP.binomialDPCount_gaussianLaw
+
+#print axioms FormalDP.ProfileKernel.sliceTranslated_kernel_apply
+#print axioms FormalDP.ProfileKernel.sliceAverageFamily_apply
+#print axioms FormalDP.ProfileKernel.sliceAverage_kernel_apply
+#print axioms FormalDP.ProfileKernel.sliceAverage_lintegral
+#print axioms FormalDP.ProfileKernel.sliceLocationRisk_translated
+#print axioms FormalDP.ProfileKernel.sliceLocationRisk_average
+#print axioms FormalDP.ProfileKernel.sliceLocationRisk_average_iSup_le
+#print axioms FormalDP.ProfileKernel.sliceAverage_translated_kernel
+#print axioms FormalDP.ProfileKernel.sliceAverage_probabilityTV_le
+#print axioms FormalDP.ProfileKernel.sliceFolnerAverage_probabilityTV_le
+#print axioms FormalDP.ProfileKernel.sliceFolnerAverage_limit_equivariant
+#print axioms FormalDP.ProfileKernel.sliceQuadraticRisk_le_liminf
+#print axioms FormalDP.ProfileKernel.exists_equivariant_of_finite_sliceRisk
+#print axioms FormalDP.ProfileKernel.exists_common_subseq_of_tight
+#print axioms FormalDP.profileKernel_fiber_isTight_of_bind_isTight
+
+#print axioms FormalDP.binomialDPCountModelLine_apply
+#print axioms FormalDP.binomialDPCountFromCoordinates_add_modelLine
+#print axioms FormalDP.binomialDPCountEquivariant_of_scaled_slice
+#print axioms FormalDP.binomialDPCountInput_eq_map_center
+#print axioms FormalDP.binomialDPCount_scalarSliceRisk
+#print axioms FormalDP.binomialDPCountConstant_equivariantRisk_le
+#print axioms FormalDP.binomialDPCountConstant_strict_lower
+#print axioms FormalDP.binomialDPModelConstant_strict_lower
+#print axioms FormalDP.binomialDPModelConstant_strict_bounds
+
+#print axioms FormalDP.BinomialDPConditionalNoise.equivariant
+#print axioms FormalDP.BinomialDPConditionalNoise.extract_toProfile
+#print axioms FormalDP.BinomialDPConditionalNoise.probabilityTV_le
+#print axioms FormalDP.BinomialDPConditionalNoise.probabilityTV_tendsto_zero
+#print axioms FormalDP.BinomialDPConditionalNoise.residualLaw
+#print axioms FormalDP.BinomialDPConditionalNoise.toProfile_apply
+#print axioms FormalDP.binomialDPConditionalKernel_apply
+#print axioms FormalDP.binomialDPConditionalKernel_profile_iff
+#print axioms FormalDP.binomialDPConditionalNoiseRisk_minimizer
+#print axioms FormalDP.binomialDPConditionalNoiseValue_attained
+#print axioms FormalDP.binomialDPConditionalNoiseValue_ne_top
+#print axioms FormalDP.binomialDPCountConditionalNoise_apply
+#print axioms FormalDP.binomialDPCountConditionalNoise_reconstruct
+#print axioms FormalDP.binomialDPCountConstant_equivariantRisk_attained
+#print axioms FormalDP.binomialDPCountConstant_le_equivariantRisk
+#print axioms FormalDP.binomialDPCountConstant_residualValue
+#print axioms FormalDP.binomialDPCountNormalizedKernel_pointRisk
+#print axioms FormalDP.binomialDPCount_dist_coordinates
+#print axioms FormalDP.binomialDPModelConstant_residualValue
+
+#print axioms FormalDP.Kernel.finiteProd_profile_event
+#print axioms FormalDP.ProfileKernel.finiteProductPullback_apply
+#print axioms FormalDP.approxDPBudgetFin_profile
+
+#print axioms FormalDP.CenteredAdditiveProfile.weightedCoordinate_risk_lower
+#print axioms FormalDP.CenteredAdditiveProfile.weightedCoordinate_secondMoment_lower
+#print axioms FormalDP.ScalarSymmetricAtomlessAdditiveProfile.noise_centered
+#print axioms FormalDP.ScalarSymmetricAtomlessAdditiveProfile.noise_memLp_two
+#print axioms FormalDP.coordinateL1ProductLaw_centered
+#print axioms FormalDP.coordinateL1ProductLaw_coe
+#print axioms FormalDP.coordinateL1ProductLaw_finiteMoment
+#print axioms FormalDP.coordinateL1ProductLaw_map_eval
+#print axioms FormalDP.coordinateL1ProductLaw_memLp_two
+#print axioms FormalDP.coordinateL1_single_dist
+#print axioms FormalDP.exists_weightedCoordinateProfile_attaining
+#print axioms FormalDP.scalarCoordinateProductProfile_coordinate_secondMoment
+#print axioms FormalDP.scalarCoordinateProductProfile_noise
+#print axioms FormalDP.scalarCoordinateProductProfile_originalLaw
+#print axioms FormalDP.scalarCoordinateProductProfile_weightedRisk
+#print axioms FormalDP.weightedCoordinateLoss_eq_sum
+#print axioms FormalDP.weightedCoordinateLoss_lintegral
+#print axioms FormalDP.weightedCoordinateLoss_original_coordinates
+#print axioms FormalDP.weightedCoordinateProfileValue_eq
+#print axioms FormalDP.weightedL1CoordinateEquiv_apply
+#print axioms FormalDP.weightedL1CoordinateEquiv_dist
+#print axioms FormalDP.weightedL1CoordinateEquiv_norm
+#print axioms FormalDP.weightedL1CoordinateEquiv_symm_apply
+
+#print axioms FormalDP.StratifiedBinaryDesign.law_integral
+#print axioms FormalDP.StratifiedBinaryDesign.law_memLp
+#print axioms FormalDP.StratifiedBinaryDesign.law_singleton
+#print axioms FormalDP.StratifiedBinaryDesign.loss_eq_sum
+#print axioms FormalDP.StratifiedBinaryDesign.loss_measurable
+#print axioms FormalDP.StratifiedBinaryDesign.mechanism_isApproxDP
+#print axioms FormalDP.StratifiedBinaryDesign.mechanism_law
+#print axioms FormalDP.StratifiedBinaryDesign.mechanism_risk_le
+#print axioms FormalDP.StratifiedBinaryDesign.mechanism_risk_le_raw
+#print axioms FormalDP.StratifiedBinaryDesign.profileQuery_adjacent_dist_le
+#print axioms FormalDP.StratifiedBinaryDesign.profileQuery_measurable
+#print axioms FormalDP.StratifiedBinaryDesign.profileRecord_dist_le
+#print axioms FormalDP.StratifiedBinaryDesign.profileRecord_norm
+#print axioms FormalDP.StratifiedBinaryDesign.project_loss_le
+#print axioms FormalDP.StratifiedBinaryDesign.project_measurable
+#print axioms FormalDP.StratifiedBinaryDesign.project_mem
+#print axioms FormalDP.StratifiedBinaryDesign.rawMechanism_coordinate_squaredRisk
+#print axioms FormalDP.StratifiedBinaryDesign.rawMechanism_isApproxDP
+#print axioms FormalDP.StratifiedBinaryDesign.rawMechanism_law
+#print axioms FormalDP.StratifiedBinaryDesign.rawMechanism_maxRisk
+#print axioms FormalDP.StratifiedBinaryDesign.rawMechanism_mean
+#print axioms FormalDP.StratifiedBinaryDesign.rawMechanism_risk
+#print axioms FormalDP.StratifiedBinaryDesign.rawMechanism_risk_le
+#print axioms FormalDP.StratifiedBinaryDesign.rawReadout_measurable
+#print axioms FormalDP.StratifiedBinaryDesign.rawReadout_query_add
+#print axioms FormalDP.StratifiedBinaryDesign.recordWeight_nonneg
+#print axioms FormalDP.StratifiedBinaryDesign.recordWeight_sum
+#print axioms FormalDP.StratifiedBinaryDesign.sample_memLp
+#print axioms FormalDP.StratifiedBinaryDesign.signedMean_apply
+#print axioms FormalDP.StratifiedBinaryDesign.signedMean_mean
+#print axioms FormalDP.StratifiedBinaryDesign.signedMean_profileQuery
+#print axioms FormalDP.StratifiedBinaryDesign.signedMean_squaredError
+#print axioms FormalDP.StratifiedBinaryDesign.signedMean_variance
+#print axioms FormalDP.StratifiedBinaryDesign.signedRecord_mean
+#print axioms FormalDP.StratifiedBinaryDesign.signedRecord_profileRecord
+#print axioms FormalDP.StratifiedBinaryDesign.signedRecord_secondMoment
+#print axioms FormalDP.StratifiedBinaryDesign.signedRecord_variance
+#print axioms FormalDP.StratifiedBinaryDesign.signedRecord_weightedNorm
+#print axioms FormalDP.dpStratifiedProfile_law
+#print axioms FormalDP.dpStratifiedScalarProfile_law
+#print axioms FormalDP.dpStratifiedScalarProfile_moment
+
+#print axioms FormalDP.StratifiedBinaryDesign.efficiencyConstant_finite
+#print axioms FormalDP.StratifiedBinaryDesign.efficiencyConstant_infinite
+#print axioms FormalDP.StratifiedBinaryDesign.efficiencyConstant_zero
+#print axioms FormalDP.StratifiedBinaryDesign.mechanism_normalizedMaxRisk_limsup_le
+#print axioms FormalDP.StratifiedBinaryDesign.rawMechanism_normalizedMaxRisk
+#print axioms FormalDP.StratifiedBinaryDesign.rawMechanism_normalizedMaxRisk_tendsto
+
+#print axioms FormalDP.StratifiedBinaryDesign.centerCountCovariance_mulVec
+#print axioms FormalDP.StratifiedBinaryDesign.centerCountCovariance_one
+#print axioms FormalDP.StratifiedBinaryDesign.centerCountCovariance_posSemidef
+#print axioms FormalDP.StratifiedBinaryDesign.centerCountCovariance_quadratic
+#print axioms FormalDP.StratifiedBinaryDesign.centerCountCovariance_readout_transpose
+#print axioms FormalDP.StratifiedBinaryDesign.centerMass_sum
+#print axioms FormalDP.StratifiedBinaryDesign.centerReadoutCovariance_identity
+#print axioms FormalDP.StratifiedBinaryDesign.centerReadoutCovariance_posSemidef
+#print axioms FormalDP.StratifiedBinaryDesign.centerResidual_readout_covariance_zero
+#print axioms FormalDP.StratifiedBinaryDesign.countInput_decomposition
+#print axioms FormalDP.StratifiedBinaryDesign.countReadout_apply
+#print axioms FormalDP.StratifiedBinaryDesign.countReadout_countResidual
+#print axioms FormalDP.StratifiedBinaryDesign.countReadout_countSlice
+#print axioms FormalDP.StratifiedBinaryDesign.countReadout_matrix
+#print axioms FormalDP.StratifiedBinaryDesign.countReadout_weightedNorm_le
+#print axioms FormalDP.StratifiedBinaryDesign.countResidual_apply
+#print axioms FormalDP.StratifiedBinaryDesign.countResidual_coordinate
+#print axioms FormalDP.StratifiedBinaryDesign.countResidual_countSlice
+#print axioms FormalDP.StratifiedBinaryDesign.countResidual_idempotent
+#print axioms FormalDP.StratifiedBinaryDesign.countSlice_add_residual
+#print axioms FormalDP.StratifiedBinaryDesign.countSlice_apply
+#print axioms FormalDP.StratifiedBinaryDesign.countSlice_dist
+#print axioms FormalDP.StratifiedBinaryDesign.countSlice_matrix
+#print axioms FormalDP.StratifiedBinaryDesign.countSlice_norm
+#print axioms FormalDP.StratifiedBinaryDesign.massDerivativeMatrix_mulVec
+#print axioms FormalDP.StratifiedBinaryDesign.profileCountReadout_lipschitz
+#print axioms FormalDP.StratifiedBinaryDesign.profileCountReadout_norm_le
+#print axioms FormalDP.StratifiedBinaryDesign.profileCountReadout_profileCountSlice
+#print axioms FormalDP.StratifiedBinaryDesign.profileCountSlice_isometry
+#print axioms FormalDP.StratifiedBinaryDesign.profileCountSlice_norm
+#print axioms FormalDP.StratifiedBinaryDesign.recordWeight_center
+#print axioms FormalDP.StratifiedBinaryDesign.recordWeight_sub_eq_countSlice
+#print axioms FormalDP.StratifiedBinaryDesign.signedReadoutMatrix_centerMass
+#print axioms FormalDP.StratifiedBinaryDesign.signedReadoutMatrix_massDerivative
+#print axioms FormalDP.StratifiedBinaryDesign.signedReadoutMatrix_mulVec
+
+#print axioms FormalDP.StratifiedBinaryDesign.centerCountGaussian_zeroSum_ae
+#print axioms FormalDP.StratifiedBinaryDesign.centerCountProjection_ae
+#print axioms FormalDP.StratifiedBinaryDesign.centerCountProjection_apply
+#print axioms FormalDP.StratifiedBinaryDesign.centerCountProjection_massDerivative
+#print axioms FormalDP.StratifiedBinaryDesign.centerGaussianReadout_apply
+#print axioms FormalDP.StratifiedBinaryDesign.centerGaussianReadout_law
+#print axioms FormalDP.StratifiedBinaryDesign.centerGaussianReadout_residual_jointLaw
+#print axioms FormalDP.StratifiedBinaryDesign.centerGaussianResidual_apply
+#print axioms FormalDP.StratifiedBinaryDesign.centerGaussianResidual_readout_independent
+#print axioms FormalDP.StratifiedBinaryDesign.centerReadoutGaussianLaw_covariance
+#print axioms FormalDP.StratifiedBinaryDesign.centerReadoutGaussianLaw_mean
+#print axioms FormalDP.StratifiedBinaryDesign.centeredCountGaussianLaw_input_product
+#print axioms FormalDP.StratifiedBinaryDesign.centeredCountGaussianLaw_product
+#print axioms FormalDP.StratifiedBinaryDesign.centeredCountGaussianLaw_readout
+#print axioms FormalDP.StratifiedBinaryDesign.centeredResidualGaussianLaw_readout_zero
+#print axioms FormalDP.StratifiedBinaryDesign.countReadout_centerCountProjection
+#print axioms FormalDP.StratifiedBinaryDesign.countResidual_centerCountProjection
+#print axioms FormalDP.gaussianMatrixMap_apply
+#print axioms FormalDP.gaussianMatrixMap_inner
+#print axioms FormalDP.multivariateGaussian_map_matrix
+#print axioms FormalDP.multivariateGaussian_matrix_covariance
+#print axioms FormalDP.multivariateGaussian_matrix_independent
+
+#print axioms FormalDP.CenteredAdditiveProfile.coordinateScaledLocationRisk_quadratic
+#print axioms FormalDP.CenteredAdditiveProfile.locationRisk_quadratic
+#print axioms FormalDP.ProfileKernel.pullback_residual_risk
+#print axioms FormalDP.ProfileKernel.residualAverage_apply
+#print axioms FormalDP.ProfileKernel.residualAverage_lintegral
+#print axioms FormalDP.ProfileKernel.residualAverage_risk
+#print axioms FormalDP.StratifiedBinaryDesign.centerReadoutGaussianLaw_coordinate_lintegral
+#print axioms FormalDP.StratifiedBinaryDesign.centerReadoutGaussianLaw_coordinate_mean
+#print axioms FormalDP.StratifiedBinaryDesign.centerReadoutGaussianLaw_coordinate_secondMoment
+#print axioms FormalDP.StratifiedBinaryDesign.centerReadoutGaussianLaw_weightedRisk
+#print axioms FormalDP.StratifiedBinaryDesign.centeredResidualGaussianLaw_profileReadout_zero
+#print axioms FormalDP.StratifiedBinaryDesign.countAdditiveProfile_apply
+#print axioms FormalDP.StratifiedBinaryDesign.countAdditiveProfile_risk
+#print axioms FormalDP.StratifiedBinaryDesign.countProfileInput_average_risk
+#print axioms FormalDP.StratifiedBinaryDesign.countProfileInput_product
+#print axioms FormalDP.StratifiedBinaryDesign.countProfileInput_zero
+#print axioms FormalDP.StratifiedBinaryDesign.countProfileMinimaxRisk_eq
+#print axioms FormalDP.StratifiedBinaryDesign.countProfileMinimaxRisk_finite
+#print axioms FormalDP.StratifiedBinaryDesign.countProfileMinimaxRisk_gaussian
+#print axioms FormalDP.StratifiedBinaryDesign.countProfileMinimaxRisk_slice
+#print axioms FormalDP.StratifiedBinaryDesign.countProfileMinimaxRisk_weighted
+#print axioms FormalDP.StratifiedBinaryDesign.exists_countProfile_attaining
+#print axioms FormalDP.StratifiedBinaryDesign.readoutProfileInput_map
+#print axioms FormalDP.StratifiedBinaryDesign.readoutProfileInput_risk
+#print axioms FormalDP.StratifiedBinaryDesign.readoutProfileNoise_mean
+#print axioms FormalDP.StratifiedBinaryDesign.readoutProfileNoise_quadraticRisk
+#print axioms FormalDP.coordinateWeightOperator_positiveDefinite
+#print axioms FormalDP.quadraticLoss_coordinateWeightOperator
+#print axioms FormalDP.residualProfileMinimaxRisk_eq
+#print axioms FormalDP.weightedCoordinateLoss_eq_quadratic
+
+/-! Exact stratified categorical model and actual Fisher information. -/
+#print axioms FormalDP.StratifiedBinaryDesign.affineMass_interior
+#print axioms FormalDP.StratifiedBinaryDesign.affineMass_pos
+#print axioms FormalDP.StratifiedBinaryDesign.affineMass_sum
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCoordinates_affine
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCoordinates_contDiff
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCoordinates_hasFDerivAt
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCoordinates_mem
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCoordinates_weight
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDQM_densityL1_contDiff
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDQM_fisher
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDQM_fisher_center
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDQM_fisher_continuous
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDQM_fisher_inv
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDQM_fisher_inv_center
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDQM_fisher_posDef
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDQM_inverse_trace
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDQM_inverse_trace_center
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDQM_law
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDerivative_apply
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDerivative_full
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDerivative_fullMatrix
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalDerivative_injective
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalParameter_contDiff
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalParameter_fderiv
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalParameter_hasFDerivAt
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalParameter_iidLaw
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalParameter_iidLaw_decode
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalParameter_law
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalParameter_law_decode
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalParameter_val
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalParameter_weight
+#print axioms FormalDP.StratifiedBinaryDesign.closedCategoricalParameter_iidLaw
+#print axioms FormalDP.StratifiedBinaryDesign.closedCategoricalParameter_iidLaw_decode
+#print axioms FormalDP.StratifiedBinaryDesign.closedCategoricalParameter_law
+#print axioms FormalDP.StratifiedBinaryDesign.closedCategoricalParameter_law_decode
+#print axioms FormalDP.StratifiedBinaryDesign.closedCategoricalParameter_weight
+#print axioms FormalDP.StratifiedBinaryDesign.dimension_pos
+#print axioms FormalDP.StratifiedBinaryDesign.massInformation_matrix
+#print axioms FormalDP.stratifiedBinaryDomain_isOpen
+#print axioms FormalDP.stratifiedBinaryInteriorParameter_center
+#print axioms FormalDP.stratifiedBinaryParameterVector_interior
+
+/-! Full record and count experiment transport. -/
+#print axioms FormalDP.CountChannelCentered.reindex_apply
+#print axioms FormalDP.CountChannelCentered.reindex_symm_apply
+#print axioms FormalDP.ProfileKernel.pullback_risk
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCountDecode_derivative
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCountGaussian_decodedLaw
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCountGaussian_fullLaw
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCountGaussian_projection
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCountInput_decodeLaw
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCountLimit_decodedLaw
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCountMatrix_covariance
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCountMatrix_quadratic
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCount_profile_value
+#print axioms FormalDP.StratifiedBinaryDesign.categoricalCount_value
+#print axioms FormalDP.StratifiedBinaryDesign.categorical_decode_output
+#print axioms FormalDP.StratifiedBinaryDesign.categorical_decode_risk
+#print axioms FormalDP.StratifiedBinaryDesign.categorical_minimax_eq
+#print axioms FormalDP.StratifiedBinaryDesign.closedCategorical_minimax_eq
+#print axioms FormalDP.approxDPMinimaxRisk_measurableEquiv
+#print axioms FormalDP.profileMinimaxRisk_isometryEquiv
+#print axioms FormalDP.stratifiedBinaryCountDecode_apply
+
+/-! Actual finite-regime stratified minimax efficiency. -/
+#print axioms FormalDP.StratifiedBinaryDesign.finite_efficiency_on_sets
+#print axioms FormalDP.StratifiedBinaryDesign.global_finite_efficiency
+#print axioms FormalDP.StratifiedBinaryDesign.global_minimax_finite_liminf
+#print axioms FormalDP.StratifiedBinaryDesign.iidQuadraticRisk_eq_loss
+#print axioms FormalDP.StratifiedBinaryDesign.localDirection_eventually_interior
+#print axioms FormalDP.StratifiedBinaryDesign.local_finite_efficiency
+#print axioms FormalDP.StratifiedBinaryDesign.local_minimax_finite_liminf
+#print axioms FormalDP.StratifiedBinaryDesign.minimax_finite_liminf
+#print axioms FormalDP.StratifiedBinaryDesign.sequence_finite_liminf
+
+#print axioms FormalDP.StratifiedBinaryDesign.global_efficiency
+#print axioms FormalDP.StratifiedBinaryDesign.global_minimax_sampling_liminf
+#print axioms FormalDP.StratifiedBinaryDesign.global_sampling_efficiency
+#print axioms FormalDP.StratifiedBinaryDesign.local_efficiency
+#print axioms FormalDP.StratifiedBinaryDesign.local_minimax_sampling_liminf
+#print axioms FormalDP.StratifiedBinaryDesign.local_sampling_efficiency
+#print axioms FormalDP.StratifiedBinaryDesign.sequence_sampling_liminf
+
+#print axioms FormalDP.StratifiedBinaryDesign.local_minimax_privacy_liminf
+#print axioms FormalDP.StratifiedBinaryDesign.local_privacy_efficiency
+#print axioms FormalDP.StratifiedBinaryDesign.minimax_privacy_liminf
+#print axioms FormalDP.StratifiedBinaryDesign.sequence_privacy_liminf
+
+#print axioms FormalDP.DQMDensityModel.privateLocal_outer_bayesRisk_lower
+#print axioms FormalDP.DQMDensityModel.privateLocal_outer_minimax_lower
+#print axioms FormalDP.SmoothPrior.privateExperiment_localOuter_bayesRisk_liminf
+#print axioms FormalDP.localOuterInformationRegion_domainRetraction
+#print axioms FormalDP.localOuterInformationRegion_matching_of_local_norm_bound
+#print axioms FormalDP.localOuterInformationRegion_matching_of_local_trace_bound
+#print axioms FormalDP.localOuter_averageInformation_eventually_matching
+#print axioms FormalDP.subset_localOuterInformationRegion
+
+#print axioms FormalDP.rnDensityOperator_sum_centered_of_ae
+#print axioms FormalDP.rnDensityOperator_sum_gram_of_ae
+#print axioms FormalDP.rnDensityOperator_sum_hilbertSchmidt_of_ae
+#print axioms FormalDP.rnDensityOperator_sum_of_ae
+#print axioms FormalDP.rnDensityOperator_sum_pairing_of_ae
+#print axioms FormalDP.weightedScoreOperator_rn_centered
+#print axioms FormalDP.weightedScoreOperator_rn_pairing
+
+#print axioms FormalDP.gram_positiveDefinite_of_injective
+#print axioms FormalDP.hilbertConfigurationClassConstant_attains_iff
+#print axioms FormalDP.hilbertConfigurationClassConstant_interpolation
+#print axioms FormalDP.hilbertConfigurationInformation_eq_unifiedMatrixInformation
+#print axioms FormalDP.hilbertConfigurationInformation_inv
+#print axioms FormalDP.hilbertConfigurationInformation_posDef
+#print axioms FormalDP.hilbertConfigurationLoss_decomposition
+#print axioms FormalDP.hilbertConfiguration_inverseCandidate_posDef
+#print axioms FormalDP.regularizedHilbertCovariance_isUnit
+#print axioms FormalDP.regularizedHilbertInformation_configuration
+#print axioms FormalDP.regularizedHilbertInformation_configuration_inv
+#print axioms FormalDP.regularizedHilbertInformation_configuration_matrix
+
+#print axioms FormalDP.cauchyLocationDQM_densityL1_contDiff
+#print axioms FormalDP.cauchyLocationDQM_fisher
+#print axioms FormalDP.cauchyLocationDQM_fisher_posDef
+#print axioms FormalDP.cauchyLocationDQM_law
+#print axioms FormalDP.cauchyLocationDQM_privateConstant
+#print axioms FormalDP.cauchyLocationDQM_score
+#print axioms FormalDP.cauchyLocationDQM_sqrt_contDiff
+#print axioms FormalDP.cauchyLocationDQM_unifiedConstant
+#print axioms FormalDP.cauchyLocationDensity_law
+#print axioms FormalDP.cauchyLocationPDF_local_bound
+#print axioms FormalDP.cauchyLocationScoreValue_absMean
+#print axioms FormalDP.cauchyLocationScoreValue_abs_le
+#print axioms FormalDP.cauchyLocationScoreValue_centered
+#print axioms FormalDP.cauchyLocationScoreValue_memLp
+#print axioms FormalDP.cauchyLocationScoreValue_secondMoment_pos
+#print axioms FormalDP.cauchyLocationScore_apply
+#print axioms FormalDP.cauchyLocationScore_fisher
+#print axioms FormalDP.cauchyLocationScore_fisher_posDef
+#print axioms FormalDP.cauchyLocationSqrtMap_coe
+#print axioms FormalDP.cauchyLocationSqrtMap_contDiff
+#print axioms FormalDP.cauchyLocationSqrtMap_hasDerivAt
+#print axioms FormalDP.cauchyLocationSqrtPDF_hasDerivAt
+#print axioms FormalDP.cauchyLocationSqrtPDF_integral_sq
+#print axioms FormalDP.cauchyLocationSqrtPDF_memLp
+#print axioms FormalDP.cauchyLocationSqrtPDF_slope_bound
+#print axioms FormalDP.cauchyLocationSqrtPDF_slope_error_bound
+#print axioms FormalDP.cauchyLocationSqrtPDF_slope_error_tendsto
+#print axioms FormalDP.cauchyLocationSqrtTangentMap_coe
+#print axioms FormalDP.cauchyLocationSqrtTangentMap_continuous
+#print axioms FormalDP.cauchyLocationSqrtTangent_local_bound
+#print axioms FormalDP.cauchyLocationSqrtTangent_memLp
+#print axioms FormalDP.cauchyLocation_diameterMatrixInformationRegion_iff
+#print axioms FormalDP.cauchyLocation_local_minimax_tendsto
+#print axioms FormalDP.cauchyLocation_logDensity_hasDerivAt
+#print axioms FormalDP.cauchyLocation_privateConstant
+#print axioms FormalDP.cauchyLocation_private_minimax_tendsto
+#print axioms FormalDP.cauchyLocation_sqrt_mul_memLp
+#print axioms FormalDP.cauchyLocation_unifiedConstant_zero
+#print axioms FormalDP.cauchyPDFReal_contDiff
+#print axioms FormalDP.cauchyPDFReal_hasDerivAt_location
+#print axioms FormalDP.cauchyPDFReal_hasDerivAt_observation
+#print axioms FormalDP.cauchyPDFReal_tendsto_atBot
+#print axioms FormalDP.cauchyPDFReal_tendsto_atTop
+#print axioms FormalDP.cauchyUnimodalDensity_law
+#print axioms FormalDP.cauchyUnimodalDensity_score
+
+#print axioms FormalDP.exponentialMeanScore_absMean
+#print axioms FormalDP.exponentialMeanScore_apply
+#print axioms FormalDP.exponentialMeanScore_fisher
+#print axioms FormalDP.exponentialMean_privateConstant
+#print axioms FormalDP.exponentialMean_unifiedConstant_one
+#print axioms FormalDP.exponentialPDFReal_hasDerivAt_mean
+#print axioms FormalDP.exponentialPDFReal_hasDerivAt_rate
+#print axioms FormalDP.exponentialRateScore_absMean
+#print axioms FormalDP.exponentialRateScore_apply
+#print axioms FormalDP.exponentialRateScore_fisher
+#print axioms FormalDP.exponentialRate_privateConstant
+#print axioms FormalDP.exponentialRate_unifiedConstant_one
+#print axioms FormalDP.gammaLogDensity_hasDerivAt_mean
+#print axioms FormalDP.gammaLogDensity_hasDerivAt_rate
+#print axioms FormalDP.gammaLogDensity_hasDerivAt_scale
+#print axioms FormalDP.gammaMeanScoreValue_absMean
+#print axioms FormalDP.gammaMeanScoreValue_centered
+#print axioms FormalDP.gammaMeanScoreValue_memLp
+#print axioms FormalDP.gammaMeanScoreValue_secondMoment
+#print axioms FormalDP.gammaMeanScore_apply
+#print axioms FormalDP.gammaMeanScore_fisher
+#print axioms FormalDP.gammaMeanScore_fisher_posDef
+#print axioms FormalDP.gammaMean_diameterMatrixInformationRegion_iff
+#print axioms FormalDP.gammaMean_privateConstant
+#print axioms FormalDP.gammaMean_unifiedConstant_one
+#print axioms FormalDP.gammaPDFReal_hasDerivAt_mean
+#print axioms FormalDP.gammaPDFReal_hasDerivAt_rate
+#print axioms FormalDP.gammaPDFReal_hasDerivAt_scale
+#print axioms FormalDP.gammaPDFReal_integrable
+#print axioms FormalDP.gammaPDFReal_integral
+#print axioms FormalDP.gammaPDFReal_mul_ae
+#print axioms FormalDP.gammaRateScoreValue_absMean
+#print axioms FormalDP.gammaRateScoreValue_centered
+#print axioms FormalDP.gammaRateScoreValue_memLp
+#print axioms FormalDP.gammaRateScoreValue_secondMoment
+#print axioms FormalDP.gammaRateScore_apply
+#print axioms FormalDP.gammaRateScore_fisher
+#print axioms FormalDP.gammaRateScore_fisher_posDef
+#print axioms FormalDP.gammaRate_diameterMatrixInformationRegion_iff
+#print axioms FormalDP.gammaRate_privateConstant
+#print axioms FormalDP.gammaRate_unifiedConstant_one
+#print axioms FormalDP.gammaScaleScoreValue_absMean
+#print axioms FormalDP.gammaScaleScoreValue_centered
+#print axioms FormalDP.gammaScaleScoreValue_memLp
+#print axioms FormalDP.gammaScaleScoreValue_secondMoment
+#print axioms FormalDP.gammaScaleScore_apply
+#print axioms FormalDP.gammaScaleScore_fisher
+#print axioms FormalDP.gammaScaleScore_fisher_posDef
+#print axioms FormalDP.gammaScale_diameterMatrixInformationRegion_iff
+#print axioms FormalDP.gammaScale_meanTarget_privateConstant
+#print axioms FormalDP.gammaScale_privateConstant
+#print axioms FormalDP.gammaScale_unifiedConstant_one
+#print axioms FormalDP.gamma_centeredTail_hasDerivAt
+#print axioms FormalDP.gamma_integrable_density_iff
+#print axioms FormalDP.gamma_integrable_id
+#print axioms FormalDP.gamma_integrable_mul_of_shift
+#print axioms FormalDP.gamma_integrable_sq
+#print axioms FormalDP.gamma_integral_abs_sub_shape
+#print axioms FormalDP.gamma_integral_centered_abs
+#print axioms FormalDP.gamma_integral_centered_posPart
+#print axioms FormalDP.gamma_integral_centered_sq
+#print axioms FormalDP.gamma_integral_density
+#print axioms FormalDP.gamma_integral_id
+#print axioms FormalDP.gamma_integral_mul
+#print axioms FormalDP.gamma_integral_sq
+#print axioms FormalDP.gamma_memLp_two
+
+#print axioms FormalDP.DominatedL2Curve.contDiff
+#print axioms FormalDP.DominatedL2Curve.hasDerivAt
+#print axioms FormalDP.DominatedL2Curve.slope_error_tendsto
+#print axioms FormalDP.DominatedL2Curve.tangentMap_coe
+#print axioms FormalDP.DominatedL2Curve.tangentMap_continuous
+#print axioms FormalDP.DominatedL2Curve.toLp_coe
+#print axioms FormalDP.GammaRateChart.rate_pos
+#print axioms FormalDP.exponentialMean_local_minimax_tendsto
+#print axioms FormalDP.exponentialMean_private_minimax_tendsto
+#print axioms FormalDP.exponentialRate_local_minimax_tendsto
+#print axioms FormalDP.exponentialRate_private_minimax_tendsto
+#print axioms FormalDP.gammaChartDQM_densityL1_contDiff
+#print axioms FormalDP.gammaChartDQM_law
+#print axioms FormalDP.gammaChartDQM_sqrt_contDiff
+#print axioms FormalDP.gammaChartScoreValue_centered
+#print axioms FormalDP.gammaChartScoreValue_memLp
+#print axioms FormalDP.gammaLogRateSqrtMap_contDiff
+#print axioms FormalDP.gammaLogRateSqrtPDF_hasDerivAt
+#print axioms FormalDP.gammaLogRateTangent_continuous
+#print axioms FormalDP.gammaLogRateTangent_local_bound
+#print axioms FormalDP.gammaLogRateTangent_memLp
+#print axioms FormalDP.gammaMeanDQM_densityL1_contDiff
+#print axioms FormalDP.gammaMeanDQM_fisher
+#print axioms FormalDP.gammaMeanDQM_fisher_posDef
+#print axioms FormalDP.gammaMeanDQM_law
+#print axioms FormalDP.gammaMeanDQM_privateConstant
+#print axioms FormalDP.gammaMeanDQM_score
+#print axioms FormalDP.gammaMeanDQM_unifiedConstant
+#print axioms FormalDP.gammaMean_local_minimax_tendsto
+#print axioms FormalDP.gammaMean_private_minimax_tendsto
+#print axioms FormalDP.gammaNNRealDensity_coe
+#print axioms FormalDP.gammaNNRealDensity_law
+#print axioms FormalDP.gammaPDFReal_le_of_rate_bounds
+#print axioms FormalDP.gammaPositiveDomain_isOpen
+#print axioms FormalDP.gammaRateDQM_densityL1_contDiff
+#print axioms FormalDP.gammaRateDQM_fisher
+#print axioms FormalDP.gammaRateDQM_fisher_posDef
+#print axioms FormalDP.gammaRateDQM_law
+#print axioms FormalDP.gammaRateDQM_privateConstant
+#print axioms FormalDP.gammaRateDQM_score
+#print axioms FormalDP.gammaRateDQM_unifiedConstant
+#print axioms FormalDP.gammaRate_local_minimax_tendsto
+#print axioms FormalDP.gammaRate_private_minimax_tendsto
+#print axioms FormalDP.gammaScaleDQM_densityL1_contDiff
+#print axioms FormalDP.gammaScaleDQM_fisher
+#print axioms FormalDP.gammaScaleDQM_fisher_posDef
+#print axioms FormalDP.gammaScaleDQM_law
+#print axioms FormalDP.gammaScaleDQM_privateConstant
+#print axioms FormalDP.gammaScaleDQM_score
+#print axioms FormalDP.gammaScaleDQM_unifiedConstant
+#print axioms FormalDP.gammaScale_local_minimax_tendsto
+#print axioms FormalDP.gammaScale_meanTarget_private_minimax_tendsto
+#print axioms FormalDP.gammaScale_private_minimax_tendsto
+#print axioms FormalDP.gammaSqrtPDF_memLp
+#print axioms FormalDP.gamma_quadratic_density_integrable
+#print axioms FormalDP.gamma_sqrt_mul_memLp
+
+#print axioms FormalDP.CentralDQMDensityModel.boundedRootTangent_error_le
+#print axioms FormalDP.CentralDQMDensityModel.boundedRootTangent_error_sq
+#print axioms FormalDP.CentralDQMDensityModel.densityL1Derivative_coe
+#print axioms FormalDP.CentralDQMDensityModel.densityL1Map_coe
+#print axioms FormalDP.CentralDQMDensityModel.densityL1Map_hasFDerivAt
+#print axioms FormalDP.CentralDQMDensityModel.derivative_norm_sq
+#print axioms FormalDP.CentralDQMDensityModel.derivative_unique
+#print axioms FormalDP.CentralDQMDensityModel.difference_remainder_isLittleO
+#print axioms FormalDP.CentralDQMDensityModel.exists_sampling_comparison_lower
+#print axioms FormalDP.CentralDQMDensityModel.exists_sampling_efficiency_attaining_sequence
+#print axioms FormalDP.CentralDQMDensityModel.exists_sampling_influence_attaining_sequence
+#print axioms FormalDP.CentralDQMDensityModel.exists_smoothDQM_comparison
+#print axioms FormalDP.CentralDQMDensityModel.exists_smoothDQM_quadratic_risk_transfer
+#print axioms FormalDP.CentralDQMDensityModel.exists_smoothDQM_uniform_risk_comparison
+#print axioms FormalDP.CentralDQMDensityModel.fisherInformation_eq_derivative_gram
+#print axioms FormalDP.CentralDQMDensityModel.iid_mechanismRisk_eventually_close_of_commonCenter
+#print axioms FormalDP.CentralDQMDensityModel.iid_mechanismRisk_eventually_close_of_sameTangent
+#print axioms FormalDP.CentralDQMDensityModel.iid_probabilityTV_eventually_le_of_commonCenter
+#print axioms FormalDP.CentralDQMDensityModel.iid_probabilityTV_eventually_le_of_sameTangent
+#print axioms FormalDP.CentralDQMDensityModel.iid_probabilityTV_le_sqrtDensity_distance
+#print axioms FormalDP.CentralDQMDensityModel.iid_probabilityTV_uniform_tendsto_of_sameTangent
+#print axioms FormalDP.CentralDQMDensityModel.probabilityTV_le_sqrtDensity_distance
+#print axioms FormalDP.CentralDQMDensityModel.q0_sequence_fisher_liminf_of_samplingShare
+#print axioms FormalDP.CentralDQMDensityModel.remainder_isLittleO
+#print axioms FormalDP.CentralDQMDensityModel.sampling_expandingWindow_minimax_lower
+#print axioms FormalDP.CentralDQMDensityModel.sampling_expandingWindow_target_approxDP_minimax_lower
+#print axioms FormalDP.CentralDQMDensityModel.sampling_expandingWindow_target_risk_liminf
+#print axioms FormalDP.CentralDQMDensityModel.sampling_fixedRadius_minimax_lower
+#print axioms FormalDP.CentralDQMDensityModel.sampling_fixedRadius_risk_liminf
+#print axioms FormalDP.CentralDQMDensityModel.sampling_fixedRadius_target_approxDP_minimax_lower
+#print axioms FormalDP.CentralDQMDensityModel.sampling_fixedRadius_target_risk_liminf
+#print axioms FormalDP.CentralDQMDensityModel.sampling_q0_minimax_liminf
+#print axioms FormalDP.CentralDQMDensityModel.sampling_q0_sequence_liminf
+#print axioms FormalDP.CentralDQMDensityModel.sqrtDensity_norm_sq
+#print axioms FormalDP.CentralDQMDensityModel.toCentralL1_center
+#print axioms FormalDP.CentralDQMDensityModel.toCentralL1_density
+#print axioms FormalDP.CentralDQMDensityModel.toCentralL1_score
+#print axioms FormalDP.CentralDQMDensityModel.truncatedRootInformation_tendsto
+#print axioms FormalDP.CentralDQMDensityModel.truncatedRootTangent_tendsto
+#print axioms FormalDP.DQMDensityModel.toCentralDQM_density
+#print axioms FormalDP.DQMDensityModel.toCentralDQM_score
+#print axioms FormalDP.DQMDensityModel.toCentralDQM_toCentralL1
+#print axioms FormalDP.centralDQM_score_centered
+
+-- Central DQM: frozen experiments, finite-lambda efficiency and all regimes.
+#print axioms FormalDP.CentralDQMDensityModel.aemeasurable_frozenDensity
+#print axioms FormalDP.CentralDQMDensityModel.allRegimeEfficiencyConstant_coe
+#print axioms FormalDP.CentralDQMDensityModel.allRegimeEfficiencyConstant_sampling_tendsto
+#print axioms FormalDP.CentralDQMDensityModel.allRegimeEfficiencyConstant_top
+#print axioms FormalDP.CentralDQMDensityModel.allRegimeEfficiencyConstant_zero
+#print axioms FormalDP.CentralDQMDensityModel.allRegime_fixedWindow_minimax_characterization
+#print axioms FormalDP.CentralDQMDensityModel.allRegime_q0_minimax_liminf
+#print axioms FormalDP.CentralDQMDensityModel.allRegime_q0_sequence_liminf
+#print axioms FormalDP.CentralDQMDensityModel.boundedExpectation_hasFDerivAt
+#print axioms FormalDP.CentralDQMDensityModel.boundedTest_density_eq
+#print axioms FormalDP.CentralDQMDensityModel.boundedTest_derivative_eq
+#print axioms FormalDP.CentralDQMDensityModel.canonicalProjective_fisher_lower
+#print axioms FormalDP.CentralDQMDensityModel.canonicalProjective_le_q0_minimax_liminf
+#print axioms FormalDP.CentralDQMDensityModel.canonicalProjective_le_q0_sequence_liminf
+#print axioms FormalDP.CentralDQMDensityModel.canonicalProjective_partition_upper
+#print axioms FormalDP.CentralDQMDensityModel.canonicalProjective_sampling_liminf
+#print axioms FormalDP.CentralDQMDensityModel.canonicalProjective_sampling_tendsto
+#print axioms FormalDP.CentralDQMDensityModel.cellMassReal_coe
+#print axioms FormalDP.CentralDQMDensityModel.cellMassReal_hasFDerivAt
+#print axioms FormalDP.CentralDQMDensityModel.cellMassReal_ne_zero_iff
+#print axioms FormalDP.CentralDQMDensityModel.cellTerm_hasFDerivAt
+#print axioms FormalDP.CentralDQMDensityModel.cellTerm_hasFDerivAt_of_not_mem_range
+#print axioms FormalDP.CentralDQMDensityModel.cellVector_coe
+#print axioms FormalDP.CentralDQMDensityModel.cellVector_memLp
+#print axioms FormalDP.CentralDQMDensityModel.cellWeightReal_coe
+#print axioms FormalDP.CentralDQMDensityModel.cellWeightReal_hasFDerivAt
+#print axioms FormalDP.CentralDQMDensityModel.exists_allRegime_efficiency_attaining_sequence
+#print axioms FormalDP.CentralDQMDensityModel.exists_canonicalProjective_expanding_attainment
+#print axioms FormalDP.CentralDQMDensityModel.exists_projective_efficiency_attaining_sequence
+#print axioms FormalDP.CentralDQMDensityModel.exists_transition_efficiency_attaining_sequence
+#print axioms FormalDP.CentralDQMDensityModel.fixedPartition_modelRisk_lower
+#print axioms FormalDP.CentralDQMDensityModel.fixedPartition_q0Risk_lower
+#print axioms FormalDP.CentralDQMDensityModel.frozenCellMass_coe
+#print axioms FormalDP.CentralDQMDensityModel.frozenCellMass_ne_zero_iff
+#print axioms FormalDP.CentralDQMDensityModel.frozenCellWeight_le_sum
+#print axioms FormalDP.CentralDQMDensityModel.frozenCellWeight_memLp_top
+#print axioms FormalDP.CentralDQMDensityModel.frozenCellWeight_nonneg
+#print axioms FormalDP.CentralDQMDensityModel.frozenComparisonData_sqrtMap_center
+#print axioms FormalDP.CentralDQMDensityModel.frozenComparison_derivative_sub_frozenTangent_opNorm_le
+#print axioms FormalDP.CentralDQMDensityModel.frozenComparison_integral_sq_mul_sqrtDensity_eq
+#print axioms FormalDP.CentralDQMDensityModel.frozenDensity_coe
+#print axioms FormalDP.CentralDQMDensityModel.frozenDensity_coe_eq_sum
+#print axioms FormalDP.CentralDQMDensityModel.frozenDensity_self
+#print axioms FormalDP.CentralDQMDensityModel.frozenDensity_self_of_range
+#print axioms FormalDP.CentralDQMDensityModel.frozenIID_frozenProduct_tv_limsup_le_scoreResidual
+#print axioms FormalDP.CentralDQMDensityModel.frozenSqrtDensity_ae_eq_center
+#print axioms FormalDP.CentralDQMDensityModel.frozenSqrtDensity_eq_cellWeight
+#print axioms FormalDP.CentralDQMDensityModel.frozenSqrtDensity_memLp
+#print axioms FormalDP.CentralDQMDensityModel.frozenSqrtDensity_memLp_of
+#print axioms FormalDP.CentralDQMDensityModel.frozenSqrtExtension_coe
+#print axioms FormalDP.CentralDQMDensityModel.frozenSqrtExtension_eq_frozenSqrtMapAt
+#print axioms FormalDP.CentralDQMDensityModel.frozenSqrtExtension_hasFDerivAt
+#print axioms FormalDP.CentralDQMDensityModel.frozenSqrtMapAt_center
+#print axioms FormalDP.CentralDQMDensityModel.frozenSqrtMapAt_coe
+#print axioms FormalDP.CentralDQMDensityModel.frozenSqrtMapAt_coe_eq_weight
+#print axioms FormalDP.CentralDQMDensityModel.frozenSqrtMap_eq_sqrtDensityMap
+#print axioms FormalDP.CentralDQMDensityModel.frozenTangent_apply_coe
+#print axioms FormalDP.CentralDQMDensityModel.isProbabilityMeasure_cond_of_frozenCellMass_ne_zero
+#print axioms FormalDP.CentralDQMDensityModel.isProbabilityMeasure_withDensity_frozenDensity
+#print axioms FormalDP.CentralDQMDensityModel.isProbabilityMeasure_withDensity_frozenDensity_of_range
+#print axioms FormalDP.CentralDQMDensityModel.lintegral_frozenDensity_eq_one
+#print axioms FormalDP.CentralDQMDensityModel.lintegral_frozenDensity_eq_one_of_range
+#print axioms FormalDP.CentralDQMDensityModel.partition_frozen_windowTV_limsup_le
+#print axioms FormalDP.CentralDQMDensityModel.tangent_gap_eq
+#print axioms FormalDP.CentralDQMDensityModel.withDensity_frozenDensity_eq_frozenLaw
+
+#print axioms FormalDP.iid_probabilityTV_withDensity_le_sqrtDensity_distance
+#print axioms FormalDP.lpRestrict_coe
+#print axioms FormalDP.lpRestrict_norm_le
+#print axioms FormalDP.mechanismRisk_sub_le_probabilityTV_of_laws
+#print axioms FormalDP.probabilityDensities_exists_sigmaFinite_restriction
+
+#print axioms FormalDP.continuousLpFamily_exists_sigmaFinite_support
+#print axioms FormalDP.DQMDensityModel.restrictReference_fisher
+#print axioms FormalDP.DQMDensityModel.exists_sigmaFinite_restriction
+
+-- Expanding-window finite-alphabet efficiency under central differentiability.
+#print axioms FormalDP.finiteAlphabet_expandingWindow_minimax_liminf
+#print axioms FormalDP.exists_finiteAlphabet_efficiency_attaining_sequence
+#print axioms FormalDP.exists_finiteAlphabet_efficiency_of_localLaw
+
+-- Uniform actual count states and changing private output kernels.
+#print axioms FormalDP.countChannelStateLaw_uniform_of_differentiable_model
+#print axioms FormalDP.categorical_private_output_integral_sub_le
+#print axioms FormalDP.exists_countChannel_model_iid_output_uniform_profile_subseq
+#print axioms FormalDP.exists_countChannel_model_iid_output_onePoint_uniform_profile_subseq
+
+-- Actual central finite-alphabet sampling model, risk, and lower bound.
+#print axioms FormalDP.DQMDensityModel.centralSubmodel_fisher
+#print axioms FormalDP.DQMDensityModel.centralSubmodel_fisher_quadratic
+#print axioms FormalDP.DQMDensityModel.centralSubmodel_law
+#print axioms FormalDP.categoricalCentralSubmodelDQM_fisher
+#print axioms FormalDP.categoricalCentralSubmodelDQM_fisher_posDef
+#print axioms FormalDP.categoricalCentralSubmodelDQM_law
+#print axioms FormalDP.categoricalCentralSubmodelDQM_partition_information
+#print axioms FormalDP.categoricalCentralSubmodelDQM_partition_readout
+#print axioms FormalDP.categoricalCentralSubmodelDQM_partition_score
+#print axioms FormalDP.categoricalCentralSubmodelDQM_scoreMap_norm
+#print axioms FormalDP.categoricalCentralSubmodelDQM_score_halfNorm
+#print axioms FormalDP.categoricalCentralSubmodelDQM_weight_score
+#print axioms FormalDP.finiteAlphabet_sampling_estimator_uniform_normalizedRisk
+#print axioms FormalDP.finiteAlphabet_sampling_expandingWindow_minimax_liminf
+#print axioms FormalDP.finiteAlphabet_sampling_normalizedRisk
+#print axioms FormalDP.categoricalCoordinates_centralChart
+#print axioms FormalDP.dpPartitionInfluenceProjectedEstimator_isApproxDP
+#print axioms FormalDP.dpPartitionInfluenceProjectedEstimator_normalizedRisk
+#print axioms FormalDP.dpPartitionInfluenceProjectedEstimator_normalizedRisk_le
+#print axioms FormalDP.exists_finiteAlphabet_sampling_projected_efficiency
+#print axioms FormalDP.exists_finiteAlphabet_sampling_projected_efficiency_of_localLaw
+#print axioms FormalDP.CentralDQMDensityModel.exists_sampling_efficiency_attaining_sequence_with_construction
+#print axioms FormalDP.CentralDQMDensityModel.exists_sampling_influence_attaining_sequence_with_construction
+#print axioms FormalDP.CentralL1DensityModel.exists_sampling_influence_attaining_sequence_with_construction
+#print axioms FormalDP.DQMDensityModel.exists_sampling_efficiency_attaining_sequence_with_construction
+#print axioms FormalDP.DQMDensityModel.exists_sampling_influence_attaining_sequence_with_construction
+#print axioms FormalDP.dpPartitionInfluenceEstimator_kernel_eq_influence
+#print axioms FormalDP.weightedCompactProjection_minimizes
+#print axioms FormalDP.coordinateGaussian_zero_eq_scaled_stdGaussian
+#print axioms FormalDP.categoricalBaselineMatrix_fullWeight_inv
+#print axioms FormalDP.categoricalFullProbabilityProjection_continuous
+#print axioms FormalDP.categoricalFullProbabilityProjection_mem
+#print axioms FormalDP.categoricalFullProbabilityProjection_minimizes
+#print axioms FormalDP.CategoricalGaussianConfiguration.estimator_kernel
+#print axioms FormalDP.CategoricalGaussianConfiguration.fullProbability_add_noise
+#print axioms FormalDP.CategoricalGaussianConfiguration.fullNoiseFactor_zeroSum
+#print axioms FormalDP.CategoricalGaussianConfiguration.fullNoiseFactor_gram
+#print axioms FormalDP.CategoricalGaussianConfiguration.fullNoise_law
+#print axioms FormalDP.CategoricalGaussianConfiguration.projectedEstimator_kernel
+#print axioms FormalDP.CategoricalGaussianConfiguration.projectedEstimator_isZCDP
+#print axioms FormalDP.CategoricalGaussianConfiguration.projectedEstimator_output_simplex
+#print axioms FormalDP.CategoricalGaussianConfiguration.projectedEstimator_risk_le
+#print axioms FormalDP.CategoricalGaussianConfiguration.projectedEstimator_worstRisk_le
+#print axioms FormalDP.CategoricalGaussianConfiguration.projectedEstimator_global_risk_tendsto
+#print axioms FormalDP.CategoricalGaussianConfiguration.projectedEstimator_global_private_risk_tendsto
+#print axioms FormalDP.generalizedGaussianWeight_radialIntegral
+#print axioms FormalDP.generalizedGaussianWeight_radialIntegral_pos
+#print axioms FormalDP.generalizedGaussianWeight_radialIntegrable
+#print axioms FormalDP.generalizedGaussianWeight_radialIntegrable_iff
+#print axioms FormalDP.generalizedGaussianWeight_integral
+#print axioms FormalDP.generalizedGaussianWeight_integral_pos
+#print axioms FormalDP.generalizedGaussianWeight_integrable
+#print axioms FormalDP.generalizedGaussianPDF_measurable
+#print axioms FormalDP.generalizedGaussianPDF_continuous
+#print axioms FormalDP.generalizedGaussianPDF_integrable
+#print axioms FormalDP.generalizedGaussianPDF_pos
+#print axioms FormalDP.generalizedGaussianPDF_integral
+#print axioms FormalDP.generalizedGaussianLaw_probability
+#print axioms FormalDP.generalizedGaussianLaw_noAtoms
+#print axioms FormalDP.generalizedGaussianLaw_map_isometry
+#print axioms FormalDP.generalizedGaussianLaw_integral_density
+#print axioms FormalDP.generalizedGaussianLaw_integrable_density_iff
+#print axioms FormalDP.generalizedGaussianLaw_radialMoment
+#print axioms FormalDP.generalizedGaussianLaw_radialIntegrable
+#print axioms FormalDP.generalizedGaussianLaw_radialIntegrable_iff
+#print axioms FormalDP.generalizedGaussianLocationLaw_probability
+#print axioms FormalDP.generalizedGaussianLocationLaw_density
+#print axioms FormalDP.generalizedGaussianLocationLaw_centered_hasLaw
+#print axioms FormalDP.generalizedGaussianLocationLaw_noAtoms
+#print axioms FormalDP.generalizedGaussianLocationLaw_radialIntegrable_iff
+#print axioms FormalDP.generalizedGaussianLocationLaw_radialMoment
+#print axioms FormalDP.generalizedGaussianScoreValue_measurable
+#print axioms FormalDP.generalizedGaussianScoreValue_identDistrib
+#print axioms FormalDP.generalizedGaussianScoreValue_norm_ae
+#print axioms FormalDP.generalizedGaussianScoreValue_norm_sq_ae
+#print axioms FormalDP.generalizedGaussianScoreValue_memLp_iff
+#print axioms FormalDP.generalizedGaussianScoreValue_norm_mean
+#print axioms FormalDP.generalizedGaussianScoreValue_norm_sq_mean
+#print axioms FormalDP.generalizedGaussianScoreValue_centered
+#print axioms FormalDP.generalizedGaussianScore_isSpherical
+#print axioms FormalDP.generalizedGaussianScore_fisherInformation
+#print axioms FormalDP.generalizedGaussianScoreValue_memLp_iff_shape
+#print axioms FormalDP.generalizedGaussianPDF_log
+#print axioms FormalDP.generalizedGaussian_logDensity_hasFDerivAt
+#print axioms FormalDP.generalizedGaussian_density_hasFDerivAt
+#print axioms FormalDP.generalizedGaussian_sqrtDensity_hasFDerivAt
+#print axioms FormalDP.generalizedGaussianScore_fisher_posDef
+#print axioms FormalDP.generalizedGaussianLocationLaw_injective
+#print axioms FormalDP.generalizedGaussianScore_norm_mean
+#print axioms FormalDP.generalizedGaussianScore_norm_sq_mean_pos
+#print axioms FormalDP.generalizedGaussianScore_fisher_continuous
+#print axioms FormalDP.generalizedGaussian_privateConstant
+#print axioms FormalDP.generalizedGaussian_direction_optimal
+#print axioms FormalDP.generalizedGaussian_samplingConstant
+#print axioms FormalDP.generalizedGaussian_existsUnique_clipping
+#print axioms FormalDP.generalizedGaussian_clipped_optimal
+#print axioms FormalDP.generalizedGaussian_oneDimensional_privateConstant
+#print axioms FormalDP.generalizedGaussian_oneDimensional_informationRegion
+#print axioms FormalDP.generalizedGaussianSqrtPDF_eq_exp
+#print axioms FormalDP.generalizedGaussianSqrtPDF_sub_bound
+#print axioms FormalDP.generalizedGaussianSlopeEnvelope_nonneg
+#print axioms FormalDP.generalizedGaussianSlopeEnvelope_memLp
+#print axioms FormalDP.generalizedGaussianSqrtTangent_bound
+#print axioms FormalDP.generalizedGaussianSqrtTangent_memLp
+#print axioms FormalDP.generalizedGaussianSqrtPDF_memLp
+#print axioms FormalDP.generalizedGaussianSqrtPDF_error_bound
+#print axioms FormalDP.generalizedGaussianSqrtPDF_error_tendsto
+#print axioms FormalDP.generalizedGaussianSqrtMap_coe
+#print axioms FormalDP.generalizedGaussianSqrtDerivative_coe
+#print axioms FormalDP.generalizedGaussianSqrtMap_hasFDerivAt
+#print axioms FormalDP.generalizedGaussianDensity_law
+#print axioms FormalDP.generalizedGaussianDQM_law
+#print axioms FormalDP.generalizedGaussianDQM_score
+#print axioms FormalDP.generalizedGaussianSqrtDerivative_apply_continuous
+#print axioms FormalDP.generalizedGaussianSqrtMap_contDiff
+#print axioms FormalDP.generalizedGaussianDQM_densityL1_contDiff
+#print axioms FormalDP.generalizedGaussianDQM_fisher_eq
+#print axioms FormalDP.generalizedGaussianDQM_fisher_posDef
+#print axioms FormalDP.generalizedGaussianDQM_fisher_continuous
+#print axioms FormalDP.generalizedGaussianDQM_injOn
+#print axioms FormalDP.generalizedGaussianDQM_unifiedConstant
+#print axioms FormalDP.generalizedGaussian_local_minimax_tendsto
+#print axioms FormalDP.generalizedGaussian_local_private_minimax_tendsto
+#print axioms FormalDP.generalizedGaussian_compact_relative_tendsto
+#print axioms FormalDP.generalizedGaussian_private_minimax_tendsto
+#print axioms FormalDP.integral_rpow_one_add_rpow
+#print axioms FormalDP.integral_rpow_one_add_sq_rpow
+#print axioms FormalDP.integral_rpow_one_add_div_sq_rpow
+#print axioms FormalDP.studentRadialWeight_radialIntegral
+#print axioms FormalDP.studentRadialWeight_radialIntegral_pos
+#print axioms FormalDP.studentRadialWeight_radialIntegrable
+#print axioms FormalDP.studentWeight_integral
+#print axioms FormalDP.studentWeight_integral_pos
+#print axioms FormalDP.studentWeight_integrable
+#print axioms FormalDP.studentWeight_pos
+#print axioms FormalDP.studentPDF_pos
+#print axioms FormalDP.studentPDF_continuous
+#print axioms FormalDP.studentPDF_measurable
+#print axioms FormalDP.studentPDF_integrable
+#print axioms FormalDP.studentPDF_integral
+#print axioms FormalDP.studentLaw_probability
+#print axioms FormalDP.studentLaw_noAtoms
+#print axioms FormalDP.studentLaw_map_isometry
+#print axioms FormalDP.studentLaw_integral_density
+#print axioms FormalDP.studentLaw_integrable_density_iff
+#print axioms FormalDP.studentPDF_mul_radialWeight
+#print axioms FormalDP.studentLaw_weightedRadialMoment
+#print axioms FormalDP.studentLaw_weightedRadialIntegrable
+#print axioms FormalDP.studentLaw_radialMoment
+#print axioms FormalDP.studentLaw_radialIntegrable
+#print axioms FormalDP.studentLocationLaw_probability
+#print axioms FormalDP.studentLocationLaw_density
+#print axioms FormalDP.studentLocationLaw_centered_hasLaw
+#print axioms FormalDP.studentLocationLaw_noAtoms
+#print axioms FormalDP.studentWeight_integral_gamma
+#print axioms FormalDP.studentPDF_eq_gamma
+#print axioms FormalDP.studentLocationLaw_weightedRadialIntegrable
+#print axioms FormalDP.studentLocationLaw_weightedRadialMoment
+#print axioms FormalDP.studentLocationLaw_radialIntegrable
+#print axioms FormalDP.studentLocationLaw_radialMoment
+#print axioms FormalDP.studentScoreValue_measurable
+#print axioms FormalDP.studentScoreValue_norm
+#print axioms FormalDP.studentScoreValue_norm_le
+#print axioms FormalDP.studentScoreValue_memLp
+#print axioms FormalDP.studentScoreValue_identDistrib
+#print axioms FormalDP.studentScoreValue_centered
+#print axioms FormalDP.studentScore_isSpherical
+#print axioms FormalDP.studentScoreValue_norm_weight
+#print axioms FormalDP.studentScoreValue_norm_sq_weight
+#print axioms FormalDP.studentScoreValue_norm_mean
+#print axioms FormalDP.studentScoreValue_norm_sq_mean
+#print axioms FormalDP.studentScore_fisherInformation
+#print axioms FormalDP.studentPDF_log
+#print axioms FormalDP.student_logDensity_hasFDerivAt
+#print axioms FormalDP.student_density_hasFDerivAt
+#print axioms FormalDP.student_sqrtDensity_hasFDerivAt
+#print axioms FormalDP.studentScore_fisher_posDef
+#print axioms FormalDP.studentScore_fisher_continuous
+#print axioms FormalDP.studentLocationLaw_injective
+#print axioms FormalDP.studentScore_norm_mean
+#print axioms FormalDP.studentScore_norm_sq_mean_pos
+#print axioms FormalDP.student_privateConstant
+#print axioms FormalDP.student_samplingConstant
+#print axioms FormalDP.student_direction_optimal
+#print axioms FormalDP.student_existsUnique_clipping
+#print axioms FormalDP.student_clipped_optimal
+#print axioms FormalDP.student_oneDimensional_privateConstant
+#print axioms FormalDP.multivariateCauchy_privateConstant
+#print axioms FormalDP.student_oneDimensional_informationRegion
+#print axioms FormalDP.studentPDF_one_degree
+#print axioms FormalDP.studentLogPDF_sub_bound
+#print axioms FormalDP.studentSqrtPDF_local_bound
+#print axioms FormalDP.studentSlopeEnvelope_nonneg
+#print axioms FormalDP.studentSqrtPDF_memLp
+#print axioms FormalDP.studentSlopeEnvelope_memLp
+#print axioms FormalDP.studentSqrtDerivative_local_bound
+#print axioms FormalDP.studentSqrtPDF_sub_bound
+#print axioms FormalDP.studentSqrtTangent_bound
+#print axioms FormalDP.studentSqrtTangent_memLp
+#print axioms FormalDP.studentSqrtPDF_error_bound
+#print axioms FormalDP.studentSqrtPDF_error_tendsto
+#print axioms FormalDP.studentSqrtMap_coe
+#print axioms FormalDP.studentSqrtDerivative_coe
+#print axioms FormalDP.studentSqrtMap_hasFDerivAt
+#print axioms FormalDP.studentDensity_law
+#print axioms FormalDP.studentDQM_law
+#print axioms FormalDP.studentDQM_score
+#print axioms FormalDP.studentSqrtDerivative_apply_continuous
+#print axioms FormalDP.studentSqrtMap_contDiff
+#print axioms FormalDP.studentDQM_densityL1_contDiff
+#print axioms FormalDP.studentDQM_fisher_eq
+#print axioms FormalDP.studentDQM_fisher_posDef
+#print axioms FormalDP.studentDQM_fisher_continuous
+#print axioms FormalDP.studentDQM_injOn
+#print axioms FormalDP.studentDQM_unifiedConstant
+#print axioms FormalDP.student_local_minimax_tendsto
+#print axioms FormalDP.student_local_private_minimax_tendsto
+#print axioms FormalDP.student_compact_relative_tendsto
+#print axioms FormalDP.student_private_minimax_tendsto
+#print axioms FormalDP.student_oneDimensional_private_minimax_tendsto
+#print axioms FormalDP.multivariateCauchy_private_minimax_tendsto
+#print axioms FormalDP.exists_projective_probability_measure
+#print axioms FormalDP.exists_projective_probability_kernel
+#print axioms FormalDP.projectiveLimitKernel_map
+#print axioms FormalDP.projectiveLimitKernel_isProjectiveLimit
+#print axioms FormalDP.projectiveLimitKernel_unique
+#print axioms FormalDP.InfiniteTranscript.ofProjectiveFamily_isApproxDP
+#print axioms FormalDP.InfiniteTranscript.ofProjectiveFamily_isApproxDP_of_prefix_budget_tendsto
+#print axioms FormalDP.InfiniteTranscript.ofProjectiveFamily_isApproxDP_of_finite_prefix_budgets
+#print axioms FormalDP.InfiniteTranscript.ofProjectiveFamily_finiteRisk
+#print axioms FormalDP.logisticBetaThreshold_zero
+#print axioms FormalDP.logisticBetaThreshold_one
+#print axioms FormalDP.logisticBetaThreshold_mem_Icc
+#print axioms FormalDP.logisticBetaThreshold_mem_Ioo
+#print axioms FormalDP.logisticBetaThreshold_eq_lambda
+#print axioms FormalDP.logisticBetaConstant_zero
+#print axioms FormalDP.logisticBetaConstant_one
+#print axioms FormalDP.logisticBetaConstant_eq_table
+#print axioms FormalDP.logisticLocation_unifiedConstant_beta
+#print axioms FormalDP.logisticBetaConstant_continuousOn
+#print axioms FormalDP.logisticLocationTableStatistic_apply
+#print axioms FormalDP.logisticLocationTableStatistic_zero
+#print axioms FormalDP.logisticLocationTableStatistic_ae_clipped
+#print axioms FormalDP.logisticLocationTableStatistic_ae_direction
+#print axioms FormalDP.logisticLocationTableStatistic_optimal
+#print axioms FormalDP.logisticLocationTableStatistic_information_posDef
+#print axioms FormalDP.logisticLocation_exists_table_uniformRisk
+#print axioms FormalDP.logisticLocation_unifiedConstant_table
+#print axioms FormalDP.logisticLocation_table_minimax_tendsto
+#print axioms FormalDP.laplaceLocationHalfSign_ae_indicator
+#print axioms FormalDP.laplaceLocationHalfSign_optimal
+#print axioms FormalDP.laplaceLocationDQM_statisticInformation
+#print axioms FormalDP.laplaceLocationHalfSign_information_posDef
+#print axioms FormalDP.laplaceLocation_exists_halfSign_uniformRisk
+#print axioms FormalDP.gaussianRegressionScoreValue_radius_law
+#print axioms FormalDP.logisticRegression_radius_law
+#print axioms FormalDP.poissonRegression_radius_law
+#print axioms FormalDP.sphericalLogisticRegression_privateConstant
+#print axioms FormalDP.gaussianQuantile_table_privateConstant
+#print axioms FormalDP.gaussianQuantile_table_local_minimax
+#print axioms FormalDP.exists_ambientProfileKernel_finite_risk
+#print axioms FormalDP.ambientProfileConstant_ne_top_of_injective
+#print axioms FormalDP.probabilityTV_le_tanh_of_pure_two_distance
+
+-- Full ambient local-limit restriction and decompactification.
+#print axioms FormalDP.onePointRestore_tendsto_of_cemetery_eq_zero
+#print axioms FormalDP.onePointSquaredLoss_le_liminf_moving_target
+#print axioms FormalDP.onePointMap_cemetery_eq_zero_of_quadraticRisk_liminf_ne_top
+#print axioms FormalDP.normalized_iid_cemetery_eq_zero_of_risk_liminf_ne_top
+#print axioms FormalDP.exists_actual_normalized_tangent_profile_kernel_limit_risk_along
+#print axioms FormalDP.CentralL1DensityModel.exists_ambient_local_limit_of_finite_risk
+#print axioms FormalDP.CentralL1DensityModel.exists_privacy_q0_ambient_local_limit
+
+-- DP impossibility under bounded n gamma.
+#print axioms FormalDP.CentralL1DensityModel.exists_nearby_target_separated_pair
+#print axioms FormalDP.probabilityTV_iidOutputLaw_le_dpTau_mul
+#print axioms FormalDP.CentralL1DensityModel.exists_fixed_pair_private_outputTV_le_half
+#print axioms FormalDP.CentralL1DensityModel.bounded_privacy_scale_minimax_lower
+#print axioms FormalDP.CentralL1DensityModel.not_consistent_on_neighborhood_of_bounded_privacy_scale
+#print axioms FormalDP.CentralL1DensityModel.bounded_privacy_scale_inconsistency
+
+-- Finite regular paths and actual path-only risk transfer.
+#print axioms FormalDP.CentralL1DensityModel.localLineLaw_pair_scaledTV_tendsto
+#print axioms FormalDP.exp_finiteProfileAlpha_eq_factor
+#print axioms FormalDP.exists_actual_iid_profile_kernel_limit
+#print axioms FormalDP.iidOutputLaw_finiteProfile_event_le
+#print axioms FormalDP.CentralL1DensityModel.regularPath_scaledTV_tendsto
+#print axioms FormalDP.CentralL1DensityModel.regularPath_profile_coefficients_tendsto
+#print axioms FormalDP.CentralL1DensityModel.exists_regularPath_profile_of_risk_bound
+#print axioms FormalDP.CentralL1DensityModel.regularPath_target_tendsto
+#print axioms FormalDP.CentralL1DensityModel.regularPath_limit_transfer
+
+-- Original finite-budget sensitivity-one query and raw noise laws.
+#print axioms FormalDP.dpFiniteBudgetQueryMechanism_isApproxDP
+#print axioms FormalDP.dpFiniteBudgetQueryMechanism_apply
+#print axioms FormalDP.dpFiniteBudgetRawNoiseLaw_scaled_secondMoment
+#print axioms FormalDP.dpFiniteBudgetRawNoiseLaw_scaled_secondMoment_tendsto
+#print axioms FormalDP.dpFiniteBudgetRawNoiseLaw_positive
+#print axioms FormalDP.dpFiniteBudgetRawNoiseLaw_zero_epsilon
+#print axioms FormalDP.dpFiniteBudgetRawNoiseLaw_zero_delta
+
+-- Central L1 histogram bias and model-selected partitions.
+#print axioms FormalDP.exists_monotone_littleO_norm_modulus
+#print axioms FormalDP.integrable_finiteCellTransfer_comp
+#print axioms FormalDP.setIntegral_finiteCellTransfer_comp
+#print axioms FormalDP.integral_abs_finiteCellTransfer_comp_le
+#print axioms FormalDP.CentralL1DensityModel.exists_frechetRemainder_modulus
+#print axioms FormalDP.CentralL1DensityModel.cellMass_frechetExpansion_integral
+#print axioms FormalDP.CentralL1DensityModel.histogramCellRemainder_integrable
+#print axioms FormalDP.CentralL1DensityModel.integral_abs_histogramCellRemainder_le
+#print axioms FormalDP.CentralL1DensityModel.cellMass_frechetExpansion
+#print axioms FormalDP.CentralL1DensityModel.ambientHistogramBias_le_of_centralL1
+#print axioms FormalDP.CentralL1DensityModel.exists_ambientHistogramBias_modulus
+#print axioms FormalDP.CentralL1DensityModel.exists_histogramPartition_of_centralL1
+#print axioms FormalDP.CentralL1DensityModel.exists_histogramPartition_sequence_of_centralL1
+
+-- Actual central L1 histogram profile errors, including zero share.
+#print axioms FormalDP.measurable_ambientNorm_histogramInput_sub
+#print axioms FormalDP.integrable_histogramDeviation_transform
+#print axioms FormalDP.histogramProfileErrorControl_mgf_of_integrable
+#print axioms FormalDP.histogramProfileErrorControl_mgf_of_bias_le_integrable
+#print axioms FormalDP.histogramProfileErrorControl_mean_of_bias_le
+#print axioms FormalDP.CentralL1DensityModel.histogramProfileErrorControl_mgf
+#print axioms FormalDP.CentralL1DensityModel.histogramProfileErrorControl_zero
+
+-- One kernel-independent diagonal for histogram and actual target errors.
+#print axioms FormalDP.exists_slowRadius_index_diagonal_with_conditions
+#print axioms FormalDP.exists_histogram_target_diagonal
+
+#print axioms FormalDP.isApproxDP_histogramInput
+#print axioms FormalDP.histogramProfileEstimator_isApproxDP
+#print axioms FormalDP.histogramProfileEstimator_risk
+#print axioms FormalDP.histogramProfileEstimator_normalizedRisk
+#print axioms FormalDP.windowRisk_limsup_le_of_eventually_tangentL1
+#print axioms FormalDP.histogramProfileEstimator_windowRisk_limsup_le
+
+#print axioms FormalDP.dpProfileDelta_le_exp_sub_one
+#print axioms FormalDP.lintegral_profile_bounds_of_integral_exp_le
+#print axioms FormalDP.histogramProfileErrorBound_slowDiagonal
+#print axioms FormalDP.CentralL1DensityModel.histogramProfileErrorControl_lintegrals
+
+#print axioms FormalDP.histogramProfileEstimator_zero_ratio
+#print axioms FormalDP.histogramProfileEstimator_zero_scale
+#print axioms FormalDP.CentralL1DensityModel.exists_histogram_implementation
+
+#print axioms FormalDP.finiteAlphabet_countValue_eq_canonical
+#print axioms FormalDP.finiteAlphabet_countValue_zero
+#print axioms FormalDP.finiteAlphabet_countValue_sampling_tendsto
+
+#print axioms FormalDP.DQMDensityModel.exists_averagedFisher_unified_remainder
+#print axioms FormalDP.DQMDensityModel.exists_actualAveragedFisher_unified_remainder
+
+#print axioms FormalDP.exists_monotone_eventual_diagonal
+#print axioms FormalDP.exists_dpCompact_window_growth
+#print axioms FormalDP.exists_dpCompact_pilot_window_diagonal
+
+#print axioms FormalDP.exists_dpCompact_pilot_window_of_bounded
+#print axioms FormalDP.exists_dpCompact_categorical_pilot_window
+
+#print axioms FormalDP.DPCompactPilotFamily.normalizedFourthMoment_tendsto
+#print axioms FormalDP.exists_dpCompact_uniform_upper_with_construction
+#print axioms FormalDP.exists_dpCompact_pilot_family_of_unitDiameter
+#print axioms FormalDP.exists_dpCompact_pilot_family_of_bounded
+#print axioms FormalDP.DPCompactPilotFamily.benchmark
+
+#print axioms FormalDP.exists_dpCompact_categorical_pilot_family
+#print axioms FormalDP.exists_dpCompact_twoStage_risk_bound_with_family
+#print axioms FormalDP.exists_dpCompact_twoStage_uniform_bound_with_family
+#print axioms FormalDP.exists_dpCompact_fixedSplit_risk_bound_with_family
+#print axioms FormalDP.exists_dpCompact_finite_uniform_upper_with_construction
+
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_twoStage_risk_bound_with_family
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_twoStage_uniform_bound_with_family
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_fixedSplit_risk_bound_with_family
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_finite_uniform_upper_with_construction
+
+#print axioms FormalDP.l2_hasFDerivAt_eq_zero_of_nonneg
+#print axioms FormalDP.l2_hasFDerivAt_zero_on_zero
+#print axioms FormalDP.rootDensityQuotient_memLp
+#print axioms FormalDP.rootDensityScoreVector_memLp
+#print axioms FormalDP.rootDensityScoreVector_tangent
+#print axioms FormalDP.DQMDensityModel.fisher_eq_four_gram_derivative
+#print axioms FormalDP.DQMDensityModel.densityL1Map_contDiffOn_of_sqrtDensity
+#print axioms FormalDP.DQMDensityModel.ofSqrtDensity_density
+#print axioms FormalDP.DQMDensityModel.ofSqrtDensity_sqrtDensityMap
+#print axioms FormalDP.DQMDensityModel.ofSqrtDensity_fisher
+
+#print axioms FormalDP.exists_dpCompact_regular_efficiency_of_sqrtDensity
+
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_finite_uniform_upper_with_zeroCalibration
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_sampling_fixedTolerance_upper_with_zeroCalibration
+#print axioms FormalDP.C1DensityScoreModel.exists_compact_sampling_uniform_upper_with_zeroCalibration
+#print axioms FormalDP.DPCompactPilotFamily.withZeroScale_momentConstant
+#print axioms FormalDP.DPCompactPilotFamily.withZeroScale_pilot_of_ne_zero
+#print axioms FormalDP.DPCompactPilotFamily.withZeroScale_pilot_zero
+#print axioms FormalDP.DPCompactZeroScaleConstruction.nonzero
+#print axioms FormalDP.DPCompactZeroScaleConstruction.zero
+#print axioms FormalDP.DQMDensityModel.exists_compact_general_efficiency_with_zeroCalibration
+#print axioms FormalDP.dpCompactZeroScale_isApproxDP
+#print axioms FormalDP.dpCompactZeroScale_of_ne_zero
+#print axioms FormalDP.dpCompactZeroScale_zero
+#print axioms FormalDP.dpCompact_calibratedEta_eventually_ne_zero
+#print axioms FormalDP.exists_dpCompact_finite_uniform_upper_with_zeroCalibration
+#print axioms FormalDP.exists_dpCompact_regular_efficiency_of_sqrtDensity_with_zeroCalibration
+#print axioms FormalDP.exists_dpCompact_sampling_uniform_upper_with_zeroCalibration
+
+#print axioms FormalDP.DominatedL2Family.toLp_coe
+#print axioms FormalDP.DominatedL2Family.derivative_coe
+#print axioms FormalDP.DominatedL2Family.hasFDerivAt
+#print axioms FormalDP.DominatedL2Family.derivative_apply_continuous
+#print axioms FormalDP.DominatedL2Family.contDiff
+
+-- Gaussian location: actual L²/L¹ second-order regularity.
+#print axioms FormalDP.gaussianRootLinear_hasFDerivAt
+#print axioms FormalDP.gaussianRootLinearDerivative_norm_le
+#print axioms FormalDP.gaussianRootLinearDerivative_local_bound
+#print axioms FormalDP.gaussianRootLinearEnvelope_memLp
+#print axioms FormalDP.gaussianRootLinear_memLp
+#print axioms FormalDP.gaussianLocationSqrtDerivative_apply_contDiff_one
+#print axioms FormalDP.gaussianLocationSqrtMap_contDiff_two
+#print axioms FormalDP.gaussianLocationDQM_densityL1_contDiff_two
+#print axioms FormalDP.gaussianLinearLocationDQM_sqrtDensity_contDiff_two
+#print axioms FormalDP.gaussianLinearLocationDQM_densityL1_contDiff_two
+
+-- Actual Gaussian coordinate moments and compact identification.
+#print axioms FormalDP.gaussianPDFReal_contDiff
+#print axioms FormalDP.gaussianReal_cdf_eq_integral
+#print axioms FormalDP.gaussianReal_cdf_hasDerivAt
+#print axioms FormalDP.gaussianReal_cdf_contDiff
+#print axioms FormalDP.gaussianReal_cdf_inverse_lipschitz_Icc
+#print axioms FormalDP.gaussianReal_cdf_translate
+#print axioms FormalDP.gaussianReal_cdf_standardize
+#print axioms FormalDP.gaussianCoordinateIdentifier_measurable
+#print axioms FormalDP.gaussianCoordinateIdentifier_apply
+#print axioms FormalDP.gaussianCoordinateIdentifier_norm_le
+#print axioms FormalDP.gaussianCoordinateVariance_pos
+#print axioms FormalDP.gaussianCoordinateMoment_apply
+#print axioms FormalDP.gaussianCoordinateIdentifier_integral
+#print axioms FormalDP.gaussianCoordinateMoment_contDiff
+#print axioms FormalDP.gaussianCoordinateMoment_inverse_lipschitz
+#print axioms FormalDP.gaussianCoordinateVariance_eq_covariance
+#print axioms FormalDP.gaussianCoordinateMoment_standard_normal
+#print axioms FormalDP.gaussianCoordinateIdentifier_integrable
+#print axioms FormalDP.gaussianCoordinateMoment_injective
+#print axioms FormalDP.gaussianCoordinateMoment_compact_embedding
+#print axioms FormalDP.gaussianCoordinateMoment_fderiv_apply
+#print axioms FormalDP.gaussianCoordinateMoment_fderiv_injective
+#print axioms FormalDP.gaussianCoordinateIdentifier_mean_contDiff
+#print axioms FormalDP.gaussianCoordinateIdentifier_compact_identifies
+
+-- DP projective constants under equivalent actual observation spaces.
+#print axioms FormalDP.dpPartitionClosedParameter_recordEquiv
+#print axioms FormalDP.dpPartitionGaussianLaw_recordEquiv
+#print axioms FormalDP.dpPartitionCellScoreFunction_recordEquiv
+#print axioms FormalDP.dpPartitionScoreMap_recordEquiv
+#print axioms FormalDP.dpAmbientScoreMap_norm_recordEquiv
+#print axioms FormalDP.dpPartitionProfileConstant_norm_congr
+#print axioms FormalDP.dpCanonicalPartitionConstant_recordEquiv
+#print axioms FormalDP.dpCanonicalProjectiveConstant_recordEquiv
+#print axioms FormalDP.dpCanonicalProjectiveConstant_ambient_recordEquiv
+
+-- Gaussian unknown-center compact efficiency and its exact constants.
+#print axioms FormalDP.gaussianLinearLocationLaw_map_add
+#print axioms FormalDP.gaussianDPAllRegimeConstant_center_eq
+#print axioms FormalDP.gaussianDPContrastTarget_apply
+#print axioms FormalDP.gaussianDPAllRegimeConstant_ne_top
+#print axioms FormalDP.gaussianDPContrastAllRegime_zero
+#print axioms FormalDP.gaussianDPContrast_fisher_trace
+#print axioms FormalDP.gaussianDPContrastAllRegime_top
+#print axioms FormalDP.gaussianDPContrastAllRegime_pos
+#print axioms FormalDP.ambientProfileConstant_smul_weight
+#print axioms FormalDP.gaussianDPContrastAllRegime_zero_weight
+#print axioms FormalDP.gaussianDPContrast_fisher_trace_weight
+#print axioms FormalDP.gaussianDPContrastAllRegime_pos_weight
+#print axioms FormalDP.gaussianDPContrastEfficiencyConstant_eq
+#print axioms FormalDP.gaussianDPContrastEfficiencyConstant_pos
+#print axioms FormalDP.exists_gaussianDPContrast_compact_efficiency
+#print axioms FormalDP.gaussianDPContrastCompact_zero_risk
+#print axioms FormalDP.gaussianDPContrastCompact_zero_minimax
+
+-- Actual budget balance, power regimes and Bernoulli risk examples.
+#print axioms FormalDP.dpNatDelta_eq_share_mul_tau
+#print axioms FormalDP.dpNatDelta_tendsto_atTop_of_share_lt_one
+#print axioms FormalDP.dpKappa_tendsto_one_of_natDelta_tendsto
+#print axioms FormalDP.dpDelta_div_epsilon_tendsto_zero
+#print axioms FormalDP.dpGamma_div_epsilon_tendsto_one
+#print axioms FormalDP.dpPowerScale_ratios
+#print axioms FormalDP.dpPowerBudget_limits
+#print axioms FormalDP.dpPowerScale_gamma_zero
+#print axioms FormalDP.dpPowerScale_tau_atTop
+#print axioms FormalDP.dpPowerScale_lambda_zero
+#print axioms FormalDP.dpPowerScale_lambda_transition
+#print axioms FormalDP.dpPowerScale_lambda_atTop
+#print axioms FormalDP.dpPowerScale_sigmaSq_privacy
+#print axioms FormalDP.dpSmallDelta_powerBudget_limits
+#print axioms FormalDP.dpSmallDelta_iff_natDelta_zero
+#print axioms FormalDP.dpPowerDelta_small
+#print axioms FormalDP.dpBudget_pureProfile_of_smallDelta
+#print axioms FormalDP.dpSmallDelta_tendsto_zero
+#print axioms FormalDP.dpPowerBudget_eventually_admissible
+#print axioms FormalDP.bernoulliDP_power_efficiency
+#print axioms FormalDP.bernoulliDP_matchedPower_efficiency
+#print axioms FormalDP.bernoulliDP_smallDeltaPower_efficiency
+
+-- Identifiable quotient geometry and exact full-class risk reparametrization.
+#print axioms FormalDP.ambientScoreSliceRisk_surjective_reparam
+#print axioms FormalDP.ambientProfileConstant_surjective_reparam
+#print axioms FormalDP.ambientWindowProfileConstant_image_reparam
+#print axioms FormalDP.ambientIdentifiableTarget_apply_rangeRestrict
+#print axioms FormalDP.ambientIdentifiableTarget_exists_iff
+#print axioms FormalDP.ambientIdentifiableRange_eq_iff
+#print axioms FormalDP.ambientIdentifiableTarget_apply_quotient
+#print axioms FormalDP.ambientIdentifiableRange_norm
+#print axioms FormalDP.ambientIdentifiableRange_dist
+#print axioms FormalDP.ambientIdentifiableRange_image_ball
+#print axioms FormalDP.ambientScoreSliceRisk_identifiable
+#print axioms FormalDP.ambientProfileConstant_identifiable
+#print axioms FormalDP.ambientWindowProfileConstant_identifiable_ball
+#print axioms FormalDP.exists_ambientProfileKernel_finite_risk_of_ker_le
+#print axioms FormalDP.ambientProfileConstant_ne_top_of_ker_le
+#print axioms FormalDP.worstCaseQuadraticRisk_image_reparam
+#print axioms FormalDP.privateMinimaxRisk_image_reparam
+#print axioms FormalDP.approxDPMinimaxRisk_image_reparam
+#print axioms FormalDP.approxDPMinimaxRisk_surjective_reparam
+
+-- Exact finite defect integral, including zero share and actual record budgets.
+#print axioms FormalDP.finiteProfileDefect_eq_integral
+#print axioms FormalDP.finiteProfileDefect_integral_tendsto
+#print axioms FormalDP.dpFiniteProfileDefect_eq_integral
+#print axioms FormalDP.recordContractionDefect_eq_integral
+
+-- Joint actual histogram approximation and the same private estimator.
+#print axioms FormalDP.CentralL1DensityModel.exists_histogram_implementation_with_errors
+
+-- Actual fixed-partition histogram means converge to their conditional score.
+#print axioms FormalDP.CentralL1DensityModel.histogramMean_conditional_error_le
+#print axioms FormalDP.CentralL1DensityModel.histogramMean_conditional_tendsto
+#print axioms FormalDP.CentralL1DensityModel.histogramMean_condExp_tendsto
+
+-- L¹ refining positive partitions and the same actual histogram implementation.
+#print axioms FormalDP.condExp_eq_of_observation_equiv_ae
+#print axioms FormalDP.tendsto_condExp_L1
+#print axioms FormalDP.tendsto_condExp_L1_euclidean
+#print axioms FormalDP.exists_positive_refining_partition_sequence_condExp
+#print axioms FormalDP.exists_L1_approximating_positive_refining_partitions
+#print axioms FormalDP.CentralL1DensityModel.exists_refining_histogramPartition_sequence_of_centralL1
+#print axioms FormalDP.CentralL1DensityModel.exists_refining_histogram_implementation_with_errors
+
+-- Independent zero-share Taylor remainders and the normalized share ratio.
+#print axioms FormalDP.truncatedLaplaceMomentProfile_taylor_zero
+#print axioms FormalDP.scalarProfileInteriorThreshold_taylor_zero
+#print axioms FormalDP.dpEpsilonToShareRatio_tendsto_one
+
+-- Uniform logarithm remainder and finite-defect integrand on bounded intervals.
+#print axioms FormalDP.finiteProfileAlpha_sub_le
+#print axioms FormalDP.finiteProfileAlpha_uniform_remainder
+#print axioms FormalDP.finiteProfileIntegrand_tendstoUniformlyOn
+
+-- Exact square-root risk comparison and lower semicontinuity at the cemetery.
+#print axioms FormalDP.movingSquaredRisk_sqrt_target_perturbation
+#print axioms FormalDP.quadraticLoss_integral_sqrt_target_perturbation
+#print axioms FormalDP.lowerSemicontinuous_onePointSquaredLoss
+#print axioms FormalDP.lowerSemicontinuous_onePointQuadraticLoss
+
+-- Actual Laplace half-sign mean and the DP supplement S7 cusp remainder.
+#print axioms FormalDP.standardLaplaceLaw_Ici
+#print axioms FormalDP.laplaceLocationLaw_Ici
+#print axioms FormalDP.laplaceLocation_halfSign_mean
+#print axioms FormalDP.laplaceDPHalfSignBias_taylor
+#print axioms FormalDP.laplaceDPHalfSignBias_quadratic
+#print axioms FormalDP.laplaceDPHalfSign_query_bias
+#print axioms FormalDP.laplaceDPHalfSign_query_quadratic
+#print axioms FormalDP.laplaceDPHalfSign_efficiency
+
+-- Explicit actual Poisson integer clipping phases
+#print axioms FormalDP.poissonBeforeCDF_zero
+#print axioms FormalDP.poissonBeforeCDF_succ
+#print axioms FormalDP.poissonLowerTail_integerPhase
+#print axioms FormalDP.poissonUpperTail_integerPhase
+#print axioms FormalDP.poissonCDF_split
+#print axioms FormalDP.poissonSurvival_split
+#print axioms FormalDP.poissonCDF_pos
+#print axioms FormalDP.poissonSurvival_pos
+#print axioms FormalDP.poissonClipping_integerPhase
+#print axioms FormalDP.poissonClippedCount_increment_integerPhase
+#print axioms FormalDP.poissonClippedCount_increment_samePhase
+#print axioms FormalDP.poissonClipping_phase_unique
+
+-- FormalDP/Statistics/Models/GaussianLocationScale.lean specified Gaussian tail perturbation
+#print axioms FormalDP.gaussianLocationScaleTailStatistic_eq
+#print axioms FormalDP.gaussianLocationScaleTail_scoreCoordinate
+#print axioms FormalDP.gaussianTailIndicator_firstMoment
+#print axioms FormalDP.gaussianTailIndicator_measurable
+#print axioms FormalDP.gaussianTailIndicator_secondMoment
+
+-- FormalDP/Papers/PreciseEfficiency/Applications/GaussianQuantile.lean specified Gaussian tail perturbation
+#print axioms FormalDP.gaussianQuantileInvertibleSequence_trace_tendsto
+#print axioms FormalDP.gaussianQuantileInvertibleStatistic_det
+#print axioms FormalDP.gaussianQuantileInvertibleStatistic_scoreMatrix
+#print axioms FormalDP.gaussianQuantileInvertibleStatistic_trace
+#print axioms FormalDP.gaussianQuantilePerturbation_mem
+#print axioms FormalDP.gaussianQuantilePerturbation_tendsto
+#print axioms FormalDP.gaussianQuantile_estimator_readout_risk
+#print axioms FormalDP.gaussianQuantile_exists_prescribed_attainment
+
+-- Current approximate DP manuscript.
+#print axioms FormalDP.CentralL1DensityModel.privacyRegime_fixedWindow_minimax_characterization
+#print axioms FormalDP.DQMDensityModel.compact_fisher_uniform_of_bounded_identifying_moment
+#print axioms FormalDP.ProfileKernel.exists_linearAdditive_of_finite_locationRisk
+#print axioms FormalDP.categoricalGaussian_weightedMoment
+#print axioms FormalDP.dpCategoricalContrastCountValue_eq
+#print axioms FormalDP.dpCategoricalContrastEfficiencyConstant_finite
+#print axioms FormalDP.dpCategoricalContrastMechanism_worstRisk_tendsto
+#print axioms FormalDP.dpCategoricalContrastWindow_closed_eventually
+#print axioms FormalDP.dpCategoricalContrast_additive_noise_value
+#print axioms FormalDP.dpCategoricalContrast_closed_risks_eventually
+#print axioms FormalDP.dpCategoricalContrast_efficiency
+#print axioms FormalDP.dpCenteredNoise_secondMoment
+#print axioms FormalDP.dpScalarAdditiveMeanMechanism_apply
+#print axioms FormalDP.dpScalarAdditiveMeanMechanism_centerRisk
+#print axioms FormalDP.dpScalarAdditiveNoise_oscillation_liminf
+#print axioms FormalDP.exists_centeredLinearAdditive_of_finite_locationRisk
+#print axioms FormalDP.exists_dpCompact_regular_efficiency_of_identifying_moment
+#print axioms FormalDP.exists_gaussianDPBoundedStatistic_attainment
+#print axioms FormalDP.exists_gaussianDPOptimalClip_attainment
+#print axioms FormalDP.gaussianDPAdditiveMean_objective_liminf
+#print axioms FormalDP.gaussianDPBoundedStatisticMechanism_isApproxDP
+#print axioms FormalDP.gaussianDPBoundedStatisticMechanism_release_law
+#print axioms FormalDP.gaussianDPBoundedStatisticMechanism_squaredRisk
+#print axioms FormalDP.gaussianDPClipObjective_lower
+#print axioms FormalDP.gaussianDPClipObjective_optimal
+#print axioms FormalDP.gaussianDPClipThreshold_existsUnique
+#print axioms FormalDP.gaussianDPClipThreshold_lt_of_ratio_lt
+#print axioms FormalDP.gaussianDPClipValue_tendsto_private
+#print axioms FormalDP.gaussianDPClipValue_tendsto_sampling
+#print axioms FormalDP.gaussianDPClipping_compare_lambda
+#print axioms FormalDP.gaussianDPClipping_compare_noiseVariance
+#print axioms FormalDP.gaussianDPClipping_compare_of_ratio_lt
+#print axioms FormalDP.gaussianDPClipping_risk_liminf
+#print axioms FormalDP.gaussianDPOptimalClip_calibration
+#print axioms FormalDP.gaussianDPOptimalClip_oscillation_lt
+#print axioms FormalDP.gaussianDPOptimalClip_variance_eq_secondMoment
+#print axioms FormalDP.gaussianDPOptimalClip_variance_lt
+#print axioms FormalDP.gaussianProfileLinearLocationMinimaxRisk_positiveDefinite_eq
+#print axioms FormalDP.profileLinearLocationMinimaxRisk_eq
+
+-- Current approximate DP manuscript.
+#print axioms FormalDP.gaussianDPClipping_efficiency
+
+-- Finite-sample central scalar results.
+#print axioms FormalDP.IsApproxDPKernel.probabilityTV_le_of_symmetric
+#print axioms FormalDP.IsApproxDP.probabilityTV_le_adjacent_sharp
+#print axioms FormalDP.probabilityTV_pi_bind_approxDP_le
+#print axioms FormalDP.exists_sharp_approxDP_bit
+#print axioms FormalDP.probabilityTV_iidLaw_bind_approxDP_le
+#print axioms FormalDP.measurable_metricSquaredLoss
+#print axioms FormalDP.metricSquaredLoss_pair_lower_of_probabilityTV_le
+#print axioms FormalDP.functionalTVRadius_zero_budget
+#print axioms FormalDP.approxDPMetricMinimaxRisk_le_readout
+#print axioms FormalDP.approxDPMetricMinimaxRisk_ge_tvModulus
+#print axioms FormalDP.twoBranchApproxDPRelease_apply
+#print axioms FormalDP.twoBranchApproxDPNoiseLaw_zero
+#print axioms FormalDP.twoBranchApproxDPRelease_zero_apply
+#print axioms FormalDP.isApproxDP_twoBranchApproxDPRelease
+#print axioms FormalDP.twoBranchApproxDPNoiseLaw_integral_id
+#print axioms FormalDP.twoBranchApproxDPNoiseLaw_secondMoment
+#print axioms FormalDP.twoBranchApproxDPNoiseLaw_secondMoment_le
+#print axioms FormalDP.mechanismRisk_twoBranchApproxDPRelease_additive
+#print axioms FormalDP.mechanismRisk_twoBranchApproxDPRelease_le
+#print axioms FormalDP.centralScalarRelease_isApproxDP
+#print axioms FormalDP.centralScalarRelease_worstRisk_le
+#print axioms FormalDP.centralScalarMinimaxRisk_zero
+#print axioms FormalDP.centralScalarMinimaxRisk_rate
+
+-- Finite-sample Bernoulli Fisher information.
+#print axioms FormalDP.bernoulliCountKernel_adjacent
+#print axioms FormalDP.bernoulliCountKernel_factor
+#print axioms FormalDP.bernoulliCountKernel_fisher_le
+#print axioms FormalDP.bernoulliCountKernel_output
+#print axioms FormalDP.bernoulliCountMass_centered_secondMoment
+#print axioms FormalDP.bernoulliCountMass_firstMoment
+#print axioms FormalDP.bernoulliCountMass_flux_succ
+#print axioms FormalDP.bernoulliCountMass_nonneg
+#print axioms FormalDP.bernoulliCountMass_pos
+#print axioms FormalDP.bernoulliCountMass_succ_degree
+#print axioms FormalDP.bernoulliCountMass_sum
+#print axioms FormalDP.bernoulliCountOutputDensity_le_one_ae
+#print axioms FormalDP.bernoulliCountOutputDensity_nonneg
+#print axioms FormalDP.bernoulliCountOutputFisher_eq_sum
+#print axioms FormalDP.bernoulliCountOutputFisher_le_raw
+#print axioms FormalDP.bernoulliCountOutputLaw_withDensity
+#print axioms FormalDP.bernoulliCountOutput_ac_reference
+#print axioms FormalDP.bernoulliCountOutput_le_reference
+#print axioms FormalDP.bernoulliFisherAttainmentRelease_branch_real
+#print axioms FormalDP.bernoulliFisherAttainmentRelease_isApproxDP
+#print axioms FormalDP.bernoulliFisherAttainmentRelease_outputLaw
+#print axioms FormalDP.bernoulliFisherAttainment_information_lower
+#print axioms FormalDP.bernoulliPositiveCount_fiber_card
+#print axioms FormalDP.bernoulliPositiveCount_surjective
+#print axioms FormalDP.bernoulliRelease_outputLaw_withDensity
+#print axioms FormalDP.bernoulliSampleLaw_map_positiveCount_singleton
+#print axioms FormalDP.bernoulliSampleLaw_singleton
+#print axioms FormalDP.bernoulliSignOutputFisher_attainment
+#print axioms FormalDP.bernoulliSignOutputFisher_eq_integral
+#print axioms FormalDP.bernoulliSignOutputFisher_le
+#print axioms FormalDP.binomialHardyCoarea_lower
+#print axioms FormalDP.binomialHardyCoarea_upper
+#print axioms FormalDP.hasDerivAt_bernoulliCountMass
+#print axioms FormalDP.hasDerivAt_bernoulliCountMixtureDensity
+#print axioms FormalDP.hasDerivAt_bernoulliCountOutputMass
+#print axioms FormalDP.hasDerivAt_bernoulliSignOutputDensity
+#print axioms FormalDP.hasDerivAt_log_bernoulliCountMixtureDensity
+#print axioms FormalDP.integrable_bernoulliCountOutputDensity
+#print axioms FormalDP.integral_bernoulliCountOutputDensity
+#print axioms FormalDP.measurable_bernoulliCountMixtureDensity
+#print axioms FormalDP.measurable_bernoulliCountOutputDensity
+
+-- Finite-sample vector and federated foundations.
+#print axioms FormalDP.IsApproxDP.changeCount_real_le_of_le
+#print axioms FormalDP.IsGDP.isApproxDP_additiveGaussian
+#print axioms FormalDP.IsGDP.isApproxDP_relativeGaussian
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.adaptiveStep
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.iSup_filtration
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.of_independence
+#print axioms FormalDP.PublicTranscript.Protocol.completeWithSenders_comap
+#print axioms FormalDP.PublicTranscript.Protocol.complete_comap
+#print axioms FormalDP.PublicTranscript.Protocol.measurable_history
+#print axioms FormalDP.PublicTranscript.Protocol.measurable_pastMessages
+#print axioms FormalDP.PublicTranscript.Protocol.pastMessages_succ
+#print axioms FormalDP.PublicTranscript.Protocol.posteriorFactors_complete
+#print axioms FormalDP.PublicTranscript.Protocol.posteriorFactors_completeWithSenders
+#print axioms FormalDP.PublicTranscript.Protocol.posteriorFactors_stage
+#print axioms FormalDP.PublicTranscript.Protocol.stageSpace_succ
+#print axioms FormalDP.PublicTranscript.Protocol.stageSpace_zero
+#print axioms FormalDP.bernoulliCountMass_backward_degree
+#print axioms FormalDP.bernoulliCountMass_expMoment
+#print axioms FormalDP.bernoulliCountMass_weightedDerivative
+#print axioms FormalDP.bernoulliSampleLaw_positiveCount_tail
+#print axioms FormalDP.bernoulliSignLaw_iidTV_le
+#print axioms FormalDP.binomialIntervalMass_eq_sum
+#print axioms FormalDP.binomialIntervalMass_log_concave
+#print axioms FormalDP.binomialTailMass_local_derivative_lower
+#print axioms FormalDP.binomial_average_groupPrivacy_le
+#print axioms FormalDP.binomial_private_label_recovery_le
+#print axioms FormalDP.boundedVectorMean_measurable
+#print axioms FormalDP.boundedVectorMean_sampling
+#print axioms FormalDP.boundedVectorMean_sensitivity
+#print axioms FormalDP.exists_vectorSubsampleRelease
+#print axioms FormalDP.gaussian_testingAdvantage_le_tail_density
+#print axioms FormalDP.hasDerivAt_binomialTailMass
+#print axioms FormalDP.isApproxDP_gaussianMechanism_additive
+#print axioms FormalDP.isApproxDP_gaussianMechanism_relative
+#print axioms FormalDP.shiftedBinaryCountRelease_isApproxDP
+#print axioms FormalDP.shiftedBinomialBinMass_cross
+#print axioms FormalDP.shiftedBinomialBinMass_likelihoodRatio_mono
+#print axioms FormalDP.shiftedBinomialBinMass_pos
+#print axioms FormalDP.shiftedBinomialLaw_count_bind
+#print axioms FormalDP.shiftedBinomialLaw_singleton
+#print axioms FormalDP.shiftedCountKernel_apply
+#print axioms FormalDP.shiftedCountKernel_isApproxDP
+#print axioms FormalDP.shiftedCountKernel_singleton
+#print axioms FormalDP.shiftedCountReport_existsUnique_change
+#print axioms FormalDP.vectorBallMinimaxRisk_sampling_lower
+#print axioms FormalDP.vectorBallMinimaxRisk_zero
+#print axioms FormalDP.vectorCubeMinimaxRisk_sampling_lower
+#print axioms FormalDP.vectorCubeMinimaxRisk_zero
+#print axioms FormalDP.vectorCubeRecord_norm_le
+#print axioms FormalDP.vectorCyclicSubsampleRelease_isApproxDP
+#print axioms FormalDP.vectorMeanMinimaxRisk_le_radius
+#print axioms FormalDP.vectorMeanMinimaxRisk_le_release
+#print axioms FormalDP.vectorMeanMinimaxRisk_sampling_lower
+#print axioms FormalDP.vectorMeanMinimaxRisk_scaled_embedding
+#print axioms FormalDP.vectorMeanMinimaxRisk_twoPoint
+#print axioms FormalDP.vectorMeanMinimaxRisk_zero_of_antipodes
+#print axioms FormalDP.vectorMinimaxRisk_subsampling_upper
+#print axioms FormalDP.vectorMinimaxRisk_zero_scale
+#print axioms FormalDP.vectorSignMinimaxRisk_le_cube
+#print axioms FormalDP.vectorSignMinimaxRisk_sampling_lower
+#print axioms FormalDP.vectorSignMinimaxRisk_scaled_le_ball
+#print axioms FormalDP.vectorSignMinimaxRisk_zero
+#print axioms FormalDP.vectorSignRecordValue_abs
+#print axioms FormalDP.vectorSignRecordValue_apply
+#print axioms FormalDP.vectorSignRecordValue_norm
+
+-- Vector release rates, transcript comparison, and federated thresholds.
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.condExp_prod_finite
+#print axioms FormalDP.PublicTranscript.Protocol.affinity_product_midpoint
+#print axioms FormalDP.PublicTranscript.probabilityTV_le_hellinger
+#print axioms FormalDP.PublicTranscript.transcriptAffinity_map_mono
+#print axioms FormalDP.PublicTranscript.transcriptAffinity_product_midpoint
+#print axioms FormalDP.boundedVectorMean_gaussian_risk
+#print axioms FormalDP.continuous_federatedRateProfile
+#print axioms FormalDP.exists_federatedRateProfile_root
+#print axioms FormalDP.exists_vectorAdditiveGaussianRelease
+#print axioms FormalDP.exists_vectorRadialLaplaceRelease
+#print axioms FormalDP.exists_vectorRelativeGaussianRelease
+#print axioms FormalDP.federatedRateProfile_decomposition
+#print axioms FormalDP.federatedRateProfile_le_scale
+#print axioms FormalDP.federatedRateProfile_nonneg
+#print axioms FormalDP.federatedRateProfile_root_unique
+#print axioms FormalDP.federatedRateProfile_scale_le
+#print axioms FormalDP.federatedRateProfile_zero
+#print axioms FormalDP.federatedRateThreshold_antitone
+#print axioms FormalDP.federatedRateThreshold_combined
+#print axioms FormalDP.federatedRateThreshold_eq_of_root
+#print axioms FormalDP.federatedRateThreshold_eq_top_of_zero
+#print axioms FormalDP.federatedRateThreshold_quadratic
+#print axioms FormalDP.iid_bernoulli_private_label_recovery_le
+#print axioms FormalDP.radialLaplaceLaw_lintegral_norm_sq
+#print axioms FormalDP.shiftedBinomialAffinity_local_gap
+#print axioms FormalDP.shiftedBinomialAffinity_separated_gap
+#print axioms FormalDP.shiftedBinomialBinMass_log_concave
+#print axioms FormalDP.shiftedBinomialBinMass_total
+#print axioms FormalDP.shiftedBinomialBinMass_visible_tail
+#print axioms FormalDP.shiftedBinomialConditionalAffinity_visible_tail
+#print axioms FormalDP.shiftedBinomialVisibleOffset_block_injective
+#print axioms FormalDP.shiftedBinomialVisibleOffset_mod
+#print axioms FormalDP.vectorMeanMinimaxRisk_le_additiveRate
+#print axioms FormalDP.vectorMeanMinimaxRisk_le_logRate
+#print axioms FormalDP.vectorMinimaxRisk_additiveRate_upper
+#print axioms FormalDP.vectorMinimaxRisk_logRate_upper
+
+-- Rare population packing, shared score, and federated release comparisons.
+#print axioms FormalDP.FederatedProtocol.measurable_fullTranscript
+#print axioms FormalDP.FederatedProtocol.outputLaw_eq_map
+#print axioms FormalDP.FederatedProtocol.readoutRisk_pair_lower
+#print axioms FormalDP.PublicTranscript.hellingerSq_density
+#print axioms FormalDP.PublicTranscript.hellingerSq_le_bernoulli_transport
+#print axioms FormalDP.PublicTranscript.hellingerSq_le_bernoulli_transport_of_expected_edits_ge_one
+#print axioms FormalDP.PublicTranscript.hellingerSq_le_of_approxDomination
+#print axioms FormalDP.PublicTranscript.hellingerSq_le_of_finite_coupling
+#print axioms FormalDP.PublicTranscript.hellingerSq_le_of_record_changes
+#print axioms FormalDP.PublicTranscript.transcriptAffinity_finite_mix
+#print axioms FormalDP.bernoulliSignColumnLaw_singleton
+#print axioms FormalDP.bernoulliSignColumn_sharedScore
+#print axioms FormalDP.bernoulliSignColumns_sharedScore
+#print axioms FormalDP.exists_vectorSignHammingPacking
+#print axioms FormalDP.kernelDefectWeight_compProd_lintegral_le
+#print axioms FormalDP.kernelDefectWeight_le_one
+#print axioms FormalDP.kernelDefectWeight_lintegral_le
+#print axioms FormalDP.kernelDefectWeight_measurable
+#print axioms FormalDP.lintegral_le_mul_add_kernelDefectWeight
+#print axioms FormalDP.shiftedBinomialAffinity_clipped_gap
+#print axioms FormalDP.shiftedBinomialAffinity_comm
+#print axioms FormalDP.shiftedBinomialAffinity_eq_tsum
+#print axioms FormalDP.shiftedBinomialAffinity_large_gap
+#print axioms FormalDP.shiftedBinomialAffinity_neg_log
+#print axioms FormalDP.shiftedBinomialAffinity_pos
+#print axioms FormalDP.shiftedBinomialAffinity_profile_exponential
+#print axioms FormalDP.shiftedBinomialAffinity_profile_gap
+#print axioms FormalDP.shiftedBinomialBinMass_nonneg
+#print axioms FormalDP.shiftedBinomialCeilWidth_pos
+#print axioms FormalDP.shiftedBinomialCeilWidth_privacy
+#print axioms FormalDP.shiftedBinomialProfile_nonneg
+#print axioms FormalDP.vectorMeanMinimaxRisk_rareRecordPacking
+#print axioms FormalDP.vectorMeanMinimaxRisk_transport_lower
+#print axioms FormalDP.vectorMinimaxRisk_transport_lower
+#print axioms FormalDP.vectorSharedScore_weighted_rows
+#print axioms FormalDP.vectorSignMinimaxRisk_pure_packing_lower
+#print axioms FormalDP.vectorSignRecordValue_sq_dist
+
+-- Pure vector rates, midpoint normalization, and federated estimation.
+#print axioms FormalDP.FederatedProtocol.intervalRisk_lower_of_profile
+#print axioms FormalDP.PublicTranscript.finite_pi_midpoint_withDensity
+#print axioms FormalDP.PublicTranscript.finite_pi_midpoint_withDensity_site
+#print axioms FormalDP.PublicTranscript.finite_pi_withDensity_prod
+#print axioms FormalDP.PublicTranscript.midpointMeasure_withDensity
+#print axioms FormalDP.PublicTranscript.midpointTilt_mem_Icc
+#print axioms FormalDP.PublicTranscript.transcriptAffinity_reference_eq
+#print axioms FormalDP.euclideanRandomOpNorm_secondMoment_le
+#print axioms FormalDP.euclideanRandomOpNorm_secondMoment_le_of_boundedEntries
+#print axioms FormalDP.euclideanRandomOpNorm_secondMoment_le_of_entries
+#print axioms FormalDP.euclideanRandomOpNorm_tail
+#print axioms FormalDP.exists_euclideanUnitSphere_quarterNet
+#print axioms FormalDP.exists_finiteMLE
+#print axioms FormalDP.feasibleShiftedBinMass_affinity
+#print axioms FormalDP.feasibleShiftedBinMass_continuous
+#print axioms FormalDP.feasibleShiftedBinMass_log_concave
+#print axioms FormalDP.feasibleShiftedBinMass_pos
+#print axioms FormalDP.feasibleShiftedBinMass_total
+#print axioms FormalDP.federatedPrevalence_affine_internal
+#print axioms FormalDP.federatedWeightedReadout_risk
+#print axioms FormalDP.finiteMLE_abs_tail_le
+#print axioms FormalDP.finiteMLE_between_tail_le_affinity
+#print axioms FormalDP.finiteMLE_secondMoment_le_profile
+#print axioms FormalDP.finiteSecondMoment_le_exp_tail
+#print axioms FormalDP.measurable_federatedWeightedReadout
+#print axioms FormalDP.opNorm_le_twice_of_quarterNets
+#print axioms FormalDP.shiftedBinomialProductMass_affinity
+#print axioms FormalDP.shiftedBinomialProductMass_affinity_exp
+#print axioms FormalDP.shiftedBinomialProductMass_continuous
+#print axioms FormalDP.shiftedBinomialProductMass_eq_measureReal
+#print axioms FormalDP.shiftedBinomialProductMass_log_concave
+#print axioms FormalDP.shiftedBinomialProductMass_pos
+#print axioms FormalDP.shiftedBinomialProductMass_total
+#print axioms FormalDP.shiftedBinomialProductProfile_grows
+#print axioms FormalDP.shiftedBinomialProduct_estimator_risk
+#print axioms FormalDP.vectorMinimaxRisk_pure_rate
+
+-- Orthogonal packing and complete federated comparisons and additive releases.
+#print axioms FormalDP.FederatedProtocol.averagedSiteMechanism_absolutelyContinuous
+#print axioms FormalDP.FederatedProtocol.averagedSiteMechanism_output
+#print axioms FormalDP.FederatedProtocol.averagedSiteMechanism_private
+#print axioms FormalDP.FederatedProtocol.comapRecords_fullTranscript
+#print axioms FormalDP.FederatedProtocol.comapRecords_outputLaw
+#print axioms FormalDP.FederatedProtocol.comapRecords_private
+#print axioms FormalDP.FederatedProtocol.comapRecords_transcriptKernel
+#print axioms FormalDP.FederatedProtocol.outputLaw_absolutelyContinuous
+#print axioms FormalDP.FederatedProtocol.outputLaw_affinity_product_midpoint
+#print axioms FormalDP.FederatedProtocol.outputLaw_bernoulli_probabilityTV
+#print axioms FormalDP.FederatedProtocol.outputLaw_site_hellinger
+#print axioms FormalDP.FederatedProtocol.transcriptKernel_ac_finiteInputTranscriptReference
+#print axioms FormalDP.PublicTranscript.hellingerSq_le_bernoulli_mixed
+#print axioms FormalDP.PublicTranscript.hellingerSq_le_bernoulli_mixed_canonical
+#print axioms FormalDP.PublicTranscript.hellingerSq_le_countOutputFisher_segment
+#print axioms FormalDP.bernoulliRoundedMechanism_isApproxDP
+#print axioms FormalDP.bernoulliRoundingKernel_product_bind
+#print axioms FormalDP.boundedMeanRoundingProbability_mean
+#print axioms FormalDP.boundedMeanRoundingProbability_measurable
+#print axioms FormalDP.commonMeanRoundedAffine_apply
+#print axioms FormalDP.commonMeanRoundedAffine_mem
+#print axioms FormalDP.commonMeanRoundedAffine_profile
+#print axioms FormalDP.commonMeanRoundedAffine_slope
+#print axioms FormalDP.federatedActiveAdditiveReport_isApproxDP
+#print axioms FormalDP.federatedActiveAdditive_risk
+#print axioms FormalDP.federatedCommonMean_additive_upper
+#print axioms FormalDP.federatedPrevalence_additive_upper
+#print axioms FormalDP.federatedShiftedBinomialReport_capped_isApproxDP
+#print axioms FormalDP.federatedShiftedBinomialReport_isApproxDP
+#print axioms FormalDP.federatedShiftedBinomialReport_law
+#print axioms FormalDP.federatedShiftedBinomial_additive_upper
+#print axioms FormalDP.federatedShiftedBinomial_capped_additive_upper
+#print axioms FormalDP.independentPi_pair_map
+#print axioms FormalDP.independentPi_seed_pair_map
+#print axioms FormalDP.independentSiteKernel_isApproxDP
+#print axioms FormalDP.independentSiteKernel_product_bind
+#print axioms FormalDP.independentSiteProduct_update_le
+#print axioms FormalDP.orthogonalRareAxis_budget
+#print axioms FormalDP.prevalenceRoundedAffine_apply
+#print axioms FormalDP.prevalenceRoundedAffine_mem
+#print axioms FormalDP.prevalenceRoundedAffine_profile
+#print axioms FormalDP.prevalenceRoundedAffine_slope
+#print axioms FormalDP.prevalenceRoundingProbability_mean
+#print axioms FormalDP.prevalenceRoundingProbability_measurable
+#print axioms FormalDP.roundedShiftedBinomialMechanism_isApproxDP
+#print axioms FormalDP.roundedShiftedBinomialMechanism_product_law
+#print axioms FormalDP.shiftedBinomialProductProfile_active_eq
+#print axioms FormalDP.shiftedBinomialProductProfile_capped
+#print axioms FormalDP.shiftedBinomialProductProfile_capped_reaches_one
+#print axioms FormalDP.shiftedBinomialProductProfile_eq_federatedRateProfile
+#print axioms FormalDP.shiftedBinomialProductProfile_rescale
+#print axioms FormalDP.shiftedBinomialProductRisk_eq_integral
+#print axioms FormalDP.shiftedBinomialReportEstimator_measurable
+#print axioms FormalDP.vectorBallMinimaxRisk_additivePrivacyRate_lower
+#print axioms FormalDP.vectorBallMinimaxRisk_additivePrivacy_lower
+#print axioms FormalDP.vectorBallMinimaxRisk_additiveRate_lower
+#print axioms FormalDP.vectorBallMinimaxRisk_orthogonalRareAxis_lower
+#print axioms FormalDP.vectorCenteredSignOperator_secondMoment_le
+#print axioms FormalDP.vectorMeanMinimaxRisk_orthogonalRareAxis_lower
+#print axioms FormalDP.vectorSharedScore_correlation_ge
+#print axioms FormalDP.vectorSharedScore_expected_weighted_rows
+
+-- Matching additive vector rates and full-transcript federated model bounds.
+#print axioms FormalDP.FederatedProtocol.affineBernoulliRisk_lower
+#print axioms FormalDP.FederatedProtocol.affineBernoulliRisk_rate_lower
+#print axioms FormalDP.FederatedProtocol.commonMeanRisk_rate_lower
+#print axioms FormalDP.diagnosticBitValue_mean
+#print axioms FormalDP.diagnosticBitValue_measurable
+#print axioms FormalDP.exists_federatedRateThreshold_root_of_finite
+#print axioms FormalDP.exists_vectorSign_orthogonalPairs
+#print axioms FormalDP.federatedAffineBernoulliParameter_eq
+#print axioms FormalDP.federatedCappedRadius_combined
+#print axioms FormalDP.federatedCappedRadius_quadratic_sq
+#print axioms FormalDP.federatedCappedRadius_scaled
+#print axioms FormalDP.federatedCappedRadius_sq_combined
+#print axioms FormalDP.federatedCappedRadius_sq_of_threshold_eq
+#print axioms FormalDP.federatedCommonMean_multiplicative_isApproxDP
+#print axioms FormalDP.federatedCommonMean_multiplicative_upper
+#print axioms FormalDP.federatedMultiplicativeReport_isApproxDP
+#print axioms FormalDP.federatedMultiplicativeReport_law
+#print axioms FormalDP.federatedMultiplicativeReport_risk
+#print axioms FormalDP.federatedMultiplicativeSiteRelease_isApproxDP
+#print axioms FormalDP.federatedMultiplicativeWeight_mul_laplace_variance
+#print axioms FormalDP.federatedPrevalence_multiplicative_isApproxDP
+#print axioms FormalDP.federatedPrevalence_multiplicative_upper
+#print axioms FormalDP.federatedSiteLaplaceRelease_isApproxDP
+#print axioms FormalDP.federatedSiteLaplaceRelease_law
+#print axioms FormalDP.federatedSiteLaplaceRelease_moments
+#print axioms FormalDP.federatedSiteSampleMean_sensitivity
+#print axioms FormalDP.kernelDefectWeight_compProd_lintegral_mul_le
+#print axioms FormalDP.kernelDefectWeight_signed_integral_sub_le
+#print axioms FormalDP.measurable_federatedSiteSampleMean
+#print axioms FormalDP.vectorBallMinimaxRisk_highDimAdditive_lower
+#print axioms FormalDP.vectorMinimaxRisk_additive_rate
+#print axioms FormalDP.vectorPriorSignColumnLaw_integral
+#print axioms FormalDP.vectorPriorSignColumnLaw_sharedScore
+#print axioms FormalDP.vectorSignMinimaxRisk_additivePrivacy_lower
+#print axioms FormalDP.walshSign_abs
+#print axioms FormalDP.walshSign_orthogonal
+
+-- Attained federated rates and vector multi-type packing geometry.
+#print axioms FormalDP.FederatedProtocol.measurable_parallelDecoder
+#print axioms FormalDP.FederatedProtocol.measurable_parallelEncoder
+#print axioms FormalDP.FederatedProtocol.parallelDecoder_encoder
+#print axioms FormalDP.FederatedProtocol.parallelLocalKernel_apply
+#print axioms FormalDP.FederatedProtocol.parallel_isPrivate
+#print axioms FormalDP.FederatedProtocol.parallel_outputLaw_map_decoder
+#print axioms FormalDP.FederatedProtocol.parallel_readoutRisk
+#print axioms FormalDP.FederatedProtocol.parallel_transcriptKernel
+#print axioms FormalDP.FederatedProtocol.prevalenceRisk_rate_lower
+#print axioms FormalDP.exists_vectorSign_multitype_packing
+#print axioms FormalDP.federatedCommonMean_rate_upper
+#print axioms FormalDP.federatedMultiplicativeSeedMap_law
+#print axioms FormalDP.federatedMultiplicativeSeedMap_measurable
+#print axioms FormalDP.federatedMultiplicative_parallelSite_eq
+#print axioms FormalDP.federatedOptionalAdditiveDecode_law
+#print axioms FormalDP.federatedOptionalAdditiveDecode_measurable
+#print axioms FormalDP.federatedOptionalAdditiveSeedMap_isApproxDP
+#print axioms FormalDP.federatedOptionalAdditiveSeedMap_measurable
+#print axioms FormalDP.federatedOptionalAdditive_parallelOutput_map_eq
+#print axioms FormalDP.federatedOptionalAdditive_parallelSite_isApproxDP
+#print axioms FormalDP.federatedParallelAttainable_center
+#print axioms FormalDP.federatedParallelAttainable_mono
+#print axioms FormalDP.federatedParallelAttainable_of_decoded
+#print axioms FormalDP.federatedParallelAttainable_of_local
+#print axioms FormalDP.federatedPrevalence_rate_upper
+#print axioms FormalDP.federatedUpper_from_branch_bounds
+#print axioms FormalDP.kernelDefectWeight_compProd_signed_integral_sub_le
+#print axioms FormalDP.optionalShiftedBinomialSeedMap_active_law
+#print axioms FormalDP.optionalShiftedBinomialSeedMap_inactive_law
+#print axioms FormalDP.optionalShiftedBinomialSeedMap_measurable
+#print axioms FormalDP.shiftedBinomialProductRisk_integrable_eq_integral
+#print axioms FormalDP.shiftedBinomialSeedMap_law
+#print axioms FormalDP.shiftedBinomialSeedMap_measurable
+#print axioms FormalDP.unitBernoulliSeedLaw_map
+#print axioms FormalDP.vectorHighDimIndependentScore_risk_lower
+#print axioms FormalDP.vectorHighDimSubsampling_volume
+#print axioms FormalDP.vectorPriorSignMatrixLaw_coordinate_sharedScore
+#print axioms FormalDP.vectorPriorSignMatrixLaw_parameter_secondMoment
+#print axioms FormalDP.vectorPriorSignMatrixLaw_sharedScore
+
+-- Exact multi-type packing and independent-row score comparisons.
+#print axioms FormalDP.exists_rarePacking_cardinalities
+#print axioms FormalDP.exists_vectorRarePacking_parameters
+#print axioms FormalDP.iidFreshReplacementKernel_conditional_privacy
+#print axioms FormalDP.iidFreshReplacementKernel_event
+#print axioms FormalDP.iidFreshReplacementKernel_removed_prod
+#print axioms FormalDP.iidFreshReplacementOnParameter_apply
+#print axioms FormalDP.iidLaw_replace_measurePreserving
+#print axioms FormalDP.iid_finiteType_private_label_recovery_le
+#print axioms FormalDP.multiTypePopulation_mean
+#print axioms FormalDP.multiTypePopulation_private_coordinate_recovery
+#print axioms FormalDP.multiTypePopulation_private_uniform_recovery
+#print axioms FormalDP.rareLabelRecovery_le_half
+#print axioms FormalDP.rarePacking_relative_log_share
+#print axioms FormalDP.vectorMinimaxRisk_logRate_of_dimension_le
+#print axioms FormalDP.vectorPriorSignMatrixLaw_eq_conditional_columns
+#print axioms FormalDP.vectorPriorSignMatrixLaw_eq_conditional_rows
+#print axioms FormalDP.vectorPriorSignOutputLaw_coordinate_sharedScore
+#print axioms FormalDP.vectorPriorSignOutputLaw_eq_rows_output
+#print axioms FormalDP.vectorScorePriorWeight_mem_Icc
+#print axioms FormalDP.vectorScoreRowLaw_directionalMoments
+#print axioms FormalDP.vectorScoreRowLaw_iid_map_entries
+#print axioms FormalDP.vectorScoreRowLaw_mean
+#print axioms FormalDP.vectorScoreRowsKernel_map_columns
+#print axioms FormalDP.vectorScoreSampleOperator_apply
+#print axioms FormalDP.vectorScoreSampleOperator_measurable
+#print axioms FormalDP.vectorScoreSampleOperator_secondMoment_le
+#print axioms FormalDP.vectorScoreWeightedError_measurable
+#print axioms FormalDP.vectorScoreWeightedError_norm_sq_le
+#print axioms FormalDP.vectorSharedScore_independentRows_integral_le
+#print axioms FormalDP.vectorSignMinimaxRisk_multitype_packing_lower
+#print axioms FormalDP.vectorSignMinimaxRisk_rareTypePacking_lower
+
+-- Independent and replicated vector score, and finite population tracing.
+#print axioms FormalDP.empiricalRowLaw_integral
+#print axioms FormalDP.finiteInput_tracer_event_le_of_deterministic
+#print axioms FormalDP.iid_finiteType_private_trace_event_le
+#print axioms FormalDP.replicatedAveragedMechanism_apply
+#print axioms FormalDP.replicatedFreshRow_group_privacy
+#print axioms FormalDP.replicatedSample_changeCount_le
+#print axioms FormalDP.replicatedSample_labelCount_expMoment
+#print axioms FormalDP.replicatedSample_labelCount_groupDefect
+#print axioms FormalDP.replicatedSample_labelCount_integral
+#print axioms FormalDP.replicatedSample_labelCount_mass
+#print axioms FormalDP.replicatedSample_law
+#print axioms FormalDP.uniformLabel_map_indicator
+#print axioms FormalDP.vectorHighDimLog_budget_comparable
+#print axioms FormalDP.vectorHighDimLog_combine_sampling
+#print axioms FormalDP.vectorHighDimLog_independent_lower
+#print axioms FormalDP.vectorHighDimLog_independent_regimes
+#print axioms FormalDP.vectorHighDimLog_match_lower
+#print axioms FormalDP.vectorHighDimLog_privacy_lower
+#print axioms FormalDP.vectorHighDimLog_replicated_ceiling
+#print axioms FormalDP.vectorHighDimLog_replicated_centerRisk
+#print axioms FormalDP.vectorHighDimLog_replicated_contradiction
+#print axioms FormalDP.vectorHighDimLog_replicated_defect
+#print axioms FormalDP.vectorHighDimLog_replicated_scale
+#print axioms FormalDP.vectorHighDimLog_replicated_small_constants
+#print axioms FormalDP.vectorHighDimLog_replicated_split
+#print axioms FormalDP.vectorHighDimLog_volume
+#print axioms FormalDP.vectorMinimaxRisk_highDimLog_from_intermediate
+#print axioms FormalDP.vectorMinimaxRisk_highDimLog_small_rate
+#print axioms FormalDP.vectorMinimaxRisk_logRate_of_log_at_least_budget_fraction
+#print axioms FormalDP.vectorMinimaxRisk_subsampling_rate
+#print axioms FormalDP.vectorReplicatedRisk_le
+#print axioms FormalDP.vectorReplicatedScore_group_privacy
+#print axioms FormalDP.vectorReplicatedScore_integral_loss
+#print axioms FormalDP.vectorScoreDirectionalOutput_measurable
+#print axioms FormalDP.vectorScoreFreshKernel_conditional_privacy
+#print axioms FormalDP.vectorScoreFreshKernel_directionalSecondMoment_le
+#print axioms FormalDP.vectorScoreFreshKernel_directionalTruncated_le
+#print axioms FormalDP.vectorScoreFreshKernel_directional_centered
+#print axioms FormalDP.vectorScoreFreshKernel_removed_product
+#print axioms FormalDP.vectorScoreJoint_output_marginal
+#print axioms FormalDP.vectorScoreReplicated_directionalTruncated_weighted_le
+#print axioms FormalDP.vectorScoreRowExperiment_coordinate_sharedScore
+#print axioms FormalDP.vectorScoreRowExperiment_directionalSum_le
+#print axioms FormalDP.vectorScoreRowExperiment_sharedScore
+#print axioms FormalDP.vectorScoreRowKernel_apply
+#print axioms FormalDP.vectorScoreRowLaw_directionalSubgaussian
+#print axioms FormalDP.vectorScoreRowLaw_directionalTail_le
+#print axioms FormalDP.vectorScoreRowLaw_directionalTruncated_le
+#print axioms FormalDP.vectorSharedScoreTail_measurable
+#print axioms FormalDP.vectorSharedScore_truncatedRows_lintegral_le
+#print axioms FormalDP.vectorSignMinimaxRisk_highDimLog_independent_lower
+#print axioms FormalDP.vectorSignMinimaxRisk_independentScore_lower
+#print axioms FormalDP.vectorTracingMasterProfile_meaningful_defect
+#print axioms FormalDP.vectorTracingMasterProfile_pure
+
+-- Actual replicated logarithmic regime and population tracing interfaces.
+#print axioms FormalDP.replicatedLabelLaw_groupDefect_lintegral
+#print axioms FormalDP.vectorMinimaxRisk_highDimLog_rate
+#print axioms FormalDP.vectorPopulationTracing_of_robustCode
+#print axioms FormalDP.vectorReplicatedScore_actualRisk_le
+#print axioms FormalDP.vectorReplicatedScore_defectMoment_le
+#print axioms FormalDP.vectorReplicatedScore_directionalSum_le
+#print axioms FormalDP.vectorReplicatedScore_directionalTruncated_weighted_le
+#print axioms FormalDP.vectorReplicatedScore_latent_marginal
+#print axioms FormalDP.vectorReplicatedScore_lintegral_condition_on_labels
+#print axioms FormalDP.vectorReplicatedScore_sharedScore
+#print axioms FormalDP.vectorReplicatedScore_sharedScore_ge
+#print axioms FormalDP.vectorReplicatedScore_weightedError_sq_le
+#print axioms FormalDP.vectorScoreClippedMechanism_bounded
+#print axioms FormalDP.vectorScoreClippedMechanism_privacy
+#print axioms FormalDP.vectorScoreClippedMechanism_risk_le
+#print axioms FormalDP.vectorScoreRowExperiment_sharedScore_ge
+#print axioms FormalDP.vectorSharedScore_truncatedRows_integral_le
+#print axioms FormalDP.vectorSignMinimaxRisk_highDimLog_lower
+#print axioms FormalDP.vectorSignMinimaxRisk_highDimLog_replicated_lower
+#print axioms FormalDP.vectorSignMinimaxRisk_proportional_lower_of_le_dimension
+#print axioms FormalDP.vectorSignMinimaxRisk_repeated_coordinates
+#print axioms FormalDP.vectorTracePopulation_accusation_le
+#print axioms FormalDP.vectorTracePopulation_mean
+#print axioms FormalDP.vectorUniformSubsampleRelease_isApproxDP
+#print axioms FormalDP.vectorUniformSubsampleRelease_risk_le
+
+-- Matching vector rates under meaningful relative defects.
+#print axioms FormalDP.vectorMeanPrivacyLog_ge_dimension_fraction
+#print axioms FormalDP.vectorMeaningfulDefect_log_gap
+#print axioms FormalDP.vectorMeaningful_far_dimension
+#print axioms FormalDP.vectorMeaningful_far_scale
+#print axioms FormalDP.vectorMeaningful_near_dimension
+#print axioms FormalDP.vectorMeaningful_near_scale
+#print axioms FormalDP.vectorMinimaxRisk_logRate_from_privacy
+#print axioms FormalDP.vectorMinimaxRisk_logRate_part_i
+#print axioms FormalDP.vectorSignMinimaxRisk_meaningful_privacy_of_replicated
+
+-- Constructed robust fingerprinting and the exact population tracing inequality.
+#print axioms FormalDP.exists_vectorRobustFingerprintCode
+#print axioms FormalDP.vectorPopulationTracing_exact
+
+-- Source tracing profile and its minimax lower bounds.
+#print axioms FormalDP.vectorSignMinimaxRisk_sourceTracing_lower
+#print axioms FormalDP.vectorSignMinimaxRisk_sourceTracing_meaningful_lower
+#print axioms FormalDP.vectorSignMinimaxRisk_tracingMaster_lower
+#print axioms FormalDP.vectorTraceL1_output_bound
+#print axioms FormalDP.vectorTracingMasterProfile_le_of_binomial
+#print axioms FormalDP.vectorTracingMasterProfile_meaningful_defect_parameters
+#print axioms FormalDP.vectorTracingMasterProfile_squaredRisk_lower
+#print axioms FormalDP.vectorTracingValue_le_of_binomial
+
+/-! Finite-sample revised vector and Bernoulli results. -/
+
+#print axioms FormalDP.FederatedProtocol.outputLaw_bernoulliPair_hellingerSq_le
+#print axioms FormalDP.FederatedProtocol.outputLaw_bernoulli_hellingerSq_le
+#print axioms FormalDP.PublicTranscript.meanGap_sq_le_squaredHellinger_variance
+#print axioms FormalDP.PublicTranscript.min_one_sum_le_squaredHellinger_pi
+#print axioms FormalDP.PublicTranscript.squaredHellinger_eq
+#print axioms FormalDP.PublicTranscript.squaredHellinger_fairTaggedMeasure
+#print axioms FormalDP.PublicTranscript.squaredHellinger_finset
+#print axioms FormalDP.PublicTranscript.squaredHellinger_le_two
+#print axioms FormalDP.PublicTranscript.squaredHellinger_map_le
+#print axioms FormalDP.PublicTranscript.squaredHellinger_nonneg
+#print axioms FormalDP.PublicTranscript.squaredHellinger_pi
+#print axioms FormalDP.PublicTranscript.squaredHellinger_self
+#print axioms FormalDP.UniformSubsampleProcedure.release_floor_isApproxDP
+#print axioms FormalDP.UniformSubsampleProcedure.release_iid_event_le_publicReference
+#print axioms FormalDP.UniformSubsampleProcedure.release_isApproxDP
+#print axioms FormalDP.UniformSubsampleProcedure.retainPublic_isConditionallyPure
+#print axioms FormalDP.UniformSubsampleProcedure.retainPublic_release_isApproxDP
+#print axioms FormalDP.UniformSubsampleProcedure.sampleMean_isConditionallyPure
+#print axioms FormalDP.UniformSubsampleProcedure.sampleMean_risk_le
+#print axioms FormalDP.UniformSubsampleProcedure.transform_isConditionallyPure
+#print axioms FormalDP.UniformSubsampleProcedure.transform_release
+#print axioms FormalDP.bernoulliPairAdditiveBranch_separates
+#print axioms FormalDP.bernoulliPairLocalKernel_separates
+#print axioms FormalDP.bernoulliPairParallel_private
+#print axioms FormalDP.bernoulliPairParallel_separates
+#print axioms FormalDP.bernoulliPairPureBranch_private
+#print axioms FormalDP.bernoulliPairPureBranch_separates
+#print axioms FormalDP.bernoulliPairRecord_injective
+#print axioms FormalDP.bernoulliPairRelease_measurable
+#print axioms FormalDP.bernoulliPairRelease_private
+#print axioms FormalDP.bernoulliPairSample_eq_map
+#print axioms FormalDP.bernoulliPairSiteProfile_nonneg
+#print axioms FormalDP.binomialTailMass_neighbor_flow
+#print axioms FormalDP.exists_binomialCount_neighbor_coupling
+#print axioms FormalDP.exists_clippedVectorSign_packing
+#print axioms FormalDP.exists_metricSquaredLoss_lower_of_uniform_recovery
+#print axioms FormalDP.exists_vectorSignColumnCounts_oneChange
+#print axioms FormalDP.iidLaw_vectorSubsampleIndices
+#print axioms FormalDP.iidReplacement_reference_bounds
+#print axioms FormalDP.replicatedAveragedMechanism_isApproxDP
+#print axioms FormalDP.resamplingPrivacyScale_bounds
+#print axioms FormalDP.vectorCubeRoundedMechanism_isApproxDP
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_le_logRate
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_le_radius
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_le_release
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_logRate_upper
+#print axioms FormalDP.vectorEmpiricalMeanRate_ratio
+#print axioms FormalDP.vectorMeanMinimaxRisk_le_empiricalMean
+#print axioms FormalDP.vectorMinimaxRisk_transition_additive_lower
+#print axioms FormalDP.vectorMinimaxRisk_transition_dimension_lower
+#print axioms FormalDP.vectorMinimaxRisk_transition_pure_lower
+#print axioms FormalDP.vectorMinimaxRisk_transition_upper
+#print axioms FormalDP.vectorReplicatedRisk_iid_le
+#print axioms FormalDP.vectorSignColumnCounts_productLaw
+#print axioms FormalDP.vectorSignMeanChannel_countPrivacy
+#print axioms FormalDP.vectorSignMean_eq_of_columnCounts
+#print axioms FormalDP.vectorSignMinimaxRisk_eq_cube
+#print axioms FormalDP.vectorSignProductMinimaxRisk_independentScore_lower
+#print axioms FormalDP.vectorSignProductMinimaxRisk_le_sign
+#print axioms FormalDP.vectorSignProductReleaseLaw_groupPrivacy
+#print axioms FormalDP.vectorSignProductReleaseLaw_groupPrivacy_ceil
+#print axioms FormalDP.vectorSignProductReleaseLaw_localPrivacy
+#print axioms FormalDP.vectorSignSubsamplePure_risk_lower
+#print axioms FormalDP.vectorSubsamplePureMinimaxRisk_rate
+#print axioms FormalDP.vectorUniformComplementIndices_not_selected
+#print axioms FormalDP.vectorUniformSubsetLaw_measure_selected
+
+/-! Finite-sample empirical-mean rates and Gaussian type comparisons. -/
+
+#print axioms FormalDP.PublicTranscript.continuousAt_bernoulliCountOutputFisher
+#print axioms FormalDP.bernoulliCountMass_weightedSecondMoment_le
+#print axioms FormalDP.bernoulliPairMechanism_fisher_attainment
+#print axioms FormalDP.bernoulliPairMechanism_private
+#print axioms FormalDP.continuous_standardNormalHingeStein
+#print axioms FormalDP.exists_empiricalMeanPacking_parameters
+#print axioms FormalDP.exists_vectorEmpiricalMean_productRisk_ge_logRate
+#print axioms FormalDP.exists_vectorEmpiricalMean_productRisk_ge_of_packing
+#print axioms FormalDP.exists_vectorEmpiricalMean_productRisk_ge_privacy
+#print axioms FormalDP.exists_vectorSign_productRisk_ge_transport
+#print axioms FormalDP.latentRefresh_joint_output
+#print axioms FormalDP.latentRefresh_output_marginal
+#print axioms FormalDP.logisticSignLikelihood_bounds
+#print axioms FormalDP.logisticSignLikelihood_eq_bernoulli
+#print axioms FormalDP.logisticSignLikelihood_eq_exp
+#print axioms FormalDP.logisticSignLikelihood_hasDerivAt
+#print axioms FormalDP.logisticSignLikelihood_prod_hasDerivAt
+#print axioms FormalDP.logisticSignProductLaw_mass
+#print axioms FormalDP.standardNormalHingeStein_bounds
+#print axioms FormalDP.standardNormalHingeStein_eq_integral_density
+#print axioms FormalDP.standardNormalHingeStein_hasDerivAt
+#print axioms FormalDP.standardNormalHingeStein_integral
+#print axioms FormalDP.standardNormalHingeStein_integral_mul
+#print axioms FormalDP.stdGaussian_hingeStein_directional
+#print axioms FormalDP.stdGaussian_hingeStein_integral
+#print axioms FormalDP.stdGaussian_logisticSign_tailTransfer
+#print axioms FormalDP.stdGaussian_logisticSign_tailTransfer_release
+#print axioms FormalDP.stdGaussian_logisticSign_tailTransfer_scaled
+#print axioms FormalDP.uniform_finite_tuple_average_le
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_logRate
+#print axioms FormalDP.vectorEmpiricalMeanRisk_ratio_of_matching_rates
+#print axioms FormalDP.vectorGaussianTypePopulation_mean
+#print axioms FormalDP.vectorGaussianTypePopulation_mean_variance_le
+#print axioms FormalDP.vectorGaussianTypePopulation_releaseRisk_le
+#print axioms FormalDP.vectorMinimaxRisk_transition_nearDimension_lower
+#print axioms FormalDP.vectorSharedScore_weightedIndependentRows_integral_le
+#print axioms FormalDP.vectorSignEmpiricalMeanMinimaxRisk_clippedPacking_lower
+#print axioms FormalDP.vectorSignMinimaxRisk_logPrivacy_of_near_dimension
+#print axioms FormalDP.vectorSignProductMinimaxRisk_sqrtSample
+#print axioms FormalDP.vectorSignProductMinimaxRisk_subsampling_rate
+#print axioms FormalDP.vectorSignProductSampling_lower
+#print axioms FormalDP.vectorTypeScore_independentGaussian_tailFactor
+
+/-! Finite-sample Gaussian type experiment and scale calibration. -/
+
+#print axioms FormalDP.continuous_standardNormalTanhMean
+#print axioms FormalDP.datasetChangeCount_overwrite_le
+#print axioms FormalDP.datasetOverwrite_output_groupPrivacy
+#print axioms FormalDP.datasetOverwrite_productLaw
+#print axioms FormalDP.exists_standardNormalTanhMean_mul_lower
+#print axioms FormalDP.gaussianSharedShiftExpectation_hasDerivAt
+#print axioms FormalDP.gaussianShiftExpectation_contDiff
+#print axioms FormalDP.gaussianShiftExpectation_hasDerivAt
+#print axioms FormalDP.gaussianTypeSignFamily_apply
+#print axioms FormalDP.gaussianTypeSignFamily_tailTransfer
+#print axioms FormalDP.lintegral_compProd_weighted_le_of_conditionalDefect
+#print axioms FormalDP.replicatedSample_labelCount_weightedSecondMoment_le
+#print axioms FormalDP.standardNormalTanhMean_neg
+#print axioms FormalDP.standardNormalTanhMean_prior_correlation_pos
+#print axioms FormalDP.stdGaussian_typeSign_tailTransfer_release
+#print axioms FormalDP.uniformHalfLaw_gaussianLogisticSign_sharedScore_release
+#print axioms FormalDP.uniformHalfLaw_gaussianSharedShift_centered_score_identity
+#print axioms FormalDP.uniformHalfLaw_gaussianSharedShift_centered_score_identity_conditional
+#print axioms FormalDP.uniformHalfLaw_gaussianSharedShift_score_identity
+#print axioms FormalDP.uniformHalfLaw_gaussianShift_score_identity
+#print axioms FormalDP.uniformHalfLaw_weighted_derivative_eq
+#print axioms FormalDP.uniformHalfLaw_weighted_derivative_eq_prod
+#print axioms FormalDP.vectorGaussianSignExperiment_risk_le
+#print axioms FormalDP.vectorGaussianSignExperiment_tailTransfer
+#print axioms FormalDP.vectorGaussianTypeCenterMean_apply
+#print axioms FormalDP.vectorGaussianTypeCenterMean_inner_lower
+#print axioms FormalDP.vectorGaussianTypeGroupSigns_law
+#print axioms FormalDP.vectorGaussianType_prior_target_correlation
+#print axioms FormalDP.vectorSharedScore_correlation_ge_of_target
+#print axioms FormalDP.vectorSignMinimaxRisk_resampled_le
+#print axioms FormalDP.vectorTwoLevelScore_bracket
+#print axioms FormalDP.vectorTwoLevelScore_largeL_risk
+#print axioms FormalDP.vectorTwoLevelScore_profile_eq
+#print axioms FormalDP.vectorTwoLevelScore_risk_constants
+#print axioms FormalDP.vectorTwoLevelScore_risk_lower
+
+/-! Finite-sample sharp empirical-mean allowance and uniform Fisher corollary. -/
+
+#print axioms FormalDP.bernoulliPairMechanism_fisher_weights_attainment
+#print axioms FormalDP.bernoulliPairMechanism_uniform_fisher
+#print axioms FormalDP.bernoulliSiteFisherWeights_compare_joint
+#print axioms FormalDP.exists_vectorEmpiricalMeanRelease_largeDefect
+#print axioms FormalDP.exists_vectorEmpiricalMean_productRisk_ge_binaryPacking
+#print axioms FormalDP.exists_vectorEmpiricalMean_productRisk_ge_largeDefect
+#print axioms FormalDP.exists_vectorEmpiricalMean_productRisk_ge_revisedRate
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_eq_unrestricted_zero
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_largeDefect_upper
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_sharpRate
+#print axioms FormalDP.vectorEmpiricalMeanSharpRate_compare
+#print axioms FormalDP.vectorEmpiricalMeanSharpRate_compare_fixed
+#print axioms FormalDP.vectorEmpiricalMeanSharpRate_compare_large
+#print axioms FormalDP.vectorEmpiricalMeanSharpRisk_ratio_of_matching_rates
+#print axioms FormalDP.vectorScoreRowLaw_product
+#print axioms FormalDP.vectorSignEmpiricalMeanMinimaxRisk_le_cube
+#print axioms FormalDP.vectorSignEmpiricalMeanMinimaxRisk_revisedRate_lower
+#print axioms FormalDP.vectorSignEmpiricalMeanMinimaxRisk_scaled_le_ball
+#print axioms FormalDP.vectorSignProductReleaseLaw_localTV
+#print axioms FormalDP.abs_integral_le_sqrt_of_secondMoment
+#print axioms FormalDP.clipVectorScoreOutput_abs_le
+#print axioms FormalDP.clipVectorScoreOutput_loss_le
+#print axioms FormalDP.clipVectorScoreOutput_measurable
+#print axioms FormalDP.gaussianTypeLabel_measurable
+#print axioms FormalDP.integrable_of_lintegral_ofReal_le
+#print axioms FormalDP.piFreshReplacementKernel_removed_prod
+#print axioms FormalDP.piLaw_replace_measurePreserving
+#print axioms FormalDP.standardNormal_hinge_mean_le_one
+#print axioms FormalDP.vectorGaussianSignExperiment_recordScore_le
+#print axioms FormalDP.vectorGaussianSignExperiment_sharedScore_ge
+#print axioms FormalDP.vectorGaussianSignExperiment_sharedScore_identity
+#print axioms FormalDP.vectorGaussianSignExperiment_twoLevelScore
+#print axioms FormalDP.vectorGaussianSignExperiment_typeScores_le
+#print axioms FormalDP.vectorGaussianSignExperiment_type_marginal
+#print axioms FormalDP.vectorGaussianSignExperiment_weightedError_apply_ae
+#print axioms FormalDP.vectorGaussianTypeCenterMean_abs_le
+#print axioms FormalDP.vectorGaussianTypeCenterMean_measurable
+#print axioms FormalDP.vectorGaussianTypeDirection_measurable
+#print axioms FormalDP.vectorGaussianTypeHingeWeight_measurable
+#print axioms FormalDP.vectorGaussianTypeHinge_groupRefresh_le
+#print axioms FormalDP.vectorGaussianTypeHinge_groupRefresh_real_le
+#print axioms FormalDP.vectorGaussianTypeProjection_measurable
+#print axioms FormalDP.vectorGaussianTypeRecordLaw_mean
+#print axioms FormalDP.vectorGaussianTypeWeightedError_measurable
+#print axioms FormalDP.vectorGaussianTypeWeightedError_norm_le
+#print axioms FormalDP.vectorGaussianTypeWeightedError_norm_sq_le
+#print axioms FormalDP.vectorIndependentCenteredSignOperator_matrix_apply
+#print axioms FormalDP.vectorIndependentCenteredSignOperator_secondMoment_le
+#print axioms FormalDP.vectorMinimaxRisk_transitionSequence
+#print axioms FormalDP.vectorScoreRowLaw_eq_bernoulliPi
+#print axioms FormalDP.vectorSignMinimaxRisk_twoLevel_largeL_lower
+#print axioms FormalDP.vectorTwoLevelScore_transitionSequence_calibration
+#print axioms FormalDP.vectorTypeParameter_measurable
+#print axioms FormalDP.vectorMinimaxRisk_subsampling_regime_of_transition_lower
+#print axioms FormalDP.vectorMinimaxRisk_transition_logarithmic
+#print axioms FormalDP.vectorMinimaxRisk_transition_lower
+#print axioms FormalDP.vectorMinimaxRisk_transition_lower_of_mixed
+#print axioms FormalDP.vectorMinimaxRisk_transition_rate
+#print axioms FormalDP.vectorMinimaxRisk_transition_rate_of_mixed
+#print axioms FormalDP.vectorMinimaxRisk_transition_subsampling
+#print axioms FormalDP.vectorSignMinimaxRisk_mixedPrivacy_lower
+#print axioms FormalDP.vectorSignMinimaxRisk_mixedPrivacy_lower_of_largeL
+#print axioms FormalDP.vectorTransitionRate_eq_logProfile_of_mixed
+#print axioms FormalDP.vectorTransitionRate_subsampling_compare
+#print axioms FormalDP.vectorEmpiricalMeanLossFactor_bddAbove_iff
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_ratio
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_ratio_bddAbove_iff
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_ratio_of_transition_lower
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_ratio_zero
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_ratio_tendsto_atTop_iff
+#print axioms FormalDP.vectorEmpiricalMeanMinimaxRisk_transitionSequence
+#print axioms FormalDP.vectorMinimaxRisk_transition_logBudget
+#print axioms FormalDP.vectorMinimaxRisk_transition_polynomialBudget
+#print axioms FormalDP.vectorMinimaxRisk_transition_smallerDimension
+#print axioms FormalDP.vectorSignReleases_transition_logCrossover
+#print axioms FormalDP.vectorSignProductMinimaxRisk_sqrtSample_empiricalMean_comparison
+#print axioms FormalDP.vectorSignProductMinimaxRisk_transitionSequence_bounds
+#print axioms FormalDP.FederatedProtocol.federatedProfileExample_commonMean_lower
+#print axioms FormalDP.federatedProfileExample_commonMean_upper
+#print axioms FormalDP.federatedProfileExample_pooledThreshold_sq
+#print axioms FormalDP.federatedProfileExample_profile
+#print axioms FormalDP.federatedProfileExample_radius_sq_bounds
+#print axioms FormalDP.federatedProfileExample_sitewiseVsPooled
+#print axioms FormalDP.federatedRateProfile_eq_pooled_iff
+#print axioms FormalDP.federatedRateProfile_le_pooled
+#print axioms FormalDP.vectorMinimaxRisk_relativeGaussianSeparation
+#print axioms FormalDP.vectorRelativeGaussianSeparation_calibration
+#print axioms FormalDP.vectorCubeMinimaxRisk_equalOverallScale
+#print axioms FormalDP.FederatedProtocol.commonMeanRisk_zero_lower
+#print axioms FormalDP.FederatedProtocol.homogeneousBalancedCommonMean_rate_lower
+#print axioms FormalDP.FederatedProtocol.homogeneousCommonMean_rate_lower
+#print axioms FormalDP.federatedCommonMean_zero_upper
+#print axioms FormalDP.federatedHomogeneousBalancedCommonMean_rate_upper
+#print axioms FormalDP.federatedHomogeneousBalancedRate_compare
+#print axioms FormalDP.federatedHomogeneousBalancedRate_regimes
+#print axioms FormalDP.federatedHomogeneousCommonMean_rate_upper
+#print axioms FormalDP.federatedHomogeneousRate_compare
+
+/-! Functional targets, `thm:matrix-functional-van-trees-foundation`. -/
+#print axioms FormalDP.density_functional_error_score_moment
+#print axioms FormalDP.functional_projection_lowerBound
+#print axioms FormalDP.c1Prior_vanTrees_functional_matrix
+#print axioms FormalDP.c1Prior_vanTrees_functional_trace
+
+/-! Federated trace risk under clientwise information bounds. -/
+#print axioms FormalDP.vanTrees_trace_of_envelope
+#print axioms FormalDP.federatedVanTrees_of_clientTraces
+
+/-! Single-client information contraction, `lem:single-client-zcdp-information`. -/
+#print axioms FormalDP.singleClient_record_release_renyi
+#print axioms FormalDP.singleClient_trace_pairing_sum
+#print axioms FormalDP.singleClient_conditional_energy
+#print axioms FormalDP.singleClient_zcdp_information
+#print axioms FormalDP.singleClient_zcdp_information_min
+
+/-! Posterior pairings and the matrix decomposition in `cor:matrix-score-decomposition`. -/
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.projected_pairing
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.projected_score_orthogonal
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.secondMoment_condExp_sum
+
+/-! Independent client data and their posterior given the complete transcript. -/
+#print axioms FormalDP.FederatedProtocol.independentStates
+#print axioms FormalDP.FederatedProtocol.data_independence_and_posterior
+
+/-! Complete-transcript marginals and sitewise privacy. -/
+#print axioms FormalDP.FederatedProtocol.averagedSiteMechanism_zCDP
+#print axioms FormalDP.FederatedProtocol.measurePreserving_site_fullTranscript
+
+/-! Score projections on the full transcript. -/
+#print axioms FormalDP.FederatedProtocol.projected_site_score
+#print axioms FormalDP.FederatedProtocol.projected_site_information
+#print axioms FormalDP.FederatedProtocol.fisher_eq_sum_site_information
+
+#print axioms FormalDP.vanTrees_trace_of_density_envelope
+
+/-! Homogeneous transcript contraction and federated van Trees. -/
+#print axioms FormalDP.integrable_federatedTraceBudget
+#print axioms FormalDP.FederatedProtocol.iid_client_traces
+#print axioms FormalDP.FederatedProtocol.trace_contraction
+#print axioms FormalDP.FederatedProtocol.vanTrees
+
+/-! Equality of posterior laws on a common full-measure set. -/
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.condDistrib_pi
+#print axioms FormalDP.FederatedProtocol.posteriorLaw_pi
+
+/-! Coordinate replacement in independent product experiments. -/
+#print axioms FormalDP.measurable_dependent_update
+#print axioms FormalDP.pi_dependent_update_replace
+#print axioms FormalDP.measurePreserving_independentRecord
+#print axioms FormalDP.independentRecord_mixture
+
+/-! Additivity and the release pairing for independent record scores. -/
+#print axioms FormalDP.independentScore_fisher_quadratic
+#print axioms FormalDP.independentScore_fisher
+#print axioms FormalDP.independentScore_pairing_sum
+
+/-! Order-two privacy comparison for independent, heterogeneous records. -/
+#print axioms FormalDP.IsZCDP.toProductZCDP
+#print axioms FormalDP.independentRecord_release_renyi
+#print axioms FormalDP.centered_pairing_le_of_renyi_two
+#print axioms FormalDP.product_score_pairing_memLp
+
+/-! Single-client matrix contraction for independent records. -/
+#print axioms FormalDP.independentRecord_weighted_trace
+#print axioms FormalDP.singleClient_matrix_zcdp_information
+
+/-! Equivalent range-supported matrix allocations. -/
+#print axioms FormalDP.informationProjection_hermitian
+#print axioms FormalDP.informationProjection_idempotent
+#print axioms FormalDP.informationProjection_fix_iff
+#print axioms FormalDP.sqrt_rangeInverse_sqrt
+#print axioms FormalDP.informationAllocation_spec
+#print axioms FormalDP.informationAllocation_iff
+
+/-! Pointwise clientwise matrix contraction for complete transcripts. -/
+#print axioms FormalDP.FederatedProtocol.clientFisher_posSemidef
+#print axioms FormalDP.FederatedProtocol.matrix_contraction
+#print axioms FormalDP.FederatedProtocol.matrix_allocation
+
+/-! Parameter measurability across rank changes. -/
+#print axioms FormalDP.rangeInverse_stronglyMeasurable
+#print axioms FormalDP.informationSqrt_stronglyMeasurable
+#print axioms FormalDP.informationAllocation_stronglyMeasurable
+
+/-! Parameterized conditional expectations and their moments. -/
+#print axioms FormalDP.exists_measurable_condExp_field
+#print axioms FormalDP.secondMoment_condExp_stronglyMeasurable
+
+/-! Parameter dependence of the actual federated allocation. -/
+#print axioms FormalDP.measurable_pi_probability
+#print axioms FormalDP.FederatedProtocol.clientFisher_stronglyMeasurable
+#print axioms FormalDP.FederatedProtocol.projectedClientFisher_stronglyMeasurable
+#print axioms FormalDP.FederatedProtocol.clientAllocation_stronglyMeasurable
+
+#print axioms FormalDP.vanTrees_extended_trace_inverse
+
+/-! Federated matrix risk and differentiable targets. -/
+#print axioms FormalDP.allocatedFisher_integrable
+#print axioms FormalDP.FederatedProtocol.clientAllocation_feasible
+#print axioms FormalDP.FederatedProtocol.clientAllocation_realizes
+#print axioms FormalDP.FederatedProtocol.matrixVanTrees
+#print axioms FormalDP.FederatedProtocol.functionalVanTrees
+
+/-! Fractional Ky Fan support and rank truncation. -/
+#print axioms FormalDP.fractionalKyFan_exists
+#print axioms FormalDP.fractionalKyFan_optimal
+-- van Trees (10), p. 8, eq:main-fractional-spectral-allocation
+#print axioms FormalDP.fractionalKyFan_projection
+#print axioms FormalDP.fractionalKyFan_rank_cap
+#print axioms FormalDP.fractionalWeight_bounds
+#print axioms FormalDP.fractionalWeight_optimal
+#print axioms FormalDP.fractionalWeight_sum
+#print axioms FormalDP.informationProjection_trace
+#print axioms FormalDP.informationSqrt_mul_projection
+#print axioms FormalDP.posSemidef_mul_eq_self_of_le
+#print axioms FormalDP.projection_bounds
+#print axioms FormalDP.projection_trace
+#print axioms FormalDP.spectralAllocations_compress
+#print axioms FormalDP.spectralAllocations_le_one
+#print axioms FormalDP.trace_spectralMass
+
+/-! Measurable optimization on the spectral budget set. -/
+#print axioms FormalDP.exists_measurable_spectralAllocation
+#print axioms FormalDP.exists_measurable_trace_maximizer
+#print axioms FormalDP.spectralAllocations_convex
+#print axioms FormalDP.spectralAllocations_isClosed
+#print axioms FormalDP.spectralAllocations_isCompact
+
+/-! Hilbert-space selection and closed affine images. -/
+#print axioms FormalDP.exists_ae_tendsto_nested_convex
+#print axioms FormalDP.exists_tendsto_nested_convex
+#print axioms FormalDP.isClosed_affine_image_of_ae_tendsto
+
+/-! Compact and convex integrated information sets. -/
+#print axioms FormalDP.AllocationData.budget_nonneg
+#print axioms FormalDP.AllocationData.contribution_bounds
+#print axioms FormalDP.AllocationData.contribution_integrable
+#print axioms FormalDP.AllocationData.exists_minimizer
+#print axioms FormalDP.AllocationData.feasible_convex
+#print axioms FormalDP.AllocationData.integrable_field
+#print axioms FormalDP.AllocationData.total_affine
+#print axioms FormalDP.AllocationData.total_compact
+#print axioms FormalDP.AllocationData.total_convex
+#print axioms FormalDP.AllocationData.total_eq
+#print axioms FormalDP.AllocationData.total_posDef
+#print axioms FormalDP.AllocationData.zero_mem
+
+/-! Rectangular trace rewards and the supporting functional at an optimum. -/
+#print axioms FormalDP.inverseTrace_le_of_support
+#print axioms FormalDP.inverseTrace_support
+#print axioms FormalDP.traceQuadratic_affine
+#print axioms FormalDP.traceQuadratic_convex
+#print axioms FormalDP.traceQuadratic_nonneg
+#print axioms FormalDP.traceReward_concave
+#print axioms FormalDP.traceReward_eq
+#print axioms FormalDP.traceReward_le
+
+/-! Integrated spectral maximization and concavity. -/
+#print axioms FormalDP.AllocationData.dual_attained
+#print axioms FormalDP.AllocationData.dual_concave
+#print axioms FormalDP.AllocationData.dual_spec
+#print axioms FormalDP.AllocationData.exists_support
+#print axioms FormalDP.AllocationData.quadratic_total
+#print axioms FormalDP.AllocationData.supportTerm_rank_cap
+#print axioms FormalDP.AllocationData.support_integrable
+#print axioms FormalDP.AllocationData.testMatrix_psd
+#print axioms FormalDP.AllocationData.testMatrix_supported
+#print axioms FormalDP.AllocationData.trace_le_supportTerm
+
+/-! Exact duality and optimal water filling for matrix and functional targets. -/
+#print axioms FormalDP.AllocationData.exact_dual
+#print axioms FormalDP.AllocationData.exact_matrix_dual
+#print axioms FormalDP.AllocationData.functional_dual
+#print axioms FormalDP.AllocationData.matrix_water_filling
+#print axioms FormalDP.AllocationData.optimal_iff
+#print axioms FormalDP.AllocationData.saddle
+#print axioms FormalDP.AllocationData.saddle_eq
+#print axioms FormalDP.AllocationData.weak_dual
+
+/-! Scalar functional closed form and protocol risk inequalities. -/
+#print axioms FormalDP.AllocationData.cappedField_integrable
+#print axioms FormalDP.AllocationData.scalarInformation_posDef
+#print axioms FormalDP.AllocationData.scalar_closed
+#print axioms FormalDP.AllocationData.scalar_dual
+#print axioms FormalDP.AllocationData.supportTerm_scalar
+#print axioms FormalDP.FederatedProtocol.functionalVanTrees_dual
+#print axioms FormalDP.FederatedProtocol.integrable_clientFisher
+#print axioms FormalDP.FederatedProtocol.scalarVanTrees
+#print axioms FormalDP.fractionalKyFan_rank_one
+
+/-! Directional trace bounds for linear targets. -/
+#print axioms FormalDP.AllocationData.projected_trace
+#print axioms FormalDP.AllocationData.target_ray
+#print axioms FormalDP.AllocationData.testMatrix_bound
+#print axioms FormalDP.AllocationData.testMatrix_le_raw
+#print axioms FormalDP.AllocationData.testMatrix_trace
+#print axioms FormalDP.AllocationData.total_ray_bound
+#print axioms FormalDP.inverseTrace_ray
+
+/-! Balanced target coordinates and the prior-dominated rate. -/
+#print axioms FormalDP.AllocationData.balanced_coverage
+#print axioms FormalDP.FederatedProtocol.balancedTarget
+#print axioms FormalDP.balanced_coverage_rate
+#print axioms FormalDP.coordinateMask_bounds
+#print axioms FormalDP.coordinateMask_mul
+#print axioms FormalDP.coordinateMask_trace
+#print axioms FormalDP.coordinateRestriction_gram
+#print axioms FormalDP.coordinateRestriction_matrix
+#print axioms FormalDP.target_incidence_sum
+
+/-! Independent random tapes and exact kernel draws. -/
+#print axioms FormalDP.RandomTape.column_preserving
+#print axioms FormalDP.RandomTape.draw_law
+#print axioms FormalDP.RandomTape.map_randomized_step
+#print axioms FormalDP.RandomTape.map_unused_column
+#print axioms FormalDP.RandomTape.measurable_draw
+#print axioms FormalDP.RandomTape.replace_preserving
+
+/-! Measurable replay of arbitrary private histories. -/
+#print axioms FormalDP.HiddenProtocol.live_depends_on_prefix
+#print axioms FormalDP.HiddenProtocol.live_succ
+#print axioms FormalDP.HiddenProtocol.live_unused_column
+#print axioms FormalDP.HiddenProtocol.measurable_accept
+#print axioms FormalDP.HiddenProtocol.measurable_evolve
+#print axioms FormalDP.HiddenProtocol.measurable_extend
+#print axioms FormalDP.HiddenProtocol.measurable_live
+#print axioms FormalDP.HiddenProtocol.measurable_previous
+#print axioms FormalDP.HiddenProtocol.measurable_replay
+#print axioms FormalDP.HiddenProtocol.previous_extend
+#print axioms FormalDP.HiddenProtocol.replay_zero
+
+/-! Equality of original and seeded history laws at every finite prefix. -/
+#print axioms FormalDP.HiddenProtocol.complete_law
+#print axioms FormalDP.HiddenProtocol.evolve_law
+#print axioms FormalDP.HiddenProtocol.live_law
+#print axioms FormalDP.HiddenProtocol.measurable_record
+#print axioms FormalDP.HiddenProtocol.measurable_truncate
+#print axioms FormalDP.HiddenProtocol.publicAt_map
+#print axioms FormalDP.HiddenProtocol.record_live
+#print axioms FormalDP.HiddenProtocol.truncate_record
+
+/-! Exact transfer of privacy, posterior laws and risks for hidden protocols. -/
+#print axioms FormalDP.HiddenProtocol.bind_publicKernel
+#print axioms FormalDP.HiddenProtocol.divergence_eq
+#print axioms FormalDP.HiddenProtocol.federated_zcdp_iff
+#print axioms FormalDP.HiddenProtocol.loss_eq
+#print axioms FormalDP.HiddenProtocol.measurable_observe
+#print axioms FormalDP.HiddenProtocol.observe_comap
+#print axioms FormalDP.HiddenProtocol.observe_law
+#print axioms FormalDP.HiddenProtocol.posteriorLaw_pi
+#print axioms FormalDP.HiddenProtocol.publicKernel_apply
+#print axioms FormalDP.HiddenProtocol.record_observe
+#print axioms FormalDP.HiddenProtocol.transcriptKernel_eq
+#print axioms FormalDP.HiddenProtocol.truncate_law
+#print axioms FormalDP.PublicTranscript.Protocol.complete_comp
+
+/-! Adaptive privacy on realized histories and exact independent product costs. -/
+#print axioms FormalDP.renyiDivergence_adaptive_ae_le
+#print axioms FormalDP.renyiDivergence_pi_single
+#print axioms FormalDP.renyiDivergence_prod_same_right
+
+/-! Simultaneous hidden-state updates and randomized public responses. -/
+#print axioms FormalDP.RoundProtocol.finishKernel_apply
+#print axioms FormalDP.RoundProtocol.measurable_finish
+#print axioms FormalDP.RoundProtocol.step_apply
+#print axioms FormalDP.bind_map_input
+#print axioms FormalDP.map_bind_output
+
+/-! Measurable encoding and decoding of public round histories. -/
+#print axioms FormalDP.RoundLayout.atSlot_blockPrefix
+#print axioms FormalDP.RoundLayout.blockPrefix_congr
+#print axioms FormalDP.RoundLayout.blockPrefix_succ
+#print axioms FormalDP.RoundLayout.blockPrefix_zero
+#print axioms FormalDP.RoundLayout.decode_blockPrefix
+#print axioms FormalDP.RoundLayout.decode_encode
+#print axioms FormalDP.RoundLayout.div_lt
+#print axioms FormalDP.RoundLayout.div_slot
+#print axioms FormalDP.RoundLayout.encode_extend
+#print axioms FormalDP.RoundLayout.measurable_atSlot
+#print axioms FormalDP.RoundLayout.measurable_blockPrefix
+#print axioms FormalDP.RoundLayout.measurable_decode
+#print axioms FormalDP.RoundLayout.measurable_encode
+#print axioms FormalDP.RoundLayout.measurable_stamp
+#print axioms FormalDP.RoundLayout.measurable_unpack
+#print axioms FormalDP.RoundLayout.mod_slot
+#print axioms FormalDP.RoundLayout.offset_succ
+#print axioms FormalDP.RoundLayout.slot_before
+#print axioms FormalDP.RoundLayout.stamp_index
+#print axioms FormalDP.RoundLayout.stamp_last
+#print axioms FormalDP.RoundLayout.unpack_messages
+#print axioms FormalDP.RoundLayout.width_pos
+
+/-! Implement parallel local draws and public processing as ordered kernels. -/
+#print axioms FormalDP.RoundProtocol.accept_local
+#print axioms FormalDP.RoundProtocol.accept_public
+#print axioms FormalDP.RoundProtocol.during_update
+#print axioms FormalDP.RoundProtocol.during_zero
+#print axioms FormalDP.RoundProtocol.local_law
+#print axioms FormalDP.RoundProtocol.measurable_during
+#print axioms FormalDP.RoundProtocol.measurable_nextLaw
+#print axioms FormalDP.RoundProtocol.measurable_pack
+#print axioms FormalDP.RoundProtocol.public_law
+#print axioms FormalDP.RoundProtocol.sender_local
+#print axioms FormalDP.RoundProtocol.sender_public
+
+/-! Joint equivalence of synchronous and ordered hidden-state laws. -/
+#print axioms FormalDP.RoundProtocol.decode_publicAt
+#print axioms FormalDP.RoundProtocol.serial_publicAt
+#print axioms FormalDP.RoundProtocol.serial_stateLaw
+#print axioms FormalDP.RoundProtocol.withinBlock_apply
+#print axioms FormalDP.RoundProtocol.withinBlock_local
+#print axioms FormalDP.RoundProtocol.withinBlock_public
+#print axioms FormalDP.RoundProtocol.withinBlock_zero
+#print axioms FormalDP.pi_bind_replace
+
+/-! Full transcript privacy and posterior factorization with simultaneous hidden-state clients. -/
+#print axioms FormalDP.RoundProtocol.bind_publicKernel
+#print axioms FormalDP.RoundProtocol.bind_record
+#print axioms FormalDP.RoundProtocol.condExp_observe
+#print axioms FormalDP.RoundProtocol.divergence_eq
+#print axioms FormalDP.RoundProtocol.federated_zcdp_iff
+#print axioms FormalDP.RoundProtocol.loss_eq
+#print axioms FormalDP.RoundProtocol.measurable_observe
+#print axioms FormalDP.RoundProtocol.measurable_readout
+#print axioms FormalDP.RoundProtocol.measurable_record
+#print axioms FormalDP.RoundProtocol.observe_law
+#print axioms FormalDP.RoundProtocol.posteriorLaw_pi
+#print axioms FormalDP.RoundProtocol.publicKernel_apply
+#print axioms FormalDP.RoundProtocol.readout_law
+#print axioms FormalDP.RoundProtocol.readout_record
+#print axioms FormalDP.RoundProtocol.transcriptKernel_eq
+#print axioms FormalDP.condExp_of_encoded_law
+
+/-! Complete transcript budgets of one-pass, roundwise and ordered protocols. -/
+#print axioms FormalDP.RoundProtocol.draw_divergence_le
+#print axioms FormalDP.RoundProtocol.localStep_eq
+#print axioms FormalDP.RoundProtocol.one_pass_zcdp
+#print axioms FormalDP.RoundProtocol.ordered_zcdp
+#print axioms FormalDP.RoundProtocol.roundwise_zcdp
+#print axioms FormalDP.RoundProtocol.stateLaw_budget
+#print axioms FormalDP.RoundProtocol.stateLaw_step
+#print axioms FormalDP.RoundProtocol.withoutHistory_message
+
+/-! Composition of adaptive Renyi costs under an almost sure cap on realized paths. -/
+#print axioms FormalDP.renyiDivergence_bind_adaptive_ae_le
+#print axioms FormalDP.renyiDivergence_pathwise_le
+
+/-! Ordered privacy with adaptive public schedules, null emissions and pathwise bounds. -/
+#print axioms FormalDP.RoundProtocol.adaptive_ordered_zcdp
+#print axioms FormalDP.RoundProtocol.adaptive_zcdp
+#print axioms FormalDP.RoundProtocol.step_divergence_le
+#print axioms FormalDP.RoundProtocol.step_previous
+
+/-! Normalized scalar cosine prior with exact score energy and zero boundary derivative. -/
+#print axioms FormalDP.CosinePrior.cos_pos
+#print axioms FormalDP.CosinePrior.frequency_mul
+#print axioms FormalDP.CosinePrior.frequency_pos
+#print axioms FormalDP.CosinePrior.information_pos
+#print axioms FormalDP.CosinePrior.integral_law
+#print axioms FormalDP.CosinePrior.law_probability
+#print axioms FormalDP.CosinePrior.measurable_score
+#print axioms FormalDP.CosinePrior.nonneg
+#print axioms FormalDP.CosinePrior.scalar_c1
+#print axioms FormalDP.CosinePrior.scalar_deriv
+#print axioms FormalDP.CosinePrior.scalar_hasDerivAt
+#print axioms FormalDP.CosinePrior.scalar_integral
+#print axioms FormalDP.CosinePrior.scalar_pos_iff
+#print axioms FormalDP.CosinePrior.score_centered
+#print axioms FormalDP.CosinePrior.score_memLp
+#print axioms FormalDP.CosinePrior.score_second
+
+/-! Independent record likelihoods under sigma-finite references, including density zeros. -/
+#print axioms FormalDP.pi_nnreal_density
+#print axioms FormalDP.pi_ofReal_density
+#print axioms FormalDP.product_density_hasLineDeriv
+
+/-! C1 product cosine prior on a Euclidean cube, exact matrix and trace. -/
+#print axioms FormalDP.CosinePrior.compact
+#print axioms FormalDP.CosinePrior.cube_compact
+#print axioms FormalDP.CosinePrior.density_c1
+#print axioms FormalDP.CosinePrior.density_coe
+#print axioms FormalDP.CosinePrior.energy
+#print axioms FormalDP.CosinePrior.fisher
+#print axioms FormalDP.CosinePrior.fisher_posDef
+#print axioms FormalDP.CosinePrior.fisher_trace
+#print axioms FormalDP.CosinePrior.line_derivative
+#print axioms FormalDP.CosinePrior.measurable_density
+#print axioms FormalDP.CosinePrior.norm_sq_le
+#print axioms FormalDP.CosinePrior.priorLogScore_eq
+#print axioms FormalDP.CosinePrior.prior_eq
+#print axioms FormalDP.CosinePrior.probability
+#print axioms FormalDP.CosinePrior.support
+#print axioms FormalDP.CosinePrior.support_closedBall
+#print axioms FormalDP.CosinePrior.vectorScore_entry
+#print axioms FormalDP.CosinePrior.vectorScore_memLp
+
+/-! Mixed moments and functional van Trees under arbitrary measurable observations. -/
+#print axioms FormalDP.c1Prior_functional_mixedMoment
+#print axioms FormalDP.c1Prior_vanTrees_observation_matrix
+#print axioms FormalDP.c1Prior_vanTrees_observation_trace
+#print axioms FormalDP.exists_measurable_observedScore
+
+/-! Independent products and independent seeds for dominated raw experiments. -/
+#print axioms FormalDP.RegularExperiment.independent_fisher
+#print axioms FormalDP.RegularExperiment.withSeed_fisher
+
+/-! Federated functional van Trees and worst-case risk from independent raw records. -/
+#print axioms FormalDP.FederatedSample.info_eq_sum
+#print axioms FormalDP.FederatedSample.integrable_operator
+#print axioms FormalDP.FederatedSample.linear_worst_case
+#print axioms FormalDP.FederatedSample.vanTrees
+
+/-! Minimax risk over interactive protocols, nonexpansive reductions and constant estimators. -/
+#print axioms FormalDP.InteractiveEstimator.constant_risk
+#print axioms FormalDP.InteractiveEstimator.risk_eq
+#print axioms FormalDP.federatedMinimaxRisk_le_const
+#print axioms FormalDP.federatedMinimaxRisk_mono
+#print axioms FormalDP.federatedMinimaxRisk_submodel
+
+/-! Matrix, projected and trace lower bounds over the full interactive minimax class. -/
+#print axioms FormalDP.FederatedSample.cosine_prior_info
+#print axioms FormalDP.FederatedSample.info_posSemidef
+#print axioms FormalDP.FederatedSample.integrable_info_of_bound
+#print axioms FormalDP.FederatedSample.minimax
+#print axioms FormalDP.FederatedSample.projected_minimax
+#print axioms FormalDP.FederatedSample.trace_minimax
+#print axioms FormalDP.rectangularOperatorMatrix_id
+
+/-! Measurable laws from densities and Fisher congruence in rectangular submodels. -/
+#print axioms FormalDP.RegularExperiment.submodel_fisher
+#print axioms FormalDP.RegularExperiment.submodel_matrix
+#print axioms FormalDP.measurable_of_density
+
+/-! Gaussian location and arbitrary random designs as regular dominated experiments. -/
+#print axioms FormalDP.RegularExperiment.gaussianLocation_fisher
+#print axioms FormalDP.RegularExperiment.gaussianRegression_fisher
+#print axioms FormalDP.designMoment_posSemidef
+#print axioms FormalDP.gaussianLocationDensity_joint
+#print axioms FormalDP.gaussianLocationLaw_measurable
+#print axioms FormalDP.gaussianRegressionDensity_deriv
+#print axioms FormalDP.gaussianRegressionDensity_joint
+
+/-! Bounded-budget constants, zero-precision conventions and isotropic minimax rates. -/
+#print axioms FormalDP.FedRate.capped_le
+#print axioms FormalDP.FedRate.capped_lower
+#print axioms FormalDP.FedRate.capped_mul_le
+#print axioms FormalDP.FedRate.capped_nonneg
+#print axioms FormalDP.FedRate.capped_ofReal
+#print axioms FormalDP.FedRate.client_bound
+#print axioms FormalDP.FedRate.factor_pos
+#print axioms FormalDP.FedRate.kappa_le
+#print axioms FormalDP.FedRate.one_le_factor
+#print axioms FormalDP.FedRate.precision_nonneg
+#print axioms FormalDP.FedRate.precision_ofReal
+#print axioms FormalDP.FederatedSample.isotropic_rate
+
+/-! Minimax lower bounds for Gaussian mean and linear regression on the unit cube. -/
+-- van Trees (13), p. 12, eq:app-gaussian-mean-rate
+#print axioms FormalDP.FedGaussian.mean
+-- van Trees (16), p. 12, eq:app-homogeneous-linear-regression-rate
+#print axioms FormalDP.FedGaussian.regression
+#print axioms FormalDP.FedGaussian.regression_info
+
+/-! Preserve the attainable information set under averaging and compression to design ranges. -/
+#print axioms FormalDP.AllocationData.allocation_integrable
+#print axioms FormalDP.AllocationData.average_allocation
+-- van Trees (19), p. 13, eq:app-heterogeneous-linear-regression-feasible
+#print axioms FormalDP.AllocationData.constant_design
+#print axioms FormalDP.AllocationData.total_average
+#print axioms FormalDP.informationSqrt_compress
+#print axioms FormalDP.informationSqrt_scale
+#print axioms FormalDP.informationSqrt_smul
+
+/-! The heterogeneous regression bound of IV.4 with constant site allocations. -/
+-- van Trees (17), p. 13, eq:app-heterogeneous-linear-regression-model
+#print axioms FormalDP.FedGaussian.client_info
+-- van Trees (18), p. 13, eq:app-heterogeneous-linear-regression-bound
+#print axioms FormalDP.FedGaussian.heterogeneous
+
+/-! Restriction of a federated experiment and the target prediction bound of IV.5. -/
+-- van Trees (21), p. 13, eq:app-target-domain-relevance
+#print axioms FormalDP.FedGaussian.target
+#print axioms FormalDP.FederatedSample.restrict_info
+#print axioms FormalDP.FederatedSample.restrict_minimax
+#print axioms FormalDP.adjoint_leftInverse_of_orthonormal
+#print axioms FormalDP.norm_of_orthonormal
+
+/-! Binary response scores, rank-one moments and logistic observations. -/
+#print axioms FormalDP.BinaryExperiment.fisher
+#print axioms FormalDP.BinaryExperiment.logistic_deriv
+#print axioms FormalDP.BinaryExperiment.logistic_fisher
+#print axioms FormalDP.BinaryExperiment.mass_deriv
+#print axioms FormalDP.BinaryExperiment.mass_law
+#print axioms FormalDP.BinaryExperiment.mass_measurable
+#print axioms FormalDP.BinaryExperiment.win_deriv
+#print axioms FormalDP.directionMatrix_apply
+#print axioms FormalDP.directionMatrix_posSemidef
+#print axioms FormalDP.directionMatrix_smul
+#print axioms FormalDP.directionMatrix_trace
+
+/-! Linear signs, endpoint regularity, exact Fisher information and sampling variance. -/
+#print axioms FormalDP.SignExperiment.abs_value
+#print axioms FormalDP.SignExperiment.clip_eq
+#print axioms FormalDP.SignExperiment.fisher
+#print axioms FormalDP.SignExperiment.information_bounds
+#print axioms FormalDP.SignExperiment.mean
+#print axioms FormalDP.SignExperiment.prob_true
+#print axioms FormalDP.SignExperiment.score_eq
+#print axioms FormalDP.SignExperiment.success_deriv
+#print axioms FormalDP.SignExperiment.success_eq
+#print axioms FormalDP.SignExperiment.variance
+
+/-! An admissible one-round estimator and its exact independent product risk. -/
+#print axioms FormalDP.OneRound.measurable_read
+#print axioms FormalDP.OneRound.message
+#print axioms FormalDP.OneRound.message_law
+#print axioms FormalDP.OneRound.minimax_le
+#print axioms FormalDP.OneRound.privacy
+#print axioms FormalDP.OneRound.risk
+
+/-! Variance bounds for independent averages and linear readouts under squared vector loss. -/
+#print axioms FormalDP.MeanVariance.add_prod
+#print axioms FormalDP.MeanVariance.average
+#print axioms FormalDP.MeanVariance.comp
+#print axioms FormalDP.MeanVariance.constant
+#print axioms FormalDP.MeanVariance.map
+#print axioms FormalDP.MeanVariance.mono
+#print axioms FormalDP.MeanVariance.scale
+#print axioms FormalDP.MeanVariance.sq_error
+#print axioms FormalDP.MeanVariance.sum_pi
+#print axioms FormalDP.MeanVariance.vector_risk
+#print axioms FormalDP.MeanVariance.weighted_pi
+
+/-! Sampling and privacy variance under Gaussian releases, including sites with zero budget. -/
+#print axioms FormalDP.boundedGaussianMean_moments
+#print axioms FormalDP.coordinateGaussian_meanVariance
+#print axioms FormalDP.privateAverage_weighted
+#print axioms FormalDP.privateAverage_zcdp
+
+/-! Missing sign records, masking, Fisher bounds and uninformative clients. -/
+#print axioms FormalDP.FeatureRecords.axis_inner
+#print axioms FormalDP.FeatureRecords.coordinate_moments
+#print axioms FormalDP.FeatureRecords.diameter
+#print axioms FormalDP.FeatureRecords.experiment_law
+#print axioms FormalDP.FeatureRecords.fisher
+#print axioms FormalDP.FeatureRecords.fisher_bound
+#print axioms FormalDP.FeatureRecords.mask_eq
+#print axioms FormalDP.FeatureRecords.measurable_value
+
+/-! Minimax lower bound for partially observed sign vectors and arbitrary ancillary sites. -/
+#print axioms FormalDP.FeatureRecords.info_bound
+#print axioms FormalDP.FeatureRecords.lower
+#print axioms FormalDP.FeatureRecords.rate_lower
+
+/-! Private vector messages and balanced feature risk. -/
+#print axioms FormalDP.FeatureRecords.coordinate_bound
+#print axioms FormalDP.FeatureRecords.estimate_moments
+#print axioms FormalDP.FeatureRecords.exists_readout
+#print axioms FormalDP.FeatureRecords.measurable_estimate
+#print axioms FormalDP.FeatureRecords.private_release
+#print axioms FormalDP.FeatureRecords.upper
+
+/-! Balanced feature minimax risk and orthonormal targets with unrelated clients. -/
+#print axioms FormalDP.FeatureRecords.lower_of_info
+#print axioms FormalDP.FeatureRecords.missing
+#print axioms FormalDP.FeatureRecords.target
+#print axioms FormalDP.FeatureRecords.targetSample_law
+#print axioms FormalDP.FeatureRecords.target_info
+#print axioms FormalDP.federatedMinimaxRisk_orthonormal
+
+/-! Directional information comparison for rectangular targets. -/
+#print axioms FormalDP.AllocationData.total_le_of_capped
+#print axioms FormalDP.AllocationData.total_le_scalarInformation
+#print axioms FormalDP.FederatedSample.envelope_minimax
+#print axioms FormalDP.trace_inverse_lower
+
+/-! Privacy weights and directional Fisher envelopes. -/
+#print axioms FormalDP.Directional.design_inner
+#print axioms FormalDP.Directional.design_map
+#print axioms FormalDP.Directional.design_trace
+#print axioms FormalDP.Directional.direction_map
+#print axioms FormalDP.Directional.lower
+#print axioms FormalDP.Directional.op_design
+#print axioms FormalDP.Directional.op_inverse
+#print axioms FormalDP.Directional.op_matrix
+#print axioms FormalDP.Directional.weight_comparison
+#print axioms FormalDP.Directional.weight_nonneg
+
+/-! Weighted private scalar messages and nonlinear readouts. -/
+#print axioms FormalDP.Directional.measurable_summary
+#print axioms FormalDP.Directional.private_release
+#print axioms FormalDP.Directional.release_moments
+#print axioms FormalDP.Directional.summary_risk
+#print axioms FormalDP.Directional.upper
+
+/-! Rank-one binary regression with all rectangular contrasts. -/
+#print axioms FormalDP.RankOne.info
+#print axioms FormalDP.RankOne.inner_bound
+#print axioms FormalDP.RankOne.inverse_design
+#print axioms FormalDP.RankOne.linear
+#print axioms FormalDP.RankOne.moments
+#print axioms FormalDP.RankOne.parameter
+#print axioms FormalDP.RankOne.unbiased
+
+/-! Orthonormal coordinates on the sum-zero hyperplane. -/
+#print axioms FormalDP.CenteredCoordinates.center_mem
+#print axioms FormalDP.CenteredCoordinates.center_sub
+#print axioms FormalDP.CenteredCoordinates.dimension
+#print axioms FormalDP.CenteredCoordinates.eq_zero_of_constant
+#print axioms FormalDP.CenteredCoordinates.frame_gram
+#print axioms FormalDP.CenteredCoordinates.frame_left
+#print axioms FormalDP.CenteredCoordinates.frame_mem
+#print axioms FormalDP.CenteredCoordinates.frame_norm
+#print axioms FormalDP.CenteredCoordinates.frame_right
+#print axioms FormalDP.CenteredCoordinates.mem_space
+
+/-! Positive-edge connectivity and centered Laplacian energy. -/
+#print axioms FormalDP.ComparisonGraph.connected_grouped
+#print axioms FormalDP.ComparisonGraph.connected_iff
+#print axioms FormalDP.ComparisonGraph.contrast_inner
+#print axioms FormalDP.ComparisonGraph.contrast_mem
+#print axioms FormalDP.ComparisonGraph.energy
+#print axioms FormalDP.ComparisonGraph.frame_profile
+#print axioms FormalDP.ComparisonGraph.grouped
+#print axioms FormalDP.ComparisonGraph.laplacian_eq
+#print axioms FormalDP.ComparisonGraph.laplacian_psd
+#print axioms FormalDP.ComparisonGraph.profile_inner
+#print axioms FormalDP.ComparisonGraph.reduced_energy
+#print axioms FormalDP.ComparisonGraph.reduced_eq
+#print axioms FormalDP.ComparisonGraph.reduced_psd
+
+/-! Range inverse and whitening under an orthonormal embedding. -/
+#print axioms FormalDP.inverseSqrt_symmetric
+#print axioms FormalDP.inverseSqrt_whitens
+#print axioms FormalDP.rangeInverse_frame
+#print axioms FormalDP.rangeInverse_unique
+#print axioms FormalDP.rectangularOperatorMatrix_comp
+
+/-! Effective resistance and support of the whitened score prior. -/
+#print axioms FormalDP.ComparisonGraph.chart_covariance
+#print axioms FormalDP.ComparisonGraph.chart_matrix
+#print axioms FormalDP.ComparisonGraph.chart_mem
+-- van Trees (24), p. 14, eq:app-bradley-terry-parameter-set
+#print axioms FormalDP.ComparisonGraph.chart_range
+#print axioms FormalDP.ComparisonGraph.maxResistance_pos
+#print axioms FormalDP.ComparisonGraph.pseudoinverse_eq
+#print axioms FormalDP.ComparisonGraph.resistance_eq
+#print axioms FormalDP.ComparisonGraph.resistance_le
+#print axioms FormalDP.ComparisonGraph.sum_weight_resistance
+#print axioms FormalDP.ComparisonGraph.trace_pseudoinverse
+#print axioms FormalDP.ComparisonGraph.vector_inner
+#print axioms FormalDP.ComparisonGraph.whitened
+#print axioms FormalDP.ComparisonGraph.width_information
+#print axioms FormalDP.ComparisonGraph.width_pos
+
+/-! The regularized Bradley-Terry lower bound without a spectral gap condition. -/
+#print axioms FormalDP.ComparisonGraph.experiment_law
+#print axioms FormalDP.ComparisonGraph.info
+#print axioms FormalDP.ComparisonGraph.regularized_lower
+#print axioms FormalDP.ComparisonGraph.weights_nonneg
+-- van Trees (23), p. 14, eq:app-bradley-terry-model
+#print axioms FormalDP.ComparisonGraph.win_rate
+
+/-! Measurable minimizers of convex-domain objectives under linear perturbations. -/
+#print axioms FormalDP.exists_measurable_constrained_readout
+#print axioms FormalDP.exists_measurable_perturbed_minimum
+#print axioms FormalDP.perturbed_minimum_inequality
+
+/-! Constrained logistic readout with uniform curvature and explicit gradient. -/
+#print axioms FormalDP.LogisticCriterion.compact_domain
+#print axioms FormalDP.LogisticCriterion.convex_domain
+#print axioms FormalDP.LogisticCriterion.curvature_le
+#print axioms FormalDP.LogisticCriterion.curvature_pos
+#print axioms FormalDP.LogisticCriterion.derivative
+#print axioms FormalDP.LogisticCriterion.identity
+#print axioms FormalDP.LogisticCriterion.increment
+#print axioms FormalDP.LogisticCriterion.readout
+#print axioms FormalDP.LogisticCriterion.strong
+
+/-! Positive spectrum of comparison graphs, trace comparison and chart stability. -/
+#print axioms FormalDP.ComparisonGraph.chart_error
+#print axioms FormalDP.ComparisonGraph.chart_surjective
+#print axioms FormalDP.ComparisonGraph.reduced_mono
+#print axioms FormalDP.ComparisonGraph.reduced_spectrum_pos
+#print axioms FormalDP.ComparisonGraph.spectral_bounds
+#print axioms FormalDP.ComparisonGraph.spectrum_reduced
+#print axioms FormalDP.ComparisonGraph.trace_bound
+
+/-! Private win frequencies and the whitened empirical gradient. -/
+#print axioms FormalDP.ComparisonGraph.message_moments
+#print axioms FormalDP.ComparisonGraph.precision_bounds
+#print axioms FormalDP.ComparisonGraph.precision_gap
+#print axioms FormalDP.ComparisonGraph.precision_lower
+#print axioms FormalDP.ComparisonGraph.precision_upper
+#print axioms FormalDP.ComparisonGraph.precisions_connected
+#print axioms FormalDP.ComparisonGraph.precisions_nonneg
+#print axioms FormalDP.ComparisonGraph.private_message
+#print axioms FormalDP.ComparisonGraph.summary_error
+#print axioms FormalDP.ComparisonGraph.win_moments
+
+/-! The Bradley-Terry minimax rate via private win proportions and constrained optimization. -/
+#print axioms FormalDP.ComparisonGraph.one_vertex
+#print axioms FormalDP.ComparisonGraph.rate
+#print axioms FormalDP.ComparisonGraph.upper
+#print axioms FormalDP.ComparisonGraph.upper_of_gap
+
+/-! Record-wise preprocessing for full simultaneous protocols and minimax risk. -/
+#print axioms FormalDP.InteractiveEstimator.preprocess_risk
+#print axioms FormalDP.RoundProtocol.datasetMap_measurable
+#print axioms FormalDP.RoundProtocol.privacy_preprocess
+#print axioms FormalDP.RoundProtocol.publicAt_preprocess
+#print axioms FormalDP.RoundProtocol.stateLaw_preprocess
+#print axioms FormalDP.federatedMinimaxRisk_preprocess
+#print axioms FormalDP.federatedMinimaxRisk_preprocess_iid
+
+/-! Joint regression law and Fisher information at the original design points. -/
+#print axioms FormalDP.FeatureRegression.density_joint
+#print axioms FormalDP.FeatureRegression.density_law
+#print axioms FormalDP.FeatureRegression.design_input
+#print axioms FormalDP.FeatureRegression.design_law
+#print axioms FormalDP.FeatureRegression.design_measurable
+#print axioms FormalDP.FeatureRegression.design_memLp
+#print axioms FormalDP.FeatureRegression.fisher
+#print axioms FormalDP.FeatureRegression.model_measurable
+#print axioms FormalDP.FeatureRegression.observe_measurable
+#print axioms FormalDP.FeatureRegression.response_add
+#print axioms FormalDP.FeatureRegression.response_apply
+#print axioms FormalDP.FeatureRegression.response_measurable
+
+/-! Finite orthonormal systems, projection loss and bounded design density. -/
+#print axioms FormalDP.OrthonormalFeatures.design_bound
+#print axioms FormalDP.OrthonormalFeatures.design_memLp
+#print axioms FormalDP.OrthonormalFeatures.energy
+#print axioms FormalDP.OrthonormalFeatures.leftInverse
+#print axioms FormalDP.OrthonormalFeatures.loss
+#print axioms FormalDP.OrthonormalFeatures.moment
+#print axioms FormalDP.OrthonormalFeatures.norm_synthesis
+#print axioms FormalDP.OrthonormalFeatures.toLp_regression
+
+/-! Orthonormal trigonometric blocks of every positive dimension on a closed cube. -/
+#print axioms FormalDP.TrigonometricSystem.frequencies
+#print axioms FormalDP.TrigonometricSystem.frequency_weight
+#print axioms FormalDP.TrigonometricSystem.integral_wave
+#print axioms FormalDP.TrigonometricSystem.mode_continuous
+#print axioms FormalDP.TrigonometricSystem.orthogonal
+#print axioms FormalDP.TrigonometricSystem.product
+#print axioms FormalDP.TrigonometricSystem.tensor_continuous
+#print axioms FormalDP.TrigonometricSystem.tensor_orthogonal
+#print axioms FormalDP.TrigonometricSystem.wave_continuous
+
+/-! Finite spectral submodels of Sobolev balls with periodic or extension boundary conventions. -/
+#print axioms FormalDP.Sobolev.basis_indices
+#print axioms FormalDP.Sobolev.blocks
+#print axioms FormalDP.Sobolev.constant_pos
+#print axioms FormalDP.Sobolev.interval_blocks
+#print axioms FormalDP.Sobolev.vectors_continuous
+#print axioms FormalDP.Sobolev.weight_indices
+
+/-! Projection and whole-record reductions to a federated experiment at one resolution. -/
+#print axioms FormalDP.Resolution.compare
+#print axioms FormalDP.Resolution.constant_pos
+#print axioms FormalDP.Resolution.lower
+#print axioms FormalDP.Resolution.radius_pos
+#print axioms FormalDP.Resolution.radius_sq
+#print axioms FormalDP.Resolution.submodel
+
+/-! Balancing integer resolutions, capped sums and zero-information endpoints. -/
+#print axioms FormalDP.Resolution.balance
+#print axioms FormalDP.Resolution.balance_unit
+#print axioms FormalDP.Resolution.cap_add
+#print axioms FormalDP.Resolution.combine
+#print axioms FormalDP.Resolution.first
+#print axioms FormalDP.Resolution.rescale
+#print axioms FormalDP.Resolution.round
+#print axioms FormalDP.Resolution.rounding_pos
+#print axioms FormalDP.Resolution.term_eq
+#print axioms FormalDP.Resolution.term_parametric
+#print axioms FormalDP.Resolution.term_unit
+#print axioms FormalDP.Resolution.term_zero
+
+/-! Proposition IV.8 for Sobolev regression with observed random locations. -/
+#print axioms FormalDP.SobolevRegression.density_bound
+#print axioms FormalDP.SobolevRegression.general
+#print axioms FormalDP.SobolevRegression.homogeneous
+#print axioms FormalDP.SobolevRegression.of_blocks
+#print axioms FormalDP.SobolevRegression.privacy_term
+#print axioms FormalDP.SobolevRegression.sampling_term
+
+/-! Centered bounded cosine perturbations and the exact information of the location experiment. -/
+#print axioms FormalDP.CosineLocation.ae_cube
+#print axioms FormalDP.CosineLocation.centered
+#print axioms FormalDP.CosineLocation.density_law
+#print axioms FormalDP.CosineLocation.density_neg
+#print axioms FormalDP.CosineLocation.derivative
+#print axioms FormalDP.CosineLocation.field_centered
+#print axioms FormalDP.CosineLocation.field_fixed
+#print axioms FormalDP.CosineLocation.field_measurable
+#print axioms FormalDP.CosineLocation.field_memLp
+#print axioms FormalDP.CosineLocation.fisher
+#print axioms FormalDP.CosineLocation.memLp
+
+/-! Jointly measurable random paths, sampling designs and bounded perturbations of the mean. -/
+#print axioms FormalDP.RandomCurve.common_eq
+#print axioms FormalDP.RandomCurve.deterministic_mem
+#print axioms FormalDP.RandomCurve.gridRead_measurable
+#print axioms FormalDP.RandomCurve.perturbed_mean
+#print axioms FormalDP.RandomCurve.perturbed_mem
+#print axioms FormalDP.RandomCurve.privateRead_measurable
+
+/-! Equivalent whole-curve observation laws from a coefficient or measurement experiment. -/
+#print axioms FormalDP.CurveExperiments.addShift_law
+#print axioms FormalDP.CurveExperiments.addShift_measurable
+
+/-! Information weights and perturbation scales for functional mean estimation. -/
+#print axioms FormalDP.CurveRates.commonPrecision_nonneg
+#print axioms FormalDP.CurveRates.common_precision
+#print axioms FormalDP.CurveRates.independentPrecision_nonneg
+#print axioms FormalDP.CurveRates.independent_info
+#print axioms FormalDP.CurveRates.independent_precision
+#print axioms FormalDP.CurveRates.noise_bound
+#print axioms FormalDP.CurveRates.noise_information
+#print axioms FormalDP.CurveRates.penalty_pos
+#print axioms FormalDP.CurveRates.resolution
+#print axioms FormalDP.CurveRates.variation_pos
+
+/-! Independent private locations with a spatial L² deviation bound. -/
+#print axioms FormalDP.CurveRates.independentConstant_pos
+#print axioms FormalDP.CurveRates.independent_at
+#print axioms FormalDP.CurveRates.independent_general
+#print axioms FormalDP.CurveRates.independent_homogeneous
+
+/-! Exact two-point lower bound for identical data laws under arbitrary interactive readouts. -/
+#print axioms FormalDP.federatedMinimaxRisk_two_point
+
+/-! The discretization obstruction on an arbitrary common grid. -/
+#print axioms FormalDP.CurveRates.grid
+#print axioms FormalDP.CurveRates.gridFactor_pos
+#print axioms FormalDP.CurveRates.grid_exact
+#print axioms FormalDP.CurveRates.grid_kernel
+
+/-! Common-grid estimates for the spatial L² model. -/
+#print axioms FormalDP.CurveRates.commonConstant_pos
+#print axioms FormalDP.CurveRates.common_at
+#print axioms FormalDP.CurveRates.common_general
+#print axioms FormalDP.CurveRates.common_homogeneous
+
+/-! Nondegeneracy of a genuine full-space prior density without moment assumptions. -/
+#print axioms FormalDP.c1Prior_fisher_posDef
+#print axioms FormalDP.densityScore_fisher_posDef
+
+/-! Pointwise heterogeneous trace consequence of III.3 and comparison of the matrix and trace values. -/
+#print axioms FormalDP.AllocationData.field_trace
+#print axioms FormalDP.AllocationData.total_trace
+#print axioms FormalDP.AllocationData.traceBudget_integrable
+#print axioms FormalDP.AllocationData.traceBudget_nonneg
+#print axioms FormalDP.AllocationData.trace_lower
+#print axioms FormalDP.FederatedProtocol.heterogeneous_trace
+#print axioms FormalDP.clientTraceCap_bound
+#print axioms FormalDP.heterogeneousTraceBudget_iid
+#print axioms FormalDP.raw_opNorm_bound
+
+/-! Theorems III.2, III.4 and B.2 and Corollary B.3 from raw records on the original round history. -/
+#print axioms FormalDP.FederatedSample.integrable_matrix
+#print axioms FormalDP.RoundProtocol.functionalVanTrees
+#print axioms FormalDP.RoundProtocol.functionalVanTrees_dual
+#print axioms FormalDP.RoundProtocol.heterogeneousVanTrees
+#print axioms FormalDP.RoundProtocol.matrixVanTrees
+#print axioms FormalDP.RoundProtocol.scalarVanTrees
+#print axioms FormalDP.RoundProtocol.vanTrees
+
+/-! Joint data law and the pullback of the conditional transcript score. -/
+#print axioms FormalDP.FederatedProtocol.measurePreserving_data_fullTranscript
+#print axioms FormalDP.FederatedProtocol.projected_data_score
+
+/-! Pointwise Fisher information on the original public history. -/
+#print axioms FormalDP.RoundProtocol.fisher_eq_sum_site_information
+#print axioms FormalDP.RoundProtocol.heterogeneous_trace
+#print axioms FormalDP.RoundProtocol.iid_client_traces
+#print axioms FormalDP.RoundProtocol.kernel_information
+#print axioms FormalDP.RoundProtocol.matrix_allocation
+#print axioms FormalDP.RoundProtocol.matrix_contraction
+#print axioms FormalDP.RoundProtocol.siteAllocation_stronglyMeasurable
+#print axioms FormalDP.RoundProtocol.siteFisher_stronglyMeasurable
+#print axioms FormalDP.RoundProtocol.sitePublicKernel_record
+#print axioms FormalDP.RoundProtocol.sitePublicKernel_zCDP
+#print axioms FormalDP.RoundProtocol.site_information
+#print axioms FormalDP.RoundProtocol.trace_contraction
+
+/-! Integrability of raw information for arbitrary finite priors. -/
+#print axioms FormalDP.FederatedSample.integrable_info_of_ae_bound
+
+/-! Balanced target risk and its rate on simultaneous public histories. -/
+#print axioms FormalDP.RoundProtocol.balancedTarget
+#print axioms FormalDP.RoundProtocol.balancedTarget_rate
+
+/-! Local dominated likelihoods, centered log scores and Fisher entries. -/
+#print axioms FormalDP.LocalLikelihood.centered
+#print axioms FormalDP.LocalLikelihood.experiment_fisher
+#print axioms FormalDP.LocalLikelihood.experiment_law
+#print axioms FormalDP.LocalLikelihood.experiment_score
+#print axioms FormalDP.LocalLikelihood.hasGradientAt_log
+#print axioms FormalDP.LocalLikelihood.integrable_density
+#print axioms FormalDP.LocalLikelihood.integrable_grad
+#print axioms FormalDP.LocalLikelihood.integral_density
+#print axioms FormalDP.LocalLikelihood.integral_grad
+#print axioms FormalDP.LocalLikelihood.kernel_eq
+#print axioms FormalDP.LocalLikelihood.logScore_ae
+#print axioms FormalDP.LocalLikelihood.logScore_memLp
+#print axioms FormalDP.LocalLikelihood.measurable_at
+#print axioms FormalDP.LocalLikelihood.measurable_logScore
+#print axioms FormalDP.LocalLikelihood.measurable_parameter
+#print axioms FormalDP.LocalLikelihood.measurable_version
+#print axioms FormalDP.LocalLikelihood.parameter_eq
+#print axioms FormalDP.LocalLikelihood.parameter_mem
+#print axioms FormalDP.LocalLikelihood.version_ae
+#print axioms FormalDP.LocalLikelihood.version_diff
+#print axioms FormalDP.LocalLikelihood.version_hasGradient
+#print axioms FormalDP.LocalLikelihood.weighted_logScore
+#print axioms FormalDP.measurable_parameter_gradient
+
+/-! Bounded test derivatives identify scores and imply the projection identity. -/
+#print axioms FormalDP.HasTestScoreAt.exists_congr
+#print axioms FormalDP.HasTestScoreAt.fisher_eq
+#print axioms FormalDP.HasTestScoreAt.fisher_le
+#print axioms FormalDP.HasTestScoreAt.kernel
+#print axioms FormalDP.HasTestScoreAt.pairing
+#print axioms FormalDP.HasTestScoreAt.projection
+#print axioms FormalDP.HasTestScoreAt.unique
+
+/-! Differentiation under a local envelope and projection of the two log likelihoods. -/
+#print axioms FormalDP.LocalLikelihood.Dominated.hasGradient
+#print axioms FormalDP.LocalLikelihood.Dominated.hasTestScoreAt
+#print axioms FormalDP.LocalLikelihood.Dominated.interchange
+#print axioms FormalDP.LocalLikelihood.Dominated.log_projection
+#print axioms FormalDP.LocalLikelihood.Dominated.projected_fisher
+
+/-! Transfer integrated derivative tail bounds to difference quotients. -/
+#print axioms FormalDP.PathVariation.continuous_L1
+#print axioms FormalDP.PathVariation.differentiable_L1
+#print axioms FormalDP.PathVariation.increment
+#print axioms FormalDP.PathVariation.increment_tail
+#print axioms FormalDP.PathVariation.quotient_tail
+#print axioms FormalDP.PathVariation.tendsto_L1_of_tail
+
+/-! L1 differentiation of record densities from local Fisher bounds. -/
+#print axioms FormalDP.RegularExperiment.densityTangent_integrable
+#print axioms FormalDP.RegularExperiment.densityTangent_measurable
+#print axioms FormalDP.RegularExperiment.density_line_L1
+#print axioms FormalDP.RegularExperiment.hasTestScoreAt
+#print axioms FormalDP.RegularExperiment.hasTestScoreAt_of_matrix_bound
+#print axioms FormalDP.RegularExperiment.locallyBoundedFisher_of_le
+
+/-! Fisher information of the marginal record under both curve designs. -/
+#print axioms FormalDP.CurveExperiments.common_information
+#print axioms FormalDP.CurveExperiments.expected_gram
+#print axioms FormalDP.CurveExperiments.independent_information
+#print axioms FormalDP.Resolution.Lift.exists_score
+#print axioms FormalDP.Resolution.Lift.fisher_bound
+#print axioms FormalDP.Resolution.Lift.fisher_le
+
+/-! Matrix van Trees under arbitrary Markov kernels and extended contrast loss. -/
+#print axioms FormalDP.RegularExperiment.measurable_output_score
+#print axioms FormalDP.RegularExperiment.output_fisher_measurable
+#print axioms FormalDP.RegularExperiment.output_trace_integrable
+#print axioms FormalDP.RegularExperiment.vanTrees_kernel_contrast
+#print axioms FormalDP.RegularExperiment.vanTrees_kernel_matrix
+#print axioms FormalDP.RegularExperiment.vanTrees_kernel_trace
+#print axioms FormalDP.RegularExperiment.withObservation_fisher
+#print axioms FormalDP.RegularExperiment.withObservation_output
+#print axioms FormalDP.RegularExperiment.withObservation_preserving
+
+/-! The original record realizes its allocation and matrix Bayes bound. -/
+#print axioms FormalDP.FederatedSample.input_trace_integrable
+#print axioms FormalDP.RoundProtocol.observed_contrast
+#print axioms FormalDP.RoundProtocol.observed_matrix
+#print axioms FormalDP.RoundProtocol.realizedAllocation_spec
+
+/-! Ky Fan equality on full eigenspaces including repeated eigenvalues. -/
+#print axioms FormalDP.fractionalKyFan_commute
+#print axioms FormalDP.fractionalKyFan_eigenspaces
+
+/-! The simultaneous optimal spectral subspaces of the federated allocation. -/
+#print axioms FormalDP.AllocationData.optimal_eigenspaces
+
+/-! Equivalent constant design domain with the full identity as upper bound. -/
+#print axioms FormalDP.AllocationData.constant_design_full
+
+/-! Exact isotropic and common-coordinate reductions of the integrated optimum. -/
+#print axioms FormalDP.AllocationData.coordinatewise_value
+#print axioms FormalDP.AllocationData.diagonal_lower
+#print axioms FormalDP.AllocationData.diagonal_value
+#print axioms FormalDP.AllocationData.isotropic_totals
+#print axioms FormalDP.AllocationData.isotropic_value
+#print axioms FormalDP.AllocationData.supported_value
+#print axioms FormalDP.AllocationData.target_value
+
+/-! Bayes bounds on original histories with isotropic and common-coordinate information. -/
+#print axioms FormalDP.RoundProtocol.coordinateTarget
+#print axioms FormalDP.RoundProtocol.coordinatewiseVanTrees
+#print axioms FormalDP.RoundProtocol.isotropicVanTrees
+
+/-! Product rule under bounded test differentiation with no Fisher envelope. -/
+#print axioms FormalDP.HasTestScoreAt.equiv
+#print axioms FormalDP.HasTestScoreAt.independent
+#print axioms FormalDP.HasTestScoreAt.prod
+#print axioms FormalDP.HasTestScoreAt.variation
+
+/-! Identify the conditional score contribution of an individual input as a marginal derivative. -/
+#print axioms FormalDP.HasTestScoreAt.independent_kernel_sum
+#print axioms FormalDP.HasTestScoreAt.one_marginal
+#print axioms FormalDP.independentRecord_projection
+#print axioms FormalDP.independentRecord_replace
+#print axioms FormalDP.independentRecord_sum
+
+/-! The true public history scores, marginal derivatives, trace and matrix bounds. -/
+#print axioms FormalDP.RoundProtocol.one_site_derivative
+#print axioms FormalDP.RoundProtocol.transcript_derivative
+#print axioms FormalDP.RoundProtocol.transcript_matrix_contraction
+#print axioms FormalDP.RoundProtocol.transcript_projection
+#print axioms FormalDP.RoundProtocol.transcript_score_decomposition
+#print axioms FormalDP.RoundProtocol.transcript_trace_contraction
+
+/-! Witnesses for a uniform bound achieved by one private message per client. -/
+#print axioms FormalDP.OneRound.Achieves.map
+#print axioms FormalDP.OneRound.Achieves.minimax_le
+#print axioms FormalDP.OneRound.Achieves.mono
+#print axioms FormalDP.OneRound.achieves
+
+/-! Existence of a one-scalar private protocol for directional binary estimation. -/
+#print axioms FormalDP.Directional.scalar_achieves
+
+/-! One scalar per client attains the inverse-design upper bound for every rectangular target. -/
+#print axioms FormalDP.RankOne.linear_achieves
+#print axioms FormalDP.RankOne.parameter_achieves
+
+/-! Single-scalar witnesses for both comparison graph upper bounds. -/
+#print axioms FormalDP.ComparisonGraph.achieves
+#print axioms FormalDP.ComparisonGraph.achieves_of_gap
+
+/-! Only the observed coordinates are transmitted in the single-vector feature protocol. -/
+#print axioms FormalDP.FeatureRecords.unpack_pack
+#print axioms FormalDP.FeatureRecords.vector_achieves
+
+/-! Uniform conditional Bayes guarantees survive mixing over independent ancillary draws. -/
+#print axioms FormalDP.InteractiveEstimator.measurable_risk
+#print axioms FormalDP.InteractiveEstimator.mixture_risk
+#print axioms FormalDP.federatedMinimaxRisk_lower_of_bayes
+#print axioms FormalDP.federatedMinimaxRisk_lower_of_mixture
+
+/-! Derive cosine Bayes and minimax bounds on original histories. -/
+#print axioms FormalDP.FederatedSample.bayes
+#print axioms FormalDP.FederatedSample.projected_bayes
+
+/-! Use the same cosine prior for every fixed ancillary data set. -/
+#print axioms FormalDP.FeatureRecords.bayes_of_info
+
+/-! Freeze entire sites whose laws do not depend on the target. -/
+#print axioms FormalDP.federatedMinimaxRisk_lower_of_ancillary
+
+/-! Transport one-round witnesses through arbitrary measurable record maps. -/
+#print axioms FormalDP.OneRound.Achieves.mapRecords
+
+/-! Allow arbitrary within-client dependence at ancillary sites and exhibit the vector messages. -/
+#print axioms FormalDP.FeatureRecords.missing_achieves
+#print axioms FormalDP.FeatureRecords.targetJoint
+#print axioms FormalDP.FeatureRecords.targetJoint_achieves
+#print axioms FormalDP.FeatureRecords.targetJoint_lower
+
+/-! Identify ambient projected loss with direct prediction in the target coordinates. -/
+-- van Trees (22), p. 13, eq:app-target-domain-prediction-rate
+#print axioms FormalDP.FedGaussian.target_ambient
+#print axioms FormalDP.projectedMinimaxRisk_eq
+-- van Trees (20), p. 13, eq:app-target-domain-loss
+#print axioms FormalDP.target_loss
+
+/-! Identify unobservable regression directions in the data, transcript and risk. -/
+#print axioms FormalDP.FedGaussian.design_null
+#print axioms FormalDP.FedGaussian.regressionLaw_null
+#print axioms FormalDP.FedGaussian.regression_information_null
+#print axioms FormalDP.FedGaussian.regression_null_risk
+#print axioms FormalDP.FedGaussian.regression_transcript_null
+
+/-! Equal-trace designs can have sharply different minimax contrast risks. -/
+#print axioms FormalDP.RankOne.TwoDirections.contrast_risk
+#print axioms FormalDP.RankOne.TwoDirections.contrast_scale
+#print axioms FormalDP.RankOne.TwoDirections.design_eq
+#print axioms FormalDP.RankOne.TwoDirections.equal_trace_risk
+#print axioms FormalDP.RankOne.TwoDirections.inverse_contrast
+#print axioms FormalDP.RankOne.TwoDirections.norm_direction
+#print axioms FormalDP.RankOne.TwoDirections.orthogonal
+#print axioms FormalDP.RankOne.TwoDirections.spectrum
+#print axioms FormalDP.RankOne.TwoDirections.trace
+
+/-! Relate pairwise errors and resistances to global norms and preserve grouping. -/
+#print axioms FormalDP.ComparisonGraph.centered_pair_sum
+#print axioms FormalDP.ComparisonGraph.maxResistance_grouped
+#print axioms FormalDP.ComparisonGraph.pair_resistance_trace
+#print axioms FormalDP.ComparisonGraph.pseudoinverse_grouped
+#print axioms FormalDP.ComparisonGraph.resistance_grouped
+
+/-! State both Bradley–Terry risk bounds in the paper’s per-edge notation. -/
+#print axioms FormalDP.ComparisonGraph.rate_grouped
+-- van Trees (25), p. 14, eq:app-bradley-terry-regularized-lower
+#print axioms FormalDP.ComparisonGraph.regularized_grouped
+
+/-! Perform Bayes integration by parts using bounded test derivatives only where the prior is positive. -/
+#print axioms FormalDP.HasTestScoreAt.bayes_derivative
+#print axioms FormalDP.HasTestScoreAt.bounded_totalScore_zero
+#print axioms FormalDP.HasTestScoreAt.totalScore_zero
+#print axioms FormalDP.hasLineDerivAt_mul_bounded_zero
+
+/-! Prove the full matrix, trace and contrast van Trees inequalities directly from test scores. -/
+#print axioms FormalDP.HasTestScoreAt.error_moment
+#print axioms FormalDP.HasTestScoreAt.vanTrees_contrast
+#print axioms FormalDP.HasTestScoreAt.vanTrees_matrix
+#print axioms FormalDP.HasTestScoreAt.vanTrees_trace
+#print axioms FormalDP.c1Prior_target_score
+#print axioms FormalDP.compactPrior_target_memLp
+
+/-! Transport test-score van Trees bounds through arbitrary parameter-independent channels. -/
+#print axioms FormalDP.HasTestScoreAt.channel_contrast
+#print axioms FormalDP.HasTestScoreAt.channel_matrix
+#print axioms FormalDP.HasTestScoreAt.channel_trace
+#print axioms FormalDP.HasTestScoreAt.congr_ae
+#print axioms FormalDP.HasTestScoreAt.measurable_projection
+#print axioms FormalDP.HasTestScoreAt.projection_field
+
+/-! Build the independent experiment and public allocation from record kernels and score fields. -/
+#print axioms FormalDP.RoundProtocol.scoreAllocation_spec
+#print axioms FormalDP.ScoreSample.input_derivative
+#print axioms FormalDP.ScoreSample.input_integrable
+#print axioms FormalDP.ScoreSample.measurable_inputScore
+
+/-! Derive the original multi-round risk inequalities with only local test differentiation. -/
+#print axioms FormalDP.RoundProtocol.testFunctionalVanTrees
+#print axioms FormalDP.RoundProtocol.testFunctionalVanTrees_dual
+#print axioms FormalDP.RoundProtocol.testHeterogeneousVanTrees
+#print axioms FormalDP.RoundProtocol.testMatrixVanTrees
+#print axioms FormalDP.RoundProtocol.testScalarVanTrees
+#print axioms FormalDP.RoundProtocol.testVanTrees
+
+/-! Transport the integrated Bayes score identity through observation kernels. -/
+#print axioms FormalDP.BayesScoreIdentity.channel
+#print axioms FormalDP.BayesScoreIdentity.congr_ae
+#print axioms FormalDP.BayesScoreIdentity.integrable_test
+#print axioms FormalDP.HasTestScoreAt.bayes_identity
+
+/-! Prove B.1 from the integrated score identity and retain weak differentiation as a corollary. -/
+#print axioms FormalDP.BayesScoreIdentity.error_moment
+#print axioms FormalDP.BayesScoreIdentity.vanTrees_contrast
+#print axioms FormalDP.BayesScoreIdentity.vanTrees_matrix
+#print axioms FormalDP.BayesScoreIdentity.vanTrees_trace
+
+/-! Pass the integrated van Trees inequalities through arbitrary observation kernels. -/
+#print axioms FormalDP.BayesScoreIdentity.channel_contrast
+#print axioms FormalDP.BayesScoreIdentity.channel_matrix
+#print axioms FormalDP.BayesScoreIdentity.channel_trace
+#print axioms FormalDP.HasTestScoreAt.projected_information
+
+/-! Derive Bayes orthogonality using likelihood derivatives only at positive prior mass. -/
+#print axioms FormalDP.RegularExperiment.bayes_identity
+#print axioms FormalDP.RegularExperiment.independent_bounded
+#print axioms FormalDP.RegularExperiment.prior_density_deriv
+
+/-! Use derivatives within the prior support for compact functional targets. -/
+#print axioms FormalDP.prior_support_subset_interior
+#print axioms FormalDP.prior_zero_product_deriv
+
+/-! Derive boundary conditions and mean target derivatives on arbitrary compact parameter sets. -/
+#print axioms FormalDP.compact_prior_integrable_fderiv
+#print axioms FormalDP.compact_prior_target
+#print axioms FormalDP.prior_ae_interior
+#print axioms FormalDP.prior_fderiv_congr
+#print axioms FormalDP.prior_interior_nonempty
+#print axioms FormalDP.prior_tsupport_of_ae
+#print axioms FormalDP.prior_zero_frontier
+
+/-! Recover prior and raw density Fisher energies from the log-score diagonal moments. -/
+#print axioms FormalDP.FiniteFisher.integrable_norm_sq
+#print axioms FormalDP.c1PriorScore_log_fisher
+#print axioms FormalDP.density_energy_of_finiteFisher
+#print axioms FormalDP.density_log_energy_iff
+#print axioms FormalDP.density_log_score_ae
+#print axioms FormalDP.fisher_eq_scoreInformation
+#print axioms FormalDP.prior_energy_of_finiteFisher
+#print axioms FormalDP.scoreInformation_apply
+
+/-! Build compact-domain experiments from Assumption 1 and prove the raw covariance identity. -/
+#print axioms FormalDP.CompactLikelihood.centered
+#print axioms FormalDP.CompactLikelihood.differentiable
+#print axioms FormalDP.CompactLikelihood.energy
+#print axioms FormalDP.CompactLikelihood.experiment_bounded
+#print axioms FormalDP.CompactLikelihood.experiment_fisher
+#print axioms FormalDP.CompactLikelihood.experiment_law
+#print axioms FormalDP.CompactLikelihood.experiment_score
+#print axioms FormalDP.CompactLikelihood.information_eq_covariance
+#print axioms FormalDP.CompactLikelihood.logGradient_memLp
+#print axioms FormalDP.CompactLikelihood.measurable_at
+
+/-! Transfer the integrated input score identity to arbitrary original-round estimators. -/
+#print axioms FormalDP.RoundProtocol.integratedFunctionalVanTrees
+
+/-! Match on-domain allocations with all attainable total information matrices. -/
+#print axioms FormalDP.AllocationData.domain_of_feasible
+#print axioms FormalDP.AllocationData.feasible_of_domain
+#print axioms FormalDP.AllocationData.total_domain_eq
+#print axioms FormalDP.AllocationData.totals_domain_eq
+#print axioms FormalDP.AllocationData.value_domain_eq
+#print axioms FormalDP.allocation_range_iff
+
+/-! Use compact priors stated with log-score moments and no boundary or positivity postulate. -/
+#print axioms FormalDP.CompactPrior.ae_interior
+#print axioms FormalDP.CompactPrior.energy
+#print axioms FormalDP.CompactPrior.fisher
+#print axioms FormalDP.CompactPrior.hasCompactSupport
+#print axioms FormalDP.CompactPrior.inside
+#print axioms FormalDP.CompactPrior.nonempty
+#print axioms FormalDP.CompactPrior.posDef
+#print axioms FormalDP.CompactPrior.support
+
+/-! Derive raw site regularity and literal domain allocations from compact likelihoods. -/
+#print axioms FormalDP.CompactSample.input_identity
+#print axioms FormalDP.CompactSample.problem_information
+#print axioms FormalDP.CompactSample.scores_gradient
+#print axioms FormalDP.CompactSample.scores_information
+#print axioms FormalDP.CompactSample.scores_integrable
+#print axioms FormalDP.CompactSample.scores_law
+#print axioms FormalDP.CompactSample.site_regular
+#print axioms FormalDP.CompactSample.totals
+#print axioms FormalDP.CompactSample.value
+
+/-! Prove III.2, III.4, B.2 and B.3 directly on compact domains with original likelihoods and histories. -/
+#print axioms FormalDP.RoundProtocol.compactFunctionalVanTrees
+#print axioms FormalDP.RoundProtocol.compactFunctionalVanTrees_dual
+#print axioms FormalDP.RoundProtocol.compactHeterogeneousVanTrees
+#print axioms FormalDP.RoundProtocol.compactMatrixVanTrees
+#print axioms FormalDP.RoundProtocol.compactScalarVanTrees
+#print axioms FormalDP.RoundProtocol.compactScalarVanTrees_row
+#print axioms FormalDP.RoundProtocol.compactVanTrees
+
+/-! Prove B.1 with the conditional raw score and entrywise error moments on compact domains. -/
+#print axioms FormalDP.CompactSample.input_gradient
+#print axioms FormalDP.CompactSample.observedAverage_eq_integral
+#print axioms FormalDP.CompactSample.observed_average_eq
+#print axioms FormalDP.CompactSample.observed_contrast
+#print axioms FormalDP.CompactSample.observed_eq
+#print axioms FormalDP.CompactSample.observed_identity
+#print axioms FormalDP.CompactSample.observed_integrable
+#print axioms FormalDP.CompactSample.observed_matrix
+#print axioms FormalDP.CompactSample.observed_total_posDef
+#print axioms FormalDP.CompactSample.observed_trace
+
+/-! Exact primal and dual values for the original compact model. -/
+#print axioms FormalDP.CompactSample.dual_concave
+#print axioms FormalDP.CompactSample.dual_eq
+#print axioms FormalDP.CompactSample.dual_rank_cap
+#print axioms FormalDP.CompactSample.exact_dual
+#print axioms FormalDP.CompactSample.exact_matrix_dual
+#print axioms FormalDP.CompactSample.functional_dual
+#print axioms FormalDP.CompactSample.problem_supportTerm
+#print axioms FormalDP.CompactSample.problem_testMatrix
+#print axioms FormalDP.CompactSample.saddle
+#print axioms FormalDP.CompactSample.support_integrable
+#print axioms FormalDP.CompactSample.testMatrix_psd
+
+/-! Self-consistent spectral optimality on the original domain. -/
+#print axioms FormalDP.CompactSample.extend_allocation
+#print axioms FormalDP.CompactSample.extend_optimal_iff
+#print axioms FormalDP.CompactSample.matrix_water_filling
+#print axioms FormalDP.CompactSample.optimal_eigenspaces
+#print axioms FormalDP.CompactSample.optimal_iff
+#print axioms FormalDP.CompactSample.total_posDef
+
+/-! Van Trees inequalities directly on the original compact models. -/
+#print axioms FormalDP.RoundProtocol.compactFunctionalVanTrees_capped
+
+/-! Coordinate coverage and diagonal bounds from compact likelihoods. -/
+#print axioms FormalDP.CompactSample.integrable_of_bound
+#print axioms FormalDP.CompactSample.integrable_of_constant
+#print axioms FormalDP.CompactSample.problem_constant
+#print axioms FormalDP.RoundProtocol.compactBalancedTarget
+#print axioms FormalDP.RoundProtocol.compactBalancedTarget_rate
+#print axioms FormalDP.RoundProtocol.compactCoordinateTarget
+#print axioms FormalDP.RoundProtocol.compactCoordinatewiseVanTrees
+#print axioms FormalDP.RoundProtocol.compactIsotropicVanTrees
+#print axioms FormalDP.RoundProtocol.compactLinearVanTrees
+
+/-! Likelihoods on compact domains. -/
+#print axioms FormalDP.CompactLikelihood.pointScore_covariance
+#print axioms FormalDP.CompactLikelihood.pointScore_fisher
+#print axioms FormalDP.CompactLikelihood.regularAt_of_interior
+#print axioms FormalDP.CompactLikelihood.regularAt_of_moments
+
+/-! Raw log-score moments for a density and its observation. -/
+#print axioms FormalDP.fisher_eq_scoreInformation_of_measurePreserving
+#print axioms FormalDP.kernelScore_information
+#print axioms FormalDP.kernelScore_joint_information
+
+/-! Pointwise contraction for the literal conditional log gradients. -/
+#print axioms FormalDP.CompactSample.info_posSemidef
+#print axioms FormalDP.CompactSample.observed_at
+#print axioms FormalDP.CompactSample.observed_eq_projected
+#print axioms FormalDP.CompactSample.regularAt_of_interior
+#print axioms FormalDP.CompactSample.site_information_at
+#print axioms FormalDP.CompactSample.site_regular_at
+#print axioms FormalDP.RoundProtocol.compact_heterogeneous_trace
+#print axioms FormalDP.RoundProtocol.compact_matrix_allocation
+#print axioms FormalDP.RoundProtocol.compact_matrix_contraction
+#print axioms FormalDP.RoundProtocol.compact_score_decomposition
+#print axioms FormalDP.RoundProtocol.compact_siteFisher
+#print axioms FormalDP.RoundProtocol.compact_trace_contraction
+#print axioms FormalDP.RoundProtocol.sitePublic_information
+
+/-! Represent the actual original-round information by an on-domain allocation. -/
+#print axioms FormalDP.RoundProtocol.compactAllocation_apply
+#print axioms FormalDP.RoundProtocol.compactAllocation_risk
+#print axioms FormalDP.RoundProtocol.compactAllocation_site
+#print axioms FormalDP.RoundProtocol.compactAllocation_spec
+#print axioms FormalDP.RoundProtocol.compactAllocation_total
+#print axioms FormalDP.RoundProtocol.compact_siteFisher_eq
+
+/-! Van Trees inequalities directly on the original compact models. -/
+#print axioms FormalDP.RoundProtocol.compactMatrixVanTrees_dual
+
+/-! Compact likelihoods under arbitrary fixed domination and slice measurability. -/
+#print axioms FormalDP.DominatedFamily.carrier
+#print axioms FormalDP.DominatedFamily.compactModel_fisher
+#print axioms FormalDP.DominatedFamily.compactModel_law
+#print axioms FormalDP.DominatedFamily.compactModel_score
+#print axioms FormalDP.DominatedFamily.integrable
+#print axioms FormalDP.DominatedFamily.integral_eq
+#print axioms FormalDP.DominatedFamily.integral_gradient_eq
+#print axioms FormalDP.DominatedFamily.law_eq
+#print axioms FormalDP.DominatedFamily.logGradient_eq
+#print axioms FormalDP.DominatedFamily.measurableSet_region
+#print axioms FormalDP.DominatedFamily.smooth_region
+#print axioms FormalDP.DominatedFamily.version_ae
+#print axioms FormalDP.DominatedFamily.version_eq
+#print axioms FormalDP.DominatedFamily.version_measurable
+#print axioms FormalDP.DominatedFamily.version_smooth
+#print axioms FormalDP.DominatedFamily.zero_off_region
+#print axioms FormalDP.exists_sigmaFinite_carrier
+
+/-! Attainable information and risk under arbitrary fixed domination. -/
+#print axioms FormalDP.DominatedSample.model_info
+#print axioms FormalDP.DominatedSample.model_integrable
+#print axioms FormalDP.DominatedSample.model_law
+#print axioms FormalDP.DominatedSample.model_risk
+#print axioms FormalDP.DominatedSample.model_siteInformation
+#print axioms FormalDP.DominatedSample.model_total
+#print axioms FormalDP.DominatedSample.model_totals
+#print axioms FormalDP.DominatedSample.model_value
+#print axioms FormalDP.DominatedSample.problem_information
+#print axioms FormalDP.DominatedSample.totals
+#print axioms FormalDP.DominatedSample.value
+
+/-! Original-round risk with arbitrary fixed reference measures. -/
+#print axioms FormalDP.RoundProtocol.dominatedFunctionalVanTrees
+#print axioms FormalDP.RoundProtocol.dominatedHeterogeneousVanTrees
+#print axioms FormalDP.RoundProtocol.dominatedMatrixVanTrees
+#print axioms FormalDP.RoundProtocol.dominatedScalarVanTrees
+#print axioms FormalDP.RoundProtocol.dominatedVanTrees
+
+/-! Pure event privacy implies the quadratic all-order zCDP budget. -/
+#print axioms FormalDP.IsApproxDP.toZCDP_of_zero_defect
+#print axioms FormalDP.IsApproxDPKernel.renyi_le_of_zero_defect
+#print axioms FormalDP.cosh_ratio_le_exp
+#print axioms FormalDP.renyiDivergence_le_of_pure
+#print axioms FormalDP.renyiMoment_le_cosh_of_pure
+#print axioms FormalDP.rnDeriv_bounds_of_pure
+
+/-! Pure privacy on whole public histories and transfer of minimax lower bounds. -/
+#print axioms FormalDP.RoundProtocol.IsPureDP.toZCDP
+#print axioms FormalDP.RoundProtocol.IsZCDP.law_eq_of_zero
+#print axioms FormalDP.RoundProtocol.pure_zero_iff_zcdp_zero
+#print axioms FormalDP.federatedMinimaxRisk_le_pure
+#print axioms FormalDP.federatedPureMinimaxRisk_le
+#print axioms FormalDP.federatedPureMinimaxRisk_zero
+
+/-! Homogeneous Bayes rates, prior dominance and positive precision. -/
+#print axioms FormalDP.DominatedFamily.budget_integral_bound
+#print axioms FormalDP.DominatedFamily.information_integrable_of_bound
+#print axioms FormalDP.FedRate.budget_bound
+#print axioms FormalDP.FedRate.kappa_lower
+#print axioms FormalDP.RoundProtocol.homogeneousRate
+#print axioms FormalDP.RoundProtocol.homogeneousRate_dominated
+#print axioms FormalDP.RoundProtocol.homogeneousRate_equal
+#print axioms FormalDP.RoundProtocol.homogeneousRate_prior
+#print axioms FormalDP.SobolevRegression.general_of_blocks
+#print axioms FormalDP.SobolevRegression.homogeneous_of_blocks
+#print axioms FormalDP.CurveRates.interval_penalty
+#print axioms FormalDP.CurveRates.resolution_of_blocks
+#print axioms FormalDP.CurveRates.independent_at_of_blocks
+#print axioms FormalDP.CurveRates.independent_general_of_blocks
+#print axioms FormalDP.CurveRates.independent_homogeneous_of_blocks
+#print axioms FormalDP.CurveRates.grid_exact_of_blocks
+#print axioms FormalDP.CurveRates.grid_of_blocks
+#print axioms FormalDP.CurveRates.common_at_of_blocks
+#print axioms FormalDP.CurveRates.common_general_of_blocks
+#print axioms FormalDP.CurveRates.common_homogeneous_of_blocks
+
+/-! Phase shifts and orthogonality of finite tensor series. -/
+#print axioms FormalDP.TrigonometricSystem.integral_phaseWave
+#print axioms FormalDP.TrigonometricSystem.phaseMode_continuous
+#print axioms FormalDP.TrigonometricSystem.phaseMode_orthogonal
+#print axioms FormalDP.TrigonometricSystem.phaseMode_product
+#print axioms FormalDP.TrigonometricSystem.phaseMode_zero
+#print axioms FormalDP.TrigonometricSystem.phaseTensor_continuous
+#print axioms FormalDP.TrigonometricSystem.phaseTensor_orthogonal
+#print axioms FormalDP.TrigonometricSystem.phaseTensor_zero
+#print axioms FormalDP.TrigonometricSystem.phaseWave_continuous
+#print axioms FormalDP.TrigonometricSystem.series_component
+#print axioms FormalDP.TrigonometricSystem.series_continuous
+#print axioms FormalDP.TrigonometricSystem.series_norm_sq
+
+/-! Directional finite differences and their squared integral on the cube. -/
+#print axioms FormalDP.TrigonometricSystem.continuous_shift
+#print axioms FormalDP.TrigonometricSystem.difference_measurable
+#print axioms FormalDP.TrigonometricSystem.difference_series
+#print axioms FormalDP.TrigonometricSystem.domain_measurable
+#print axioms FormalDP.TrigonometricSystem.energy_frequency_le
+#print axioms FormalDP.TrigonometricSystem.energy_measurable
+#print axioms FormalDP.TrigonometricSystem.energy_series_le
+#print axioms FormalDP.TrigonometricSystem.energy_uniform_le
+#print axioms FormalDP.TrigonometricSystem.phaseMode_shift
+#print axioms FormalDP.TrigonometricSystem.phaseTensor_shift
+#print axioms FormalDP.TrigonometricSystem.shift_coordinate
+
+/-! Integrate the directional difference estimates at the inverse frequency cutoff. -/
+#print axioms FormalDP.TrigonometricSystem.differenceConstant_pos
+#print axioms FormalDP.TrigonometricSystem.differenceNormSq_le
+#print axioms FormalDP.TrigonometricSystem.directionalConstant_pos
+#print axioms FormalDP.TrigonometricSystem.directional_le
+#print axioms FormalDP.TrigonometricSystem.far_integral
+#print axioms FormalDP.TrigonometricSystem.near_integral
+
+/-! Orthonormal coefficient balls for the intrinsic difference norm. -/
+#print axioms FormalDP.Sobolev.difference_blocks
+#print axioms FormalDP.Sobolev.eval_features
+#print axioms FormalDP.Sobolev.intrinsicConstant_pos
+#print axioms FormalDP.Sobolev.intrinsic_blocks
+#print axioms FormalDP.Sobolev.intrinsic_interval
+#print axioms FormalDP.Sobolev.lt_order
+
+/-! Rates on the cube using the intrinsic directional difference norm. -/
+#print axioms FormalDP.IntrinsicRates.common
+#print axioms FormalDP.IntrinsicRates.common_homogeneous
+#print axioms FormalDP.IntrinsicRates.cost_pos
+#print axioms FormalDP.IntrinsicRates.grid_exact
+#print axioms FormalDP.IntrinsicRates.independent
+#print axioms FormalDP.IntrinsicRates.independent_homogeneous
+#print axioms FormalDP.IntrinsicRates.regression
+#print axioms FormalDP.IntrinsicRates.regression_homogeneous
+
+/-! Countable private tapes and exact laws of every ordered prefix. -/
+#print axioms FormalDP.HiddenProtocol.replay_prefix
+#print axioms FormalDP.HiddenProtocol.seedPrefix_preserving
+#print axioms FormalDP.HiddenProtocol.send_prefix
+#print axioms FormalDP.HiddenProtocol.stream_prefix_law
+#print axioms FormalDP.HiddenProtocol.tapePrefix_preserving
+#print axioms FormalDP.HiddenProtocol.truncate_runStream
+
+/-! Public path histories and uniqueness from cofinal finite-dimensional marginals. -/
+#print axioms FormalDP.PublicPath.cut_cut
+#print axioms FormalDP.PublicPath.cut_extend
+#print axioms FormalDP.PublicPath.cut_self
+#print axioms FormalDP.PublicPath.cut_take
+#print axioms FormalDP.PublicPath.cylinders_generate
+#print axioms FormalDP.PublicPath.cylinders_pi
+#print axioms FormalDP.PublicPath.law_ext
+#print axioms FormalDP.PublicPath.measurable_cut
+#print axioms FormalDP.PublicPath.measurable_take
+#print axioms FormalDP.PublicPath.take_succ
+
+/-! Prefix-compatible encoding and decoding of public round paths. -/
+#print axioms FormalDP.RoundLayout.decodePath_encodePath
+#print axioms FormalDP.RoundLayout.measurable_decodePath
+#print axioms FormalDP.RoundLayout.measurable_encodePath
+#print axioms FormalDP.RoundLayout.measurable_label
+#print axioms FormalDP.RoundLayout.take_decodePath
+#print axioms FormalDP.RoundLayout.take_encodePath
+
+/-! The countable public path kernel, its finite laws and preservation of the complete privacy budget. -/
+#print axioms FormalDP.HiddenProtocol.measurable_runStream
+#print axioms FormalDP.HiddenProtocol.streamFederated_law
+#print axioms FormalDP.HiddenProtocol.streamFederated_prefix
+#print axioms FormalDP.RoundProtocol.IsPathZCDP.finite
+#print axioms FormalDP.RoundProtocol.pathKernel_apply
+#print axioms FormalDP.RoundProtocol.pathKernel_take
+#print axioms FormalDP.RoundProtocol.pathKernel_unique
+#print axioms FormalDP.RoundProtocol.path_divergence_eq
+#print axioms FormalDP.RoundProtocol.path_loss_eq
+#print axioms FormalDP.RoundProtocol.streamFederated_law
+#print axioms FormalDP.RoundProtocol.streamFederated_take
+#print axioms FormalDP.RoundProtocol.streamFederated_zcdp_iff
+
+/-! Measurable first public stopping records and deterministic padding. -/
+#print axioms FormalDP.PublicStopping.byTime_extend
+#print axioms FormalDP.PublicStopping.byTime_iff
+#print axioms FormalDP.PublicStopping.byTime_mono
+#print axioms FormalDP.PublicStopping.first_signal
+#print axioms FormalDP.PublicStopping.mask_active
+#print axioms FormalDP.PublicStopping.mask_byTime
+#print axioms FormalDP.PublicStopping.mask_extend
+#print axioms FormalDP.PublicStopping.measurable_byTime
+#print axioms FormalDP.PublicStopping.measurable_mask
+#print axioms FormalDP.PublicStopping.measurable_maskPath
+#print axioms FormalDP.PublicStopping.measurable_mk
+#print axioms FormalDP.PublicStopping.measurable_pad
+#print axioms FormalDP.PublicStopping.measurable_record
+#print axioms FormalDP.PublicStopping.measurable_terminates
+#print axioms FormalDP.PublicStopping.measurable_time
+#print axioms FormalDP.PublicStopping.pad_record
+#print axioms FormalDP.PublicStopping.record_maskPath
+#print axioms FormalDP.PublicStopping.take_maskPath
+#print axioms FormalDP.PublicStopping.terminates_maskPath
+#print axioms FormalDP.PublicStopping.time_eq_zero_of_not_terminates
+#print axioms FormalDP.PublicStopping.time_le
+#print axioms FormalDP.PublicStopping.time_maskPath
+
+/-! Simultaneous kernels stopped at a publicly observable signal. -/
+#print axioms FormalDP.RoundProtocol.maskedState_active
+#print axioms FormalDP.RoundProtocol.maskedState_finish
+#print axioms FormalDP.RoundProtocol.maskedState_zero
+#print axioms FormalDP.RoundProtocol.measurable_maskedState
+#print axioms FormalDP.RoundProtocol.step_maskedState
+#print axioms FormalDP.RoundProtocol.stopped_draw
+#print axioms FormalDP.RoundProtocol.stopped_publicAt
+#print axioms FormalDP.RoundProtocol.stopped_response
+#print axioms FormalDP.RoundProtocol.stopped_stateLaw
+#print axioms FormalDP.RoundProtocol.stopped_step
+
+/-! Rényi divergence and loss on the actual variable-length public record. -/
+#print axioms FormalDP.RoundProtocol.masked_path
+#print axioms FormalDP.RoundProtocol.stoppedKernel_apply
+#print axioms FormalDP.RoundProtocol.stoppedKernel_pad
+#print axioms FormalDP.RoundProtocol.stoppedKernel_read
+#print axioms FormalDP.RoundProtocol.stoppedKernel_slice
+#print axioms FormalDP.RoundProtocol.stopped_bind
+#print axioms FormalDP.RoundProtocol.stopped_bind_pad
+#print axioms FormalDP.RoundProtocol.stopped_divergence_eq
+#print axioms FormalDP.RoundProtocol.stopped_loss_eq
+#print axioms FormalDP.RoundProtocol.stopped_stops_iff
+#print axioms FormalDP.RoundProtocol.stopped_zcdp_iff
+
+/-! Original public histories at both fixed and unbounded round horizons. -/
+#print axioms FormalDP.RoundProtocol.bind_implementation
+#print axioms FormalDP.RoundProtocol.bind_release
+#print axioms FormalDP.RoundProtocol.condExp_observeOutput
+#print axioms FormalDP.RoundProtocol.decode_encodeOutput
+#print axioms FormalDP.RoundProtocol.implementation_law
+#print axioms FormalDP.RoundProtocol.implementation_zcdp_iff
+#print axioms FormalDP.RoundProtocol.isPrivate_all
+#print axioms FormalDP.RoundProtocol.isPrivate_finite
+#print axioms FormalDP.RoundProtocol.measurable_decodeOutput
+#print axioms FormalDP.RoundProtocol.measurable_encodeOutput
+#print axioms FormalDP.RoundProtocol.measurable_observeOutput
+#print axioms FormalDP.RoundProtocol.observeOutput_law
+#print axioms FormalDP.RoundProtocol.releaseKernel_apply
+#print axioms FormalDP.RoundProtocol.release_law
+#print axioms FormalDP.RoundProtocol.release_loss_eq
+#print axioms FormalDP.RoundProtocol.release_posteriorLaw_pi
+
+/-! The minimax class with both horizons, record preprocessing and pure privacy. -/
+#print axioms FormalDP.RoundProtocol.IsPure.toPrivate
+#print axioms FormalDP.RoundProtocol.isPure_finite
+#print axioms FormalDP.RoundProtocol.isPure_zero_iff
+#print axioms FormalDP.RoundProtocol.releaseLaw_preprocess
+
+/-! Inclusion of variable-length readouts in the minimax comparison. -/
+#print axioms FormalDP.RoundProtocol.stoppedEstimator_risk
+#print axioms FormalDP.federatedMinimaxRisk_le_release
+#print axioms FormalDP.federatedMinimaxRisk_le_stopped
+
+/-! Factor the joint posterior given the actual stopping time and history. -/
+#print axioms FormalDP.RoundProtocol.condExp_stoppedObserve
+#print axioms FormalDP.RoundProtocol.measurable_stoppedObserve
+#print axioms FormalDP.RoundProtocol.pad_record_ae
+#print axioms FormalDP.RoundProtocol.stoppedObserve_law
+#print axioms FormalDP.RoundProtocol.stopped_posteriorLaw_pi
+#print axioms FormalDP.RoundProtocol.stops_bind
+#print axioms FormalDP.condExp_of_recover_ae
+
+/-! Recover Fisher information under almost surely invertible readouts. -/
+#print axioms FormalDP.kernelScore_fisher_of_readout_ae
+
+/-! Identify observed and site information at public stopping times. -/
+#print axioms FormalDP.RoundProtocol.stoppedAllocation_spec
+#print axioms FormalDP.RoundProtocol.stopped_heterogeneous_trace
+#print axioms FormalDP.RoundProtocol.stopped_information
+#print axioms FormalDP.RoundProtocol.stopped_matrix_allocation
+#print axioms FormalDP.RoundProtocol.stopped_matrix_contraction
+#print axioms FormalDP.RoundProtocol.stopped_observedInformation
+#print axioms FormalDP.RoundProtocol.stopped_observedSite
+#print axioms FormalDP.RoundProtocol.stopped_score_decomposition
+#print axioms FormalDP.RoundProtocol.stopped_trace_contraction
+
+/-! State the van Trees risk bounds for a.s. finite public stopping times. -/
+#print axioms FormalDP.RoundProtocol.stoppedFunctionalVanTrees
+#print axioms FormalDP.RoundProtocol.stoppedHeterogeneousVanTrees
+#print axioms FormalDP.RoundProtocol.stoppedMatrixVanTrees
+#print axioms FormalDP.RoundProtocol.stoppedRisk_eq
+#print axioms FormalDP.RoundProtocol.stoppedScalarVanTrees
+#print axioms FormalDP.RoundProtocol.stoppedVanTrees
+
+/-! Treat raw log-score moments on the original dominated family. -/
+#print axioms FormalDP.DominatedFamily.pointScore_covariance
+#print axioms FormalDP.DominatedFamily.pointScore_fisher
+#print axioms FormalDP.DominatedFamily.regularAt_of_interior
+#print axioms FormalDP.DominatedFamily.regularAt_of_moments
+
+/-! Derive the output Fisher formula from the first score projection identity. -/
+#print axioms FormalDP.DominatedSample.info_posSemidef
+#print axioms FormalDP.DominatedSample.model_average
+#print axioms FormalDP.DominatedSample.model_gradient
+#print axioms FormalDP.DominatedSample.model_observation
+#print axioms FormalDP.DominatedSample.projection_eq
+#print axioms FormalDP.DominatedSample.projection_information
+#print axioms FormalDP.DominatedSample.projection_moment
+#print axioms FormalDP.DominatedSample.regularAt_of_interior
+#print axioms FormalDP.DominatedSample.site_information_at
+#print axioms FormalDP.DominatedSample.site_regular_at
+#print axioms FormalDP.DominatedSample.transcript_integrable
+#print axioms FormalDP.DominatedSample.transcript_posDef
+
+/-! Express matrix van Trees with the given output score under fixed domination. -/
+#print axioms FormalDP.DominatedSample.transcript_contrast
+#print axioms FormalDP.DominatedSample.transcript_identity
+#print axioms FormalDP.DominatedSample.transcript_matrix
+#print axioms FormalDP.DominatedSample.transcript_trace
+
+/-! Prove Fisher contraction from the original output score at any regular parameter. -/
+#print axioms FormalDP.RoundProtocol.dominated_heterogeneous_trace
+#print axioms FormalDP.RoundProtocol.dominated_matrix_allocation
+#print axioms FormalDP.RoundProtocol.dominated_matrix_contraction
+#print axioms FormalDP.RoundProtocol.dominated_score_decomposition
+#print axioms FormalDP.RoundProtocol.dominated_siteFisher
+#print axioms FormalDP.RoundProtocol.dominated_trace_contraction
+
+/-! Connect projected site moments to the exact protocol allocation under fixed domination. -/
+#print axioms FormalDP.RoundProtocol.dominatedAllocation_apply
+#print axioms FormalDP.RoundProtocol.dominatedAllocation_feasible
+#print axioms FormalDP.RoundProtocol.dominatedAllocation_risk
+#print axioms FormalDP.RoundProtocol.dominatedAllocation_site
+#print axioms FormalDP.RoundProtocol.dominatedAllocation_total
+#print axioms FormalDP.RoundProtocol.dominated_site_eq
+
+/-! Derive the exact spectral dual on the original dominated family. -/
+#print axioms FormalDP.DominatedSample.dual_concave
+#print axioms FormalDP.DominatedSample.dual_eq
+#print axioms FormalDP.DominatedSample.dual_rank_cap
+#print axioms FormalDP.DominatedSample.exact_dual
+#print axioms FormalDP.DominatedSample.exact_matrix_dual
+#print axioms FormalDP.DominatedSample.functional_dual
+#print axioms FormalDP.DominatedSample.functional_dual_capped
+#print axioms FormalDP.DominatedSample.problem_supportTerm
+#print axioms FormalDP.DominatedSample.problem_testMatrix
+#print axioms FormalDP.DominatedSample.saddle
+#print axioms FormalDP.DominatedSample.support_integrable
+#print axioms FormalDP.DominatedSample.testMatrix_psd
+
+/-! Characterize every spectral optimum for arbitrary fixed domination. -/
+#print axioms FormalDP.DominatedSample.extend_allocation
+#print axioms FormalDP.DominatedSample.extend_optimal_iff
+#print axioms FormalDP.DominatedSample.matrix_water_filling
+#print axioms FormalDP.DominatedSample.optimal_eigenspaces
+#print axioms FormalDP.DominatedSample.optimal_iff
+#print axioms FormalDP.DominatedSample.optimal_spectral_iff
+#print axioms FormalDP.DominatedSample.total_posDef
+
+/-! Substitute the attained dual and the rank-capped dual in the original risk bounds. -/
+#print axioms FormalDP.RoundProtocol.dominatedFunctionalVanTrees_capped
+#print axioms FormalDP.RoundProtocol.dominatedFunctionalVanTrees_dual
+#print axioms FormalDP.RoundProtocol.dominatedMatrixVanTrees_dual
+
+/-! Evaluate coordinate coverage and isotropic risks under arbitrary domination. -/
+#print axioms FormalDP.DominatedSample.integrable_of_bound
+#print axioms FormalDP.DominatedSample.integrable_of_constant
+#print axioms FormalDP.DominatedSample.problem_constant
+#print axioms FormalDP.RoundProtocol.dominatedBalancedTarget
+#print axioms FormalDP.RoundProtocol.dominatedBalancedTarget_rate
+#print axioms FormalDP.RoundProtocol.dominatedCoordinateTarget
+#print axioms FormalDP.RoundProtocol.dominatedCoordinatewiseVanTrees
+#print axioms FormalDP.RoundProtocol.dominatedIsotropicVanTrees
+#print axioms FormalDP.RoundProtocol.dominatedLinearVanTrees
+
+/-! Recover the output score from almost everywhere projection for any observation kernel. -/
+#print axioms FormalDP.kernelScore_eq_of_ae_projection
+
+/-! State both single-client contractions with the given raw log gradients. -/
+#print axioms FormalDP.singleClient_dominated_matrix
+#print axioms FormalDP.singleClient_dominated_trace
+
+/-! Recover extended Renyi divergences from an increasing generating filtration. -/
+#print axioms FormalDP.absCont_of_renyiMoment_maps
+#print axioms FormalDP.renyiDivergence_eq_iSup_maps
+#print axioms FormalDP.renyiDivergence_le_iff_maps
+#print axioms FormalDP.renyiMoment_eq_iSup_maps
+#print axioms FormalDP.renyiMoment_event_le
+
+/-! Recover path privacy and stopped privacy from uniform prefix bounds. -/
+#print axioms FormalDP.PublicPath.divergence_eq_iSup
+#print axioms FormalDP.PublicPath.take_generate
+#print axioms FormalDP.PublicPath.take_mono
+#print axioms FormalDP.RoundProtocol.IsPathZCDP.stop
+#print axioms FormalDP.RoundProtocol.path_divergence_eq_iSup
+#print axioms FormalDP.RoundProtocol.path_zcdp_iff_prefixes
+#print axioms FormalDP.RoundProtocol.stopped_divergence_eq_iSup
+#print axioms FormalDP.RoundProtocol.stopped_zcdp_iff_prefixes
+
+/-! Compose local privacy on an infinite public path. -/
+#print axioms FormalDP.RoundProtocol.path_adaptive_ordered_zcdp
+#print axioms FormalDP.RoundProtocol.path_adaptive_zcdp
+#print axioms FormalDP.RoundProtocol.path_roundwise_zcdp
+#print axioms FormalDP.RoundProtocol.summable_ordered_zcdp
+#print axioms FormalDP.RoundProtocol.summable_roundwise_zcdp
+
+/-! Compose privacy up to the realized public stopping time. -/
+#print axioms FormalDP.RoundProtocol.measurable_charged
+#print axioms FormalDP.RoundProtocol.measurable_spent
+#print axioms FormalDP.RoundProtocol.spent_history
+#print axioms FormalDP.RoundProtocol.spent_mask
+#print axioms FormalDP.RoundProtocol.spent_take
+#print axioms FormalDP.RoundProtocol.stopped_active_law
+#print axioms FormalDP.RoundProtocol.stopped_adaptive_zcdp
+#print axioms FormalDP.RoundProtocol.stopped_local_budget
+#print axioms FormalDP.RoundProtocol.stopped_message
+#print axioms FormalDP.RoundProtocol.stopped_ordered_zcdp
+#print axioms FormalDP.RoundProtocol.stopped_roundwise_zcdp
+#print axioms FormalDP.RoundProtocol.stopped_spent_le
+
+/-! Common orthogonal diagonalization, including repeated and zero eigenvalues. -/
+#print axioms FormalDP.commute_of_common_diagonal
+#print axioms FormalDP.joint_diagonalization
+#print axioms FormalDP.joint_orthonormalBasis
+
+/-! Orthogonal invariance of spectral constraints, square roots and inverse losses. -/
+#print axioms FormalDP.extendedInverseLoss_coordinates
+#print axioms FormalDP.informationCoordinates_cancel
+#print axioms FormalDP.informationCoordinates_inv
+#print axioms FormalDP.informationCoordinates_mul
+#print axioms FormalDP.informationCoordinates_posDef
+#print axioms FormalDP.informationCoordinates_trace
+#print axioms FormalDP.informationSqrt_coordinates
+#print axioms FormalDP.inverseContrast_coordinates
+#print axioms FormalDP.spectralAllocations_coordinates
+
+/-! Orthogonal congruence of attainable information and invariance of matrix and functional objectives. -/
+#print axioms FormalDP.AllocationData.rotated_back
+#print axioms FormalDP.AllocationData.rotated_loss
+#print axioms FormalDP.AllocationData.rotated_mem
+#print axioms FormalDP.AllocationData.rotated_objective
+#print axioms FormalDP.AllocationData.rotated_totals
+#print axioms FormalDP.AllocationData.rotated_value
+#print axioms FormalDP.AllocationData.total_mem_of_full
+
+/-! Derive the exact scalar allocation formula from pairwise commutation with the prior. -/
+#print axioms FormalDP.AllocationData.commuting_value
+#print axioms FormalDP.AllocationData.target_in_basis
+#print axioms FormalDP.AllocationData.value_in_basis
+
+/-! Apply the common information basis to all original transcript estimators. -/
+#print axioms FormalDP.RoundProtocol.dominatedCommutingVanTrees
+#print axioms FormalDP.RoundProtocol.dominatedTargetInBasis
+
+/-! Characterize when a fractional Ky Fan budget has zero value. -/
+#print axioms FormalDP.fractionalKyFan_eq_zero_iff
+#print axioms FormalDP.fractionalKyFan_trace_lower
+
+/-! Characterize the exact prior-only target value using the optimality of the zero allocation. -/
+#print axioms FormalDP.AllocationData.prior_only_iff
+#print axioms FormalDP.AllocationData.prior_only_matrix
+#print axioms FormalDP.AllocationData.strict_of_relevant
+#print axioms FormalDP.AllocationData.supportTerm_eq_zero_iff
+#print axioms FormalDP.AllocationData.testMatrix_eq_zero_iff
+#print axioms FormalDP.AllocationData.total_on_null
+#print axioms FormalDP.AllocationData.total_zero
+#print axioms FormalDP.AllocationData.zero_optimal_iff
+
+/-! Verify the oblique plane and prior-sensitive coordinate examples of Section III. -/
+#print axioms FormalDP.InformationExamples.coupled_prior
+#print axioms FormalDP.InformationExamples.first_orthogonal_second
+#print axioms FormalDP.InformationExamples.no_common_basis
+#print axioms FormalDP.InformationExamples.plane_noncommuting
+#print axioms FormalDP.InformationExamples.plane_projections
+#print axioms FormalDP.InformationExamples.plane_ranges
+#print axioms FormalDP.InformationExamples.plane_ranks
+#print axioms FormalDP.InformationExamples.second_coordinate
+#print axioms FormalDP.InformationExamples.split_plane
+
+/-! All-order event comparisons over finite heterogeneous replacement paths. -/
+#print axioms FormalDP.IsZCDP.event_lower_all
+#print axioms FormalDP.IsZCDP.testing_lower
+#print axioms FormalDP.federated_event_lower
+#print axioms FormalDP.federated_testing_lower
+#print axioms FormalDP.kernel_testing_lower
+#print axioms FormalDP.testingMass_le_half
+#print axioms FormalDP.testingMass_pos
+#print axioms FormalDP.testingMass_zero
+#print axioms FormalDP.zcdp_event_lower
+
+/-! Derive the two-point risk bound directly from indistinguishable public transcripts. -/
+#print axioms FormalDP.federatedMinimaxRisk_two_point_of_transcript
+
+/-! Characterize bounded interactive minimax risk and exact symmetric zero-budget risk. -/
+#print axioms FormalDP.InteractiveEstimator.equal_release
+#print axioms FormalDP.InteractiveEstimator.equal_release_mixtures
+#print axioms FormalDP.InteractiveEstimator.risk_pair
+#print axioms FormalDP.federatedMinimaxRisk_ne_top_iff
+#print axioms FormalDP.federatedMinimaxRisk_symmetric_zero
+#print axioms FormalDP.federatedMinimaxRisk_testing
+#print axioms FormalDP.federatedMinimaxRisk_unbounded
+
+/-! Distinguish cube and unbounded Gaussian risks and evaluate the zero-budget endpoint. -/
+#print axioms FormalDP.FedGaussian.cube_testing
+#print axioms FormalDP.FedGaussian.cube_zero
+#print axioms FormalDP.FedGaussian.mean_cube
+#print axioms FormalDP.FedGaussian.mean_unbounded
+-- van Trees (15), p. 12, eq:app-homogeneous-linear-regression-design
+#print axioms FormalDP.FedGaussian.regression_cube
+#print axioms FormalDP.FedGaussian.regression_unbounded
+
+/-! Derive the homogeneous Gaussian and projected regression rows with the parameter cap. -/
+#print axioms FormalDP.FedGaussian.mean_homogeneous
+#print axioms FormalDP.FedGaussian.regression_homogeneous
+#print axioms FormalDP.FedGaussian.target_homogeneous
+#print axioms FormalDP.FedRate.homogeneous_comparison
+#print axioms FormalDP.FedRate.homogeneous_lower
+
+/-! Derive the homogeneous Bradley-Terry rate from the ordinary graph Laplacian. -/
+#print axioms FormalDP.ComparisonGraph.connected_scale
+#print axioms FormalDP.ComparisonGraph.laplacian_scale
+#print axioms FormalDP.ComparisonGraph.maxResistance_scale
+#print axioms FormalDP.ComparisonGraph.pseudoinverse_scale
+#print axioms FormalDP.ComparisonGraph.rate_homogeneous
+#print axioms FormalDP.ComparisonGraph.reduced_scale
+#print axioms FormalDP.ComparisonGraph.resistance_scale
+#print axioms FormalDP.ComparisonGraph.spectralCondition_scale
+
+/-! Force divergent squared risk on unbounded targets for arbitrary decisions from a finite alphabet. -/
+#print axioms FormalDP.finiteObservation_bounded_output
+#print axioms FormalDP.finiteObservation_risk_tail
+#print axioms FormalDP.finiteObservation_risk_tendsto
+#print axioms FormalDP.finiteObservation_risk_unbounded
+
+/-! Prove the necessity of a bounded Bradley-Terry range and isolate ordinary connectivity. -/
+#print axioms FormalDP.ComparisonGraph.compact_region
+#print axioms FormalDP.ComparisonGraph.favored_probability
+#print axioms FormalDP.ComparisonGraph.loss_rate
+#print axioms FormalDP.ComparisonGraph.region_bounded_iff
+#print axioms FormalDP.ComparisonGraph.risk_ne_top_iff
+#print axioms FormalDP.ComparisonGraph.risk_no_information
+#print axioms FormalDP.ComparisonGraph.unbounded_risk_ray
+#print axioms FormalDP.ComparisonGraph.unrestricted_risk
+
+/-! Compute mixed weak derivatives and their L2 bounds for tensor trigonometric blocks. -/
+#print axioms FormalDP.TrigonometricSystem.carrier_deriv
+#print axioms FormalDP.TrigonometricSystem.continuous_embed
+#print axioms FormalDP.TrigonometricSystem.derivativeCoeff_bound
+#print axioms FormalDP.TrigonometricSystem.derivativeCoeff_norm_sq
+#print axioms FormalDP.TrigonometricSystem.jet_cons
+#print axioms FormalDP.TrigonometricSystem.jet_continuous
+#print axioms FormalDP.TrigonometricSystem.jet_nil
+#print axioms FormalDP.TrigonometricSystem.jet_norm_sq
+#print axioms FormalDP.TrigonometricSystem.omega_le
+#print axioms FormalDP.TrigonometricSystem.polynomial_continuous
+#print axioms FormalDP.TrigonometricSystem.polynomial_deriv
+#print axioms FormalDP.TrigonometricSystem.polynomial_embed
+#print axioms FormalDP.TrigonometricSystem.series_weakPartial
+#print axioms FormalDP.TrigonometricSystem.weakPartial_restrict
+
+/-! Compute correlations and L2 distances between blocks with different phases. -/
+#print axioms FormalDP.TrigonometricSystem.phaseMode_correlation
+#print axioms FormalDP.TrigonometricSystem.phaseMode_product_phases
+#print axioms FormalDP.TrigonometricSystem.phaseTensor_correlation
+#print axioms FormalDP.TrigonometricSystem.series_correlation
+#print axioms FormalDP.TrigonometricSystem.series_distance_sq
+#print axioms FormalDP.TrigonometricSystem.series_phase_component
+
+/-! Bound translations of tensor polynomials in the Euclidean displacement. -/
+#print axioms FormalDP.TrigonometricSystem.cos_product_distance
+#print axioms FormalDP.TrigonometricSystem.cosine_modulus
+#print axioms FormalDP.TrigonometricSystem.point_continuous
+#print axioms FormalDP.TrigonometricSystem.polynomial_add
+#print axioms FormalDP.TrigonometricSystem.translation_energy
+#print axioms FormalDP.TrigonometricSystem.translation_norm_sq
+
+/-! Integrate the radial envelope of fractional differences in finite dimension. -/
+#print axioms FormalDP.FractionalKernel.cost_nonneg
+#print axioms FormalDP.FractionalKernel.factor_pos
+#print axioms FormalDP.FractionalKernel.profile_integral
+#print axioms FormalDP.FractionalKernel.profile_nonneg
+#print axioms FormalDP.FractionalKernel.radial_bound
+#print axioms FormalDP.FractionalKernel.radial_integral
+
+/-! Bound the Euclidean Gagliardo seminorm of mixed derivatives on the cube. -/
+#print axioms FormalDP.TrigonometricSystem.displacement_map_le
+#print axioms FormalDP.TrigonometricSystem.embed_map
+#print axioms FormalDP.TrigonometricSystem.gagliardoCost_nonneg
+#print axioms FormalDP.TrigonometricSystem.gagliardo_jet
+#print axioms FormalDP.TrigonometricSystem.gagliardo_le_translations
+#print axioms FormalDP.TrigonometricSystem.gagliardo_series
+#print axioms FormalDP.TrigonometricSystem.point_map_le
+
+/-! Sum weak derivative energies over multi-indices and handle integer orders. -/
+#print axioms FormalDP.TrigonometricSystem.derivativeEnergy_le
+#print axioms FormalDP.TrigonometricSystem.fractionalCost_nonneg
+#print axioms FormalDP.TrigonometricSystem.hasWeakJet_series
+#print axioms FormalDP.TrigonometricSystem.jet_lintegral
+#print axioms FormalDP.TrigonometricSystem.multiIndices_card_le
+#print axioms FormalDP.TrigonometricSystem.multiIndices_zero
+#print axioms FormalDP.TrigonometricSystem.weakCost_pos
+#print axioms FormalDP.TrigonometricSystem.weakCost_zero
+#print axioms FormalDP.TrigonometricSystem.weakNormSq_integer
+#print axioms FormalDP.TrigonometricSystem.weakNormSq_le
+#print axioms FormalDP.TrigonometricSystem.weakNormSq_one
+#print axioms FormalDP.TrigonometricSystem.weakNormSq_zero
+
+/-! Realize coefficient balls in the in-domain Sobolev-Slobodeckij class. -/
+#print axioms FormalDP.Sobolev.remainder_lt
+#print axioms FormalDP.Sobolev.remainder_nonneg
+#print axioms FormalDP.Sobolev.weakBall_integer
+#print axioms FormalDP.Sobolev.weakBall_norm
+#print axioms FormalDP.Sobolev.weakBall_zero
+#print axioms FormalDP.Sobolev.weakBall_zero_norm
+#print axioms FormalDP.Sobolev.weakConstant_pos
+#print axioms FormalDP.Sobolev.weakConstant_zero
+#print axioms FormalDP.Sobolev.weak_blocks
+#print axioms FormalDP.Sobolev.weak_interval
+
+/-! Sobolev-Slobodeckij regression and the spatial L² curve comparison model. -/
+#print axioms FormalDP.WeakSobolevRates.common
+#print axioms FormalDP.WeakSobolevRates.common_homogeneous
+#print axioms FormalDP.WeakSobolevRates.common_upper
+#print axioms FormalDP.WeakSobolevRates.cost_pos
+#print axioms FormalDP.WeakSobolevRates.grid_exact
+#print axioms FormalDP.WeakSobolevRates.independent
+#print axioms FormalDP.WeakSobolevRates.independent_homogeneous
+#print axioms FormalDP.WeakSobolevRates.independent_upper
+#print axioms FormalDP.WeakSobolevRates.radius_bound
+#print axioms FormalDP.WeakSobolevRates.regression
+#print axioms FormalDP.WeakSobolevRates.regression_homogeneous
+#print axioms FormalDP.WeakSobolevRates.regression_upper
+
+/-! Prove the two-point risk bound for overlapping randomized observations. -/
+#print axioms FormalDP.bind_measure_mono
+#print axioms FormalDP.coupled_submeasure
+#print axioms FormalDP.twoPoint_coupled
+#print axioms FormalDP.twoPoint_overlap
+
+/-! Transfer partial and asymptotically full input agreement to federated risks. -/
+#print axioms FormalDP.federatedMinimaxRisk_coupled
+#print axioms FormalDP.federatedMinimaxRisk_coupled_limit
+
+/-! Construct localized L2 signals eventually missed by any finite observation set. -/
+#print axioms FormalDP.RegressionFunction.localized_distance
+#print axioms FormalDP.RegressionFunction.localized_neg
+#print axioms FormalDP.RegressionFunction.localized_norm
+#print axioms FormalDP.Sobolev.signal_distance
+#print axioms FormalDP.Sobolev.signal_eventually
+#print axioms FormalDP.Sobolev.signal_mem
+#print axioms FormalDP.Sobolev.strip_eventually
+#print axioms FormalDP.Sobolev.strip_measurable
+#print axioms FormalDP.Sobolev.strip_positive
+#print axioms FormalDP.Sobolev.strip_volume
+
+/-! Prove exact zero-smoothness minimax risks for regression and both curve designs. -/
+#print axioms FormalDP.WeakSobolevRates.common_zero
+#print axioms FormalDP.WeakSobolevRates.finite_evaluations
+#print axioms FormalDP.WeakSobolevRates.independent_zero
+#print axioms FormalDP.WeakSobolevRates.regression_zero
+
+/-! Encode standard Borel auxiliary variables and transport their kernels. -/
+#print axioms FormalDP.MeasurableEncoding.bind_map
+#print axioms FormalDP.MeasurableEncoding.decode_encode
+#print axioms FormalDP.MeasurableEncoding.map_decode
+#print axioms FormalDP.MeasurableEncoding.map_injective
+#print axioms FormalDP.MeasurableEncoding.pi_map
+#print axioms FormalDP.MeasurableEncoding.transfer_apply
+#print axioms FormalDP.MeasurableEncoding.transfer_bind
+
+/-! Encode public records with a time-dependent alphabet and recover their path laws. -/
+#print axioms FormalDP.IndexedHistory.decode_take
+#print axioms FormalDP.IndexedHistory.encode_extend
+#print axioms FormalDP.IndexedHistory.encode_take
+#print axioms FormalDP.IndexedHistory.law_ext
+#print axioms FormalDP.IndexedHistory.measurable_extend
+#print axioms FormalDP.IndexedHistory.measurable_take
+#print axioms FormalDP.IndexedHistory.take_succ
+
+/-! Define the direct joint law on site-specific and round-specific spaces. -/
+#print axioms FormalDP.IndexedProtocol.finishKernel_apply
+#print axioms FormalDP.IndexedProtocol.measurable_finish
+#print axioms FormalDP.IndexedProtocol.measurable_start
+#print axioms FormalDP.IndexedProtocol.start_measurable
+#print axioms FormalDP.IndexedProtocol.stepKernel_apply
+#print axioms FormalDP.IndexedProtocol.step_measurable
+#print axioms FormalDP.RoundProtocol.asIndexed_publicAt
+#print axioms FormalDP.RoundProtocol.asIndexed_stateLaw
+#print axioms FormalDP.RoundProtocol.asIndexed_stepLaw
+
+/-! Preserve hidden states and public laws under site-specific real encodings. -/
+#print axioms FormalDP.IndexedEncoding.decode_publicAt
+#print axioms FormalDP.IndexedEncoding.drawKernel
+#print axioms FormalDP.IndexedEncoding.encode_finish
+#print axioms FormalDP.IndexedEncoding.encode_start
+#print axioms FormalDP.IndexedEncoding.finishKernel
+#print axioms FormalDP.IndexedEncoding.initial_law
+#print axioms FormalDP.IndexedEncoding.local_law
+#print axioms FormalDP.IndexedEncoding.publicAt
+#print axioms FormalDP.IndexedEncoding.publicLaw
+#print axioms FormalDP.IndexedEncoding.response_law
+#print axioms FormalDP.IndexedEncoding.startKernel
+#print axioms FormalDP.IndexedEncoding.stateLaw
+#print axioms FormalDP.IndexedEncoding.step
+
+/-! Preserve full path and prefix privacy when auxiliary alphabets change over time. -/
+#print axioms FormalDP.IndexedProtocol.bind_decode
+#print axioms FormalDP.IndexedProtocol.bind_encode
+#print axioms FormalDP.IndexedProtocol.decode
+#print axioms FormalDP.IndexedProtocol.divergence_eq
+#print axioms FormalDP.IndexedProtocol.divergence_eq_iSup
+#print axioms FormalDP.IndexedProtocol.encode
+#print axioms FormalDP.IndexedProtocol.finite_law
+#print axioms FormalDP.IndexedProtocol.loss_eq
+#print axioms FormalDP.IndexedProtocol.path_take
+#print axioms FormalDP.IndexedProtocol.path_unique
+#print axioms FormalDP.IndexedProtocol.privacy_iff
+#print axioms FormalDP.IndexedProtocol.private_iff_prefixes
+#print axioms FormalDP.RoundProtocol.asIndexed_pathKernel
+#print axioms FormalDP.RoundProtocol.asIndexed_private_iff
+#print axioms FormalDP.RoundProtocol.asIndexed_releaseKernel
+
+/-! Show that real slots realize the entire interactive minimax class. -/
+#print axioms FormalDP.IndexedProtocol.estimator_law
+#print axioms FormalDP.IndexedProtocol.estimator_risk
+#print axioms FormalDP.federatedMinimaxRisk_eq_real
+#print axioms FormalDP.federatedMinimaxRisk_le_indexed
+#print axioms FormalDP.federatedMinimaxRisk_le_large
+#print axioms FormalDP.federatedMinimaxRisk_le_large_stopped
+
+/-! Preserve the first public stopping time on varying output spaces. -/
+#print axioms FormalDP.IndexedStopping.first_signal
+#print axioms FormalDP.IndexedStopping.measurable_mk
+#print axioms FormalDP.IndexedStopping.measurable_record
+#print axioms FormalDP.IndexedStopping.measurable_terminates
+#print axioms FormalDP.IndexedStopping.measurable_time
+#print axioms FormalDP.IndexedStopping.record_encode
+#print axioms FormalDP.IndexedStopping.signal_iff
+#print axioms FormalDP.IndexedStopping.terminates_iff
+#print axioms FormalDP.IndexedStopping.time_encode
+#print axioms FormalDP.IndexedStopping.time_le
+#print axioms FormalDP.IndexedStopping.time_of_nontermination
+
+/-! Transfer stopped transcript privacy and risk for heterogeneous message spaces. -/
+#print axioms FormalDP.IndexedProtocol.path_encode
+#print axioms FormalDP.IndexedProtocol.stoppedKernel_apply
+#print axioms FormalDP.IndexedProtocol.stopped_decode
+#print axioms FormalDP.IndexedProtocol.stopped_divergence_eq
+#print axioms FormalDP.IndexedProtocol.stopped_encode
+#print axioms FormalDP.IndexedProtocol.stopped_loss_eq
+#print axioms FormalDP.IndexedProtocol.stopped_private_iff
+#print axioms FormalDP.IndexedProtocol.stops_iff
+#print axioms FormalDP.federatedMinimaxRisk_le_indexed_stopped
+
+/-! Generalize conditional expectation transport and almost sure recovery. -/
+#print axioms FormalDP.condExp_pullback
+
+/-! Transfer product posteriors to the joint data and output law. -/
+#print axioms FormalDP.HasProductPosterior.condDistrib_pi
+#print axioms FormalDP.HasProductPosterior.of_encoding
+#print axioms FormalDP.HasProductPosterior.of_realization
+#print axioms FormalDP.HasProductPosterior.readout
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.of_map
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.of_recover
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.pullback
+
+/-! Factor posteriors on original transcripts for all supported protocols. -/
+#print axioms FormalDP.FederatedProtocol.product_posterior
+#print axioms FormalDP.HiddenProtocol.product_posterior
+#print axioms FormalDP.IndexedProtocol.product_posterior
+#print axioms FormalDP.IndexedProtocol.stopped_product_posterior
+#print axioms FormalDP.RoundProtocol.product_posterior
+#print axioms FormalDP.RoundProtocol.stopped_product_posterior
+
+/-! Factor conditional products for unbounded square-integrable site scores. -/
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.condExp_mul
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.projected_score_product
+#print axioms FormalDP.PublicTranscript.PosteriorFactors.restrict
+
+/-! Decompose information on output laws with product posteriors. -/
+#print axioms FormalDP.HasProductPosterior.conditional_cross
+#print axioms FormalDP.HasProductPosterior.cross_eq_zero
+#print axioms FormalDP.HasProductPosterior.fisher_eq_sum
+#print axioms FormalDP.independentRecord_information_measurable
+
+/-! Package full-transcript privacy with the verified product posterior. -/
+#print axioms FormalDP.FederatedProtocol.private_transcript
+#print axioms FormalDP.HiddenProtocol.private_transcript
+#print axioms FormalDP.IndexedProtocol.private_stopped_transcript
+#print axioms FormalDP.IndexedProtocol.private_transcript
+#print axioms FormalDP.IsPrivateTranscript.site_private
+#print axioms FormalDP.RoundProtocol.private_stopped_transcript
+#print axioms FormalDP.RoundProtocol.private_transcript
+
+/-! Prove the two matrix and trace contractions for arbitrary private public transcripts. -/
+#print axioms FormalDP.IsPrivateTranscript.heterogeneous_trace
+#print axioms FormalDP.IsPrivateTranscript.iid_client_traces
+#print axioms FormalDP.IsPrivateTranscript.matrix_allocation
+#print axioms FormalDP.IsPrivateTranscript.matrix_contraction
+#print axioms FormalDP.IsPrivateTranscript.trace_contraction
+#print axioms FormalDP.Transcript.siteAllocation_stronglyMeasurable
+#print axioms FormalDP.Transcript.siteFisher_stronglyMeasurable
+
+/-! Identify the actual attainable matrix for a private public release. -/
+#print axioms FormalDP.IsPrivateTranscript.scoreAllocation_spec
+
+/-! Prove van Trees on arbitrary private transcript kernels under test differentiation. -/
+#print axioms FormalDP.IsPrivateTranscript.integratedFunctionalVanTrees
+#print axioms FormalDP.IsPrivateTranscript.testFunctionalVanTrees
+#print axioms FormalDP.IsPrivateTranscript.testFunctionalVanTrees_dual
+#print axioms FormalDP.IsPrivateTranscript.testHeterogeneousVanTrees
+#print axioms FormalDP.IsPrivateTranscript.testMatrixVanTrees
+#print axioms FormalDP.IsPrivateTranscript.testScalarVanTrees
+#print axioms FormalDP.IsPrivateTranscript.testVanTrees
+
+/-! Identify pointwise information of private public releases on compact models. -/
+#print axioms FormalDP.IsPrivateTranscript.compact_heterogeneous_trace
+#print axioms FormalDP.IsPrivateTranscript.compact_matrix_allocation
+#print axioms FormalDP.IsPrivateTranscript.compact_matrix_contraction
+#print axioms FormalDP.IsPrivateTranscript.compact_trace_contraction
+#print axioms FormalDP.Transcript.compact_score_decomposition
+#print axioms FormalDP.Transcript.compact_siteFisher
+#print axioms FormalDP.Transcript.sitePublic_information
+
+/-! Use the original dominated scores at every regular parameter of a private transcript. -/
+#print axioms FormalDP.IsPrivateTranscript.dominated_heterogeneous_trace
+#print axioms FormalDP.IsPrivateTranscript.dominated_matrix_allocation
+#print axioms FormalDP.IsPrivateTranscript.dominated_matrix_contraction
+#print axioms FormalDP.IsPrivateTranscript.dominated_trace_contraction
+#print axioms FormalDP.Transcript.dominated_score_decomposition
+#print axioms FormalDP.Transcript.dominated_siteFisher
+
+/-! Realize the compact-domain allocation on general private public kernels. -/
+#print axioms FormalDP.IsPrivateTranscript.compactAllocation_apply
+#print axioms FormalDP.IsPrivateTranscript.compactAllocation_risk
+#print axioms FormalDP.IsPrivateTranscript.compactAllocation_site
+#print axioms FormalDP.IsPrivateTranscript.compactAllocation_spec
+#print axioms FormalDP.IsPrivateTranscript.compactAllocation_total
+#print axioms FormalDP.Transcript.compact_siteFisher_eq
+
+/-! Link any private transcript allocation to its original projected score. -/
+#print axioms FormalDP.IsPrivateTranscript.dominatedAllocation_apply
+#print axioms FormalDP.IsPrivateTranscript.dominatedAllocation_feasible
+#print axioms FormalDP.IsPrivateTranscript.dominatedAllocation_risk
+#print axioms FormalDP.IsPrivateTranscript.dominatedAllocation_site
+#print axioms FormalDP.IsPrivateTranscript.dominatedAllocation_total
+#print axioms FormalDP.Transcript.dominated_site_eq
+
+/-! Specialize the transcript bounds to compact-domain targets without output densities. -/
+#print axioms FormalDP.IsPrivateTranscript.compactFunctionalVanTrees
+#print axioms FormalDP.IsPrivateTranscript.compactFunctionalVanTrees_capped
+#print axioms FormalDP.IsPrivateTranscript.compactFunctionalVanTrees_dual
+#print axioms FormalDP.IsPrivateTranscript.compactHeterogeneousVanTrees
+#print axioms FormalDP.IsPrivateTranscript.compactMatrixVanTrees
+#print axioms FormalDP.IsPrivateTranscript.compactMatrixVanTrees_dual
+#print axioms FormalDP.IsPrivateTranscript.compactScalarVanTrees
+#print axioms FormalDP.IsPrivateTranscript.compactScalarVanTrees_row
+#print axioms FormalDP.IsPrivateTranscript.compactVanTrees
+
+/-! State the matrix, functional and scalar bounds for all supported public releases. -/
+#print axioms FormalDP.IsPrivateTranscript.dominatedFunctionalVanTrees
+#print axioms FormalDP.IsPrivateTranscript.dominatedFunctionalVanTrees_capped
+#print axioms FormalDP.IsPrivateTranscript.dominatedFunctionalVanTrees_dual
+#print axioms FormalDP.IsPrivateTranscript.dominatedHeterogeneousVanTrees
+#print axioms FormalDP.IsPrivateTranscript.dominatedMatrixVanTrees
+#print axioms FormalDP.IsPrivateTranscript.dominatedMatrixVanTrees_dual
+#print axioms FormalDP.IsPrivateTranscript.dominatedScalarVanTrees
+#print axioms FormalDP.IsPrivateTranscript.dominatedVanTrees
+
+/-! Prove coverage bounds for all supported public kernels including empty client sets. -/
+#print axioms FormalDP.IsPrivateTranscript.dominatedBalancedTarget
+#print axioms FormalDP.IsPrivateTranscript.dominatedBalancedTarget_rate
+#print axioms FormalDP.IsPrivateTranscript.dominatedCommutingVanTrees
+#print axioms FormalDP.IsPrivateTranscript.dominatedCoordinateTarget
+#print axioms FormalDP.IsPrivateTranscript.dominatedCoordinatewiseVanTrees
+#print axioms FormalDP.IsPrivateTranscript.dominatedIsotropicVanTrees
+#print axioms FormalDP.IsPrivateTranscript.dominatedLinearVanTrees
+#print axioms FormalDP.IsPrivateTranscript.dominatedTargetInBasis
+
+/-! Recover second moments of individual independent records from the aggregate. -/
+#print axioms FormalDP.memLp_two_independent_sum_iff
+
+/-! Derive local score conditions from the Fisher information of an entire site. -/
+#print axioms FormalDP.DominatedSite.gradient_measurable
+#print axioms FormalDP.DominatedSite.information_eq_sum
+#print axioms FormalDP.DominatedSite.information_eq_sum_at
+#print axioms FormalDP.DominatedSite.record_gradient
+#print axioms FormalDP.DominatedSite.record_law
+#print axioms FormalDP.DominatedSite.record_memLp
+#print axioms FormalDP.DominatedSite.regularAt_of_site
+#print axioms FormalDP.ae_parameter_gradient
+
+/-! Recover all attainable matrices using the raw second moment of each site score. -/
+#print axioms FormalDP.SiteSample.info_at
+#print axioms FormalDP.SiteSample.info_interior
+#print axioms FormalDP.SiteSample.problem_information
+#print axioms FormalDP.SiteSample.records_integrable
+#print axioms FormalDP.SiteSample.records_law
+#print axioms FormalDP.SiteSample.records_regular
+#print axioms FormalDP.SiteSample.records_score
+#print axioms FormalDP.SiteSample.records_total
+#print axioms FormalDP.SiteSample.records_value
+#print axioms FormalDP.SiteSample.regularAt_of_interior
+#print axioms FormalDP.SiteSample.totals
+
+/-! Prove both pointwise matrix bounds directly in terms of actual site scores. -/
+#print axioms FormalDP.SiteSample.heterogeneous_trace
+#print axioms FormalDP.SiteSample.info_posSemidef
+#print axioms FormalDP.SiteSample.matrix_allocation
+#print axioms FormalDP.SiteSample.matrix_contraction
+#print axioms FormalDP.SiteSample.projection_moment
+#print axioms FormalDP.SiteSample.score_decomposition
+
+/-! Prove the van Trees risk bounds from site moments alone. -/
+#print axioms FormalDP.SiteSample.allocation_feasible
+#print axioms FormalDP.SiteSample.allocation_site
+#print axioms FormalDP.SiteSample.allocation_total
+#print axioms FormalDP.SiteSample.functionalVanTrees
+#print axioms FormalDP.SiteSample.heterogeneousVanTrees
+#print axioms FormalDP.SiteSample.matrixVanTrees
+#print axioms FormalDP.SiteSample.scalarVanTrees
+#print axioms FormalDP.SiteSample.transcript_matrix
+
+/-! Exact completion of the square and uniqueness for rectangular targets. -/
+#print axioms FormalDP.traceQuadratic_eq_zero_iff
+#print axioms FormalDP.traceReward_eq_iff
+#print axioms FormalDP.traceReward_gap
+
+/-! Spectral duality gap and uniqueness of the total information at the optimum. -/
+#print axioms FormalDP.AllocationData.dual_maximizer_iff
+#print axioms FormalDP.AllocationData.duality_gap
+#print axioms FormalDP.AllocationData.optimal_inverse_target
+#print axioms FormalDP.AllocationData.optimal_total_eq
+#print axioms FormalDP.AllocationData.unique_dual_maximizer
+
+/-! Transfer the exact dual to a measurable representative on the parameter domain. -/
+#print axioms FormalDP.AllocationDomain.allocationTest_posSemidef
+#print axioms FormalDP.AllocationDomain.dual_concave
+#print axioms FormalDP.AllocationDomain.dual_eq
+#print axioms FormalDP.AllocationDomain.dual_rank_cap
+#print axioms FormalDP.AllocationDomain.exact_dual
+#print axioms FormalDP.AllocationDomain.exact_matrix_dual
+#print axioms FormalDP.AllocationDomain.functional_dual
+#print axioms FormalDP.AllocationDomain.functional_dual_capped
+#print axioms FormalDP.AllocationDomain.problem_supportTerm
+#print axioms FormalDP.AllocationDomain.problem_testMatrix
+#print axioms FormalDP.AllocationDomain.saddle
+#print axioms FormalDP.AllocationDomain.support_integrable
+#print axioms FormalDP.AllocationDomain.testMatrix_psd
+#print axioms FormalDP.AllocationDomain.totals
+#print axioms FormalDP.AllocationDomain.unique_dual_maximizer
+#print axioms FormalDP.AllocationDomain.value
+
+/-! Transfer optimal eigenspaces and the duality gap to the original parameter domain. -/
+#print axioms FormalDP.AllocationDomain.dual_maximizer_iff
+#print axioms FormalDP.AllocationDomain.duality_gap
+#print axioms FormalDP.AllocationDomain.extend_allocation
+#print axioms FormalDP.AllocationDomain.extend_optimal_iff
+#print axioms FormalDP.AllocationDomain.matrix_water_filling
+#print axioms FormalDP.AllocationDomain.optimal_eigenspaces
+#print axioms FormalDP.AllocationDomain.optimal_iff
+#print axioms FormalDP.AllocationDomain.optimal_inverse_target
+#print axioms FormalDP.AllocationDomain.optimal_spectral_iff
+#print axioms FormalDP.AllocationDomain.optimal_total_eq
+#print axioms FormalDP.AllocationDomain.total_posDef
+
+/-! Use the second moments of the original site scores in the primal and dual problems. -/
+#print axioms FormalDP.SiteSample.dual_concave
+#print axioms FormalDP.SiteSample.dual_eq
+#print axioms FormalDP.SiteSample.dual_rank_cap
+#print axioms FormalDP.SiteSample.exact_dual
+#print axioms FormalDP.SiteSample.exact_matrix_dual
+#print axioms FormalDP.SiteSample.functional_dual
+#print axioms FormalDP.SiteSample.functional_dual_capped
+#print axioms FormalDP.SiteSample.problem_supportTerm
+#print axioms FormalDP.SiteSample.problem_testMatrix
+#print axioms FormalDP.SiteSample.saddle
+#print axioms FormalDP.SiteSample.support_integrable
+#print axioms FormalDP.SiteSample.testMatrix_psd
+#print axioms FormalDP.SiteSample.unique_dual_maximizer
+
+/-! Apply the optimal spectral allocation theorem to the raw site information. -/
+#print axioms FormalDP.SiteSample.dual_maximizer_iff
+#print axioms FormalDP.SiteSample.duality_gap
+#print axioms FormalDP.SiteSample.extend_allocation
+#print axioms FormalDP.SiteSample.extend_optimal_iff
+#print axioms FormalDP.SiteSample.matrix_water_filling
+#print axioms FormalDP.SiteSample.optimal_eigenspaces
+#print axioms FormalDP.SiteSample.optimal_iff
+#print axioms FormalDP.SiteSample.optimal_spectral_iff
+#print axioms FormalDP.SiteSample.optimal_total_eq
+#print axioms FormalDP.SiteSample.total_posDef
+
+/-! Choose a single measurable output projection and identify any supplied score. -/
+#print axioms FormalDP.DominatedSample.measurable_projection
+#print axioms FormalDP.DominatedSample.projection_regular
+#print axioms FormalDP.DominatedSample.projection_unique
+#print axioms FormalDP.SiteSample.exists_integrable_projection
+#print axioms FormalDP.SiteSample.measurable_projection
+#print axioms FormalDP.SiteSample.projection_regular
+#print axioms FormalDP.SiteSample.projection_unique
+
+/-! Derive the matrix, contrast and dual bounds through the protocol allocation. -/
+#print axioms FormalDP.SiteSample.allocation_contrast
+#print axioms FormalDP.SiteSample.allocation_identity
+#print axioms FormalDP.SiteSample.allocation_matrix
+#print axioms FormalDP.SiteSample.allocation_risk
+#print axioms FormalDP.SiteSample.functionalVanTrees_capped
+#print axioms FormalDP.SiteSample.functionalVanTrees_dual
+#print axioms FormalDP.SiteSample.matrixVanTrees_dual
+
+/-! Necessary and quantitative conditions for reaching the federated van Trees envelope. -/
+#print axioms FormalDP.SiteSample.allocation_stability
+#print axioms FormalDP.SiteSample.deficit_integrable
+#print axioms FormalDP.SiteSample.deficit_nonneg
+#print axioms FormalDP.SiteSample.fisher_of_attained
+#print axioms FormalDP.SiteSample.functional_optimal_of_attained
+#print axioms FormalDP.SiteSample.optimal_of_attained
+#print axioms FormalDP.SiteSample.water_filling_of_attained
+
+/-! Bound arbitrary target incidences with different site information and privacy budgets. -/
+#print axioms FormalDP.AllocationData.target_coverage
+
+/-! Prove the exact balanced coordinate value by a feasible allocation on the target intersections. -/
+#print axioms FormalDP.AllocationData.balanced_share_value
+#print axioms FormalDP.AllocationData.balanced_value
+#print axioms FormalDP.AllocationData.targetShare_feasible
+#print axioms FormalDP.AllocationData.targetShare_mass
+#print axioms FormalDP.AllocationData.targetShare_nonneg
+
+/-! State target coverage, the balanced rate and the exact isotropic case in raw site moments. -/
+#print axioms FormalDP.SiteSample.balancedTarget
+#print axioms FormalDP.SiteSample.balancedTarget_rate
+#print axioms FormalDP.SiteSample.balanced_value
+#print axioms FormalDP.SiteSample.integrable_of_bound
+#print axioms FormalDP.SiteSample.integrable_of_constant
+#print axioms FormalDP.SiteSample.linearVanTrees
+#print axioms FormalDP.SiteSample.target_coverage
+
+/-! Independent local kernels preserve product laws and disintegrate coordinatewise. -/
+#print axioms FormalDP.LocalKernels.bind_pi
+#print axioms FormalDP.LocalKernels.compProd_pi
+#print axioms FormalDP.LocalKernels.comp_independent
+#print axioms FormalDP.LocalKernels.disintegrate_pi
+#print axioms FormalDP.independentKernel_apply
+#print axioms FormalDP.lintegral_pi_unit_prod
+#print axioms FormalDP.localKernels_apply
+
+/-! Posterior factorization is preserved by arbitrary separate data transformations. -/
+#print axioms FormalDP.HasProductPosterior.comap
+#print axioms FormalDP.HasProductPosterior.disintegration
+#print axioms FormalDP.HasProductPosterior.of_disintegration
+#print axioms FormalDP.HasProductPosterior.preprocess
+#print axioms FormalDP.disintegrate_comap
+
+/-! Preserve sample-level transcript conditions under record-specific encodings. -/
+#print axioms FormalDP.IsRecordPrivate.preprocess
+#print axioms FormalDP.IsRecordTranscript.decode_iff
+#print axioms FormalDP.IsRecordTranscript.decoded
+#print axioms FormalDP.IsRecordTranscript.preprocess
+#print axioms FormalDP.isRecordTranscript_iff
+#print axioms FormalDP.measurable_mapRecords
+#print axioms FormalDP.recordPrivacy_decode_iff
+
+/-! Construct finite, path and stopped history kernels for arbitrary local input types. -/
+#print axioms FormalDP.IndexedProtocol.history_divergence_eq_iSup
+#print axioms FormalDP.IndexedProtocol.history_eq_release
+#print axioms FormalDP.IndexedProtocol.history_finite
+#print axioms FormalDP.IndexedProtocol.history_posterior
+#print axioms FormalDP.IndexedProtocol.history_preprocess
+#print axioms FormalDP.IndexedProtocol.history_take
+#print axioms FormalDP.IndexedProtocol.publicAt_preprocess
+#print axioms FormalDP.IndexedProtocol.record_private_iff_prefixes
+#print axioms FormalDP.IndexedProtocol.record_transcript
+#print axioms FormalDP.IndexedProtocol.stateLaw_preprocess
+#print axioms FormalDP.IndexedProtocol.stoppedHistory_apply
+#print axioms FormalDP.IndexedProtocol.stoppedHistory_eq_stopped
+#print axioms FormalDP.IndexedProtocol.stoppedHistory_posterior
+#print axioms FormalDP.IndexedProtocol.stoppedHistory_preprocess
+#print axioms FormalDP.IndexedProtocol.stopped_record_transcript
+
+/-! Transport densities, joint laws and conditional moments through observation encodings. -/
+#print axioms FormalDP.MeasurableEncoding.bind_decode
+#print axioms FormalDP.MeasurableEncoding.conditional
+#print axioms FormalDP.MeasurableEncoding.conditional_integral
+#print axioms FormalDP.MeasurableEncoding.density_map
+#print axioms FormalDP.MeasurableEncoding.embedding
+#print axioms FormalDP.MeasurableEncoding.joint
+#print axioms FormalDP.MeasurableEncoding.projection_iff
+
+/-! Preserve likelihoods and site Fisher information on heterogeneous observation spaces. -/
+#print axioms FormalDP.DominatedSite.encode_finite_iff
+#print axioms FormalDP.DominatedSite.encode_gradientSum
+#print axioms FormalDP.DominatedSite.encode_hasFiniteInformation
+#print axioms FormalDP.DominatedSite.encode_information
+#print axioms FormalDP.DominatedSite.encode_integrable_iff
+#print axioms FormalDP.DominatedSite.encode_law
+#print axioms FormalDP.DominatedSite.encode_mean
+#print axioms FormalDP.DominatedSite.encode_recordGradient
+#print axioms FormalDP.DominatedSite.encode_recordLaw
+#print axioms FormalDP.MeasurableEncoding.finiteFisher_iff
+#print axioms FormalDP.MeasurableEncoding.projectedInformation_map
+#print axioms FormalDP.MeasurableEncoding.scoreInformation_map
+
+/-! Preserve feasibility on the full parameter set with different spaces for individual observations. -/
+#print axioms FormalDP.RecordSample.encode_feasible_iff
+#print axioms FormalDP.RecordSample.encode_finite
+#print axioms FormalDP.RecordSample.encode_info
+#print axioms FormalDP.RecordSample.encode_integrable
+#print axioms FormalDP.RecordSample.encode_regular
+#print axioms FormalDP.RecordSample.encode_total
+#print axioms FormalDP.RecordSample.encode_value
+#print axioms FormalDP.RecordSample.info_eq_sum
+#print axioms FormalDP.RecordSample.nonempty
+#print axioms FormalDP.RecordSample.probability
+#print axioms FormalDP.RecordSample.regularAt_of_interior
+
+/-! Identify the conditional information and risk of the original heterogeneous transcript. -/
+#print axioms FormalDP.RecordSample.decode_posterior
+#print axioms FormalDP.RecordSample.decode_private
+#print axioms FormalDP.RecordSample.decode_site
+#print axioms FormalDP.RecordSample.encode_ae_projection
+#print axioms FormalDP.RecordSample.encode_average
+#print axioms FormalDP.RecordSample.encode_contribution
+#print axioms FormalDP.RecordSample.encode_data
+#print axioms FormalDP.RecordSample.encode_integral
+#print axioms FormalDP.RecordSample.encode_joint
+#print axioms FormalDP.RecordSample.encode_output
+#print axioms FormalDP.RecordSample.encode_probability
+#print axioms FormalDP.RecordSample.encode_projection
+#print axioms FormalDP.RecordSample.encode_risk
+#print axioms FormalDP.RecordSample.encode_transcript
+#print axioms FormalDP.RecordSample.exists_integrable_projection
+#print axioms FormalDP.RecordSample.measurable_projection
+#print axioms FormalDP.RecordSample.projection_regular
+#print axioms FormalDP.RecordSample.projection_unique
+#print axioms FormalDP.RecordSample.transcript_integrable
+
+/-! Prove A.4 and III.3 using the actual joint law for record-specific spaces. -/
+#print axioms FormalDP.RecordSample.heterogeneous_trace
+#print axioms FormalDP.RecordSample.info_posSemidef
+#print axioms FormalDP.RecordSample.matrix_allocation
+#print axioms FormalDP.RecordSample.matrix_contraction
+#print axioms FormalDP.RecordSample.projection_moment
+#print axioms FormalDP.RecordSample.score_decomposition
+
+/-! Prove the exact primal and dual values and spectral characterization on arbitrary records. -/
+#print axioms FormalDP.RecordSample.dual_concave
+#print axioms FormalDP.RecordSample.dual_rank_cap
+#print axioms FormalDP.RecordSample.duality_gap
+#print axioms FormalDP.RecordSample.exact_dual
+-- van Trees (11), p. 8, eq:exact-matrix-dual
+#print axioms FormalDP.RecordSample.exact_matrix_dual
+#print axioms FormalDP.RecordSample.functional_dual
+-- van Trees (44), p. 25, eq:functional-federated-vt-dual
+#print axioms FormalDP.RecordSample.functional_dual_capped
+#print axioms FormalDP.RecordSample.matrix_maximizer_iff
+#print axioms FormalDP.RecordSample.matrix_value
+#print axioms FormalDP.RecordSample.matrix_water_filling
+#print axioms FormalDP.RecordSample.optimal_eigenspaces
+#print axioms FormalDP.RecordSample.optimal_iff
+#print axioms FormalDP.RecordSample.optimal_spectral_iff
+#print axioms FormalDP.RecordSample.problem_information
+#print axioms FormalDP.RecordSample.saddle
+#print axioms FormalDP.RecordSample.support_integrable
+#print axioms FormalDP.RecordSample.testMatrix_psd
+#print axioms FormalDP.RecordSample.total_posDef
+#print axioms FormalDP.RecordSample.unique_dual_maximizer
+
+/-! Recover every range-supported allocation from its contribution, including singular matrices. -/
+#print axioms FormalDP.informationAllocation_existsUnique_iff
+#print axioms FormalDP.informationAllocation_sandwich
+#print axioms FormalDP.informationAllocation_unique
+
+/-! Construct the canonical transcript allocation on the raw record space. -/
+#print axioms FormalDP.RecordSample.allocation_apply
+#print axioms FormalDP.RecordSample.allocation_feasible
+#print axioms FormalDP.RecordSample.allocation_independent
+#print axioms FormalDP.RecordSample.allocation_site
+-- van Trees (7), p. 8, eq:main-matrix-information-allocation
+#print axioms FormalDP.RecordSample.allocation_total
+#print axioms FormalDP.RecordSample.allocation_trace
+#print axioms FormalDP.RecordSample.allocation_unique
+#print axioms FormalDP.RecordSample.allocation_zero
+#print axioms FormalDP.RecordSample.encode_allocation
+#print axioms FormalDP.RecordSample.exists_projection
+
+/-! Prove B.1-B.3 and the full matrix bound on the original data and estimator laws. -/
+#print axioms FormalDP.RecordSample.allocation_contrast
+#print axioms FormalDP.RecordSample.allocation_identity
+#print axioms FormalDP.RecordSample.allocation_matrix
+#print axioms FormalDP.RecordSample.allocation_risk
+#print axioms FormalDP.RecordSample.functionalVanTrees
+#print axioms FormalDP.RecordSample.functionalVanTrees_capped
+#print axioms FormalDP.RecordSample.functionalVanTrees_dual
+#print axioms FormalDP.RecordSample.heterogeneousVanTrees
+#print axioms FormalDP.RecordSample.matrixVanTrees
+#print axioms FormalDP.RecordSample.matrixVanTrees_dual
+#print axioms FormalDP.RecordSample.scalarVanTrees
+#print axioms FormalDP.RecordSample.transcript_contrast
+#print axioms FormalDP.RecordSample.transcript_identity
+#print axioms FormalDP.RecordSample.transcript_matrix
+#print axioms FormalDP.RecordSample.transcript_trace
+
+/-! Derive both balanced coverage claims directly for heterogeneous original data. -/
+#print axioms FormalDP.RecordSample.balancedTarget
+#print axioms FormalDP.RecordSample.balancedTarget_rate
+#print axioms FormalDP.RecordSample.balanced_value
+#print axioms FormalDP.RecordSample.integrable_of_bound
+#print axioms FormalDP.RecordSample.integrable_of_constant
+#print axioms FormalDP.RecordSample.linearVanTrees
+#print axioms FormalDP.RecordSample.target_coverage
+
+/-! Build the original state and public kernels directly from the finite round recursion. -/
+#print axioms FormalDP.IndexedProtocol.measurable_drawLaw
+#print axioms FormalDP.IndexedProtocol.measurable_publicAt
+#print axioms FormalDP.IndexedProtocol.measurable_startLaw
+#print axioms FormalDP.IndexedProtocol.measurable_stateLaw
+#print axioms FormalDP.IndexedProtocol.measurable_stepLaw
+#print axioms FormalDP.IndexedProtocol.message_nonempty
+#print axioms FormalDP.IndexedProtocol.publicKernel_apply
+#print axioms FormalDP.IndexedProtocol.response_nonempty
+#print axioms FormalDP.IndexedProtocol.stateKernel_apply
+#print axioms FormalDP.IndexedProtocol.stateKernel_map
+#print axioms FormalDP.IndexedProtocol.state_nonempty
+#print axioms FormalDP.measurable_bind_with_input
+
+/-! Disintegrate local messages jointly with a public response that reads only the visible history. -/
+#print axioms FormalDP.LocalKernels.disintegrate_messages
+#print axioms FormalDP.LocalKernels.disintegrate_public
+#print axioms FormalDP.LocalKernels.lintegral_compProd_pi
+#print axioms FormalDP.LocalKernels.update_integral
+#print axioms FormalDP.LocalKernels.update_markov
+
+/-! Construct local posterior kernels by recursive disintegration of their own messages. -/
+#print axioms FormalDP.IndexedHistory.extend_previous_latest
+#print axioms FormalDP.IndexedHistory.latest_extend
+#print axioms FormalDP.IndexedHistory.measurable_latest
+#print axioms FormalDP.IndexedHistory.measurable_previous
+#print axioms FormalDP.IndexedHistory.previous_extend
+#print axioms FormalDP.IndexedProtocol.Beliefs.average_public
+#print axioms FormalDP.IndexedProtocol.Beliefs.measurable_average
+#print axioms FormalDP.IndexedProtocol.beliefs_local
+#print axioms FormalDP.IndexedProtocol.beliefs_succ
+#print axioms FormalDP.IndexedProtocol.beliefs_zero
+#print axioms FormalDP.IndexedProtocol.initialBeliefs_apply
+#print axioms FormalDP.IndexedProtocol.local_nonempty
+#print axioms FormalDP.IndexedProtocol.measurable_retain
+#print axioms FormalDP.IndexedProtocol.nextBeliefs_apply
+
+/-! Prove the private-state disintegration invariant at every actual round of an indexed protocol. -/
+#print axioms FormalDP.IndexedProtocol.average_nextTest
+#print axioms FormalDP.IndexedProtocol.jointTest_conditional
+#print axioms FormalDP.IndexedProtocol.jointTest_disintegrate
+#print axioms FormalDP.IndexedProtocol.jointTest_public
+#print axioms FormalDP.IndexedProtocol.jointTest_succ
+#print axioms FormalDP.IndexedProtocol.jointTest_zero
+#print axioms FormalDP.IndexedProtocol.measurable_assemble
+#print axioms FormalDP.IndexedProtocol.measurable_nextTest
+#print axioms FormalDP.IndexedProtocol.state_disintegration
+#print axioms FormalDP.IndexedProtocol.step_integral
+
+/-! Identify the conditional product laws of private states and raw data on the original experiment. -/
+#print axioms FormalDP.IndexedProtocol.conditional_privatePart
+#print axioms FormalDP.IndexedProtocol.data_disintegration
+#print axioms FormalDP.IndexedProtocol.data_posterior
+#print axioms FormalDP.IndexedProtocol.measurable_privatePart
+#print axioms FormalDP.IndexedProtocol.private_posterior
+#print axioms FormalDP.IndexedProtocol.public_posterior
+#print axioms FormalDP.IndexedProtocol.stateJoint_public
+
+/-! Pass local posterior factorization to paths from their finite marginals. -/
+#print axioms FormalDP.HasProductPosterior.of_generating_readouts
+#print axioms FormalDP.HasProductPosterior.pullback_map
+#print axioms FormalDP.IndexedHistory.cut_take
+#print axioms FormalDP.IndexedHistory.measurable_cut
+#print axioms FormalDP.IndexedHistory.take_generate
+#print axioms FormalDP.IndexedHistory.take_mono
+#print axioms FormalDP.IndexedProtocol.posterior_of_prefixes
+
+/-! Disintegrate a stopped public record by its first signal and observed length. -/
+#print axioms FormalDP.IndexedStopping.atRecord_apply
+#print axioms FormalDP.IndexedStopping.disintegrate_record
+#print axioms FormalDP.IndexedStopping.lintegral_record
+#print axioms FormalDP.IndexedStopping.measurableSet_stopAt
+#print axioms FormalDP.IndexedStopping.mem_stopAt
+
+/-! Read the factorized posterior directly from the realized stopping record. -/
+#print axioms FormalDP.IndexedProtocol.conditional_stopped
+#print axioms FormalDP.IndexedProtocol.prefix_disintegration
+#print axioms FormalDP.IndexedProtocol.stopped_data_posterior
+#print axioms FormalDP.IndexedProtocol.stopped_disintegration
+#print axioms FormalDP.IndexedProtocol.stopped_posterior
+#print axioms FormalDP.IndexedStopping.release_apply
+
+/-! Construct parameterized Markov trajectories with varying state spaces and consecutive marginals. -/
+#print axioms FormalDP.MarkovTrajectory.consecutive
+#print axioms FormalDP.MarkovTrajectory.initial
+#print axioms FormalDP.MarkovTrajectory.law_apply
+#print axioms FormalDP.MarkovTrajectory.measurable_current
+#print axioms FormalDP.MarkovTrajectory.next
+#print axioms FormalDP.MarkovTrajectory.transitions_ae
+#print axioms FormalDP.map_compProd_comap
+
+/-! Realize all finite public records simultaneously on the actual countable state path. -/
+#print axioms FormalDP.IndexedProtocol.measurable_pathReadout
+#print axioms FormalDP.IndexedProtocol.nextNode_apply
+#print axioms FormalDP.IndexedProtocol.previous_step
+#print axioms FormalDP.IndexedProtocol.publicPath_apply
+#print axioms FormalDP.IndexedProtocol.publicPath_take
+#print axioms FormalDP.IndexedProtocol.publicPath_unique
+#print axioms FormalDP.IndexedProtocol.startNode_apply
+#print axioms FormalDP.IndexedProtocol.trajectory_prefixes
+#print axioms FormalDP.IndexedProtocol.trajectory_state
+
+/-! Countable sums with their canonical Borel structure. -/
+#print axioms FormalDP.borelSpace_sigma
+#print axioms FormalDP.measurable_from_sigma
+#print axioms FormalDP.measurable_sigmaMk
+#print axioms FormalDP.measurable_sigma_fst
+#print axioms FormalDP.standardBorel_sigma
+
+/-! Original public observation and conditional distributions at all horizons. -/
+#print axioms FormalDP.IndexedProtocol.conditional_observation
+#print axioms FormalDP.IndexedProtocol.observe_apply
+#print axioms FormalDP.IndexedProtocol.observe_ext
+#print axioms FormalDP.IndexedProtocol.observe_posterior
+#print axioms FormalDP.PublicObservation.measurable_read
+
+/-! Direct privacy of the original public records and comparison with encoded implementations. -/
+#print axioms FormalDP.IndexedProtocol.direct_transcript
+#print axioms FormalDP.IndexedProtocol.direct_uniform_transcript
+#print axioms FormalDP.IndexedProtocol.finite_direct_transcript
+#print axioms FormalDP.IndexedProtocol.observe_preprocess
+#print axioms FormalDP.IndexedProtocol.path_direct_transcript
+#print axioms FormalDP.IndexedProtocol.publicKernel_eq_history
+#print axioms FormalDP.IndexedProtocol.publicPath_divergence
+#print axioms FormalDP.IndexedProtocol.publicPath_eq_history
+#print axioms FormalDP.IndexedProtocol.publicPath_private_iff
+#print axioms FormalDP.IndexedProtocol.release_eq_history
+#print axioms FormalDP.IndexedProtocol.stopped_direct_transcript
+
+/-! Matrix contraction and exact van Trees bounds for the published observation. -/
+#print axioms FormalDP.IndexedProtocol.direct_functional_van_trees
+#print axioms FormalDP.IndexedProtocol.direct_information
+#print axioms FormalDP.IndexedProtocol.direct_matrix_contraction
+#print axioms FormalDP.IndexedProtocol.direct_matrix_van_trees
+
+/-! Minimax risk of actual variable-length observations on record-specific spaces. -/
+#print axioms FormalDP.PublicEstimator.measurable_localRead
+#print axioms FormalDP.PublicEstimator.preprocess_kernel
+#print axioms FormalDP.PublicEstimator.preprocess_law
+#print axioms FormalDP.PublicEstimator.preprocess_risk
+#print axioms FormalDP.PublicEstimator.private_transcript
+#print axioms FormalDP.publicMinimaxRisk_encode
+#print axioms FormalDP.publicMinimaxRisk_preprocess
+
+/-! Equality of direct public and fixed-alphabet minimax risks. -/
+#print axioms FormalDP.IndexedProtocol.observed_finite
+#print axioms FormalDP.IndexedProtocol.observed_path
+#print axioms FormalDP.IndexedProtocol.observed_stop
+#print axioms FormalDP.federatedMinimaxRisk_eq_public
+#print axioms FormalDP.federatedMinimaxRisk_eq_public_encoded
+#print axioms FormalDP.federatedMinimaxRisk_le_observation
+#print axioms FormalDP.publicMinimaxRisk_le_interactive
+#print axioms FormalDP.publicMinimaxRisk_le_observation
+
+/-! Recode original auxiliary spaces while preserving observations and losses. -/
+#print axioms FormalDP.IndexedEncoding.bind_observe
+#print axioms FormalDP.IndexedEncoding.loss_observe
+#print axioms FormalDP.IndexedEncoding.observe
+#print axioms FormalDP.IndexedEncoding.publicPath
+#print axioms FormalDP.IndexedEncoding.terminates_iff
+#print axioms FormalDP.IndexedStopping.recode_terminates
+#print axioms FormalDP.IndexedStopping.recode_time
+#print axioms FormalDP.PublicObservation.read_encode
+
+/-! Realization of general public estimators with real auxiliary variables. -/
+#print axioms FormalDP.IndexedEncoding.observe_divergence
+#print axioms FormalDP.IndexedEncoding.observe_private_iff
+#print axioms FormalDP.IndexedProtocol.exists_real_observation
+#print axioms FormalDP.publicMinimaxRisk_eq_real
+#print axioms FormalDP.publicMinimaxRisk_le_arbitrary
+#print axioms FormalDP.realPublicRisk_le
+
+/-! Heterogeneous van Trees bounds for the minimax risk on the original observations. -/
+#print axioms FormalDP.RecordSample.coverage_minimax
+#print axioms FormalDP.RecordSample.dual_minimax
+#print axioms FormalDP.RecordSample.functional_minimax
+#print axioms FormalDP.RecordSample.linear_minimax
+#print axioms FormalDP.RecordSample.matrix_minimax
+#print axioms FormalDP.RecordSample.minimax_of_bayes
+#print axioms FormalDP.RecordSample.prior_average_le_sup
+#print axioms FormalDP.RecordSample.scalar_minimax
+#print axioms FormalDP.RecordSample.trace_minimax
+
+/-! Select a time-dependent latent variable at a public stop. -/
+#print axioms FormalDP.IndexedStopping.disintegrate_selected
+
+/-! Disintegrate tagged private states on a common population trajectory. -/
+#print axioms FormalDP.IndexedProtocol.measurable_tag
+#print axioms FormalDP.IndexedProtocol.measurable_trajectoryAt
+#print axioms FormalDP.IndexedProtocol.measurable_trajectoryPrivate
+#print axioms FormalDP.IndexedProtocol.measurable_trajectoryPublic
+#print axioms FormalDP.IndexedProtocol.taggedBeliefs_pi
+#print axioms FormalDP.IndexedProtocol.trajectoryJoint_at
+#print axioms FormalDP.IndexedProtocol.trajectoryJoint_prefix
+#print axioms FormalDP.IndexedProtocol.trajectoryJoint_prefix_law
+#print axioms FormalDP.IndexedProtocol.trajectoryJoint_public
+#print axioms FormalDP.IndexedProtocol.trajectory_disintegration
+
+/-! Disintegrate the full local data and state pairs at a random public horizon. -/
+#print axioms FormalDP.IndexedProtocol.conditional_privateAtStop
+#print axioms FormalDP.IndexedProtocol.measurable_privateAtStop
+#print axioms FormalDP.IndexedProtocol.privateAtStop_data
+#print axioms FormalDP.IndexedProtocol.privateAtStop_time
+#print axioms FormalDP.IndexedProtocol.stopped_private_disintegration
+#print axioms FormalDP.IndexedProtocol.stopped_private_posterior
+#print axioms FormalDP.IndexedProtocol.taggedBeliefs_data
+#print axioms FormalDP.IndexedProtocol.tagged_nonempty
+#print axioms FormalDP.IndexedProtocol.trajectoryJoint_stopped
+
+/-! Trace contraction and homogeneous Bayes and minimax bounds on original observations. -/
+#print axioms FormalDP.DominatedFamily.iid_minimax
+#print axioms FormalDP.IndexedProtocol.direct_trace_contraction
+#print axioms FormalDP.IndexedProtocol.direct_trace_van_trees
+
+/-! Binary sums with the original measurable structure. -/
+#print axioms FormalDP.borelSpace_sum
+#print axioms FormalDP.standardBorel_sum
+
+/-! Record the complete path when no finite public signal occurs. -/
+#print axioms FormalDP.IndexedStopping.measurable_padTerminal
+#print axioms FormalDP.IndexedStopping.measurable_readTerminal
+#print axioms FormalDP.IndexedStopping.measurable_terminal
+#print axioms FormalDP.IndexedStopping.padTerminal_terminal
+#print axioms FormalDP.IndexedStopping.readTerminal_pad
+#print axioms FormalDP.IndexedStopping.terminalKernel_apply
+#print axioms FormalDP.IndexedStopping.terminalKernel_of_never
+#print axioms FormalDP.IndexedStopping.terminalKernel_of_stop
+#print axioms FormalDP.IndexedStopping.terminal_of_never
+#print axioms FormalDP.IndexedStopping.terminal_of_stop
+#print axioms FormalDP.PublicStopping.maskPath_of_never
+
+/-! Factor the original posterior with finite and infinite histories in one observation. -/
+#print axioms FormalDP.IndexedEncoding.bind_terminalPath
+#print axioms FormalDP.IndexedEncoding.bind_terminalPath_read
+#print axioms FormalDP.IndexedEncoding.measurable_writeTerminal
+#print axioms FormalDP.IndexedEncoding.recover_terminalPath
+#print axioms FormalDP.IndexedEncoding.terminalPath
+#print axioms FormalDP.IndexedEncoding.terminalPath_loss
+#print axioms FormalDP.IndexedEncoding.terminalPath_read
+#print axioms FormalDP.IndexedProtocol.terminal_posterior
+
+/-! Exact Renyi privacy of public stopping times with an infinite branch. -/
+#print axioms FormalDP.IndexedEncoding.terminalPath_divergence
+#print axioms FormalDP.IndexedProtocol.terminal_direct_transcript
+#print axioms FormalDP.IndexedProtocol.terminal_private_iff
+#print axioms FormalDP.IndexedProtocol.terminal_private_iff_path
+#print axioms FormalDP.IndexedProtocol.terminal_private_iff_prefixes
+#print axioms FormalDP.IndexedProtocol.terminal_private_iff_stopped
+#print axioms FormalDP.IndexedProtocol.terminal_private_of_path
+
+/-! Choose finite jointly measurable output densities for every parameter. -/
+#print axioms FormalDP.bind_absolutelyContinuous
+#print axioms FormalDP.exists_kernel_density
+#print axioms FormalDP.exists_kernel_density_pos
+
+/-! Derive common support and positive likelihoods from record privacy. -/
+#print axioms FormalDP.IsRecordPrivate.absolutelyContinuous
+#print axioms FormalDP.IsRecordPrivate.bind_ac
+#print axioms FormalDP.IsRecordPrivate.positive_density
+
+/-! A common smooth probability density for heterogeneous finite products. -/
+#print axioms FormalDP.DominatedSite.score_likelihood
+#print axioms FormalDP.SamplingDensity.ac
+#print axioms FormalDP.SamplingDensity.exists_of_smooth
+#print axioms FormalDP.SamplingDensity.gradient_log_mul
+#print axioms FormalDP.SamplingDensity.log_gradient
+#print axioms FormalDP.SamplingDensity.measurable_at
+#print axioms FormalDP.SamplingDensity.measurable_law
+
+/-! Posterior integrals and almost sure assertions on the output space. -/
+#print axioms FormalDP.ae_bind_snd_iff
+#print axioms FormalDP.ae_posterior_of_ae
+#print axioms FormalDP.condExp_eq_posterior
+#print axioms FormalDP.eq_posterior_iff
+#print axioms FormalDP.integrable_of_condExp_eq
+#print axioms FormalDP.integrable_posterior_ae
+#print axioms FormalDP.integrable_posterior_integral
+#print axioms FormalDP.posterior_eq_condDistrib
+#print axioms FormalDP.setIntegral_posterior
+
+/-! The likelihood of a randomized observation and the projected logarithmic score. -/
+#print axioms FormalDP.SamplingDensity.hasGradientAt_log_output
+#print axioms FormalDP.SamplingDensity.integrable_outputDensity
+#print axioms FormalDP.SamplingDensity.log_output_projection
+#print axioms FormalDP.SamplingDensity.measurable_outputDensity
+#print axioms FormalDP.SamplingDensity.measurable_outputDensity_at
+#print axioms FormalDP.SamplingDensity.outputDensity_coe
+#print axioms FormalDP.SamplingDensity.outputDensity_pos
+#print axioms FormalDP.SamplingDensity.outputInterchange_of_dominated
+#print axioms FormalDP.SamplingDensity.output_ac
+#print axioms FormalDP.SamplingDensity.output_law
+#print axioms FormalDP.SamplingDensity.setIntegral_weighted_posterior
+#print axioms FormalDP.SamplingDensity.weighted_integrable
+#print axioms FormalDP.SamplingDensity.weighted_posterior
+#print axioms FormalDP.SamplingDensity.weighted_score
+
+/-! Full-data and randomized likelihoods on the original heterogeneous record model. -/
+#print axioms FormalDP.RecordSample.data_log_gradient
+#print axioms FormalDP.RecordSample.data_probability
+#print axioms FormalDP.RecordSample.fullGradient_integrable
+#print axioms FormalDP.RecordSample.gradient_integrable
+#print axioms FormalDP.RecordSample.hasProjection_iff
+#print axioms FormalDP.RecordSample.hasProjection_iff_posterior
+#print axioms FormalDP.RecordSample.likelihood_projection
+#print axioms FormalDP.RecordSample.likelihood_projection_of_dominated
+#print axioms FormalDP.RecordSample.measurable_density
+#print axioms FormalDP.RecordSample.outputInterchange_of_dominated
+#print axioms FormalDP.RecordSample.output_law
+#print axioms FormalDP.RecordSample.private_density
+
+/-! Identify pointwise derivatives from derivatives of all set integrals. -/
+#print axioms FormalDP.ae_deriv_of_setIntegral
+#print axioms FormalDP.ae_limit_of_setIntegral_zero
+
+/-! Identify differentiable output likelihoods from raw bounded test scores. -/
+#print axioms FormalDP.HasTestScoreAt.density_derivative
+#print axioms FormalDP.HasTestScoreAt.hasGradientAt_log
+#print axioms FormalDP.HasTestScoreAt.kernel_log_gradient
+#print axioms FormalDP.HasTestScoreAt.kernel_log_projection
+
+/-! Recover the observed score from local raw Fisher bounds or tests on each record. -/
+#print axioms FormalDP.RecordSample.experiment_information
+#print axioms FormalDP.RecordSample.experiment_law
+#print axioms FormalDP.RecordSample.experiment_score
+#print axioms FormalDP.RecordSample.hasTestScore
+#print axioms FormalDP.RecordSample.hasTestScore_of_records
+#print axioms FormalDP.RecordSample.locallyBoundedInformation_of_continuous
+#print axioms FormalDP.RecordSample.projection_of_local_bound
+#print axioms FormalDP.RecordSample.projection_of_record_tests
+#print axioms FormalDP.RecordSample.projection_of_tests
+#print axioms FormalDP.RecordSample.single_testScore
+#print axioms FormalDP.RecordSample.siteExperiment_information
+#print axioms FormalDP.RecordSample.siteExperiment_law
+#print axioms FormalDP.RecordSample.siteExperiment_score
+
+/-! The literal log likelihood version of matrix contraction and the functional van Trees inequality. -/
+#print axioms FormalDP.RecordSample.Likelihood.ae_projection
+#print axioms FormalDP.RecordSample.Likelihood.ae_projects_of_tests
+#print axioms FormalDP.RecordSample.Likelihood.allocation
+#print axioms FormalDP.RecordSample.Likelihood.information_eq
+#print axioms FormalDP.RecordSample.Likelihood.integrable_information
+#print axioms FormalDP.RecordSample.Likelihood.local_law
+#print axioms FormalDP.RecordSample.Likelihood.matrix_contraction
+#print axioms FormalDP.RecordSample.Likelihood.projects_iff
+#print axioms FormalDP.RecordSample.Likelihood.projects_of_bounded
+#print axioms FormalDP.RecordSample.Likelihood.projects_of_tests
+#print axioms FormalDP.RecordSample.Likelihood.regular
+#print axioms FormalDP.RecordSample.Likelihood.unique
+#print axioms FormalDP.RecordSample.Likelihood.vanTrees
+#print axioms FormalDP.RecordSample.Likelihood.vanTrees_trace
+#print axioms FormalDP.RecordSample.likelihood_regular
+#print axioms FormalDP.RecordSample.likelihood_regular_of_dominated
+
+/-! Adaptive composition on arbitrary measurable spaces. -/
+#print axioms FormalDP.renyiDivergence_joint_ae_le
+
+/-! Auxiliary inputs, independent public seeds and the sitewise form of transcript privacy. -/
+#print axioms FormalDP.IsAuxiliaryZCDP.average
+#print axioms FormalDP.IsAuxiliaryZCDP.retain
+#print axioms FormalDP.IsRecordPrivate.auxiliary
+#print axioms FormalDP.IsRecordPrivate.mono
+#print axioms FormalDP.IsRecordPrivate.site_private
+#print axioms FormalDP.RecordAdjacent.symm
+#print axioms FormalDP.isAuxiliaryZCDP_iff
+-- van Trees (3), p. 5
+#print axioms FormalDP.isRecordPrivate_iff_auxiliary
+#print axioms FormalDP.isSampleZCDP_iff
+#print axioms FormalDP.isSampleZCDP_retain
+
+/-! The sample and update forms of privacy in the single client bounds. -/
+#print axioms FormalDP.IsAuxiliaryZCDP.product
+#print axioms FormalDP.isProductZCDP_iff_sample
+
+/-! The three public history examples with distinct message and record spaces. -/
+#print axioms FormalDP.IndexedProtocol.draw_divergence_le
+#print axioms FormalDP.IndexedProtocol.initial_eq
+#print axioms FormalDP.IndexedProtocol.localStep_eq
+#print axioms FormalDP.IndexedProtocol.one_pass_zcdp
+#print axioms FormalDP.IndexedProtocol.ordered_zcdp
+#print axioms FormalDP.IndexedProtocol.roundwise_zcdp
+#print axioms FormalDP.IndexedProtocol.stateLaw_budget
+#print axioms FormalDP.IndexedProtocol.step_divergence_le
+#print axioms FormalDP.IndexedProtocol.withoutHistory_message
+
+/-! Finite prefix masks and terminal records on changing alphabets. -/
+#print axioms FormalDP.IndexedHistory.cut_extend
+#print axioms FormalDP.IndexedStopping.byTime_extend
+#print axioms FormalDP.IndexedStopping.byTime_maskPath
+#print axioms FormalDP.IndexedStopping.byTime_mono
+#print axioms FormalDP.IndexedStopping.byTime_take
+#print axioms FormalDP.IndexedStopping.fill_terminal
+#print axioms FormalDP.IndexedStopping.fill_terminal_law
+#print axioms FormalDP.IndexedStopping.maskPath_of_never
+#print axioms FormalDP.IndexedStopping.maskPath_take_law
+#print axioms FormalDP.IndexedStopping.mask_active
+#print axioms FormalDP.IndexedStopping.mask_active_ae
+#print axioms FormalDP.IndexedStopping.mask_active_law
+#print axioms FormalDP.IndexedStopping.mask_byTime
+#print axioms FormalDP.IndexedStopping.mask_extend
+#print axioms FormalDP.IndexedStopping.measurable_byTime
+#print axioms FormalDP.IndexedStopping.measurable_fill
+#print axioms FormalDP.IndexedStopping.measurable_mask
+#print axioms FormalDP.IndexedStopping.measurable_maskPath
+#print axioms FormalDP.IndexedStopping.measurable_pad
+#print axioms FormalDP.IndexedStopping.record_maskPath
+#print axioms FormalDP.IndexedStopping.take_maskPath
+#print axioms FormalDP.IndexedStopping.terminal_maskPath
+#print axioms FormalDP.IndexedStopping.terminal_mask_law
+#print axioms FormalDP.IndexedStopping.terminates_maskPath
+#print axioms FormalDP.IndexedStopping.time_maskPath
+
+/-! Realize a public stop without changing any client or server alphabet. -/
+#print axioms FormalDP.IndexedProtocol.maskedState_active
+#print axioms FormalDP.IndexedProtocol.maskedState_finish
+#print axioms FormalDP.IndexedProtocol.maskedState_zero
+#print axioms FormalDP.IndexedProtocol.measurable_maskedState
+#print axioms FormalDP.IndexedProtocol.step_maskedState
+#print axioms FormalDP.IndexedProtocol.stopped_draw
+#print axioms FormalDP.IndexedProtocol.stopped_publicAt
+#print axioms FormalDP.IndexedProtocol.stopped_publicPath
+#print axioms FormalDP.IndexedProtocol.stopped_readout
+#print axioms FormalDP.IndexedProtocol.stopped_response
+#print axioms FormalDP.IndexedProtocol.stopped_stateLaw
+#print axioms FormalDP.IndexedProtocol.stopped_step
+#print axioms FormalDP.IndexedProtocol.stopped_terminal
+#print axioms FormalDP.IndexedProtocol.stopped_terminates
+
+/-! Privacy of the terminal observation from the actually visible prefixes. -/
+#print axioms FormalDP.IndexedProtocol.stopped_path_divergence
+#print axioms FormalDP.IndexedProtocol.terminal_divergence
+#print axioms FormalDP.IndexedProtocol.terminal_private_iff_masked
+#print axioms FormalDP.IndexedProtocol.terminal_private_iff_stopped_path
+
+/-! Predictable sender choices and privacy spending in the original protocols. -/
+#print axioms FormalDP.IndexedHistory.measurable_spent
+#print axioms FormalDP.IndexedHistory.spent_history
+#print axioms FormalDP.IndexedHistory.spent_take
+#print axioms FormalDP.IndexedProtocol.SenderAt.budget
+#print axioms FormalDP.IndexedProtocol.adaptive_ordered_zcdp
+#print axioms FormalDP.IndexedProtocol.adaptive_zcdp
+#print axioms FormalDP.IndexedProtocol.path_adaptive_ordered_zcdp
+#print axioms FormalDP.IndexedProtocol.path_adaptive_zcdp
+#print axioms FormalDP.IndexedProtocol.path_roundwise_zcdp
+#print axioms FormalDP.IndexedProtocol.summable_roundwise_zcdp
+
+/-! Charge only released messages at a possibly infinite public stop. -/
+#print axioms FormalDP.IndexedProtocol.stopped_adaptive_zcdp
+#print axioms FormalDP.IndexedProtocol.stopped_local_budget
+#print axioms FormalDP.IndexedProtocol.stopped_message
+#print axioms FormalDP.IndexedProtocol.stopped_ordered_zcdp
+#print axioms FormalDP.IndexedProtocol.stopped_prefix_budget
+#print axioms FormalDP.IndexedProtocol.stopped_roundwise_zcdp
+#print axioms FormalDP.IndexedProtocol.terminal_adaptive_zcdp
+#print axioms FormalDP.IndexedProtocol.terminal_ordered_zcdp
+#print axioms FormalDP.IndexedStopping.measurable_charged
+#print axioms FormalDP.IndexedStopping.measurable_withinBudget
+#print axioms FormalDP.IndexedStopping.prefix_budget
+#print axioms FormalDP.IndexedStopping.spent_mask
+#print axioms FormalDP.IndexedStopping.spent_never
+#print axioms FormalDP.IndexedStopping.spent_stop
+
+/-! Transport compact priors and realize all positive definite information matrices. -/
+#print axioms FormalDP.CompactPrior.cosine_information
+#print axioms FormalDP.CompactPrior.exists_information_iff
+#print axioms FormalDP.CompactPrior.exists_linear_cosine
+#print axioms FormalDP.CompactPrior.jacobian_pos
+#print axioms FormalDP.CompactPrior.linearDensity_finite
+#print axioms FormalDP.CompactPrior.linearDensity_law
+#print axioms FormalDP.CompactPrior.linearDensity_memLp
+#print axioms FormalDP.CompactPrior.linearDensity_score
+#print axioms FormalDP.CompactPrior.linearDensity_smooth
+#print axioms FormalDP.CompactPrior.linear_fisher
+#print axioms FormalDP.CompactPrior.linear_information
+#print axioms FormalDP.CompactPrior.linear_law
+#print axioms FormalDP.CompactPrior.linear_score
+#print axioms FormalDP.CompactPrior.volume_map_symm
+
+/-! A compact coupled prior and binary data supported on one axis. -/
+#print axioms FormalDP.InformationExamples.Coupled.bounds
+#print axioms FormalDP.InformationExamples.Coupled.coordinates_matrix
+#print axioms FormalDP.InformationExamples.Coupled.first_direction
+#print axioms FormalDP.InformationExamples.Coupled.inner_direction
+#print axioms FormalDP.InformationExamples.Coupled.integrable_info
+#print axioms FormalDP.InformationExamples.Coupled.prior_bound
+#print axioms FormalDP.InformationExamples.Coupled.prior_information
+#print axioms FormalDP.InformationExamples.Coupled.prior_inverse
+#print axioms FormalDP.InformationExamples.Coupled.prior_only
+#print axioms FormalDP.InformationExamples.Coupled.prior_only_gt
+#print axioms FormalDP.InformationExamples.Coupled.raw_information
+#print axioms FormalDP.InformationExamples.Coupled.raw_support
+#print axioms FormalDP.InformationExamples.Coupled.sample_law
+#print axioms FormalDP.InformationExamples.Coupled.target_matrix
+
+/-! Squared bias in the risk of a vector readout. -/
+#print axioms FormalDP.MeanVariance.biased_sq_error
+#print axioms FormalDP.MeanVariance.vector_biased_risk
+
+/-! Linear Bayes and minimax bounds for general compact priors. -/
+#print axioms FormalDP.FederatedSample.prior_bayes
+#print axioms FormalDP.FederatedSample.prior_minimax
+
+/-! A one-round private estimator strictly beats the inverse-prior contrast. -/
+#print axioms FormalDP.InformationExamples.Coupled.achieves
+#print axioms FormalDP.InformationExamples.Coupled.allocation_lt
+#print axioms FormalDP.InformationExamples.Coupled.bayes_lt
+#print axioms FormalDP.InformationExamples.Coupled.budget_nonneg
+#print axioms FormalDP.InformationExamples.Coupled.message_moments
+#print axioms FormalDP.InformationExamples.Coupled.message_private
+#print axioms FormalDP.InformationExamples.Coupled.risk_lt
+
+/-! Reduced precision yields a Loewner lower bound for inverse information. -/
+#print axioms FormalDP.inverse_compression
+#print axioms FormalDP.inverse_compression_posDef
+
+/-! Prior precision restricted to directions invisible to all active clients. -/
+#print axioms FormalDP.AllocationData.orthogonal_prior_lower
+#print axioms FormalDP.AllocationData.orthogonal_prior_matrix
+#print axioms FormalDP.AllocationData.restricted_prior_matrix
+
+/-! The restricted precision bound holds for every sample size. -/
+#print axioms FormalDP.InformationExamples.Coupled.allocation_lower
+#print axioms FormalDP.InformationExamples.Coupled.minimax_lower
+
+/-! Pointwise decomposition, range allocations and extended contrast risk for the actual likelihood. -/
+#print axioms FormalDP.RecordSample.Likelihood.heterogeneous_trace
+#print axioms FormalDP.RecordSample.Likelihood.matrix_allocation
+#print axioms FormalDP.RecordSample.Likelihood.score_decomposition
+#print axioms FormalDP.RecordSample.Likelihood.vanTrees_contrast
+
+/-! Finite-input likelihoods and score projection at regular boundary points. -/
+#print axioms FormalDP.SamplingDensity.finite_log_projection
+#print axioms FormalDP.SamplingDensity.finite_output_gradient
+#print axioms FormalDP.SamplingDensity.finite_output_smooth
+#print axioms FormalDP.SamplingDensity.hasGradientAt_log_output_of_score
+#print axioms FormalDP.SamplingDensity.outputInterchange_of_finite
+
+/-! Construct a common regular likelihood for every channel on finite heterogeneous records. -/
+#print axioms FormalDP.RecordSample.finite_information
+#print axioms FormalDP.RecordSample.finite_likelihood
+#print axioms FormalDP.RecordSample.finite_likelihood_regular
+#print axioms FormalDP.RecordSample.finite_likelihood_smooth
+
+/-! Smooth raw experiments preserve the actual likelihood and projected scores on the boundary. -/
+#print axioms FormalDP.RegularExperiment.density_gradient
+#print axioms FormalDP.RegularExperiment.finite_likelihood
+#print axioms FormalDP.RegularExperiment.independent_smooth
+#print axioms FormalDP.RegularExperiment.normalized_gradient
+#print axioms FormalDP.RegularExperiment.normalized_law
+#print axioms FormalDP.RegularExperiment.ref_nonzero
+
+/-! Verify smooth extensions of the binary sign and logistic experiments. -/
+#print axioms FormalDP.BinaryExperiment.logistic_smooth
+#print axioms FormalDP.BinaryExperiment.smooth
+#print axioms FormalDP.SignExperiment.smooth
+
+/-! Recover the actual raw log gradients and site information from a smooth experiment. -/
+#print axioms FormalDP.RegularExperiment.density_integral
+#print axioms FormalDP.RegularExperiment.density_interchange
+#print axioms FormalDP.RegularExperiment.log_gradient
+#print axioms FormalDP.RegularExperiment.site_finite
+#print axioms FormalDP.RegularExperiment.site_information
+#print axioms FormalDP.RegularExperiment.site_law
+#print axioms FormalDP.RegularExperiment.site_recordLaw
+#print axioms FormalDP.RegularExperiment.site_score
+
+/-! Match actual smooth sample likelihoods to the heterogeneous raw-record hypotheses. -/
+#print axioms FormalDP.FederatedSample.finite_likelihood
+#print axioms FormalDP.FederatedSample.input_smooth
+#print axioms FormalDP.FederatedSample.smoothRecords_finite
+#print axioms FormalDP.FederatedSample.smoothRecords_info
+#print axioms FormalDP.FederatedSample.smoothRecords_integrable
+#print axioms FormalDP.FederatedSample.smoothRecords_law
+#print axioms FormalDP.FederatedSample.smoothRecords_regular
+#print axioms FormalDP.FederatedSample.smoothRecords_score
+
+/-! Verify the actual likelihood hypotheses for signs, missing features and logistic comparisons. -/
+#print axioms FormalDP.ComparisonGraph.sample_smooth
+#print axioms FormalDP.FeatureRecords.sample_smooth
+#print axioms FormalDP.FeatureRecords.signs_smooth
+#print axioms FormalDP.InformationExamples.Coupled.data_information
+#print axioms FormalDP.InformationExamples.Coupled.data_law
+#print axioms FormalDP.InformationExamples.Coupled.regularity
+#print axioms FormalDP.InformationExamples.Coupled.sample_smooth
+#print axioms FormalDP.RankOne.sample_smooth
+
+/-! Only changed sites need be charged and zero-budget sites are invisible to the kernel. -/
+#print axioms FormalDP.federated_eq_of_agree
+#print axioms FormalDP.federated_event_lower_on
+
+/-! Prove transcript equality and two-point risk from agreement at informative sites. -/
+#print axioms FormalDP.InteractiveEstimator.equal_release_of_agree
+#print axioms FormalDP.InteractiveEstimator.equal_release_of_map
+#print axioms FormalDP.InteractiveEstimator.equal_release_of_product
+#print axioms FormalDP.federatedMinimaxRisk_constant_target
+#print axioms FormalDP.federatedMinimaxRisk_two_point_active
+
+/-! Identify directions invisible to all positive-budget regression sites. -/
+#print axioms FormalDP.FedGaussian.private_regression_null
+#print axioms FormalDP.FedGaussian.regressionLaw_null_at
+#print axioms FormalDP.FedGaussian.regressionLaw_probability
+#print axioms FormalDP.FedGaussian.regression_active_null_lower
+
+/-! Compute the exact minimax risk for invisible target directions including empty targets. -/
+#print axioms FormalDP.FedGaussian.target_endpoint
+#print axioms FormalDP.FedGaussian.target_no_information
+#print axioms FormalDP.FedGaussian.target_null_direction
+#print axioms FormalDP.adjoint_norm_le_of_orthonormal
+#print axioms FormalDP.projectedMinimaxRisk_zero
+
+/-! Prove IV.3 using the stated projection identity and handle uncovered coordinates. -/
+#print axioms FormalDP.FeatureRecords.balanced_iff
+#print axioms FormalDP.FeatureRecords.balanced_size
+#print axioms FormalDP.FeatureRecords.missing_endpoint
+#print axioms FormalDP.FeatureRecords.missing_matrix
+#print axioms FormalDP.FeatureRecords.missing_no_information
+#print axioms FormalDP.FeatureRecords.missing_unobserved
+#print axioms FormalDP.FeatureRecords.targetJoint_endpoint
+
+/-! Construct globally smooth transcript likelihoods from integrable input envelopes. -/
+#print axioms FormalDP.HasC1Envelope.independent
+#print axioms FormalDP.HasC1Envelope.integral_derivative
+#print axioms FormalDP.HasC1Envelope.integral_gradient
+#print axioms FormalDP.HasC1Envelope.integral_smooth
+#print axioms FormalDP.HasC1Envelope.measurable_derivative
+#print axioms FormalDP.HasC1Envelope.posterior
+#print axioms FormalDP.HasC1Envelope.reweight
+#print axioms FormalDP.RegularExperiment.Enveloped.normalized
+#print axioms FormalDP.RegularExperiment.Enveloped.smooth
+#print axioms FormalDP.RegularExperiment.enveloped_likelihood
+#print axioms FormalDP.RegularExperiment.independent_enveloped
+
+/-! Bound Gaussian location and regression likelihoods with finite second moments alone. -/
+#print axioms FormalDP.FeatureRegression.experiment_enveloped
+#print axioms FormalDP.RegularExperiment.gaussianLocation_enveloped
+#print axioms FormalDP.RegularExperiment.gaussianRegression_enveloped
+
+/-! Transport integrable likelihood envelopes through random channels and submodels. -/
+#print axioms FormalDP.HasC1Envelope.integral_bound
+#print axioms FormalDP.HasC1Envelope.linear
+#print axioms FormalDP.HasC1Envelope.pullback
+#print axioms FormalDP.RegularExperiment.Enveloped.submodel
+#print axioms FormalDP.RegularExperiment.Enveloped.withSeed
+#print axioms FormalDP.RegularExperiment.enveloped_density
+
+/-! Realize arbitrary observed marginal laws as smooth regular experiments. -/
+#print axioms FormalDP.HasC1Envelope.test
+#print axioms FormalDP.RegularExperiment.Enveloped.testScore
+#print axioms FormalDP.RegularExperiment.exists_observation
+#print axioms FormalDP.RegularExperiment.observation_fisher
+#print axioms FormalDP.RegularExperiment.observed_map
+
+/-! Control the moving support of translated cosine densities and their derivatives. -/
+#print axioms FormalDP.CosineLocation.enveloped
+
+/-! Use a single smooth transcript density for all heterogeneous site likelihoods. -/
+#print axioms FormalDP.FederatedSample.enveloped_likelihood
+#print axioms FormalDP.FederatedSample.enveloped_smooth
+#print axioms FormalDP.FederatedSample.input_enveloped
+#print axioms FormalDP.FederatedSample.likelihood_allocation
+#print axioms FormalDP.FederatedSample.likelihood_contraction
+#print axioms FormalDP.FederatedSample.likelihood_integrable
+#print axioms FormalDP.FederatedSample.likelihood_trace
+
+/-! Differentiate finite experiments at every specified parameter by evaluating the atom masses. -/
+#print axioms FormalDP.RegularExperiment.finite_testScore
+
+/-! Verify the local and transcript score identities and the joint risk conclusion of Assumption 1. -/
+#print axioms FormalDP.FederatedSample.enveloped_regularity
+#print axioms FormalDP.FederatedSample.finite_regularity
+#print axioms FormalDP.FederatedSample.smoothRecords_tests
+#print axioms FormalDP.RecordSample.Regularity.contraction
+
+/-! Verify raw and induced likelihood hypotheses in IV.1, IV.2, IV.4, IV.5 and IV.8. -/
+#print axioms FormalDP.FedGaussian.mean_enveloped
+#print axioms FormalDP.FedGaussian.mean_info
+-- van Trees (12), p. 12, eq:app-gaussian-mean-model
+#print axioms FormalDP.FedGaussian.mean_law
+#print axioms FormalDP.FedGaussian.mean_regularity
+#print axioms FormalDP.FedGaussian.regression_enveloped
+#print axioms FormalDP.FedGaussian.regression_law
+#print axioms FormalDP.FedGaussian.regression_regularity
+#print axioms FormalDP.FedGaussian.target_regularity
+#print axioms FormalDP.FederatedSample.constant_regularity
+#print axioms FormalDP.FederatedSample.restrict_enveloped
+#print axioms FormalDP.SobolevRegression.regularity
+#print axioms FormalDP.SobolevRegression.sample_enveloped
+#print axioms FormalDP.SobolevRegression.sample_info
+#print axioms FormalDP.SobolevRegression.sample_law
+
+/-! Check all regularity conditions for binary observations and logistic comparisons. -/
+#print axioms FormalDP.ComparisonGraph.regularity
+#print axioms FormalDP.FeatureRecords.regularity
+#print axioms FormalDP.InformationExamples.Coupled.full_regularity
+#print axioms FormalDP.RankOne.regularity
+
+/-! Verify both curve models on the observed records with no latent variables in the protocol. -/
+-- van Trees (48), p. 33, eq:app-functional-common-one-curve-information
+#print axioms FormalDP.CurveExperiments.common_experiment
+#print axioms FormalDP.CurveExperiments.common_regularity
+-- van Trees (46), p. 32, eq:app-functional-independent-one-curve-information
+#print axioms FormalDP.CurveExperiments.independent_experiment
+#print axioms FormalDP.CurveExperiments.independent_regularity
+#print axioms FormalDP.Resolution.Lift.marginal
+
+/-! Construct joint site scores up to the boundary. -/
+#print axioms FormalDP.FederatedSample.smoothRecords_joint
+
+/-! Reconstruct the projected information throughout the closed parameter set. -/
+#print axioms FormalDP.RecordSample.Regularity.closed
+#print axioms FormalDP.RecordSample.closedAllocation_eq
+#print axioms FormalDP.RecordSample.closedAllocation_feasible
+#print axioms FormalDP.RecordSample.closedAllocation_site
+#print axioms FormalDP.RecordSample.closedAllocation_total
+#print axioms FormalDP.RecordSample.closedAllocation_unique
+#print axioms FormalDP.RecordSample.contribution_measurable_on
+#print axioms FormalDP.RecordSample.info_measurable_on
+#print axioms FormalDP.RecordSample.joint_site_score
+
+/-! Joint likelihood scores under pointwise observation measurability and smoothness. -/
+#print axioms FormalDP.DominatedSite.joint_gradientSum
+#print axioms FormalDP.DominatedSite.joint_score_of_continuous
+#print axioms FormalDP.DominatedSite.joint_score_of_smooth
+#print axioms FormalDP.DominatedSite.joint_score_of_uniqueDiffOn
+#print axioms FormalDP.exists_measurable_continuous_version
+
+/-! Choose measurable sitewise posterior means on the observed transcript. -/
+#print axioms FormalDP.RecordSample.jointScores_of_smooth
+#print axioms FormalDP.RecordSample.jointScores_of_uniqueDiffOn
+#print axioms FormalDP.RecordSample.joint_projections
+#print axioms FormalDP.RecordSample.joint_site_projection
+#print axioms FormalDP.RecordSample.site_projection_sum
+
+/-! Identify the true site scores and Fisher allocation of the published observation. -/
+#print axioms FormalDP.IndexedProtocol.direct_likelihood
+#print axioms FormalDP.IndexedProtocol.direct_score_decomposition
+#print axioms FormalDP.RecordSample.site_projection_cross
+
+/-! Realize the extreme constant functions in every weak Sobolev ball. -/
+#print axioms FormalDP.Sobolev.flat_distance
+#print axioms FormalDP.Sobolev.flat_eval
+#print axioms FormalDP.Sobolev.flat_mem
+#print axioms FormalDP.Sobolev.weakNormSq_flat
+
+/-! Identify the exact no-information risk at every Sobolev order. -/
+#print axioms FormalDP.WeakSobolevRates.common_no_information
+#print axioms FormalDP.WeakSobolevRates.flat_lower
+#print axioms FormalDP.WeakSobolevRates.independent_no_information
+#print axioms FormalDP.WeakSobolevRates.regression_no_information
+
+/-! Quantify the contribution from unidentifiable cuts in the comparison graph. -/
+#print axioms FormalDP.ComparisonGraph.cutScore_mem
+#print axioms FormalDP.ComparisonGraph.cutScore_norm
+#print axioms FormalDP.ComparisonGraph.disconnected_cut
+#print axioms FormalDP.ComparisonGraph.risk_cut
+#print axioms FormalDP.ComparisonGraph.risk_disconnected
+#print axioms FormalDP.ComparisonGraph.risk_zero_iff
+#print axioms FormalDP.ComparisonGraph.risk_zero_range
+#print axioms FormalDP.ComparisonGraph.weights_pos_iff
+
+/-! Distinguish the resistance trace normalization from the arithmetic pair mean. -/
+#print axioms FormalDP.ComparisonGraph.meanResistance_eq
+#print axioms FormalDP.ComparisonGraph.meanResistance_eq_trace_iff
+#print axioms FormalDP.ComparisonGraph.unordered_pair_count
+
+/-! Construct smooth peaks of arbitrarily small energy on every finite grid. -/
+#print axioms FormalDP.GridSignals.Smooth.continuous
+#print axioms FormalDP.GridSignals.base_bounds
+#print axioms FormalDP.GridSignals.base_grid
+#print axioms FormalDP.GridSignals.base_off_grid
+#print axioms FormalDP.GridSignals.base_smooth
+#print axioms FormalDP.GridSignals.coord_continuous
+#print axioms FormalDP.GridSignals.coord_preserving
+#print axioms FormalDP.GridSignals.exists_null_peak
+#print axioms FormalDP.GridSignals.exists_peak
+#print axioms FormalDP.GridSignals.exists_scaled_peak
+#print axioms FormalDP.GridSignals.off_grid
+#print axioms FormalDP.GridSignals.peak_grid
+#print axioms FormalDP.GridSignals.peak_norm
+#print axioms FormalDP.GridSignals.peak_smooth
+
+/-! Construct smooth random curves with opposite means and agreeing grid measurements. -/
+#print axioms FormalDP.GridSignals.Smooth.shift
+#print axioms FormalDP.GridSignals.alternatives
+#print axioms FormalDP.GridSignals.curve_grid
+#print axioms FormalDP.GridSignals.curve_mem
+#print axioms FormalDP.GridSignals.curve_read
+#print axioms FormalDP.GridSignals.curve_smooth
+#print axioms FormalDP.GridSignals.shift_diff
+#print axioms FormalDP.GridSignals.shock_bound
+#print axioms FormalDP.GridSignals.shock_centered
+#print axioms FormalDP.GridSignals.shock_eventually
+#print axioms FormalDP.GridSignals.shock_integrable
+#print axioms FormalDP.GridSignals.shock_measurable
+
+/-! A common coupling limit for unrestricted and private decision rules. -/
+#print axioms FormalDP.twoPoint_coupled_limit
+
+/-! Determine the exact minimax risk under spatial L2 control alone. -/
+#print axioms FormalDP.CurveRates.common_exact_of_flat
+#print axioms FormalDP.CurveRates.common_lower_of_flat
+#print axioms FormalDP.CurveRates.grid_pooled_lower
+#print axioms FormalDP.CurveRates.pooled_exact
+#print axioms FormalDP.WeakSobolevRates.common_exact
+#print axioms FormalDP.WeakSobolevRates.common_smooth_exact
+#print axioms FormalDP.WeakSobolevRates.pooled_common_exact
+#print axioms FormalDP.WeakSobolevRates.pooled_no_vanishing_rate
+#print axioms FormalDP.WeakSobolevRates.pooled_smooth_exact
+
+/-! Include constants for Fourier and in-domain difference norms. -/
+#print axioms FormalDP.Sobolev.differenceBall_norm
+#print axioms FormalDP.Sobolev.differenceNormSq_flat
+#print axioms FormalDP.Sobolev.flat_mem_ball
+#print axioms FormalDP.Sobolev.flat_mem_intrinsic
+
+/-! Bound the L2 radius of a restricted Fourier ellipsoid including the volume factor. -/
+#print axioms FormalDP.Sobolev.ball_norm
+#print axioms FormalDP.Sobolev.basis_continuous
+#print axioms FormalDP.Sobolev.basis_orthogonal
+#print axioms FormalDP.Sobolev.basis_rescale
+#print axioms FormalDP.Sobolev.contract_continuous
+#print axioms FormalDP.Sobolev.fullFeatures_rescale
+#print axioms FormalDP.Sobolev.fullMode_orthogonal
+#print axioms FormalDP.Sobolev.periodic_norm
+#print axioms FormalDP.Sobolev.polynomials_norm
+#print axioms FormalDP.Sobolev.rescale_continuous
+#print axioms FormalDP.Sobolev.rescale_density
+
+/-! Reduce experiments with a common limiting observation to constant decisions. -/
+#print axioms FormalDP.constant_mean_le_loss
+#print axioms FormalDP.coupled_limit_loss
+#print axioms FormalDP.noDataRisk_const
+#print axioms FormalDP.noDataRisk_le_of_coupling
+#print axioms FormalDP.noDataRisk_symmetric
+
+/-! Localize arbitrary square integrable functions to an arbitrary finite grid. -/
+#print axioms FormalDP.GridSignals.exists_mask
+#print axioms FormalDP.GridSignals.masked_grid
+#print axioms FormalDP.GridSignals.masked_norm
+#print axioms FormalDP.GridSignals.masked_smooth
+
+/-! Couple grid measurements at any fixed mean to pure noise while preserving path regularity. -/
+#print axioms FormalDP.GridSignals.Smooth.perturb
+#print axioms FormalDP.GridSignals.noise_limit
+#print axioms FormalDP.GridSignals.perturb_diff
+#print axioms FormalDP.GridSignals.smooth_flat
+#print axioms FormalDP.GridSignals.variation_mem
+
+/-! Identify the exact common-grid value under spatial L² control for arbitrary mean classes. -/
+#print axioms FormalDP.CurveRates.common_continuous_eq_noData
+#print axioms FormalDP.CurveRates.common_eq_noData
+#print axioms FormalDP.CurveRates.common_eq_noData_of
+#print axioms FormalDP.CurveRates.common_symmetric
+#print axioms FormalDP.CurveRates.grid_reference_lower
+#print axioms FormalDP.CurveRates.pooled_eq_noData
+#print axioms FormalDP.CurveRates.pooled_eq_noData_of
+
+/-! Test normalized Fourier extension radii with a constant and a sine. -/
+#print axioms FormalDP.Sobolev.ball_symmetric
+#print axioms FormalDP.Sobolev.exists_above_radius
+#print axioms FormalDP.Sobolev.polynomials_neg
+
+/-! Determine common design minimax risk for intrinsic and periodic Sobolev conventions. -/
+#print axioms FormalDP.CurveRates.common_extension
+#print axioms FormalDP.CurveRates.common_fourier
+#print axioms FormalDP.CurveRates.common_intrinsic
+#print axioms FormalDP.CurveRates.common_periodic
+
+/-! Quantify the contribution of any common submeasure to randomized decision risk. -/
+#print axioms FormalDP.noDataRisk_le_of_overlap
+
+/-! Bound the optimized minimax risk using recordwise overlap of the input laws. -/
+#print axioms FormalDP.federatedMinimaxRisk_le_noData
+#print axioms FormalDP.federatedMinimaxRisk_overlap
+#print axioms FormalDP.federatedMinimaxRisk_record_overlap
+#print axioms FormalDP.federatedMinimaxRisk_tendsto_noData
+
+/-! Preserve an arbitrary design moment while making nonzero observations rare. -/
+#print axioms FormalDP.RareDesign.active_pos
+#print axioms FormalDP.RareDesign.canonical_centered
+#print axioms FormalDP.RareDesign.canonical_memLp
+#print axioms FormalDP.RareDesign.canonical_moment
+#print axioms FormalDP.RareDesign.centered
+#print axioms FormalDP.RareDesign.mass
+#print axioms FormalDP.RareDesign.mass_zero
+#print axioms FormalDP.RareDesign.measurable_zeroEvent
+#print axioms FormalDP.RareDesign.memLp
+#print axioms FormalDP.RareDesign.moment
+#print axioms FormalDP.RareDesign.rescaled_memLp
+#print axioms FormalDP.RareDesign.restrict_zero
+#print axioms FormalDP.RareDesign.silent_le_one
+#print axioms FormalDP.RareDesign.silent_limit
+#print axioms FormalDP.RareDesign.silent_nonneg
+
+/-! Optimize separately at fixed second moments and identify the worst design risk. -/
+#print axioms FormalDP.FedGaussian.designRisk_lower
+#print axioms FormalDP.FedGaussian.designRisk_upper
+#print axioms FormalDP.FedGaussian.design_sup
+#print axioms FormalDP.FedGaussian.design_sup_identical
+#print axioms FormalDP.FedGaussian.heterogeneous_design_sup
+#print axioms FormalDP.FedGaussian.noData_cube
+#print axioms FormalDP.FedGaussian.noData_projection
+#print axioms FormalDP.FedGaussian.rare_limit
+#print axioms FormalDP.FedGaussian.rare_lower
+#print axioms FormalDP.FedGaussian.rare_mem
+#print axioms FormalDP.FedGaussian.regression_design_sup
+#print axioms FormalDP.FedGaussian.target_design_sup
+#print axioms FormalDP.FedGaussian.target_relevant_design_sup
+
+/-! Attain heterogeneous precision bounds using single-round vector means. -/
+#print axioms FormalDP.WeightedMeans.achieves
+#print axioms FormalDP.WeightedMeans.coordinate
+#print axioms FormalDP.WeightedMeans.measurable_average
+#print axioms FormalDP.WeightedMeans.risk
+#print axioms FormalDP.WeightedMeans.weight_bound
+
+/-! Recover a bounded location from the first moment of its clipped observation. -/
+#print axioms FormalDP.ClippedLocation.clip_eq
+#print axioms FormalDP.ClippedLocation.clip_error
+#print axioms FormalDP.ClippedLocation.clip_le
+#print axioms FormalDP.ClippedLocation.continuous_clip
+#print axioms FormalDP.ClippedLocation.inverse
+#print axioms FormalDP.ClippedLocation.mean_variance
+#print axioms FormalDP.ClippedLocation.measurable_coords
+#print axioms FormalDP.ClippedLocation.memLp
+#print axioms FormalDP.ClippedLocation.minorant
+#print axioms FormalDP.ClippedLocation.monotone
+#print axioms FormalDP.ClippedLocation.readout
+#print axioms FormalDP.ClippedLocation.separation
+#print axioms FormalDP.ClippedLocation.slope
+
+/-! Match the capped IV.1 lower bound on the Gaussian parameter cube at fixed scale. -/
+#print axioms FormalDP.FedGaussian.clipped_diameter
+#print axioms FormalDP.FedGaussian.clipped_moments
+#print axioms FormalDP.FedGaussian.mean_achieves
+#print axioms FormalDP.FedGaussian.mean_homogeneous_rate
+#print axioms FormalDP.FedGaussian.mean_upper
+#print axioms FormalDP.FedGaussian.noise_bound
+#print axioms FormalDP.FedGaussian.one_le_meanFactor
+
+/-! Prove sharp all-order group privacy for heterogeneous replacement paths. -/
+#print axioms FormalDP.IsZCDP.group
+#print axioms FormalDP.IsZCDP.group_on
+#print axioms FormalDP.renyiMoment_through
+#print axioms FormalDP.zcdp_coordinates
+#print axioms FormalDP.zcdp_triangle
+
+/-! Compare whole-client and sample privacy for heterogeneous input records. -/
+#print axioms FormalDP.IsClientPrivate.record
+#print axioms FormalDP.IsRecordPrivate.client
+#print axioms FormalDP.IsRecordPrivate.group
+#print axioms FormalDP.IsRecordPrivate.group_on
+#print axioms FormalDP.clientPrivate_iff_record
+
+/-! Compute exact record and client budgets of a simultaneous Gaussian count transcript. -/
+#print axioms FormalDP.CountTranscript.client_iff
+#print axioms FormalDP.CountTranscript.count_ones
+#print axioms FormalDP.CountTranscript.divergence
+#print axioms FormalDP.CountTranscript.elsewhere
+#print axioms FormalDP.CountTranscript.private_count
+#print axioms FormalDP.CountTranscript.sample_iff
+#print axioms FormalDP.CountTranscript.sample_private
+#print axioms FormalDP.CountTranscript.strict
+
+/-! Partition an integrable nonnegative weight into measurable cells with equal mass. -/
+#print axioms FormalDP.EqualEnergy.continuous
+#print axioms FormalDP.EqualEnergy.partition
+#print axioms FormalDP.EqualEnergy.split
+
+/-! Construct random curves with prescribed pointwise mean and exact bounded path energy. -/
+#print axioms FormalDP.SparseCurve.error
+#print axioms FormalDP.SparseCurve.exists_admissible
+#print axioms FormalDP.SparseCurve.mass
+
+/-! Tensorize couplings with additive expected costs on heterogeneous products. -/
+#print axioms FormalDP.HasCostCoupling.iid
+#print axioms FormalDP.HasCostCoupling.mono
+#print axioms FormalDP.HasCostCoupling.of_maps
+#print axioms FormalDP.HasCostCoupling.of_mismatch
+#print axioms FormalDP.HasCostCoupling.pi
+#print axioms FormalDP.HasCostCoupling.scale
+#print axioms FormalDP.measurable_mismatch
+#print axioms FormalDP.mismatch_nonneg
+
+/-! Couple the full independent-design curve record to pure noise using shared positions and errors. -/
+#print axioms FormalDP.RandomCurve.noise_coupling
+#print axioms FormalDP.SparseCurve.observation
+#print axioms FormalDP.SparseCurve.support
+
+/-! Control a private output event using only the mean replacement cost of coupled inputs. -/
+#print axioms FormalDP.HasCostCoupling.event
+#print axioms FormalDP.kernel_event_real
+#print axioms FormalDP.renyi_event_comparison
+
+/-! Use exponential small balls on a sign cube to transfer event comparisons to squared loss. -/
+#print axioms FormalDP.SignCube.exponential_sum
+#print axioms FormalDP.SignCube.failure
+#print axioms FormalDP.SignCube.measurable_success
+#print axioms FormalDP.SignCube.norm_sq
+#print axioms FormalDP.SignCube.risk
+#print axioms FormalDP.SignCube.small_ball
+
+/-! Lower bound full transcript risk by a sign experiment coupled to a common reference. -/
+#print axioms FormalDP.HasCostCoupling.records
+#print axioms FormalDP.HasCostCoupling.samples
+#print axioms FormalDP.IsRecordPrivate.divergence
+#print axioms FormalDP.IsRecordPrivate.event
+#print axioms FormalDP.IsRecordPrivate.sign_event
+#print axioms FormalDP.federatedMinimaxRisk_sign
+#print axioms FormalDP.replacementCost_nonneg
+
+/-! Prove a finite-sample sparse path obstruction under spatial L² control. -/
+#print axioms FormalDP.CurveRates.sparse_cube
+#print axioms FormalDP.CurveRates.sparse_interval
+#print axioms FormalDP.CurveRates.sparse_of_blocks
+#print axioms FormalDP.WeakSobolevRates.independent_sparse
+
+/-! Optimize the private sparse curve obstruction for all positive radii and smoothness above one half. -/
+#print axioms FormalDP.CurveRates.sparseConstant_pos
+#print axioms FormalDP.CurveRates.sparse_rate
+#print axioms FormalDP.CurveRates.sparse_resolution
+#print axioms FormalDP.CurveRates.sparse_single
+#print axioms FormalDP.WeakSobolevRates.independent_single
+#print axioms FormalDP.WeakSobolevRates.independent_sparse_rate
+
+/-! Compare the four-term rate with the spatial L² model. -/
+#print axioms FormalDP.CurveRates.exponent_gap
+#print axioms FormalDP.CurveRates.fourier_no_match
+#print axioms FormalDP.CurveRates.intrinsic_no_match
+#print axioms FormalDP.CurveRates.no_independent_match
+#print axioms FormalDP.CurveRates.table_eventually_lt
+#print axioms FormalDP.CurveRates.table_single
+#print axioms FormalDP.CurveRates.table_upper
+#print axioms FormalDP.WeakSobolevRates.independent_no_match
+
+/-! Build smooth partitions of unity with controlled mass and overlap. -/
+#print axioms FormalDP.EqualEnergy.smooth_partition
+
+/-! Choose a smooth window at random and bound the whole-curve observation cost. -/
+#print axioms FormalDP.SmoothSparseCurve.SmoothSignal.continuous
+#print axioms FormalDP.SmoothSparseCurve.error
+#print axioms FormalDP.SmoothSparseCurve.exists_admissible
+#print axioms FormalDP.SmoothSparseCurve.smooth
+#print axioms FormalDP.SmoothSparseCurve.support
+
+/-! Identify analytic blocks in the Sobolev ball. -/
+#print axioms FormalDP.Sobolev.weak_features
+#print axioms FormalDP.Sobolev.weak_smooth_interval
+
+/-! Carry the independent-design gap over to smooth sample paths. -/
+#print axioms FormalDP.CurveRates.smooth_cube
+#print axioms FormalDP.CurveRates.smooth_of_blocks
+#print axioms FormalDP.CurveRates.smooth_sparse_rate
+#print axioms FormalDP.WeakSobolevRates.independent_smooth_no_match
+#print axioms FormalDP.WeakSobolevRates.smooth_blocks
+#print axioms FormalDP.WeakSobolevRates.smooth_single
+
+/-! Bound the approximation error of equal-width bins by the Gagliardo seminorm. -/
+#print axioms FormalDP.IntervalHistogram.bounds
+#print axioms FormalDP.IntervalHistogram.diameter
+#print axioms FormalDP.IntervalHistogram.error
+#print axioms FormalDP.IntervalHistogram.mass
+#print axioms FormalDP.IntervalHistogram.measurable_cell
+#print axioms FormalDP.IntervalHistogram.measurable_index
+#print axioms FormalDP.IntervalHistogram.square_average
+
+/-! Identify normalized bin coefficients and their exact approximation loss. -/
+#print axioms FormalDP.IntervalHistogram.approximation
+#print axioms FormalDP.IntervalHistogram.coefficient
+#print axioms FormalDP.IntervalHistogram.norm_vector
+#print axioms FormalDP.IntervalHistogram.synthesis
+#print axioms FormalDP.IntervalHistogram.vector_apply
+#print axioms FormalDP.OrthonormalFeatures.coefficient
+#print axioms FormalDP.OrthonormalFeatures.coefficients_norm
+#print axioms FormalDP.OrthonormalFeatures.reconstruction_error
+#print axioms FormalDP.Sobolev.histogram_error
+#print axioms FormalDP.Sobolev.weak_fractional
+
+/-! Bound private averaging error by the accuracy of one possibly biased record. -/
+#print axioms FormalDP.ClippedAverage.coordinate
+#print axioms FormalDP.ClippedAverage.error
+#print axioms FormalDP.ClippedAverage.measurable_clip
+#print axioms FormalDP.ClippedAverage.radius
+#print axioms FormalDP.ClippedAverage.risk
+#print axioms FormalDP.ClippedAverage.zcdp
+
+/-! Release orthogonal coefficients from private batches of noisy regression observations. -/
+#print axioms FormalDP.RegressionAverage.contribution_apply
+#print axioms FormalDP.RegressionAverage.contribution_mem
+#print axioms FormalDP.RegressionAverage.coordinate
+#print axioms FormalDP.RegressionAverage.error
+#print axioms FormalDP.RegressionAverage.initial_error
+#print axioms FormalDP.RegressionAverage.measurable_statistic
+#print axioms FormalDP.RegressionAverage.noise
+#print axioms FormalDP.RegressionAverage.response_second
+#print axioms FormalDP.RegressionAverage.total_second
+#print axioms FormalDP.RegressionAverage.zcdp
+
+/-! Reduce zero L2 variation to independent noisy observations. -/
+#print axioms FormalDP.RandomCurve.independent_zero_variation
+#print axioms FormalDP.RandomCurve.zero_variation
+
+/-! Check the zero spatial L² deviation endpoint in independent design. -/
+#print axioms FormalDP.WeakSobolevRates.dense_bound
+#print axioms FormalDP.WeakSobolevRates.zero_variation_achieves
+#print axioms FormalDP.WeakSobolevRates.zero_variation_dense
+#print axioms FormalDP.WeakSobolevRates.zero_variation_no_lower
+#print axioms FormalDP.WeakSobolevRates.zero_variation_upper
+
+/-! Check both displays at the zero fluctuation endpoint. -/
+#print axioms FormalDP.WeakSobolevRates.zero_variation_lt_recip
+#print axioms FormalDP.WeakSobolevRates.zero_variation_no_general
+
+/-! Resolve zero mean radius and zero spatial fluctuation for the function-valued bounds. -/
+#print axioms FormalDP.WeakSobolevRates.common_homogeneous_nonnegative
+#print axioms FormalDP.WeakSobolevRates.common_need_radius
+#print axioms FormalDP.WeakSobolevRates.common_nonnegative
+#print axioms FormalDP.WeakSobolevRates.common_radius_zero
+#print axioms FormalDP.WeakSobolevRates.independent_need_radius
+#print axioms FormalDP.WeakSobolevRates.independent_radius_zero
+#print axioms FormalDP.WeakSobolevRates.regression_radius_zero
+
+/-! Retain path constraints on a given coefficient submodel and factor the four-term balance. -/
+#print axioms FormalDP.CurveRates.independent_at_of_submodel
+#print axioms FormalDP.CurveRates.independent_combine
+
+/-! Retain the stronger Sobolev deviation bound from the IV.9 appendix throughout both minimax lower bounds. -/
+#print axioms FormalDP.WeakSobolevRates.pathClass_subset
+#print axioms FormalDP.WeakSobolevRates.pathRisk_le
+#print axioms FormalDP.WeakSobolevRates.pathScale_pos
+#print axioms FormalDP.WeakSobolevRates.path_general
+#print axioms FormalDP.WeakSobolevRates.path_homogeneous
+#print axioms FormalDP.WeakSobolevRates.path_lower_at
+#print axioms FormalDP.WeakSobolevRates.perturbed_paths
+
+/-! Directional integration by parts for invisible subspaces and random linear measurements. -/
+#print axioms FormalDP.InvisibleSubspace.cube
+#print axioms FormalDP.InvisibleSubspace.direction
+#print axioms FormalDP.InvisibleSubspace.error_pairing
+#print axioms FormalDP.InvisibleSubspace.measurements
+#print axioms FormalDP.InvisibleSubspace.mixture
+#print axioms FormalDP.InvisibleSubspace.orthogonal
+#print axioms FormalDP.InvisibleSubspace.subspace
+
+/-! Apply the invisible subspace bound to pooled regression and compare the homogeneous rate. -/
+#print axioms FormalDP.FedGaussian.double_dimension
+#print axioms FormalDP.FedGaussian.pooled_regression_rank
+#print axioms FormalDP.FedGaussian.regression_no_match
+#print axioms FormalDP.FedGaussian.regression_rank
+#print axioms FormalDP.FedGaussian.standard_moment
+#print axioms FormalDP.FedGaussian.submodel_rank
+#print axioms FormalDP.FedGaussian.target_rank
+#print axioms FormalDP.FedGaussian.target_rank_ambient
+
+/-! Recover a bounded location from clipped moments for heavy-tailed observations. -/
+#print axioms FormalDP.ClippedLocation.integrable_truncated
+#print axioms FormalDP.ClippedLocation.truncated_inverse
+#print axioms FormalDP.ClippedLocation.truncated_le
+#print axioms FormalDP.ClippedLocation.truncated_nonneg
+#print axioms FormalDP.ClippedLocation.truncated_readout
+#print axioms FormalDP.ClippedLocation.truncated_separation
+#print axioms FormalDP.ClippedLocation.truncated_slope
+#print axioms FormalDP.ClippedLocation.truncated_variance
+
+/-! Preserve likelihood regularity and Fisher information through recoverable channels. -/
+#print axioms FormalDP.RegularExperiment.observed_injection
+#print axioms FormalDP.RegularExperiment.observed_recoverable
+
+/-! Compute Fisher information for a regular regression with correlated standard Gaussian errors. -/
+#print axioms FormalDP.CorrelatedRegression.clipped_ratio
+#print axioms FormalDP.CorrelatedRegression.design_law
+#print axioms FormalDP.CorrelatedRegression.exists_regular_small
+#print axioms FormalDP.CorrelatedRegression.law_eq_shift
+#print axioms FormalDP.CorrelatedRegression.measurable_disturbance
+#print axioms FormalDP.CorrelatedRegression.measurable_noise
+#print axioms FormalDP.CorrelatedRegression.measurable_ratio
+#print axioms FormalDP.CorrelatedRegression.measurable_row
+#print axioms FormalDP.CorrelatedRegression.measurable_shift
+#print axioms FormalDP.CorrelatedRegression.noise_law
+#print axioms FormalDP.CorrelatedRegression.ratio_law
+#print axioms FormalDP.CorrelatedRegression.regular
+#print axioms FormalDP.CorrelatedRegression.residual_law
+#print axioms FormalDP.CorrelatedRegression.shift_left
+#print axioms FormalDP.CorrelatedRegression.truncated_limit
+#print axioms FormalDP.CorrelatedRegression.truncated_zero
+
+/-! Verify an explicit private counterexample to marginal-only readings of IV.4 and IV.5. -/
+#print axioms FormalDP.CorrelatedRegression.achieves
+#print axioms FormalDP.CorrelatedRegression.diameter
+#print axioms FormalDP.CorrelatedRegression.envelope_lower
+#print axioms FormalDP.CorrelatedRegression.error_small
+#print axioms FormalDP.CorrelatedRegression.measurable_statistic
+#print axioms FormalDP.CorrelatedRegression.no_marginal_envelope
+#print axioms FormalDP.CorrelatedRegression.no_marginal_target
+#print axioms FormalDP.CorrelatedRegression.regular_small
+#print axioms FormalDP.CorrelatedRegression.singular_upper
+#print axioms FormalDP.CorrelatedRegression.standard_marginals
+#print axioms FormalDP.CorrelatedRegression.target_eq
+#print axioms FormalDP.CorrelatedRegression.unit_rate
+
+/-! Select a measurable estimator from pairwise bounds for two types of observation error. -/
+#print axioms FormalDP.MinimumDistance.measurable_estimator
+#print axioms FormalDP.MinimumDistance.two_errors
+
+/-! Bound the expected squared maximum of the averaged Gaussian perturbations. -/
+#print axioms FormalDP.SubgaussianMaximum.factor_pos
+#print axioms FormalDP.SubgaussianMaximum.gaussian_coordinate
+#print axioms FormalDP.SubgaussianMaximum.mean_gaussian
+#print axioms FormalDP.SubgaussianMaximum.mean_subgaussian
+#print axioms FormalDP.SubgaussianMaximum.measurable_mean
+#print axioms FormalDP.SubgaussianMaximum.one_le_factor
+#print axioms FormalDP.SubgaussianMaximum.second_moment
+
+/-! Separate weighted sampling error and maximal privacy noise on the actual product release law. -/
+#print axioms FormalDP.SplitAverage.energy_nonneg
+#print axioms FormalDP.SplitAverage.energy_sub
+#print axioms FormalDP.SplitAverage.mean_message
+#print axioms FormalDP.SplitAverage.measurable_sample
+#print axioms FormalDP.SplitAverage.message_law
+#print axioms FormalDP.SplitAverage.risk
+#print axioms FormalDP.SplitAverage.sampling
+#print axioms FormalDP.SplitAverage.sampling_coordinate
+
+/-! Turn pairwise comparisons with separate sampling and perturbation costs into one-round protocols. -/
+#print axioms FormalDP.PrivateRecovery.achieves
+
+/-! Compare clipped moments at arbitrary locations through bounded approximants. -/
+#print axioms FormalDP.ClippedLocation.approximate
+#print axioms FormalDP.ClippedLocation.clip_abs
+#print axioms FormalDP.ClippedLocation.clip_lipschitz
+#print axioms FormalDP.ClippedLocation.moment_abs
+#print axioms FormalDP.ClippedLocation.moment_error
+#print axioms FormalDP.ClippedLocation.moment_lipschitz
+#print axioms FormalDP.ClippedLocation.strong_mono
+
+/-! Control local coefficients by integrated approximation error and the signal radius. -/
+#print axioms FormalDP.LocalFeatures.C_pos
+#print axioms FormalDP.LocalFeatures.K_pos
+#print axioms FormalDP.LocalFeatures.coefficients
+#print axioms FormalDP.LocalFeatures.fit_abs
+#print axioms FormalDP.LocalFeatures.fit_sub
+#print axioms FormalDP.LocalFeatures.lower_sub
+#print axioms FormalDP.LocalFeatures.measurable_fit
+#print axioms FormalDP.LocalFeatures.memLp_fit
+#print axioms FormalDP.RegressionFunction.norm_sq
+#print axioms FormalDP.RegressionFunction.sub_norm_sq
+
+/-! Cover local amplitudes by a fixed logarithmic list of thresholds with bounded mean square. -/
+#print axioms FormalDP.DyadicCover.cover
+#print axioms FormalDP.DyadicCover.cover_one
+#print axioms FormalDP.DyadicCover.depth_le
+#print axioms FormalDP.DyadicCover.depth_log
+#print axioms FormalDP.DyadicCover.depth_pos
+#print axioms FormalDP.DyadicCover.scale_pos
+
+/-! Prove uniform comparison of unbounded regression functions by local clipped moments. -/
+#print axioms FormalDP.LocalFeatures.compare
+#print axioms FormalDP.LocalFeatures.integrable_piece_moment
+#print axioms FormalDP.LocalFeatures.integrated_slope
+#print axioms FormalDP.LocalFeatures.loss_three
+#print axioms FormalDP.LocalFeatures.measurable_piece
+#print axioms FormalDP.LocalFeatures.pair_bound
+#print axioms FormalDP.LocalFeatures.pair_integral
+#print axioms FormalDP.LocalFeatures.pair_sum
+#print axioms FormalDP.LocalFeatures.piece_abs
+#print axioms FormalDP.LocalFeatures.radius_pos
+#print axioms FormalDP.LocalFeatures.thresholds
+
+/-! Track a single selected scale in each cell of a simultaneous vector release. -/
+#print axioms FormalDP.BlockAverage.comparison
+#print axioms FormalDP.BlockAverage.energy_sum
+#print axioms FormalDP.BlockAverage.measurable_pack
+#print axioms FormalDP.BlockAverage.norm_sq
+#print axioms FormalDP.BlockAverage.pack_apply
+#print axioms FormalDP.BlockAverage.selected_add
+#print axioms FormalDP.BlockAverage.selected_le
+#print axioms FormalDP.BlockAverage.selected_max
+#print axioms FormalDP.BlockAverage.sparse_energy
+#print axioms FormalDP.BlockAverage.sparse_norm
+#print axioms FormalDP.BlockAverage.weights_apply
+
+/-! Compute the exact response second moment and local clipped moments under the original Gaussian law. -/
+#print axioms FormalDP.FeatureRegression.clipped_moment
+#print axioms FormalDP.FeatureRegression.error_coordinate
+#print axioms FormalDP.FeatureRegression.error_memLp
+#print axioms FormalDP.FeatureRegression.error_second
+#print axioms FormalDP.FeatureRegression.measurable_draw
+#print axioms FormalDP.FeatureRegression.response_memLp
+#print axioms FormalDP.FeatureRegression.response_second
+#print axioms FormalDP.FeatureRegression.scalar_law
+#print axioms FormalDP.FeatureRegression.shifted_second
+
+/-! Construct a single private message per client for regression classes with local approximants. -/
+#print axioms FormalDP.LocalRelease.achieves
+#print axioms FormalDP.LocalRelease.contrast_eq
+#print axioms FormalDP.LocalRelease.coordinate_memLp
+#print axioms FormalDP.LocalRelease.deterministic
+#print axioms FormalDP.LocalRelease.diameter
+#print axioms FormalDP.LocalRelease.frame_sq
+#print axioms FormalDP.LocalRelease.measurable_vector
+#print axioms FormalDP.LocalRelease.sampling_energy
+#print axioms FormalDP.LocalRelease.size_nonneg
+#print axioms FormalDP.LocalRelease.vector_energy
+#print axioms FormalDP.LocalRelease.vector_mean
+#print axioms FormalDP.LocalRelease.vector_norm
+
+/-! Realize the minimum with a zero readout by preselecting a one-round protocol. -/
+#print axioms FormalDP.OneRound.Achieves.min
+#print axioms FormalDP.OneRound.achieves_zero
+
+/-! Optimize local regression resolution and establish the two uniform rates with the exact radius cap. -/
+#print axioms FormalDP.LocalRelease.bias_le
+#print axioms FormalDP.LocalRelease.bound_eq
+#print axioms FormalDP.LocalRelease.bound_le
+#print axioms FormalDP.LocalRelease.constant_ge
+#print axioms FormalDP.LocalRelease.depth_upper
+#print axioms FormalDP.LocalRelease.dimensionFactor_ge
+#print axioms FormalDP.LocalRelease.factor_upper
+#print axioms FormalDP.LocalRelease.levels_ge
+#print axioms FormalDP.LocalRelease.levels_le
+#print axioms FormalDP.LocalRelease.logFactor_ge
+#print axioms FormalDP.LocalRelease.noiseFactor_nonneg
+#print axioms FormalDP.LocalRelease.privacy_le
+#print axioms FormalDP.LocalRelease.rate_achieves
+#print axioms FormalDP.LocalRelease.rate_pos
+#print axioms FormalDP.LocalRelease.sample_le
+
+/-! Realize both cross moment identities of A.4 at a fixed parameter without joint versions. -/
+#print axioms FormalDP.IndexedProtocol.pointwise_decomposition
+#print axioms FormalDP.RecordSample.pointwise_site_score
+
+/-! Use a given transcript likelihood in III.3 through III.5 and B.1 through B.3 under Assumption 1. -/
+#print axioms FormalDP.IndexedProtocol.likelihood_contraction
+-- van Trees (43), p. 25, eq:functional-federated-vt-primal
+#print axioms FormalDP.IndexedProtocol.likelihood_functional_van_trees
+-- van Trees (8), p. 8, eq:main-matrix-form
+#print axioms FormalDP.IndexedProtocol.likelihood_matrix_van_trees
+-- van Trees (45), p. 25, eq:scalar-functional-closed
+#print axioms FormalDP.IndexedProtocol.likelihood_scalar_van_trees
+#print axioms FormalDP.RecordSample.Likelihood.AssumptionOne.ae_projects
+#print axioms FormalDP.RecordSample.Likelihood.AssumptionOne.contrasts
+#print axioms FormalDP.RecordSample.Likelihood.AssumptionOne.error_matrix
+#print axioms FormalDP.RecordSample.Likelihood.AssumptionOne.finite
+#print axioms FormalDP.RecordSample.Likelihood.AssumptionOne.information_unique
+#print axioms FormalDP.RecordSample.Likelihood.AssumptionOne.integrable_information
+-- van Trees (39), p. 17, eq:transcript-score-projection
+#print axioms FormalDP.RecordSample.Likelihood.AssumptionOne.score_identities
+#print axioms FormalDP.RecordSample.Regularity.assumptionOne
+
+/-! Compare trace, optimized matrix, observed Fisher and Bayes bounds on the same transcript. -/
+-- van Trees (5), p. 6, eq:trace-transcript-information-contraction
+#print axioms FormalDP.IndexedProtocol.likelihood_trace_contraction
+#print axioms FormalDP.IndexedProtocol.likelihood_trace_van_trees
+#print axioms FormalDP.RecordSample.common_minimax
+#print axioms FormalDP.RecordSample.common_site_information
+#print axioms FormalDP.RecordSample.common_trace_budget
+#print axioms FormalDP.RecordSample.trace_budget_integrable
+#print axioms FormalDP.RecordSample.trace_le_matrix
+
+/-! Resolution bounds for independent, nonidentical records within sites. -/
+#print axioms FormalDP.Resolution.sample_bound
+
+/-! Both IV.8 rates with independent, record-specific design laws. -/
+#print axioms FormalDP.SobolevRegression.general_records
+#print axioms FormalDP.SobolevRegression.homogeneous_records
+#print axioms FormalDP.SobolevRegression.recordMinimax_iid
+#print axioms FormalDP.SobolevRegression.recordSample_info
+#print axioms FormalDP.SobolevRegression.recordSample_law
+#print axioms FormalDP.SobolevRegression.record_of_blocks
+
+/-! Verify Assumption 1 for arbitrary features and varying design laws in IV.8. -/
+#print axioms FormalDP.SobolevRegression.recordSample_enveloped
+#print axioms FormalDP.SobolevRegression.record_regularity
+
+/-! Specialize the two record-specific IV.8 rates to the Sobolev–Slobodeckij class. -/
+#print axioms FormalDP.WeakSobolevRates.regression_records
+#print axioms FormalDP.WeakSobolevRates.regression_records_homogeneous
+
+/-! Transfer the supremum of a risk to parameters accessible by interior rays. -/
+#print axioms FormalDP.RegularExperiment.ray_risk_le_liminf
+#print axioms FormalDP.RegularExperiment.sup_risk_eq_of_rays
+
+/-! Identify open- and closed-ball projected risks protocol by protocol in IV.5. -/
+#print axioms FormalDP.FedGaussian.target_ball_eq
+#print axioms FormalDP.FedGaussian.target_open
+#print axioms FormalDP.FederatedSample.projected_ball_eq
+
+/-! Assemble the original independent record densities into a single dominated site. -/
+#print axioms FormalDP.DominatedSite.ofRecords_finite
+#print axioms FormalDP.DominatedSite.ofRecords_finite_at
+#print axioms FormalDP.DominatedSite.ofRecords_gradient
+#print axioms FormalDP.DominatedSite.ofRecords_information
+#print axioms FormalDP.DominatedSite.ofRecords_law
+#print axioms FormalDP.DominatedSite.ofRecords_record
+#print axioms FormalDP.DominatedSite.record_ofRecords
+
+/-! Use the original iid likelihood for both III.1–III.2 and III.3–III.4. -/
+#print axioms FormalDP.DominatedFamily.iidRecords_common
+#print axioms FormalDP.DominatedFamily.iidRecords_finite
+#print axioms FormalDP.DominatedFamily.iidRecords_information
+#print axioms FormalDP.DominatedFamily.iidRecords_integrable_iff
+-- van Trees (4), p. 6, eq:homogeneous-independent-client-model
+#print axioms FormalDP.DominatedFamily.iidRecords_law
+#print axioms FormalDP.DominatedFamily.iidRecords_regular
+#print axioms FormalDP.DominatedFamily.iidRecords_regular_iff
+#print axioms FormalDP.DominatedFamily.iidRecords_score
+#print axioms FormalDP.DominatedFamily.iid_assumptionOne
+#print axioms FormalDP.DominatedFamily.iid_value
+#print axioms FormalDP.IndexedProtocol.iid_likelihood
+
+/-! Derive both homogeneous rates for arbitrary public observations with either dominance condition. -/
+#print axioms FormalDP.DominatedFamily.precision_bounds
+#print axioms FormalDP.FedRate.equal_precision
+#print axioms FormalDP.IndexedProtocol.direct_rate
+#print axioms FormalDP.IndexedProtocol.iid_integrated_contraction
+#print axioms FormalDP.IndexedProtocol.likelihood_rate
+
+/-! Construct the measurable isotropic allocation and characterize every optimal total. -/
+#print axioms FormalDP.AllocationData.isotropic_optimal_iff
+#print axioms FormalDP.AllocationData.uniformAllocation_contribution
+#print axioms FormalDP.AllocationData.uniformAllocation_feasible
+#print axioms FormalDP.AllocationData.uniformAllocation_total
+
+/-! Exhibit nonscalar optimal allocations for two isotropic clients. -/
+#print axioms FormalDP.InformationExamples.pair_budget
+#print axioms FormalDP.InformationExamples.pair_feasible
+#print axioms FormalDP.InformationExamples.pair_optimal
+#print axioms FormalDP.InformationExamples.pair_scalar_iff
+
+/-! Verify raw, client, full data and transcript score covariance identities on the original laws. -/
+#print axioms FormalDP.RecordSample.Likelihood.AssumptionOne.full_identities
+-- van Trees (38), p. 17, eq:raw-score-regularity
+#print axioms FormalDP.RecordSample.Likelihood.AssumptionOne.raw_identities
+#print axioms FormalDP.RecordSample.Likelihood.AssumptionOne.score_covariance
+
+/-! Preserve the A.2 whitened trace under invertible congruence, including singular information. -/
+#print axioms FormalDP.informationTrace_invariant
+#print axioms FormalDP.informationTrace_pullback
+#print axioms FormalDP.informationTrace_recover
+#print axioms FormalDP.informationTrace_restrict
+#print axioms FormalDP.informationTrace_restrict_eq_iff
+#print axioms FormalDP.informationTrace_restrict_eq_iff_factor
+#print axioms FormalDP.restrictionProjection_fix
+#print axioms FormalDP.restrictionProjection_spec
+
+/-! Commute score projection with rectangular parameter changes and compare actual channel information. -/
+#print axioms FormalDP.Score.pullback_comp
+#print axioms FormalDP.Score.pullback_fisher
+#print axioms FormalDP.Score.pullback_id
+#print axioms FormalDP.Score.pullback_independent
+#print axioms FormalDP.Score.pullback_kernel
+#print axioms FormalDP.Score.pullback_kernel_matrix
+#print axioms FormalDP.Score.pullback_matrix
+#print axioms FormalDP.Score.pullback_trace_eq_iff
+#print axioms FormalDP.Score.pullback_trace_equiv
+#print axioms FormalDP.Score.pullback_trace_le
+#print axioms FormalDP.Score.pullback_trace_recover
+
+/-! Prove invariance of the actual channel trace under affine reparameterization. -/
+#print axioms FormalDP.RegularExperiment.affineSubmodel_law
+#print axioms FormalDP.RegularExperiment.affineSubmodel_score
+#print axioms FormalDP.RegularExperiment.affineSubmodel_trace
+#print axioms FormalDP.RegularExperiment.affineSubmodel_trace_equiv
+
+/-! Derive A.1 from the prescribed log gradient alone and preserve A.2 across affine charts. -/
+#print axioms FormalDP.singleClient_affine_trace
+#print axioms FormalDP.singleClient_likelihood_trace
+
+/-! Lift a public stopping event from one data law to every input under sample privacy. -/
+#print axioms FormalDP.IndexedProtocol.stopped_private_of_terminal
+#print axioms FormalDP.IndexedProtocol.terminal_private_iff_path_of_ae
+#print axioms FormalDP.IndexedProtocol.terminal_private_iff_stopped_of_ae
+#print axioms FormalDP.IndexedProtocol.terminates_of_private
+#print axioms FormalDP.IndexedProtocol.uniform_stop_event
+
+/-! Identify the exact isotropic and coordinate programs for heterogeneous record experiments. -/
+#print axioms FormalDP.RecordSample.commuting_value
+#print axioms FormalDP.RecordSample.coordinateTarget
+#print axioms FormalDP.RecordSample.isotropic_value
+#print axioms FormalDP.RecordSample.problem_constant
+#print axioms FormalDP.RecordSample.target_in_basis
+#print axioms FormalDP.RecordSample.target_value
+
+/-! Identify the exact real Gaussian response laws for regression and whole-curve records. -/
+#print axioms FormalDP.ScalarObservation.common_map
+#print axioms FormalDP.ScalarObservation.gaussian
+#print axioms FormalDP.ScalarObservation.independent_map
+#print axioms FormalDP.ScalarObservation.input_map
+-- van Trees (14), p. 12, eq:app-homogeneous-linear-regression-model
+#print axioms FormalDP.ScalarObservation.linear_map
+#print axioms FormalDP.ScalarObservation.measurable_privateRead
+#print axioms FormalDP.ScalarObservation.measurable_publicRead
+#print axioms FormalDP.ScalarObservation.measurable_read
+#print axioms FormalDP.ScalarObservation.one_surjective
+#print axioms FormalDP.ScalarObservation.read_observe
+-- van Trees (28), p. 15, eq:app-nonparametric-regression-model
+#print axioms FormalDP.ScalarObservation.regression_map
+
+/-! Transport the public minimax criterion using an encoding for each independent record. -/
+#print axioms FormalDP.federatedMinimaxRisk_encode_product
+
+/-! Preserve the exact minimax risks for real responses with all original public observations. -/
+#print axioms FormalDP.CurveRates.commonRiskOn_eq_real
+#print axioms FormalDP.CurveRates.independentRiskOn_eq_real
+#print axioms FormalDP.FedGaussian.projected_eq_real
+#print axioms FormalDP.FedGaussian.regression_eq_real
+#print axioms FormalDP.SobolevRegression.recordMinimax_eq_real
+
+/-! Extend the zero-smoothness lower bound to record-specific finite designs without a density bound. -/
+#print axioms FormalDP.WeakSobolevRates.finite_record_evaluations
+#print axioms FormalDP.WeakSobolevRates.regression_records_zero
+
+/-! Rank-one parameter and linear-target lower bounds. -/
+#print axioms FormalDP.RankOne.linear_lower
+#print axioms FormalDP.RankOne.parameter_lower
+
+/-! Lower bounds under partial coverage and on an orthonormal target. -/
+#print axioms FormalDP.FeatureRecords.missing_lower
+#print axioms FormalDP.FeatureRecords.missing_matrix_lower
+#print axioms FormalDP.FeatureRecords.targetJoint_projection_lower
+
+/-! Bradley-Terry trace lower bounds under the resistance condition. -/
+-- van Trees (27), p. 14, eq:app-bradley-terry-rate
+#print axioms FormalDP.ComparisonGraph.rate_grouped_lower
+-- van Trees (26), p. 14, eq:app-bradley-terry-graph-condition
+#print axioms FormalDP.ComparisonGraph.rate_lower
+
+/-! Trace lower bound on the homogeneous unit-weight comparison graph. -/
+#print axioms FormalDP.ComparisonGraph.rate_homogeneous_lower
+
+/-! Grid obstruction in the spatial L² comparison class, including zero L² deviations. -/
+#print axioms FormalDP.WeakSobolevRates.common_grid_lower
+
+/-! Fourier ellipsoid comparison and dimension-independent spectral blocks. -/
+#print axioms FormalDP.Sobolev.ball_subset_maxFrequencyBall
+#print axioms FormalDP.Sobolev.maxFrequencyBall_one
+#print axioms FormalDP.Sobolev.maxFrequencyBall_subset_ball
+#print axioms FormalDP.Sobolev.maxFrequencyWeight_indices
+#print axioms FormalDP.Sobolev.maxFrequencyWeight_le
+#print axioms FormalDP.Sobolev.maxFrequency_blocks
+#print axioms FormalDP.Sobolev.weight_le_maxFrequencyWeight
+#print axioms FormalDP.Sobolev.weightedPolynomials_mono
+
+/-! Both IV.8 lower bounds with constants independent of dimension for the maximum-frequency norm. -/
+#print axioms FormalDP.SobolevRegression.maxFrequency_general
+#print axioms FormalDP.SobolevRegression.maxFrequency_homogeneous
+
+/-! The nonprivate identity and trace steps for a supplied transcript likelihood. -/
+#print axioms FormalDP.RecordSample.Likelihood.AssumptionOne.identity_risk
+#print axioms FormalDP.RecordSample.Likelihood.AssumptionOne.total_posDef
+
+/-! Transfer all lower bounds to pure DP on the actual indexed public observation. -/
+#print axioms FormalDP.IndexedProtocol.private_path_of_pure
+#print axioms FormalDP.IndexedProtocol.pure_transcript
+#print axioms FormalDP.IsRecordPure.toPrivate
+#print axioms FormalDP.RoundProtocol.isPure_iff_record
+#print axioms FormalDP.isRecordPure_zero_iff
+#print axioms FormalDP.publicMinimaxRisk_le_pure_observation
+
+/-! Polar integration and dimension dependence of fractional Sobolev energies. -/
+#print axioms FormalDP.TrigonometricSystem.fractionalCost_le
+#print axioms FormalDP.TrigonometricSystem.radialFactor_nonneg
+#print axioms FormalDP.TrigonometricSystem.radialFactor_peak
+#print axioms FormalDP.TrigonometricSystem.radialFactor_seven
+#print axioms FormalDP.TrigonometricSystem.radialFactor_step
+#print axioms FormalDP.TrigonometricSystem.weakBound_pos
+#print axioms FormalDP.TrigonometricSystem.weakCost_le
+#print axioms FormalDP.TrigonometricSystem.weakCost_uniform
+
+/-! Uniform rounding for the homogeneous regression lower bound in IV.8. -/
+#print axioms FormalDP.SobolevRegression.homogeneous_uniform
+
+/-! Dimension dependence of coefficient balls for the in-domain weak Sobolev norm. -/
+#print axioms FormalDP.Sobolev.weakBound_pos
+#print axioms FormalDP.Sobolev.weakRadius_fractional
+#print axioms FormalDP.Sobolev.weakRadius_pos
+#print axioms FormalDP.Sobolev.weakRadius_sq
+#print axioms FormalDP.Sobolev.weak_blocks_uniform
+#print axioms FormalDP.Sobolev.weak_fractional_blocks
+
+/-! Dimension-uniform IV.8 on the in-domain Sobolev ball for orders below one. -/
+#print axioms FormalDP.WeakSobolevRates.regression_homogeneous_uniform
+#print axioms FormalDP.WeakSobolevRates.regression_uniform
+
+/-! Evaluate radial weights for differences of arbitrary integral order. -/
+#print axioms FormalDP.FractionalKernel.powerFactor_pos
+#print axioms FormalDP.FractionalKernel.powerProfile_integral
+#print axioms FormalDP.FractionalKernel.powerRadial_bound
+#print axioms FormalDP.FractionalKernel.powerRadial_integral
+
+/-! Orthonormality and translation angles of plane waves on the unit cube. -/
+#print axioms FormalDP.TrigonometricSystem.planeAngle_add
+#print axioms FormalDP.TrigonometricSystem.planeAngle_le
+#print axioms FormalDP.TrigonometricSystem.planeSeries_component
+#print axioms FormalDP.TrigonometricSystem.planeSeries_continuous
+#print axioms FormalDP.TrigonometricSystem.planeSeries_norm_sq
+#print axioms FormalDP.TrigonometricSystem.planeWave_continuous
+#print axioms FormalDP.TrigonometricSystem.planeWave_correlation
+#print axioms FormalDP.TrigonometricSystem.planeWave_orthogonal
+
+/-! Measure and estimate arbitrary in-domain differences of a plane wave series. -/
+#print axioms FormalDP.TrigonometricSystem.planeMultiplier_le
+#print axioms FormalDP.TrigonometricSystem.planeWave_shift
+#print axioms FormalDP.TrigonometricSystem.point_vectorShift
+#print axioms FormalDP.TrigonometricSystem.vectorDifference_measurable
+#print axioms FormalDP.TrigonometricSystem.vectorDifference_planeSeries
+#print axioms FormalDP.TrigonometricSystem.vectorDomain_joint
+#print axioms FormalDP.TrigonometricSystem.vectorDomain_measurable
+#print axioms FormalDP.TrigonometricSystem.vectorDomain_mono
+#print axioms FormalDP.TrigonometricSystem.vectorEnergy_measurable
+#print axioms FormalDP.TrigonometricSystem.vectorEnergy_planeSeries
+#print axioms FormalDP.TrigonometricSystem.vectorShift_continuous
+#print axioms FormalDP.TrigonometricSystem.vectorShift_mem
+
+/-! Absorb powers of the dimension in radial estimates for arbitrary-order differences. -/
+#print axioms FormalDP.TrigonometricSystem.powerCost_le_vectorCost
+#print axioms FormalDP.TrigonometricSystem.radialBound_nonneg
+#print axioms FormalDP.TrigonometricSystem.radialFactor_mul_pow_le
+#print axioms FormalDP.TrigonometricSystem.vectorCost_nonneg
+
+/-! Evaluate vector differences at order one and bound all orders uniformly in dimension. -/
+#print axioms FormalDP.TrigonometricSystem.displacement_map
+#print axioms FormalDP.TrigonometricSystem.point_map
+#print axioms FormalDP.TrigonometricSystem.vectorConstant_pos
+#print axioms FormalDP.TrigonometricSystem.vectorNormSq_le
+#print axioms FormalDP.TrigonometricSystem.vectorSeminorm_one
+#print axioms FormalDP.TrigonometricSystem.vectorSeminorm_planeSeries
+#print axioms FormalDP.TrigonometricSystem.vectorSeminorm_swap
+#print axioms FormalDP.TrigonometricSystem.vectorShift_sub
+
+/-! Fit orthogonal plane wave blocks inside the cube with constants independent of dimension. -/
+#print axioms FormalDP.Sobolev.eval_planeFeatures
+#print axioms FormalDP.Sobolev.planeVectors_continuous
+#print axioms FormalDP.Sobolev.vectorBall_eq_weakBall
+#print axioms FormalDP.Sobolev.vectorBound_pos
+#print axioms FormalDP.Sobolev.vector_blocks
+
+/-! Proposition IV.8 for all positive smoothness with dimension-independent constants on a cube. -/
+-- van Trees (29), p. 15, eq:app-nonparametric-regression-general-rate
+#print axioms FormalDP.SobolevRegression.vector_general
+-- van Trees (30), p. 15, eq:app-nonparametric-regression-homogeneous-rate
+#print axioms FormalDP.SobolevRegression.vector_homogeneous
+
+/-! Identify the fractional Ky Fan sum at integer cutoffs and after rank saturation. -/
+-- van Trees (9), p. 8, eq:main-fractional-ky-fan
+-- van Trees (40), p. 24, eq:supp-fractional-ky-fan
+#print axioms FormalDP.fractionalKyFan_floor
+-- van Trees (41), p. 24, eq:supp-fractional-spectral-allocation
+#print axioms FormalDP.fractionalKyFan_projection_capped
+#print axioms FormalDP.paddedEigenvalue_eq_zero_iff
+#print axioms FormalDP.paddedEigenvalue_nonneg
+#print axioms FormalDP.paddedEigenvalue_pos_iff
+#print axioms FormalDP.spectralPrice_eq_zero_iff
+
+/-! Express the rectangular and identity trace rewards as attained suprema. -/
+-- van Trees (42), p. 24, eq:inverse-trace-variational
+#print axioms FormalDP.inverseTrace_variational
+#print axioms FormalDP.traceReward_iSup
+#print axioms FormalDP.traceReward_isGreatest
+
+/-! Recover the joint local updates and the server response from a completed public round. -/
+-- van Trees (1), p. 5
+#print axioms FormalDP.IndexedProtocol.roundOutput_client
+#print axioms FormalDP.IndexedProtocol.roundOutput_finish
+#print axioms FormalDP.IndexedProtocol.roundOutput_joint
+#print axioms FormalDP.IndexedProtocol.roundOutput_measurable
+#print axioms FormalDP.IndexedProtocol.roundOutput_product
+-- van Trees (2), p. 5
+#print axioms FormalDP.IndexedProtocol.roundOutput_server
+
+/-! Identify the one-curve score and both information inequalities at the two perturbation scales. -/
+-- van Trees (49), p. 33, eq:app-functional-common-one-curve-information-bound
+#print axioms FormalDP.CurveExperiments.common_scaled
+-- van Trees (47), p. 32, eq:app-functional-independent-one-curve-information-bound
+#print axioms FormalDP.CurveExperiments.independent_scaled
+
+/-! Identify the heterogeneous record marginals, joint product law and independence. -/
+#print axioms FormalDP.RecordSample.record_independent
+#print axioms FormalDP.RecordSample.record_marginal
+-- van Trees (6), p. 7, eq:heterogeneous-independent-client-model
+#print axioms FormalDP.RecordSample.record_product
+
+/-! Recover the actual sampling design from a noisy curve record under either observation scheme. -/
+-- van Trees (35), p. 16, eq:app-functional-common-design
+#print axioms FormalDP.ScalarObservation.common_locations
+#print axioms FormalDP.ScalarObservation.common_model
+-- van Trees (32), p. 15, eq:app-functional-independent-design
+#print axioms FormalDP.ScalarObservation.independent_locations
+-- van Trees (31), p. 15, eq:app-functional-mean-model
+#print axioms FormalDP.ScalarObservation.independent_model
+#print axioms FormalDP.ScalarObservation.located_locations
+
+/-! Sub-Gaussian exponential-square moments. -/
+#print axioms FormalDP.HasPsiTwoBound.of_subgaussian
+#print axioms FormalDP.HasPsiTwoBound.zero
+
+/-! Pointwise moment class for random curves. -/
+#print axioms FormalDP.RandomCurve.deterministic_mem_psi
+#print axioms FormalDP.RandomCurve.perturbed_mem_psi
+
+/-! IV.9 and IV.10 with a centered pointwise exponential-square moment bound. -/
+#print axioms FormalDP.SubgaussianCurves.commonRisk_eq_real
+#print axioms FormalDP.SubgaussianCurves.common_at
+-- van Trees (36), p. 16, eq:app-functional-common-general-rate
+#print axioms FormalDP.SubgaussianCurves.common_general
+-- van Trees (37), p. 16, eq:app-functional-common-homogeneous-rate
+#print axioms FormalDP.SubgaussianCurves.common_homogeneous
+#print axioms FormalDP.SubgaussianCurves.grid
+#print axioms FormalDP.SubgaussianCurves.independentRisk_eq_real
+#print axioms FormalDP.SubgaussianCurves.independent_at
+-- van Trees (33), p. 16, eq:app-functional-independent-general-rate
+#print axioms FormalDP.SubgaussianCurves.independent_general
+-- van Trees (34), p. 16, eq:app-functional-independent-homogeneous-rate
+#print axioms FormalDP.SubgaussianCurves.independent_homogeneous

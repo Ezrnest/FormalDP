@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FormalDP · Proof explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/cytoscape.min.js"></script>
+  <script defer src="vendor/dagre.min.js"></script>
+  <script defer src="vendor/cytoscape-dagre.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#view=overview"><span class="brand-mark">F</span><span>FormalDP <small>PROOF EXPLORER</small></span></a>
+    <nav aria-label="Graph views">
+      <button data-view="overview">Overview</button><button data-view="module">Modules</button>
+      <button data-view="theorem">Theorems</button><button data-view="paper">Papers</button>
+    </nav>
+    <button id="share" class="quiet">Copy link ↗</button>
+  </header>
+  <main>
+    <aside class="sidebar">
+      <div class="eyebrow">EXPLORE THE LIBRARY</div>
+      <h1>Find a proof</h1>
+      <label class="paper-scope">Scope
+        <select id="regime">
+          <option value="all">All topics</option>
+          <option value="zcdp">zCDP efficiency</option>
+          <option value="dp">(ε, δ)-DP efficiency</option>
+          <option value="vantrees">van Trees bounds</option>
+          <option value="finite">Finite-sample results</option>
+        </select>
+      </label>
+      <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Theorem, module or label" aria-label="Search by theorem, module or paper label"></label>
+      <div id="search-results" aria-live="polite"></div>
+      <div id="browse">
+        <div class="section-label">Topics <span id="topic-count"></span></div>
+        <div id="topics"></div>
+        <div class="sidebar-note">Click a node for details.<br>Double-click to focus on its dependencies.<br>Scroll to zoom and drag to pan.</div>
+      </div>
+      <footer id="snapshot"></footer>
+    </aside>
+    <section class="canvas-panel" aria-label="Interactive dependency graph">
+      <div class="graph-heading"><div><div id="breadcrumb" class="eyebrow"></div><h2 id="graph-title">Library overview</h2></div><span id="graph-count" class="count-pill"></span></div>
+      <div class="toolbar">
+        <label>Direction <select id="direction"><option value="dependencies">Dependencies</option><option value="users">Used by</option><option value="both">Both</option></select></label>
+        <label>Depth <select id="depth"><option value="1">One step</option><option value="2">Two steps</option><option value="all">Full chain</option></select></label>
+        <label class="check"><input type="checkbox" id="external">External</label>
+        <label class="check"><input type="checkbox" id="generated">Generated</label>
+        <label>Nodes <select id="limit"><option value="180">180</option><option value="500">500</option><option value="all">All</option></select></label>
+        <button id="clear-focus" class="quiet">Clear focus</button>
+        <span id="focus-hint" class="focus-hint" role="status">Select a node to change direction or depth.</span>
+      </div>
+      <div id="graph" role="img" aria-label="Zoomable mathematical dependency graph"></div>
+      <div id="empty" hidden></div>
+      <div id="notice" role="status"></div>
+      <div class="graph-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="fit">Fit</button></div>
+      <div class="graph-legend">Dependency <span class="edge-sample">⟶</span> User <span id="edge-explanation"></span></div>
+    </section>
+    <aside class="details" id="details" aria-label="Selection details"></aside>
+  </main>
+  <noscript>Enable JavaScript to explore the dependency graph.</noscript>
+</body>
+</html>

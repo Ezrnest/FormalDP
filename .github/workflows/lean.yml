@@ -1,0 +1,69 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      LEAN_NUM_THREADS: '2'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Test the paper inventory, documentation links and axiom report validation
+        run: |
+          python3 -m unittest discover -s tests -q
+          python3 scripts/test_van_trees.py -q
+          python3 scripts/check_van_trees.py
+
+      - name: Install Elan
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --show-error --silent --location --retry 3 \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+            --output elan.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum --check
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the pinned toolchain and required Mathlib cache
+        shell: bash
+        run: |
+          lean --version
+          # Limit disk usage to our direct Mathlib imports and their dependencies.
+          git grep -h '^import Mathlib' -- 'FormalDP/*.lean' | cut -d' ' -f2 | sort -u > "$RUNNER_TEMP/mathlib-modules"
+          mapfile -t modules < "$RUNNER_TEMP/mathlib-modules"
+          lake exe cache get "${modules[@]}"
+          df -h .
+
+      # The checker runs scripts/test_verification_inputs.py, verifies locked
+      # dependencies, runs lake build and regenerates the transitive axiom report.
+      - name: Test verification inputs, build Lean and audit public theorems
+        run: python3 scripts/check_formalization.py --lean-only
+
+      - name: Require unchanged dependency locks and axiom report
+        run: |
+          git ls-files --error-unmatch lean-toolchain lake-manifest.json notes/axiom-audit.txt
+          git diff --exit-code HEAD -- lean-toolchain lake-manifest.json notes/axiom-audit.txt
