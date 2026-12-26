@@ -32,9 +32,10 @@ class ReleaseTests(unittest.TestCase):
             dep, = tomllib.loads(toml)["require"]
             self.assertEqual(dep["name"], config["name"])
             self.assertEqual(dep["git"], "https://github.com/Ezrnest/FormalDP.git")
+            self.assertRegex(dep["rev"], r"^[0-9a-f]{40}$")
             snippet, = [s for s in re.findall(r"```lean\n(.*?)```", text, re.S)
                         if s.startswith("import FormalDP.Privacy.ApproximateDP\n")]
-            snippets.append(snippet)
+            snippets.append((dep, snippet))
         self.assertEqual(*snippets)
 
     def test_paper_inventory_and_hashes(self):

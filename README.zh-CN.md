@@ -104,16 +104,18 @@ python3 scripts/check_formalization.py --lean-only
 
 ## 使用与引用
 
-在使用相同 [Lean 工具链](lean-toolchain) 的项目中，将以下依赖加入 `lakefile.toml`。
+在使用相同 [Lean 工具链](lean-toolchain) 的项目中，将 FormalDP 公开仓的完整提交号写入 `lakefile.toml`。以下示例选用适配 Lean 4.37.1 的版本。
 
 ```toml
 [[require]]
 name = "FormalDP"
 git = "https://github.com/Ezrnest/FormalDP.git"
-rev = "main"
+rev = "6dcf5517f43944572698bc5e8378024c5b5d2d45"
 ```
 
-在使用方项目中运行 `lake update FormalDP`，提交生成的 `lake-manifest.json` 即可锁定版本。下面的例子说明，放宽任一隐私预算后，原有机制仍满足相应的隐私条件。
+首次加入或有意更新依赖时运行 `lake update FormalDP`。确认 `lake-manifest.json` 记录了同一个提交号，再将两个文件一起提交。日常构建沿用已有依赖锁。
+
+下面的例子说明，放宽任一隐私预算后，原有机制仍满足相应的隐私条件。
 
 ```lean
 import FormalDP.Privacy.ApproximateDP

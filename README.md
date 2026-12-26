@@ -134,16 +134,18 @@ To look up a numbered equation in the federated paper, run `python3 scripts/chec
 
 ## Reuse the library
 
-In a Lean project using the same [toolchain](lean-toolchain), add this dependency to `lakefile.toml`.
+In a Lean project using the same [toolchain](lean-toolchain), pin a public FormalDP commit in `lakefile.toml`. This example uses a revision for Lean 4.37.1.
 
 ```toml
 [[require]]
 name = "FormalDP"
 git = "https://github.com/Ezrnest/FormalDP.git"
-rev = "main"
+rev = "6dcf5517f43944572698bc5e8378024c5b5d2d45"
 ```
 
-Run `lake update FormalDP` in your project and commit the resulting `lake-manifest.json` to pin the revision. For example, increasing either privacy budget preserves the guarantee.
+Run `lake update FormalDP` when adding or changing the dependency. Check that `lake-manifest.json` records the same commit, then commit both files. Ordinary builds reuse the lock.
+
+For example, increasing either privacy budget preserves the guarantee.
 
 ```lean
 import FormalDP.Privacy.ApproximateDP
