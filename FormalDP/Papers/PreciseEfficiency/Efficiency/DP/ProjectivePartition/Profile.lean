@@ -293,8 +293,8 @@ theorem dpPartitionDist_eq_two_mul_halfNorm {μ : Measure X} (f g : TangentL1 μ
 "the un-halved object sits at twice the manuscript's distance". -/
 theorem dpPartitionDist_two_smul {μ : Measure X} (x y : TangentL1 μ) :
     dist ((2 : ℝ) • x) ((2 : ℝ) • y) = 2 * dist x y := by
-  rw [dpPartitionDist_eq_two_mul_halfNorm, dpPartitionDist_eq_two_mul_halfNorm,
-    ← smul_sub, TangentL1.halfNorm_smul]
+  rw [dpPartitionDist_eq_two_mul_halfNorm, dpPartitionDist_eq_two_mul_halfNorm]
+  erw [← smul_sub, TangentL1.halfNorm_smul]
   norm_num
 
 /-- The manuscript's half norm `½E_0|g|` coincides with the library norm of the
@@ -673,15 +673,16 @@ def dpAmbientScoreCore (P₀ : Measure X) (s₀ : X → E p) (hs₀ : Integrable
   toFun h := halfTangentCoordinate (fun x => ⟪s₀ x, h⟫) (hs₀.inner_const h)
     (dpAmbientScoreDirection_integral_zero P₀ s₀ hs₀ hcenter h)
   map_add' h k := by
-    have key := dpHalfTangentCoordinate_add_apply (fun x => ⟪s₀ x, h⟫) (fun x => ⟪s₀ x, k⟫)
+    have key := dpHalfTangentCoordinate_add_apply (μ := P₀) (fun x => ⟪s₀ x, h⟫) (fun x => ⟪s₀ x, k⟫)
       (hs₀.inner_const h) (hs₀.inner_const k)
       (dpAmbientScoreDirection_integral_zero P₀ s₀ hs₀ hcenter h)
       (dpAmbientScoreDirection_integral_zero P₀ s₀ hs₀ hcenter k)
       (by
-        rw [integral_add (hs₀.inner_const h) (hs₀.inner_const k),
+        rw [integral_add (f := fun x => ⟪s₀ x, h⟫) (g := fun x => ⟪s₀ x, k⟫)
+          (hs₀.inner_const h) (hs₀.inner_const k),
           dpAmbientScoreDirection_integral_zero P₀ s₀ hs₀ hcenter h,
           dpAmbientScoreDirection_integral_zero P₀ s₀ hs₀ hcenter k, add_zero])
-    simpa only [inner_add_right] using key
+    simpa only [inner_add_right] using! key
   map_smul' c h := by
     have key := dpHalfTangentCoordinate_mul (fun x => ⟪s₀ x, h⟫) (hs₀.inner_const h)
       (dpAmbientScoreDirection_integral_zero P₀ s₀ hs₀ hcenter h) c
@@ -818,7 +819,7 @@ def dpPartitionStateLaw {d : ℕ} (T : E d →L[ℝ] dpPartitionProfileSpace d)
 instance dpPartitionStateLaw_isProbabilityMeasure {d : ℕ}
     (T : E d →L[ℝ] dpPartitionProfileSpace d) (q : CategoricalParameter d) :
     IsProbabilityMeasure (dpPartitionStateLaw T q) :=
-  Measure.isProbabilityMeasure_map T.continuous.measurable.aemeasurable
+  (Measure.isProbabilityMeasure_map_iff T.continuous.measurable.aemeasurable).mpr inferInstance
 
 theorem dpPartitionStateLaw_coe {d : ℕ} (T : E d →L[ℝ] dpPartitionProfileSpace d)
     (q : CategoricalParameter d) :
@@ -951,7 +952,7 @@ theorem dpPartitionCellScoreFunction_mergeNullCells (P₀ : Measure X) [IsProbab
   funext a
   have hae : mergeNullCells (P := P₀) f c₀ ⁻¹' {a} =ᵐ[P₀] f ⁻¹' {a} := by
     filter_upwards [mergeNullCells_ae_eq (P := P₀) f c₀] with x hx
-    show (mergeNullCells (P := P₀) f c₀ x ∈ ({a} : Set (Option (Fin d)))) =
+    show (mergeNullCells (P := P₀) f c₀ x ∈ ({a} : Set (Option (Fin d)))) ↔
       (f x ∈ ({a} : Set (Option (Fin d))))
     simp only [Set.mem_singleton_iff, hx]
   simp only [dpPartitionCellScoreFunction]

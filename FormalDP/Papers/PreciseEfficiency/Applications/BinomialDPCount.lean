@@ -28,10 +28,12 @@ theorem binomialDPCountCoordinates_apply (x : CountChannelCentered (Option (Fin 
       ![-x.val none/2 - x.val (some 0)/6 + x.val (some 1)/6 + x.val (some 2)/2,
         x.val none - x.val (some 0) - x.val (some 1) + x.val (some 2),
         -x.val none + x.val (some 0) - x.val (some 1) + x.val (some 2)] := by
+  unfold binomialDPCountCoordinates
+  erw [CountChannelCentered.readout_apply]
   apply PiLp.ext
   intro i
   fin_cases i <;>
-    simp [binomialDPCountCoordinates, CountChannelCentered.readout_apply, Matrix.mulVec,
+    simp [Matrix.mulVec,
       dotProduct, Fintype.sum_option, Fin.sum_univ_succ] <;> ring
 
 /-- Inverse coordinates `x = B u + D r`; the baseline is restored by the
@@ -52,8 +54,8 @@ theorem binomialDPCountCoordinates_from (v : E 3) :
 
 theorem binomialDPCountFrom_coordinates (x : CountChannelCentered (Option (Fin 3))) :
     binomialDPCountFromCoordinates (binomialDPCountCoordinates x) = x := by
-  have hx := x.property
-  simp [Fintype.sum_option, Fin.sum_univ_succ] at hx
+  have hx := (Fintype.sum_option x.val).symm.trans x.property
+  simp [Fin.sum_univ_succ] at hx
   rw [binomialDPCountCoordinates_apply]
   apply Subtype.ext
   funext a

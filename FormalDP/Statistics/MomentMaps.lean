@@ -422,7 +422,7 @@ theorem eventually_uniform_statistic_matrices
   let x₀ := Classical.choice (nonempty_of_isProbabilityMeasure
     (μ.withDensity (fun x => M.density θ.val x)))
   obtain ⟨δ, hδ, hd⟩ := Metric.uniformContinuous_iff.mp
-    (operatorMatrix p).lipschitz.uniformContinuous ε hε
+    (operatorMatrix p).toContinuousLinearMap.uniformContinuous ε hε
   filter_upwards [M.eventually_uniform_statistic_mean_score hC1 θ hδ,
     M.eventually_uniform_statistic_covariance θ hε] with t ht hv
   intro Φ

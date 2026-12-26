@@ -93,7 +93,7 @@ theorem truncatedLaplaceLocationDensityLaw_isProbability
   letI : IsProbabilityMeasure (truncatedLaplaceLaw κ L) :=
     truncatedLaplaceLaw_isProbability κ L hκ hL
   rw [truncatedLaplaceLocationLaw_eq_map κ L θ hκ hL]
-  exact Measure.isProbabilityMeasure_map (by fun_prop)
+  exact inferInstance
 
 /-! ### Pointwise common-support and exposed-boundary estimates -/
 
@@ -600,7 +600,7 @@ theorem isApproxDP_truncatedLaplaceRelease_of_sensitivity_of_two_radius
       approxDPFactor ε := by
     rw [approxDPFactor]
     exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr he)
-  have hmul := mul_le_mul_right' hfactor
+  have hmul := mul_le_mul_left hfactor
     (truncatedLaplaceLocationDensityLaw κ L (q T) A)
   have hdef : ENNReal.ofReal (truncatedLaplaceBoundaryMass κ L
       |q S - q T|) ≤ approxDPDefect δ := by

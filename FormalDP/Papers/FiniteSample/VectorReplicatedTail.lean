@@ -83,7 +83,7 @@ theorem vectorReplicatedScore_directionalTruncated_weighted_le [NeZero m]
   have h := vectorScoreReplicated_directionalTruncated_weighted_le M i U hU ha hε hε₁ hR hMoment
   apply le_trans ?_ h
   change (∫⁻ z, f z*T z ∂(vectorReplicatedScoreInputLaw d m n ⊗ₘ vectorReplicatedScoreFreshKernel M i)) ≤ _
-  rw [vectorReplicatedScore_lintegral_condition_on_labels _ _ (hf.mul hT)]
+  rw [vectorReplicatedScore_lintegral_condition_on_labels _ _ (hf.fun_mul hT)]
   unfold replicatedLabelLaw
   apply lintegral_mono
   intro labels

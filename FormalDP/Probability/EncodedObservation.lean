@@ -59,8 +59,7 @@ variable [IsProbabilityMeasure μ]
 theorem joint :
     MeasurePreserving (Prod.map e.encode id) (μ ⊗ₘ K)
       (μ.map e.encode ⊗ₘ K.comap e.decode e.measurable_decode) := by
-  haveI : IsProbabilityMeasure (μ.map e.encode) := Measure.isProbabilityMeasure_map
-    e.measurable_encode.aemeasurable
+  haveI : IsProbabilityMeasure (μ.map e.encode) := inferInstance
   have hm := e.measurable_encode.prodMap (measurable_id (α := V))
   refine ⟨hm,?_⟩
   ext A hA
@@ -83,20 +82,19 @@ theorem conditional (f : X → B) :
       R[f ∘ Prod.fst | MeasurableSpace.comap Prod.snd ‹MeasurableSpace V›] := by
   intro R T
   haveI : IsProbabilityMeasure (μ.map e.encode) :=
-    Measure.isProbabilityMeasure_map e.measurable_encode.aemeasurable
+    inferInstance
   let π := Prod.map e.encode (id : V → V)
   have he : (f ∘ e.decode ∘ Prod.fst) ∘ π = f ∘ Prod.fst := by
     funext z
     simp [π]
   have hm : MeasurableEmbedding π := e.embedding.prodMap MeasurableEmbedding.id
-  have hp := e.joint μ K
+  have hp : MeasurePreserving π R T := e.joint μ K
   by_cases hi : Integrable (f ∘ e.decode ∘ Prod.fst) T
   · have hh := condExp_pullback hp
       (show MeasurableSpace.comap (Prod.snd : Y × V → V) _ ≤ _ from measurable_snd.comap_le) hi
-    rw [MeasurableSpace.comap_comp] at hh
-    change T[f ∘ e.decode ∘ Prod.fst | MeasurableSpace.comap Prod.snd ‹MeasurableSpace V›] ∘ π =ᵐ[R]
-      R[(f ∘ e.decode ∘ Prod.fst) ∘ π | MeasurableSpace.comap Prod.snd ‹MeasurableSpace V›] at hh
-    rwa [he] at hh
+    rw [MeasurableSpace.comap_comp, show Prod.snd ∘ π = (Prod.snd : X × V → V) from rfl,
+      show (fun x => (f ∘ e.decode ∘ Prod.fst) (π x)) = f ∘ Prod.fst from he] at hh
+    exact hh
   have hn : ¬ Integrable (f ∘ Prod.fst) R := by
     rw [← he, ← hm.integrable_map_iff, show R.map π = T from hp.map_eq]
     exact hi

@@ -47,7 +47,7 @@ theorem finiteAlphabet_expandingWindow_minimax_liminf
     dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) Set.univ ≤
     liminf (fun n => ENNReal.ofReal ((dpSigmaSq n (ε n) (δ n))⁻¹) *
       approxDPMinimaxRisk (fun θ => categoricalLaw (q θ)) ψ n (ε n) (δ n) W
@@ -79,7 +79,7 @@ theorem exists_finiteAlphabet_efficiency_attaining_sequence
     let C := dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) Set.univ
     ∃ (R : ℕ → ℝ) (N : ∀ n, EstimatorKernel (Option (Fin d)) n m),
       (∀ n, 0 ≤ R n) ∧ Tendsto R atTop atTop ∧
@@ -126,7 +126,7 @@ theorem exists_finiteAlphabet_efficiency_attaining_sequence
       Real.continuous_sqrt.continuousAt.tendsto.comp
         (dpSigmaSq_tendsto_zero_of_tau_atTop ε δ hτ)
   let input := fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
-    lam (Real.sqrt (1 + lam)) (B h)).map countStateCenteredEmbedding_measurable.aemeasurable
+    lam (Real.sqrt (1 + lam)) (B h)).map countStateCenteredEmbedding
   have hradii : ∀ j : ℕ, ∃ ρ : ℝ, 0 < ρ ∧
       ∃ η > 0, ∀ h ∈ H j, weightedNorm W (J h - 0) ≤ ρ - η := by
     intro j
@@ -229,7 +229,7 @@ theorem exists_finiteAlphabet_efficiency_attaining_sequence
   let R := fun n => if n₀ ≤ n then r n else 0
   have heq : R =ᶠ[atTop] r := by
     filter_upwards [eventually_ge_atTop n₀] with n hn
-    simp only [R, if_pos hn]
+    simp only [R, ite_eq_left hn]
   refine ⟨R, N, ?_, hr.congr' heq.symm, ?_, hN, ?_, ?_, ?_⟩
   · intro n
     dsimp [R, r]
@@ -239,11 +239,11 @@ theorem exists_finiteAlphabet_efficiency_attaining_sequence
     rw [hn]
   · intro n
     by_cases hn : n₀ ≤ n
-    · simpa only [R, if_pos hn, H, r, σ, A, ContinuousLinearMap.comp_apply,
+    · simpa only [R, ite_eq_left hn, H, r, σ, A, ContinuousLinearMap.comp_apply,
         countStateCenteredLinearEmbedding_apply] using hn₀ n hn
     · rintro θ ⟨h, hh, rfl⟩
       change ‖A h‖ ≤ R n at hh
-      simp only [R, if_neg hn] at hh
+      simp only [R, ite_eq_right hn] at hh
       have hz : A h = 0 := norm_eq_zero.mp (le_antisymm hh (norm_nonneg _))
       have hh0 : h = 0 := hA (hz.trans A.map_zero.symm)
       simpa only [hh0, smul_zero, add_zero] using hθ₀
@@ -273,7 +273,7 @@ theorem exists_finiteAlphabet_efficiency_of_localLaw
     let C := dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) Set.univ
     ∃ (R : ℕ → ℝ) (N : ∀ n, EstimatorKernel (Option (Fin d)) n m),
       (∀ n, 0 ≤ R n) ∧ Tendsto R atTop atTop ∧
@@ -299,7 +299,7 @@ theorem exists_finiteAlphabet_efficiency_of_localLaw
     apply Eventually.of_forall
     intro n
     dsimp only
-    congr 1
+    apply congrArg (ENNReal.ofReal ((dpSigmaSq n (ε n) (δ n))⁻¹) * ·)
     unfold worstCaseQuadraticRisk
     apply iSup_congr
     intro θ
@@ -309,7 +309,7 @@ theorem exists_finiteAlphabet_efficiency_of_localLaw
     apply Eventually.of_forall
     intro n
     dsimp only
-    congr 1
+    apply congrArg (ENNReal.ofReal ((dpSigmaSq n (ε n) (δ n))⁻¹) * ·)
     symm
     apply approxDPMinimaxRisk_congr_law
     intro θ hθ
@@ -350,7 +350,7 @@ theorem finiteAlphabet_countValue_eq_canonical
     dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + (lam : ℝ))) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) Set.univ =
     dpCanonicalProjectiveConstant M.centerLaw M.score
       (M.score_integrable.integrable (by norm_num)) M.score_centered κ lam A J W := by
@@ -376,7 +376,7 @@ theorem finiteAlphabet_countValue_zero
     dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         0 (Real.sqrt (1 + (0 : ℝ))) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) Set.univ =
     ambientProfileConstant κ A J W := by
   intro M A
@@ -397,7 +397,7 @@ theorem finiteAlphabet_countValue_sampling_tendsto
     Tendsto (fun lam : ℝ≥0 => dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + (lam : ℝ))) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) Set.univ) atTop
       (𝓝 (ENNReal.ofReal (Matrix.trace (operatorMatrix m W * rectangularOperatorMatrix J *
         (finiteProbabilityInformation (categoricalWeight (q θ₀).val)

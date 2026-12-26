@@ -318,7 +318,7 @@ theorem scoreWindowRadius_nonneg {X : Type*} [MeasurableSpace X] {μ : Measure X
       '' {u : E p | ‖M.scoreHalfTangentCoordinate u‖ ≤ 1})) :
     0 ≤ M.scoreWindowRadius := by
   have hmem : (0 : E p) ∈ {u : E p | ‖M.scoreHalfTangentCoordinate u‖ ≤ 1} := by
-    rw [Set.mem_setOf_eq, M.scoreHalfTangentCoordinate_zero]
+    rw [Set.mem_ofPred_eq, M.scoreHalfTangentCoordinate_zero]
     norm_num
   have h := le_csSup hBdd ⟨(0 : E p), hmem, rfl⟩
   simpa only [scoreWindowRadius, norm_zero] using h
@@ -340,13 +340,13 @@ theorem scoreHalfTangentCoordinate_eq_zero_of_norm_eq_zero {X : Type*}
   obtain ⟨C, hC⟩ := hBdd
   have hC0 : 0 ≤ C := by
     have h := hC ⟨(0 : E p), by
-      rw [Set.mem_setOf_eq, M.scoreHalfTangentCoordinate_zero]
+      rw [Set.mem_ofPred_eq, M.scoreHalfTangentCoordinate_zero]
       norm_num, rfl⟩
     simpa using h
   have hbound : ∀ c : ℝ, |c| * ‖u‖ ≤ C := by
     intro c
     have hmem : c • u ∈ {v : E p | ‖M.scoreHalfTangentCoordinate v‖ ≤ 1} := by
-      rw [Set.mem_setOf_eq, M.scoreHalfTangentCoordinate_norm_smul, hu, mul_zero]
+      rw [Set.mem_ofPred_eq, M.scoreHalfTangentCoordinate_norm_smul, hu, mul_zero]
       norm_num
     have h := hC ⟨c • u, hmem, rfl⟩
     change ‖c • u‖ ≤ C at h
@@ -632,7 +632,7 @@ theorem privacyRegime_efficiency_tendsto_of_euclideanWindowDisplay
       (hD n) (dpTau n (ε n) (δ n)) (R n) hn (fun u hu hmem => hidLaw n u hu hmem)
   refine (mul_le_mul_right (approxDPMinimaxRisk_le M₀.modelLaw (fun θ : U => ψ θ.val)
     (M n) (hMdp n) W (T n)) _).trans ?_
-  simpa only [T, τ, Set.mem_setOf_eq] using hdisp
+  simpa only [T, τ, Set.mem_ofPred_eq] using hdisp
 
 end CentralL1DensityModel
 
@@ -785,9 +785,9 @@ theorem exists_privacyRegime_efficiency_attaining_sequence
     · rintro ⟨u, hu, rfl⟩
       change ‖M₀.scoreHalfTangentCoordinate u‖ ≤ R n at hu
       refine ⟨(τ n * σ n)⁻¹ • u, ?_, ?_⟩
-      · rw [Set.mem_setOf_eq, map_smul, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hz.le), hA]
+      · rw [Set.mem_ofPred_eq, map_smul, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hz.le), hA]
         change (τ n * σ n)⁻¹ * ‖M₀.scoreHalfTangentCoordinate u‖ ≤ r n
-        exact (inv_mul_le_iff₀ hz).mpr (by simpa only [Set.mem_setOf_eq, R, mul_comm] using hu)
+        exact (inv_mul_le_iff₀ hz).mpr (by simpa only [Set.mem_ofPred_eq, R, mul_comm] using hu)
       · dsimp only
         congr 1
         rw [smul_smul]
@@ -811,7 +811,7 @@ theorem exists_privacyRegime_efficiency_attaining_sequence
     ext θ
     change (∃ u, ‖M₀.scoreHalfTangentCoordinate u‖ ≤ R n ∧ θ.val = M₀.center + (τ n)⁻¹ • u) ↔ _
     rw [← hset n ht hz]
-    simp only [Set.mem_image, Set.mem_setOf_eq, eq_comm]
+    simp only [Set.mem_image, Set.mem_ofPred_eq, eq_comm]
   have hdomain : ∀ᶠ n in atTop, (fun h => M₀.center + (τ n)⁻¹ • h) ''
       {h | ‖M₀.scoreHalfTangentCoordinate h‖ ≤ R n} ⊆ U := by
     filter_upwards [hτpos, hscalePos, hU] with n ht hz hu
@@ -870,7 +870,7 @@ theorem exists_privacyRegime_efficiency_attaining_sequence
   let R' : ℕ → ℝ := fun n => if N ≤ n then R n else 0
   have heq : R' =ᶠ[atTop] R := by
     filter_upwards [eventually_ge_atTop N] with n hn
-    simp only [R', if_pos hn]
+    simp only [R', ite_eq_left hn]
   have hRnn' (n : ℕ) : 0 ≤ R' n := by
     dsimp [R']
     split
@@ -882,10 +882,10 @@ theorem exists_privacyRegime_efficiency_attaining_sequence
     rw [hn]
   · intro n
     by_cases hn : N ≤ n
-    · simpa only [R', if_pos hn] using hN n hn
+    · simpa only [R', ite_eq_left hn] using hN n hn
     · rintro θ ⟨u, hu, rfl⟩
       change ‖A u‖ ≤ R' n at hu
-      simp only [R', if_neg hn] at hu
+      simp only [R', ite_eq_right hn] at hu
       have hz : A u = 0 := norm_eq_zero.mp (le_antisymm hu (norm_nonneg _))
       have hu0 : u = 0 := hident (hz.trans A.map_zero.symm)
       simpa only [hu0, smul_zero, add_zero] using M₀.center_mem
@@ -1135,7 +1135,7 @@ theorem exists_refining_histogram_implementation_with_errors
       (by simpa only [div_eq_mul_inv, mul_comm] using hρn)
   obtain ⟨N, hN⟩ := eventually_atTop.mp hinside
   let R := fun n => if N ≤ n then R₀ n else 0
-  have hReq : R =ᶠ[atTop] R₀ := (eventually_ge_atTop N).mono fun n hn => if_pos hn
+  have hReq : R =ᶠ[atTop] R₀ := (eventually_ge_atTop N).mono fun n hn => ite_eq_left hn
   let D := fun n (u : E p) (S : Dataset X n) => ambientNorm M.centerLaw (fun y =>
     histogramInput (f (m n)) (fun c => (M.centerLaw (f (m n) ⁻¹' {c})).toReal)
       (γ n) S y - ambientScoreDirection M.score u y)
@@ -1176,7 +1176,7 @@ theorem exists_refining_histogram_implementation_with_errors
   have herror := herrorAll.mono fun n hn => hn κ hκ0 hκ1
   have hlimits := uniform_histogram_error_limits P (fun n u => by dsimp [P]; infer_instance)
     (fun n => {u | ‖A u‖ ≤ R n})
-    (fun n => ⟨0, by simp only [Set.mem_setOf_eq, map_zero, norm_zero]; dsimp [R]; split_ifs; exact hRnn n; exact le_rfl⟩)
+    (fun n => ⟨0, by simp only [Set.mem_ofPred_eq, map_zero, norm_zero]; dsimp [R]; split_ifs; exact hRnn n; exact le_rfl⟩)
     D (fun n u S => by
       exact div_nonneg (integral_nonneg fun y => abs_nonneg _) (by norm_num)) r R x hr hx.1
     (hx.2.congr' (hReq.symm.mono fun n hn => by rw [hn]))
@@ -1194,10 +1194,10 @@ theorem exists_refining_histogram_implementation_with_errors
     obtain ⟨u, hu, rfl⟩ := hθ
     change ‖A u‖ ≤ R n at hu
     by_cases hn : N ≤ n
-    · have hu' : ‖A u‖ ≤ R₀ n := by simpa only [R, if_pos hn] using hu
+    · have hu' : ‖A u‖ ≤ R₀ n := by simpa only [R, ite_eq_left hn] using hu
       exact hU _ (hN n hn u hu')
     · have hz : A u = 0 := norm_eq_zero.mp (le_antisymm
-        (by simpa only [R, if_neg hn] using hu) (norm_nonneg _))
+        (by simpa only [R, ite_eq_right hn] using hu) (norm_nonneg _))
       have hu0 : u = 0 := hident (hz.trans A.map_zero.symm)
       simpa only [hu0, smul_zero, add_zero] using M.center_mem
   · exact hlimits

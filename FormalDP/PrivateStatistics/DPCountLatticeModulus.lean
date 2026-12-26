@@ -215,17 +215,17 @@ theorem countSurplus_countShift_succ (c c' : DatasetCountProfile X n) {a b : X}
     by_cases hx : x = a
     · have hwx : w.val x + 1 = c.val x := by rw [hx]; exact hwa
       have hcx : c'.val x < c.val x := by rw [hx]; exact hca
-      simp only [if_pos hx]
+      simp only [ite_eq_left hx]
       omega
     · by_cases hxb : x = b
       · have hwbx : w.val x = c.val x + 1 := by rw [hxb]; exact hwb
         have hbcx : c.val x < c'.val x := by rw [hxb]; exact hbc
-        simp only [if_neg hx, Nat.add_zero]
+        simp only [ite_eq_right hx, Nat.add_zero]
         omega
       · have hwv : w.val x = c.val x := by
           have := hbal x
           simpa [hx, hxb] using this
-        simp only [if_neg hx, Nat.add_zero]
+        simp only [ite_eq_right hx, Nat.add_zero]
         rw [hwv]
   unfold countSurplus
   calc (∑ x, (w.val x - c'.val x)) + 1
@@ -242,8 +242,8 @@ theorem countProfileReach_countSurplus (c c' : DatasetCountProfile X n) :
   suffices h : ∀ m, ∀ c c' : DatasetCountProfile X n, countSurplus c c' = m →
       CountProfileReach c c' m from h _ c c' rfl
   intro m
-  induction m using Nat.strong_induction_on with
-  | h m ih =>
+  induction m using Nat.strongRecOn with
+  | ind m ih =>
     intro c c' hm
     by_cases hzero : countSurplus c c' = 0
     · have hcc : c = c' := (countSurplus_eq_zero_iff c c').mp hzero
@@ -473,7 +473,7 @@ theorem Mechanism.countReadoutChannel_probabilityTV_le_modulus
     exact_mod_cast hcast
   subst hrr
   have hfac : approxDPFactor ε ^ r = ENNReal.ofReal (Real.exp ((r : ℝ) * ε)) := by
-    rw [approxDPFactor, ← ENNReal.ofReal_pow (Real.exp_pos ε).le, ← Real.exp_nat_mul ε r]
+    rw [approxDPFactor, ← ENNReal.ofReal_pow (Real.exp_pos ε).le, ← Real.exp_natCast_mul r ε]
   have hdef : approxDPDefect δ * approxDPGeom (approxDPFactor ε) r =
       ENNReal.ofReal (δ * ∑ j ∈ Finset.range r, Real.exp ((j : ℝ) * ε)) := by
     rw [approxDPDefect, approxDPGeom_eq_sum, approxDPFactor]
@@ -484,7 +484,7 @@ theorem Mechanism.countReadoutChannel_probabilityTV_le_modulus
       ← ENNReal.ofReal_mul hδ]
     rw [Finset.mul_sum, Finset.mul_sum]
     congr 1
-    exact Finset.sum_congr rfl (fun j _ => by rw [← Real.exp_nat_mul ε j])
+    exact Finset.sum_congr rfl (fun j _ => by rw [← Real.exp_natCast_mul j ε])
   refine probabilityTV_le_of_chain_bounds (d := γ * countProfileHalfL1 c c') (r := r)
     (M.countReadoutChannel f hf c) (M.countReadoutChannel f hf c')
     hε hδ hγ hδγ hεγ ?_ ?_ ?_
@@ -536,8 +536,8 @@ private theorem mul_exp_sum_eq (hεpos : 0 < ε) (r : ℕ) :
     linarith
   have hsum_eq : (∑ j ∈ Finset.range r, Real.exp ((j : ℝ) * ε)) =
       ∑ j ∈ Finset.range r, Real.exp ε ^ j :=
-    Finset.sum_congr rfl (fun j _ => Real.exp_nat_mul ε j)
-  have hpow : Real.exp ε ^ r = Real.exp ((r : ℝ) * ε) := (Real.exp_nat_mul ε r).symm
+    Finset.sum_congr rfl (fun j _ => Real.exp_natCast_mul j ε)
+  have hpow : Real.exp ε ^ r = Real.exp ((r : ℝ) * ε) := (Real.exp_natCast_mul r ε).symm
   have hsum : (∑ j ∈ Finset.range r, Real.exp ((j : ℝ) * ε)) =
       (Real.exp ((r : ℝ) * ε) - 1) / (Real.exp ε - 1) := by
     rw [hsum_eq, eq_div_iff hden]

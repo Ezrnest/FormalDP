@@ -53,7 +53,7 @@ theorem categoricalCountVectorTruncatedLaplaceRelease_kernel_eq_pi_map
     (categoricalCountTruncatedLaplaceRelease (n := n) j (ε j) (δ j)
       (hε j) (hδ j)).markov
   rw [Kernel.finiteProd_eq_pi d _ hmarkov S]
-  congr 1
+  apply congrArg (Measure.map (fun z : Fin d → ℝ => WithLp.toLp 2 z))
   apply congrArg Measure.pi
   funext j
   rw [categoricalCountTruncatedLaplaceRelease_apply]

@@ -138,7 +138,7 @@ private theorem vectorEmpiricalMean_largeDefect_privacyTerm_le (d n : ℕ) (hn :
   have hJ : J ≤ 4 := by
     have hδp : 0 < δ := by linarith
     unfold J vectorMeanPrivacyLog
-    rw [if_neg hδp.ne']
+    rw [ite_eq_right hδp.ne']
     apply (min_le_right _ _).trans
     unfold relativeGaussianLog
     change 1 + max 0 (Real.log (a / δ)) ≤ 4

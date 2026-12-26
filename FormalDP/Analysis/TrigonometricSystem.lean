@@ -18,7 +18,7 @@ def interval : Measure unitInterval := Measure.comap Subtype.val (volume : Measu
 
 instance : IsProbabilityMeasure interval := by
   constructor
-  rw [interval, comap_subtype_coe_apply (s := unitInterval) measurableSet_Icc,
+  rw [interval, comap_subtypeVal_apply (s := unitInterval) measurableSet_Icc,
     Set.image_univ, Subtype.range_coe]
   simp [unitInterval, Real.volume_Icc]
 
@@ -80,7 +80,7 @@ theorem tensor_orthogonal (j k : Fin d → ℕ) :
   split_ifs with h
   · simp [orthogonal, h]
   obtain ⟨i,hi⟩ : ∃ i, j i ≠ k i := Function.ne_iff.mp h
-  exact Finset.prod_eq_zero (Finset.mem_univ i) (by rw [orthogonal, if_neg hi])
+  exact Finset.prod_eq_zero (Finset.mem_univ i) (by rw [orthogonal, ite_eq_right hi])
 
 /-- Select exactly `p` tensor modes without rounding the dimension to a power. -/
 theorem frequencies {p : ℕ} (hd : 0 < d) (hp : 0 < p) :

@@ -149,7 +149,7 @@ theorem unifiedInformationRegion_matrix_locally_lipschitz (s : Score μ p)
         Metric.hausdorffDist (unifiedInformationRegion s β.property)
           (unifiedInformationRegion s γ.property) ≤ C * dist (β : ℝ) (γ : ℝ) := by
   obtain ⟨C, hC⟩ : ∃ C : ℝ≥0, LipschitzWith C (operatorMatrix p) :=
-    ⟨_, (operatorMatrix p).lipschitz⟩
+    ⟨_, (operatorMatrix p).toContinuousLinearMap.lipschitzWith⟩
   let b := (β₀ + 1) / 2
   have hb : b < 1 := by dsimp [b]; linarith [h₀.2]
   refine ⟨b, C * unifiedHausdorffConstant s b,

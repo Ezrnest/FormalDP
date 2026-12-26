@@ -50,7 +50,7 @@ theorem dpFiniteBudgetCountMechanism_isApproxDP_of_numeric_calibration
       dpFiniteBudgetSensitivity ε δ) :
     IsApproxDP (dpFiniteBudgetCountMechanism q n ε δ hε hδ) ε δ := by
   by_cases hγ : dpGamma ε δ = 0
-  · simp only [dpFiniteBudgetCountMechanism, if_pos hγ]
+  · simp only [dpFiniteBudgetCountMechanism, ite_eq_left hγ]
     exact isApproxDP_constant 0 ε δ hε hδ
   rw [dpFiniteBudgetCountMechanism_of_gamma_ne_zero q n hε hδ hγ]
   let f : Dataset (Option (Fin 1)) n → ℝ :=
@@ -99,7 +99,7 @@ theorem dpFiniteBudgetCountMechanism_iidOutputLaw_tendsto
       (@nhds (ProbabilityMeasure (E 1)) ProbabilityMeasure.instTopologicalSpace
         (additiveNoiseBindProbabilityMeasure
           (⟨(stdGaussian (E 1)).map A,
-            Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩)
+            (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩)
           (centeredNoiseProbabilityMeasure
             (dpTruncatedLaplaceLimitNoise κ hκ hκ1)))) := by
   have hN := dpFiniteBudgetNormalizedNoise_tendsto_of_eventually_gamma_ne_zero
@@ -169,7 +169,7 @@ theorem dpFiniteBudgetCountMechanism_iidOutputLaw_tendsto_of_tau_atTop
       (@nhds (ProbabilityMeasure (E 1)) ProbabilityMeasure.instTopologicalSpace
         (additiveNoiseBindProbabilityMeasure
           (⟨(stdGaussian (E 1)).map A,
-            Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩)
+            (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩)
           (centeredNoiseProbabilityMeasure
             (dpTruncatedLaplaceLimitNoise κ hκ hκ1)))) := by
   exact dpFiniteBudgetCountMechanism_iidOutputLaw_tendsto q q₀ hq ε δ hε hδ

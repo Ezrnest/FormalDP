@@ -77,19 +77,19 @@
 | [假设 1，第 17 页](papers/van-trees/FedVanTrees_main.pdf#page=17) | 原始得分与观测似然的正则性 | [`RecordSample.Likelihood.AssumptionOne.raw_identities`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L53)<br>[`RecordSample.Regularity.assumptionOne`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L199) |
 | [引理 A.1，第 18 页](papers/van-trees/FedVanTrees_main.pdf#page=18) | 单站同分布观测的信息迹 | [`singleClient_likelihood_trace`](FormalDP/Papers/FederatedVanTrees/Information/DominatedClient.lean#L51) |
 | [引理 A.2，第 18 页](papers/van-trees/FedVanTrees_main.pdf#page=18) | 单站独立异分布观测的矩阵界 | [`singleClient_dominated_matrix`](FormalDP/Papers/FederatedVanTrees/Information/DominatedClient.lean#L85) |
-| [引理 A.3，第 19 页](papers/van-trees/FedVanTrees_main.pdf#page=19) | 含私有状态的后验乘积分解 | [`IndexedProtocol.conditional_observation`](FormalDP/Probability/IndexedObservation.lean#L136)<br>[`IndexedProtocol.stopped_private_posterior`](FormalDP/Probability/StoppedPrivateState.lean#L112) |
+| [引理 A.3，第 19 页](papers/van-trees/FedVanTrees_main.pdf#page=19) | 含私有状态的后验乘积分解 | [`IndexedProtocol.conditional_observation`](FormalDP/Probability/IndexedObservation.lean#L136)<br>[`IndexedProtocol.stopped_private_posterior`](FormalDP/Probability/StoppedPrivateState.lean#L116) |
 | [推论 A.4，第 21 页](papers/van-trees/FedVanTrees_main.pdf#page=21) | 得分分解与交叉项消失 | [`IndexedProtocol.pointwise_decomposition`](FormalDP/Papers/FederatedVanTrees/Likelihood/PublicLikelihood.lean#L138) |
 | [引理 A.5，第 21 页](papers/van-trees/FedVanTrees_main.pdf#page=21) | 转录的逐站信息迹收缩 | [`IndexedProtocol.likelihood_trace_contraction`](FormalDP/Papers/FederatedVanTrees/Likelihood/LikelihoodTrace.lean#L115) |
 | [定理 B.1，第 24 页](papers/van-trees/FedVanTrees_main.pdf#page=24) | 矩阵 van Trees 不等式与恒等目标 | [`RecordSample.Likelihood.AssumptionOne.error_matrix`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L173)<br>[`RecordSample.Likelihood.AssumptionOne.contrasts`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L185)<br>[`RecordSample.Likelihood.AssumptionOne.identity_risk`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L150) |
 | [定理 B.2，第 25 页](papers/van-trees/FedVanTrees_main.pdf#page=25) | 可微目标与矩形对偶 | [`IndexedProtocol.likelihood_functional_van_trees`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L277) |
 | [推论 B.3，第 25 页](papers/van-trees/FedVanTrees_main.pdf#page=25) | 标量目标与逐站权重截断 | [`IndexedProtocol.likelihood_scalar_van_trees`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L299) |
-| [推论 C.1，第 26 页](papers/van-trees/FedVanTrees_main.pdf#page=26) | 有任意多个无关站点的正交子空间预测 | [`FeatureRecords.targetJoint_projection_lower`](FormalDP/Papers/FederatedVanTrees/Regression/FeatureRates.lean#L425)<br>[`FeatureRecords.targetJoint_lower`](FormalDP/Papers/FederatedVanTrees/Regression/FeatureRates.lean#L345) |
+| [推论 C.1，第 26 页](papers/van-trees/FedVanTrees_main.pdf#page=26) | 有任意多个无关站点的正交子空间预测 | [`FeatureRecords.targetJoint_projection_lower`](FormalDP/Papers/FederatedVanTrees/Regression/FeatureRates.lean#L428)<br>[`FeatureRecords.targetJoint_lower`](FormalDP/Papers/FederatedVanTrees/Regression/FeatureRates.lean#L349) |
 
 </details>
 
 ## 构建和核验
 
-安装 Git、elan 和 Python 3.11 或更高版本。在 Git 仓库根目录执行以下命令。
+安装 Git、elan 和 Python 3.11 或更高版本。本项目使用 [Lean 4.37.1](lean-toolchain) 和配套的 [Mathlib](lake-manifest.json)。在 Git 仓库根目录执行以下命令。
 
 ```sh
 lake exe cache get

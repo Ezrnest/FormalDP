@@ -85,9 +85,9 @@ theorem Mechanism.countReadoutChannel_probabilityTV_le_adjacent
   letI : IsProbabilityMeasure (M.countChannel c) := by infer_instance
   letI : IsProbabilityMeasure (M.countChannel c') := by infer_instance
   letI : IsProbabilityMeasure (Measure.map f (M.countChannel c)) :=
-    Measure.isProbabilityMeasure_map hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure (Measure.map f (M.countChannel c')) :=
-    Measure.isProbabilityMeasure_map hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   calc
     probabilityTV (M.countReadoutChannel f hf c)
           (M.countReadoutChannel f hf c') ≤

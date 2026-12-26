@@ -144,9 +144,9 @@ theorem countChannelModel_uniform_output
     (hshare : Tendsto (fun n => dpKappa (ε n) (δ n)) atTop (𝓝 κ)) :
     let P := fun n h => (countStateLaw
       (q (θ₀ + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h)) (q θ₀)
-      (dpCalibratedEta κ (ε n) (δ n)) n).map hT.continuous.measurable.aemeasurable
+      (dpCalibratedEta κ (ε n) (δ n)) n).map T
     let Q := fun h => (countStateLimitLaw A lam (Real.sqrt (1 + lam)) (B h)).map
-      hT.continuous.measurable.aemeasurable
+      T
     CountChannelReleaseUniformOutputTest K H P Q ∧
       CountChannelReleaseUniformOutputEquicontinuity K H P := by
   let σ : ℕ → ℝ := fun n => Real.sqrt (dpSigmaSq n (ε n) (δ n))
@@ -211,13 +211,13 @@ theorem countChannelModel_uniform_projectedRisk
     ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ h ∈ H,
       profileRisk K
           ((countStateLaw (q (θ₀ + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h)) (q θ₀)
-            (dpCalibratedEta κ (ε n) (δ n)) n).map hT.continuous.measurable.aemeasurable)
+            (dpCalibratedEta κ (ε n) (δ n)) n).map T)
           (fun z => quadraticLoss W
             ((Real.sqrt (dpSigmaSq n (ε n) (δ n)))⁻¹ •
               (Ψ (θ₀ + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h) - Ψ θ₀))
             (weightedRadialClip W c ρ z)) ≤
         profileRisk K ((countStateLimitLaw A lam (Real.sqrt (1 + lam)) (B h)).map
-          hT.continuous.measurable.aemeasurable)
+          T)
           (fun z => quadraticLoss W (J h) (weightedRadialClip W c ρ z)) + ENNReal.ofReal e := by
   let σ : ℕ → ℝ := fun n => Real.sqrt (dpSigmaSq n (ε n) (δ n))
   have hσ : Tendsto σ atTop (𝓝 0) := by
@@ -274,7 +274,7 @@ theorem countStateCenteredEstimator_uniform_normalizedRisk_of_model
           (iidLaw (categoricalLaw (q (θ₀ + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h))) n)
           W (Ψ (θ₀ + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h)) ≤
         profileRisk K ((countStateLimitLaw A lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
           (fun z => quadraticLoss W (J h) (weightedRadialClip W c ρ z)) + ENNReal.ofReal e := by
   have hr := countChannelModel_uniform_projectedRisk K countStateCenteredEmbedding
     countStateCenteredEmbedding_lipschitz hκ hκ1 q θ₀ B hq A hA hHc
@@ -384,7 +384,7 @@ theorem countChannelModelEstimator_uniform_normalizedRisk
           (iidLaw (P (θ₀ + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h) : Measure Y) n)
           W (Ψ (θ₀ + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h)) ≤
         profileRisk K ((countStateLimitLaw A lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
           (fun z => quadraticLoss W (J h) (weightedRadialClip W c ρ z)) + ENNReal.ofReal e := by
   have hσ : Tendsto (fun n => Real.sqrt (dpSigmaSq n (ε n) (δ n))) atTop (𝓝 0) := by
     simpa only [Function.comp_def, Real.sqrt_zero] using
@@ -426,10 +426,10 @@ theorem countChannelModelEstimator_worstCase_limsup_le
         ((fun h => θ₀ + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h) '' H)) atTop ≤
       dpExpandingWindowRisk κ K
         (fun h => (countStateLimitLaw A lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
         (fun h z => quadraticLoss W (J h) z) H := by
   let input := fun h => (countStateLimitLaw A lam (Real.sqrt (1 + lam)) (B h)).map
-    countStateCenteredEmbedding_measurable.aemeasurable
+    countStateCenteredEmbedding
   have hr := countChannelModelEstimator_uniform_normalizedRisk K hκ hκ1 P f hf
     q θ₀ B hP hq A hA hHc ε δ hε hδ hτ hlam hshare W hW 0 hρ Ψ J hΨ hmargin
   refine ENNReal.le_of_forall_pos_le_add fun e he _ => ?_
@@ -480,10 +480,10 @@ theorem countChannelModel_minimax_limsup_le
         ((fun h => θ₀ + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h) '' H)) atTop ≤
       dpExpandingWindowValue κ
         (fun h => (countStateLimitLaw A lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
         (fun h z => quadraticLoss W (J h) z) H := by
   let input := fun h => (countStateLimitLaw A lam (Real.sqrt (1 + lam)) (B h)).map
-    countStateCenteredEmbedding_measurable.aemeasurable
+    countStateCenteredEmbedding
   obtain ⟨R, hR⟩ := (hHc.image J.continuous).isBounded.exists_norm_le
   let C : ℝ := Real.sqrt ‖W‖ * max R 0
   have hC : 0 ≤ C := by dsimp [C]; positivity
@@ -581,7 +581,7 @@ theorem countChannelEstimator_uniform_normalizedRisk
           W (Ψ (M.center + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h)) ≤
         profileRisk K ((countStateLimitLaw (categoricalCountCovarianceFactor q₀)
           lam (Real.sqrt (1 + lam)) (M.partitionDerivative f hf h)).map
-            countStateCenteredEmbedding_measurable.aemeasurable)
+            countStateCenteredEmbedding)
           (fun z => quadraticLoss W (J h) (weightedRadialClip W c ρ z)) + ENNReal.ofReal e := by
   have hr := countChannelModelEstimator_uniform_normalizedRisk K hκ hκ1
     M.modelProbability f hf (M.partitionParameter f hf hp) M.center
@@ -618,7 +618,7 @@ theorem countChannel_minimax_limsup_le
       dpExpandingWindowValue κ
         (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor q₀)
           lam (Real.sqrt (1 + lam)) (M.partitionDerivative f hf h)).map
-            countStateCenteredEmbedding_measurable.aemeasurable)
+            countStateCenteredEmbedding)
         (fun h z => quadraticLoss W (J h) z) H := by
   have hu := countChannelModel_minimax_limsup_le hκ hκ1 M.modelProbability f hf
     (M.partitionParameter f hf hp) M.center (M.partitionDerivative f hf)
@@ -663,7 +663,7 @@ theorem DQMDensityModel.countChannel_minimax_limsup_le
       dpExpandingWindowValue κ
         (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor q₀)
           lam (Real.sqrt (1 + lam)) (M₀.partitionDerivative f hf h)).map
-            countStateCenteredEmbedding_measurable.aemeasurable)
+            countStateCenteredEmbedding)
         (fun h z => quadraticLoss W (J h) z) H :=
   (M.toCentralL1 θ₀).countChannel_minimax_limsup_le f hf hp hκ hκ1 hHc
     ε δ hε hδ hτ hlam hshare W hW Ψ J hΨ

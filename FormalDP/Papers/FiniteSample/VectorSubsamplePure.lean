@@ -39,8 +39,8 @@ private theorem selectSubsampleInput_measurable :
   apply measurable_from_prod_countable_left
   intro s
   exact measurable_const.prodMk
-    ((measurable_pi_lambda _ (fun i => measurable_pi_apply (vectorUniformSubsetIndices k n s i))).prodMk
-      (measurable_pi_lambda _ (fun i => measurable_pi_apply (vectorUniformComplementIndices k n s i))))
+    ((Measurable.of_eval (fun i => measurable_pi_apply (vectorUniformSubsetIndices k n s i))).prodMk
+      (Measurable.of_eval (fun i => measurable_pi_apply (vectorUniformComplementIndices k n s i))))
 
 /-- Conditional release given a seed, the selected records, and the remaining records.
 The seed identifies the selected positions bijectively. -/
@@ -240,7 +240,7 @@ theorem release_iid_event_le_publicReference (Q : UniformSubsampleProcedure X Y 
       have hm : Measurable (fun p : Dataset X k => Q.kernel (s, p, r₀) A) :=
         (Q.kernel.measurable_coe hA).comp (by fun_prop)
       have hsel : Measurable (fun S : Dataset X n => S ∘ vectorUniformSubsetIndices k n s) :=
-        measurable_pi_lambda _ (fun i => measurable_pi_apply (vectorUniformSubsetIndices k n s i))
+        Measurable.of_eval (fun i => measurable_pi_apply (vectorUniformSubsetIndices k n s i))
       exact (lintegral_map hm hsel).symm
 
 /-- Apply a measurable map to each record and postprocess the output, preserving
@@ -252,9 +252,9 @@ def transform {X' Y' : Type*} [MeasurableSpace X'] [MeasurableSpace Y']
   kernel := (Q.kernel.comap (fun a : SubsampleInput X' k n =>
     (a.1, u ∘ a.2.1, u ∘ a.2.2)) (by
       exact measurable_fst.prodMk
-        ((measurable_pi_lambda _ (fun i => hu.comp ((measurable_pi_apply i).comp
+        ((Measurable.of_eval (fun i => hu.comp ((measurable_pi_apply i).comp
           (measurable_fst.comp measurable_snd)))).prodMk
-          (measurable_pi_lambda _ (fun i => hu.comp ((measurable_pi_apply i).comp
+          (Measurable.of_eval (fun i => hu.comp ((measurable_pi_apply i).comp
             (measurable_snd.comp measurable_snd))))))).map v
   markov := Kernel.IsMarkovKernel.map _ hv
 
@@ -337,7 +337,7 @@ theorem sampleMean_risk_le {d : ℕ} (hk : k ≤ n) (f : X → E d) (hf : Measur
     nlinarith [sq_nonneg B]
   · have h1 : (1 : ℝ) ≤ k := by exact_mod_cast (Nat.one_le_iff_ne_zero.mpr hk0)
     have hp : (0 : ℝ) < k := zero_lt_one.trans_le h1
-    rw [if_neg hk0, div_le_div_iff₀ hp (by positivity)]
+    rw [ite_eq_right hk0, div_le_div_iff₀ hp (by positivity)]
     nlinarith [mul_nonneg (sq_nonneg B) (sub_nonneg.mpr h1)]
 
 end UniformSubsampleProcedure

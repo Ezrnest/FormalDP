@@ -142,7 +142,7 @@ private theorem mixedProfile_resampling_error {d A s J K m : ℝ}
 
 private theorem mixedPrivacyLog_one_le (d : ℕ) (hd : 0 < d) {ε δ : ℝ} (hδ : 0 < δ) :
     1 ≤ vectorMeanPrivacyLog d ε δ := by
-  rw [vectorMeanPrivacyLog, if_neg hδ.ne', le_min_iff]
+  rw [vectorMeanPrivacyLog, ite_eq_right hδ.ne', le_min_iff]
   constructor
   · exact_mod_cast Nat.one_le_iff_ne_zero.mpr hd.ne'
   · unfold relativeGaussianLog
@@ -249,7 +249,7 @@ private theorem mixedPrivacy_resample {D k : ℝ} (hD : 1 ≤ D) (hk : 0 < k)
       unfold δ' q
       field_simp
     rw [show J = vectorMeanPrivacyLog d ε δ from rfl,
-      vectorMeanPrivacyLog, if_neg hδ'.ne', vectorMeanPrivacyLog, if_neg hδ.ne']
+      vectorMeanPrivacyLog, ite_eq_right hδ'.ne', vectorMeanPrivacyLog, ite_eq_right hδ.ne']
     unfold relativeGaussianLog
     rw [he, hrat]
   have hA6 : A' ≤ 6*A := hscale.2.2.2

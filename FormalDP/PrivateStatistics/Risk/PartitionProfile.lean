@@ -66,13 +66,13 @@ theorem fixedPartitionProfileRisk_toReal_tendsto_of_partitionTV
       (fun n => (fixedPartitionProfileRisk K (P n) f q loss).toReal)
       atTop (𝓝 (fixedPartitionProfileRisk K P_lim f q loss).toReal) := by
   letI (n : ℕ) : IsProbabilityMeasure ((P n).map f) :=
-    Measure.isProbabilityMeasure_map (μ := P n) hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (μ := P n) hf.aemeasurable).mpr inferInstance
   letI (n : ℕ) : IsProbabilityMeasure (((P n).map f).map q) :=
-    Measure.isProbabilityMeasure_map (μ := (P n).map f) hq.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (μ := (P n).map f) hq.aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure (P_lim.map f) :=
-    Measure.isProbabilityMeasure_map (μ := P_lim) hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (μ := P_lim) hf.aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure ((P_lim.map f).map q) :=
-    Measure.isProbabilityMeasure_map (μ := P_lim.map f) hq.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (μ := P_lim.map f) hq.aemeasurable).mpr inferInstance
   have hmap_f : ∀ n, probabilityTV ((P n).map f) (P_lim.map f) ≤
       probabilityTV (P n) P_lim := by
     intro n
@@ -121,13 +121,13 @@ theorem fixedPartitionProfileRiskSequence_toReal_tendsto_of_output_probabilityTV
       atTop
       (𝓝 (profileRisk K_lim ((P_lim.map f).map q) loss).toReal) := by
   letI (n : ℕ) : IsProbabilityMeasure ((P n).map f) :=
-    Measure.isProbabilityMeasure_map (μ := P n) hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (μ := P n) hf.aemeasurable).mpr inferInstance
   letI (n : ℕ) : IsProbabilityMeasure (((P n).map f).map q) :=
-    Measure.isProbabilityMeasure_map (μ := (P n).map f) hq.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (μ := (P n).map f) hq.aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure (P_lim.map f) :=
-    Measure.isProbabilityMeasure_map (μ := P_lim) hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (μ := P_lim) hf.aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure ((P_lim.map f).map q) :=
-    Measure.isProbabilityMeasure_map (μ := P_lim.map f) hq.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (μ := P_lim.map f) hq.aemeasurable).mpr inferInstance
   simpa [fixedPartitionProfileRiskSequence] using
     (profileRisk_toReal_tendsto_of_varying_output_probabilityTV
       K K_lim (fun n => ((P n).map f).map q) ((P_lim.map f).map q)
@@ -160,13 +160,13 @@ theorem fixedPartitionProfileRiskVaryingSequence_toReal_tendsto_of_output_probab
       atTop
       (𝓝 (profileRisk K_lim ((P_lim.map f).map q) loss).toReal) := by
   letI (n : ℕ) : IsProbabilityMeasure ((P n).map f) :=
-    Measure.isProbabilityMeasure_map (μ := P n) hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (μ := P n) hf.aemeasurable).mpr inferInstance
   letI (n : ℕ) : IsProbabilityMeasure (((P n).map f).map q) :=
-    Measure.isProbabilityMeasure_map (μ := (P n).map f) hq.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (μ := (P n).map f) hq.aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure (P_lim.map f) :=
-    Measure.isProbabilityMeasure_map (μ := P_lim) hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (μ := P_lim) hf.aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure ((P_lim.map f).map q) :=
-    Measure.isProbabilityMeasure_map (μ := P_lim.map f) hq.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (μ := P_lim.map f) hq.aemeasurable).mpr inferInstance
   simpa [fixedPartitionProfileRiskVaryingSequence] using
     (profileRisk_toReal_tendsto_of_varying_output_probabilityTV
       K K_lim (fun n => ((P n).map f).map q) ((P_lim.map f).map q)

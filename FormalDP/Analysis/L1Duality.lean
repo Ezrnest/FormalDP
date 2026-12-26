@@ -25,7 +25,7 @@ private def l2ToL1Linear : Lp ℝ 2 μ →ₗ[ℝ] Lp ℝ 1 μ where
 private theorem l2ToL1Linear_norm_le (f : Lp ℝ 2 μ) : ‖l2ToL1Linear μ f‖ ≤ ‖f‖ := by
   rw [Lp.norm_def, Lp.norm_def]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top f)
-    (eLpNorm_le_eLpNorm_of_exponent_le (by norm_num) (Lp.aestronglyMeasurable f))
+    (eLpNorm_le_eLpNorm_of_exponent_le (f := ⇑f) (by norm_num))
 
 private def l2ToL1 : Lp ℝ 2 μ →L[ℝ] Lp ℝ 1 μ :=
   (l2ToL1Linear μ).mkContinuous 1 (fun f => by simpa using l2ToL1Linear_norm_le μ f)
@@ -48,7 +48,7 @@ private theorem l1Functional_representer_bound (L : Lp ℝ 1 μ →L[ℝ] ℝ)
   have hset (s : Set X) (hs : MeasurableSet s) :
       |∫ x in s, b x ∂μ| ≤ ‖L‖ * μ.real s := by
     let f : X → ℝ := s.indicator (fun _ => 1)
-    have hf : MemLp f 2 μ := (memLp_const (1 : ℝ)).indicator hs
+    have hf : MemLp f 2 μ := (memLp_const (1 : ℝ)).indicator hs.nullMeasurableSet
     let g : Lp ℝ 2 μ := hf.toLp f
     have hg : ⇑g =ᵐ[μ] f := MemLp.coeFn_toLp hf
     have hg1 : ⇑(l2ToL1 μ g) =ᵐ[μ] f := hg

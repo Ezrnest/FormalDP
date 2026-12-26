@@ -346,7 +346,7 @@ theorem exists_countChannel_model_iid_output_profile_subseq
             (kernelOutputProbabilityMeasure K.kernel
               ((countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
                 lam (Real.sqrt (1 + lam)) (B h)).map
-                  countStateCenteredEmbedding_measurable.aemeasurable))) := by
+                  countStateCenteredEmbedding))) := by
   have hγ0 := countState_tendsto_zero_of_nat_mul_sq_tendsto
     (fun n => dpGamma (ε n) (δ n)) (fun n => dpGamma_nonneg (hε n) (hδ n)) hlam
   let e : Option (Fin d) ≃ Fin (d + 1) := Fintype.equivFinOfCardEq (by simp)
@@ -384,7 +384,7 @@ theorem exists_countChannel_model_iid_output_onePoint_profile_subseq
             (kernelOutputProbabilityMeasure K.kernel
               ((countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
                 lam (Real.sqrt (1 + lam)) (B h)).map
-                  countStateCenteredEmbedding_measurable.aemeasurable))) := by
+                  countStateCenteredEmbedding))) := by
   let metric : MetricSpace (OnePoint (E a)) := TopologicalSpace.metrizableSpaceMetric _
   let htop : (inferInstance : TopologicalSpace (OnePoint (E a))) =
       @UniformSpace.toTopologicalSpace (OnePoint (E a))
@@ -724,7 +724,7 @@ theorem exists_countChannel_model_profile_risk_subseq
           dpExpandingWindowPointRisk κ K
             (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
               lam (Real.sqrt (1 + lam)) (B h)).map
-                countStateCenteredEmbedding_measurable.aemeasurable)
+                countStateCenteredEmbedding)
             (fun h z => quadraticLoss W (J h) z) h ≤
           liminf (fun n => ENNReal.ofReal ((dpSigmaSq (v (u n))
             (ε (v (u n))) (δ (v (u n))))⁻¹) *
@@ -753,7 +753,7 @@ theorem exists_countChannel_model_profile_risk_subseq
   have hN : Tendsto N atTop atTop := (hv.comp hu).tendsto_atTop
   refine ⟨u, hu, K, fun h => ?_⟩
   let input := (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
-    lam (Real.sqrt (1 + lam)) (B h)).map countStateCenteredEmbedding_measurable.aemeasurable
+    lam (Real.sqrt (1 + lam)) (B h)).map countStateCenteredEmbedding
   let P : ℕ → ProbabilityMeasure (Option (Fin d)) := fun n =>
     ⟨categoricalLaw (q (θ₀ + σ (N n) • h)), inferInstance⟩
   have hr := normalized_iid_quadraticRisk_liminf_of_compactified_output_indexed
@@ -763,7 +763,7 @@ theorem exists_countChannel_model_profile_risk_subseq
   have hleft : dpExpandingWindowPointRisk κ K
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) h =
       ∫⁻ z, quadraticLoss W (J h) z ∂
         (kernelOutputProbabilityMeasure Kc.kernel input : Measure (OnePoint (E a))).map
@@ -801,7 +801,7 @@ theorem countChannelModel_value_le_sequence_liminf
     dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) H ≤
     liminf (fun n => ENNReal.ofReal ((dpSigmaSq n (ε n) (δ n))⁻¹) *
       worstCaseQuadraticRisk (fun θ => categoricalLaw (q θ)) ψ (M n) W (T n)) atTop := by
@@ -846,7 +846,7 @@ theorem countChannelModel_minimax_liminf_ge
     dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) H ≤
     liminf (fun n => ENNReal.ofReal ((dpSigmaSq n (ε n) (δ n))⁻¹) *
       approxDPMinimaxRisk (fun θ => categoricalLaw (q θ)) ψ n (ε n) (δ n) W
@@ -879,7 +879,7 @@ theorem countChannelModel_fixedTarget_value_le_sequence_liminf
     dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) H ≤
     liminf (fun n => ⨆ h ∈ H, quadraticRisk (M n)
       (iidLaw (categoricalLaw (q (θ₀ + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h))) n)
@@ -900,7 +900,7 @@ theorem countChannelModel_fixedTarget_value_le_sequence_liminf
   refine (iInf_le (fun K => dpExpandingWindowRisk κ K _ _ H) K).trans ?_
   refine iSup_le fun h => iSup_le fun hh => ?_
   let input := (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
-    lam (Real.sqrt (1 + lam)) (B h)).map countStateCenteredEmbedding_measurable.aemeasurable
+    lam (Real.sqrt (1 + lam)) (B h)).map countStateCenteredEmbedding
   let P : ℕ → ProbabilityMeasure (E a) := fun n =>
     ⟨iidOutputLaw (M (v (u n)))
       (categoricalLaw (q (θ₀ + Real.sqrt (dpSigmaSq (v (u n))
@@ -912,7 +912,7 @@ theorem countChannelModel_fixedTarget_value_le_sequence_liminf
   have hleft : dpExpandingWindowPointRisk κ K
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) h =
       ∫⁻ z, quadraticLoss W (J h) z ∂
         (kernelOutputProbabilityMeasure Kc.kernel input : Measure (OnePoint (E a))).map

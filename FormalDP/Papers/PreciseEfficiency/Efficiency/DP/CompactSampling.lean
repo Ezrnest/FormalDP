@@ -90,7 +90,7 @@ theorem exists_dpCompactSampling_efficiency
   have hψd (θ : U) (_hθ : θ.val ∈ K) : HasFDerivAt ψ (fderiv ℝ ψ θ.val) θ.val :=
     ((hψ.contDiffAt (hU.mem_nhds θ.property)).differentiableAt (by norm_num)).hasFDerivAt
   have hCU : ContinuousOn (fun θ : U => C θ.val) {θ : U | θ.val ∈ K} :=
-    hC.comp continuous_subtype_val.continuousOn (fun _ h => h)
+    hC.comp continuous_subtypeVal.continuousOn (fun _ h => h)
   have hCe (θ : U) (hθ : θ.val ∈ K) : ENNReal.ofReal (C θ.val) =
       N.allRegimeEfficiencyConstant θ κ ⊤ (fderiv ℝ ψ θ.val) W := by
     rw [hCeq θ.val hθ]
@@ -202,7 +202,7 @@ theorem exists_dpCompactFiniteAlphabet_efficiency
       simpa only [Function.comp_def, ENNReal.toReal_ofReal (dpLambda_nonneg _ _ _)] using
         (ENNReal.tendsto_toReal htop).comp hlambda
     have hCe (t : E p) (ht : t ∈ K) := hCeq t ht
-    simp only [if_neg htop] at hCe
+    simp only [ite_eq_right htop] at hCe
     have hfull' (t : E p) (ht : t ∈ K) (h : E p) :
         ‖h‖ ≤ |M| * ‖countStateCenteredEmbedding (fderiv ℝ (fun t => (q t).val) t h)‖ :=
       (hfull t ht h).trans (mul_le_mul_of_nonneg_right (le_abs_self M) (norm_nonneg _))

@@ -311,7 +311,7 @@ theorem exists_smoothDQM_comparison {ε : ℝ} (hε : 0 < ε) :
       simp only [ContinuousLinearMap.comp_id, id_eq]
     simp_rw [he]
     exact (F.boundedAffineDQM_fisher_continuous M.centerPoint t ht B hB).comp
-      ((continuous_subtype_val.sub continuous_const).subtype_mk (fun θ => θ.property.2))
+      ((continuous_subtypeVal.sub continuous_const).subtype_mk (fun θ => θ.property.2))
   · change (μ.withDensity fun x => (C₀.density (M.center - M.center) x : ℝ≥0∞)) = _
     rw [sub_self]
     exact F.boundedAffine_center_law M.centerPoint t ht B hB

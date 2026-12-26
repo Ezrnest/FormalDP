@@ -41,7 +41,8 @@ variable [∀ i j, StandardBorelSpace (D i j)]
 def likelihood (hΘ : MeasurableSet Θ) (hne : Θ.Nonempty) : F.Likelihood K where
   ref := (F.samplingDensity hΘ hne).ref.bind K
   density := F.outputDensity K hΘ hne
-  measurable _ _ := (F.measurable_density K hΘ hne).comp measurable_prodMk_left
+  measurable θ _ := Measurable.of_uncurry_left (f := F.outputDensity K hΘ hne)
+    (x := θ) (F.measurable_density K hΘ hne)
   law _ := F.output_law K hΘ hne
 
 namespace Likelihood

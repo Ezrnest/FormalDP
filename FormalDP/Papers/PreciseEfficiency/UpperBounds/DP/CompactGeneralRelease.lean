@@ -87,12 +87,12 @@ theorem dpCompactPartitionGaussianRelease_mechanismRisk
     (P : ProbabilityMeasure X) (t : T) (loss : E m → ℝ≥0∞) (hloss : Measurable loss) :
     mechanismRisk (mechanismAtHistory (dpCompactPartitionGaussianRelease f hf q hq L
         ((1 - a) * lam) hv η n) t) (iidLaw (P : Measure X) n) loss =
-      profileRisk L (countChannelCompletedLaw (P.map hf.aemeasurable) (q t) η n a lam) loss := by
+      profileRisk L (countChannelCompletedLaw (P.map f) (q t) η n a lam) loss := by
   rw [dpCompactPartitionGaussianRelease_atHistory,
     mechanismRisk_iidOutputLaw _ _ _ hloss, iidOutputLaw, Mechanism.mapRecords_iidLaw]
   have hi := dpCompactGaussianCountRelease_iidLaw_of_probability q hq (fun _ : Unit => L)
-    (fun _ => ()) measurable_const a lam hv η n (P.map hf.aemeasurable) t
-  change (∫⁻ z, loss z ∂(iidLaw ((P.map hf.aemeasurable : ProbabilityMeasure (Option (Fin d))) : Measure _) n).bind
+    (fun _ => ()) measurable_const a lam hv η n (P.map f) t
+  change (∫⁻ z, loss z ∂(iidLaw ((P.map f : ProbabilityMeasure (Option (Fin d))) : Measure _) n).bind
     (mechanismAtHistory (dpCompactGaussianCountRelease q hq (fun _ : Unit => L)
       (fun _ => ()) measurable_const ((1 - a) * lam) hv η n) t).kernel) = _
   rw [hi, ← profileRisk_eq_bind L _ _ hloss]
@@ -152,7 +152,7 @@ theorem dpCompactPartitionFamilyRelease_mechanismRisk (d : I → ℕ)
     mechanismRisk (mechanismAtHistory (dpCompactPartitionFamilyRelease d f hf q hq L j hj
         ((1 - a) * lam) hv η n) t) (iidLaw (P : Measure X) n) loss =
       profileRisk (L (j t))
-        (countChannelCompletedLaw (P.map (hf (j t)).aemeasurable) (q (j t) t) η n a lam) loss := by
+        (countChannelCompletedLaw (P.map (f (j t))) (q (j t) t) η n a lam) loss := by
   rw [dpCompactPartitionFamilyRelease_atHistory]
   exact dpCompactPartitionGaussianRelease_mechanismRisk _ _ _ _ _ a lam hv η n P t loss hloss
 
@@ -166,7 +166,7 @@ def dpCompactGeneralTwoStageEstimator {n₁ n₂ : ℕ}
     (η c : ℝ) (ψ : T → E m) (hψ : Measurable ψ) : EstimatorKernel X (n₁ + n₂) m :=
   (adaptiveBlockMechanism M
     (dpCompactPartitionFamilyRelease d f hf q hq L j hj v hv η n₂)).postprocess
-    (fun tz => ψ tz.1 + c • tz.2) ((hψ.comp measurable_fst).add (measurable_const.smul measurable_snd))
+    (fun tz => ψ tz.1 + c • tz.2) ((hψ.comp measurable_fst).fun_add ((measurable_const (a := c)).fun_smul measurable_snd))
 
 theorem dpCompactGeneralTwoStageEstimator_isApproxDP {n₁ n₂ : ℕ}
     (M : Mechanism X T n₁) (d : I → ℕ)
@@ -198,10 +198,10 @@ theorem dpCompactGeneralTwoStageEstimator_mechanismRisk {n₁ n₂ : ℕ}
     mechanismRisk (dpCompactGeneralTwoStageEstimator (n₂ := n₂) M d f hf q hq L j hj
       ((1 - a) * lam) hv η c ψ hψ) (iidLaw (P : Measure X) (n₁ + n₂)) loss =
       ∫⁻ t, profileRisk (L (j t))
-        (countChannelCompletedLaw (P.map (hf (j t)).aemeasurable) (q (j t) t) η n₂ a lam)
+        (countChannelCompletedLaw (P.map (f (j t))) (q (j t) t) η n₂ a lam)
         (fun z => loss (ψ t + c • z)) ∂iidOutputLaw M (P : Measure X) := by
   have hread : Measurable (fun z : T × E m => ψ z.1 + c • z.2) :=
-    (hψ.comp measurable_fst).add (measurable_const.smul measurable_snd)
+    (hψ.comp measurable_fst).fun_add ((measurable_const (a := c)).fun_smul measurable_snd)
   have hpair : Measurable (fun z : T × E m => loss (ψ z.1 + c • z.2)) := hloss.comp hread
   rw [mechanismRisk_iidOutputLaw _ _ _ hloss, dpCompactGeneralTwoStageEstimator,
     iidOutputLaw_postprocess_lintegral _ _ _ hread _ hloss,
@@ -209,7 +209,7 @@ theorem dpCompactGeneralTwoStageEstimator_mechanismRisk {n₁ n₂ : ℕ}
   apply lintegral_congr
   intro t
   have ht : Measurable (fun z => loss (ψ t + c • z)) :=
-    hloss.comp (measurable_const.add (measurable_const.smul measurable_id))
+    hloss.comp (measurable_const.fun_add ((measurable_const (a := c)).fun_smul measurable_id))
   rw [iidOutputLaw, Measure.lintegral_bind (mechanismAtHistory _ t).kernel.aemeasurable ht.aemeasurable]
   exact dpCompactPartitionFamilyRelease_mechanismRisk d f hf q hq L j hj a lam hv η n₂ P t _ ht
 
@@ -230,7 +230,7 @@ theorem dpCompactGeneralTwoStageEstimator_projected_risk_le {n₁ n₂ : ℕ}
     (g : T → ℝ≥0∞) (hg : Measurable g)
     (hgood : ∀ t, d₀ t ≤ R →
       profileRisk (dpCompactProjectedKernel (L (j t)) W ρ)
-        (countChannelCompletedLaw (P.map (hf (j t)).aemeasurable) (q (j t) t) η n₂ a lam)
+        (countChannelCompletedLaw (P.map (f (j t))) (q (j t) t) η n₂ a lam)
         (fun z => quadraticLoss W θ (ψ t + c • z)) ≤ g t) :
     mechanismRisk (dpCompactGeneralTwoStageEstimator (n₂ := n₂) M d f hf q hq
       (fun i => dpCompactProjectedKernel (L i) W ρ) j hj ((1 - a) * lam) hv η c ψ hψ)

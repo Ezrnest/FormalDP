@@ -62,7 +62,7 @@ instance orthogonalHaar_isMulRightInvariant : (orthogonalHaar p).IsMulRightInvar
   constructor
   intro G
   haveI : IsProbabilityMeasure ((orthogonalHaar p).map (· * G)) :=
-    Measure.isProbabilityMeasure_map (by fun_prop)
+    inferInstance
   exact ((Measure.haarMeasure_eq_iff _ _).mpr (by exact measure_univ)).symm
 
 local instance : NormedAddCommGroup (Matrix (Fin p) (Fin p) ℝ) :=
@@ -229,7 +229,7 @@ theorem orthogonalOperator_norm (G : Orthogonal p) (v : E p) : ‖orthogonalOper
 
 /-- The action operator depends continuously on the orthogonal matrix. -/
 theorem continuous_orthogonalOperator : Continuous (orthogonalOperator : Orthogonal p → E p →L[ℝ] E p) :=
-  (operatorMatrix p).symm.continuous.comp continuous_subtype_val
+  (operatorMatrix p).symm.continuous.comp continuous_subtypeVal
 
 /-- Rotate the argument and pull the value back by the inverse rotation. -/
 def orthogonalRotate (ψ : E p → E p) (G : Orthogonal p) (v : E p) : E p :=
@@ -242,7 +242,9 @@ theorem stronglyMeasurable_orthogonalRotate {ψ : E p → E p} (hψ : StronglyMe
   have ha : Continuous (fun z : Orthogonal p × E p => orthogonalOperator z.1 z.2) := by fun_prop
   have hi : Continuous (fun z : Orthogonal p × E p => orthogonalOperator z.1⁻¹) := by fun_prop
   have hc : Continuous (fun z : (E p →L[ℝ] E p) × E p => z.1 z.2) := by fun_prop
-  exact hc.comp_stronglyMeasurable (hi.stronglyMeasurable.prodMk (hψ.comp_measurable ha.measurable))
+  have hprod := hi.stronglyMeasurable.prodMk (hψ.comp_measurable ha.measurable)
+  have h := hc.comp_stronglyMeasurable hprod
+  simpa only [Function.comp_def, orthogonalRotate] using! h
 
 /-- A uniformly bounded measurable function has an integrable rotation orbit at every input. -/
 theorem integrable_orthogonalRotate {ψ : E p → E p} (hψ : StronglyMeasurable ψ)
@@ -468,7 +470,7 @@ theorem integral_orthogonalRotate_calibrated {ψ : E p → E p} (hψ : StronglyM
   have hl : MemLp ψ 2 P := MemLp.of_bound hψ.aestronglyMeasurable C (Filter.Eventually.of_forall hC)
   have hh : MemLp (fun v : E p => ⟪v, orthogonalOperator G h⟫) 2 P := hId.inner_const _
   have hi : Integrable (fun v => ⟪v, orthogonalOperator G h⟫ • ψ v) P :=
-    memLp_one_iff_integrable.mp (hl.smul hh)
+    memLp_one_iff_integrable.mp (hh.smul hl)
   have hic := (hP G).integrable_comp_of_integrable hi
   simp only [Function.comp_def] at hic
   have he (v : E p) : ⟪v, h⟫ • orthogonalRotate ψ G v =
@@ -493,9 +495,9 @@ theorem integrable_orthogonalRotate_pairing_prod {ψ : E p → E p} (hψ : Stron
   apply Integrable.mono' hi (hm.smul (stronglyMeasurable_orthogonalRotate hψ)).aestronglyMeasurable
   apply Filter.Eventually.of_forall
   intro z
-  have hc : 0 ≤ C := (norm_nonneg (ψ 0)).trans (hC 0)
-  simp only [norm_smul, Real.norm_eq_abs, orthogonalRotate, orthogonalOperator_norm]
-  exact (mul_le_mul (abs_real_inner_le_norm _ _) (hC _) (norm_nonneg _) (by positivity)).trans_eq (by simp only [id_eq]; ring)
+  simp only [Pi.smul_apply', norm_smul, Real.norm_eq_abs, orthogonalRotate, orthogonalOperator_norm, id_eq]
+  rw [← mul_assoc]
+  exact mul_le_mul (abs_real_inner_le_norm z.2 h) (hC _) (norm_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
 
 /-- Fubini preserves the complete calibration identity for the actual Haar average. -/
 theorem integral_orthogonalAverage_calibrated {ψ : E p → E p} (hψ : StronglyMeasurable ψ)

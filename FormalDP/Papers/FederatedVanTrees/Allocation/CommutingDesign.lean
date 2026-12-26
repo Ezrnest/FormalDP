@@ -245,7 +245,7 @@ private theorem diagonal_totals :
     · exact (Matrix.PosSemidef.diagonal fun j => Real.sqrt_nonneg (a i j)).nonneg
   have hx := D.constant_design_full (fun i => Matrix.diagonal (a i)) (fun _ => 1)
     (fun _ => zero_le_one) (by simpa only [one_smul] using he) ps
-  simpa only [one_smul, h0, hr, diagonalTotal] using hx
+  simpa only [one_smul, h0, hr, diagonalTotal] using! hx
 
 include ha in
 private theorem diagonalTotal_apply (A : ι → Mat) (j : Fin p) :
@@ -320,7 +320,7 @@ theorem supported_value (S : ι → Finset (Fin p)) (hz : ∀ i j, j ∉ S i →
       constructor
       · intro j
         by_cases h : j ∈ S i
-        · simpa only [f, if_pos h] using (hb i).1 j
+        · simpa only [f, ite_eq_left h] using (hb i).1 j
         simp [f, h]
       · refine le_trans (Finset.sum_le_sum fun j _ => ?_) (hb i).2
         unfold f
@@ -371,7 +371,7 @@ theorem target_value (T : Finset (Fin p)) (S : ι → Finset (Fin p)) (c : ι �
     funext j
     by_cases h : j ∈ S i <;> simp [d, h]
   rw [D.supported_value R (fun j => if j ∈ T then 1 else 0) (coordinateRestriction_gram T)
-    u hu h0 d hd hx S (fun i j h => if_neg h)]
+    u hu h0 d hd hx S (fun i j h => ite_eq_right h)]
   apply iInf_congr
   intro b
   apply iInf_congr
@@ -485,9 +485,9 @@ theorem targetShare_feasible (T : Finset (Fin p)) (S : ι → Finset (Fin p)) :
   constructor
   · intro j
     by_cases h : j ∈ T ∩ S i
-    · simp only [if_pos h, if_pos (Finset.mem_inter.mp h).2]
+    · simp only [ite_eq_left h, ite_eq_left (Finset.mem_inter.mp h).2]
       exact ⟨D.targetShare_nonneg T S i, min_le_left _ _⟩
-    · simp only [if_neg h]
+    · simp only [ite_eq_right h]
       split <;> norm_num
   rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter,
     Finset.sum_const, nsmul_eq_mul, D.targetShare_mass]
@@ -519,7 +519,7 @@ theorem balanced_share_value (T : Finset (Fin p)) (S : ι → Finset (Fin p))
           c i * (if j ∈ T ∩ S i then D.targetShare T S i else 0) = b := by
       refine Eq.trans ?_ (he j hj)
       exact Finset.sum_congr rfl fun i hi => by
-        rw [if_pos (Finset.mem_inter.mpr ⟨hj,(Finset.mem_filter.mp hi).2⟩)]
+        rw [ite_eq_left (Finset.mem_inter.mpr ⟨hj,(Finset.mem_filter.mp hi).2⟩)]
     rw [Finset.sum_congr rfl (fun j hj => congrArg (fun x : ℝ => 1 / (j₀ + x)) (hh j hj)),
       Finset.sum_const, nsmul_eq_mul, ← mul_div_assoc, mul_one]
   · have hp : D.J₀.PosDef := hprior.symm ▸ Matrix.PosDef.one.smul hj

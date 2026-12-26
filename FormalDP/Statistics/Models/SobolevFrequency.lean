@@ -100,7 +100,7 @@ theorem maxFrequencyWeight_indices (hq : 0 < q) (hp : 0 < p) (hα : 0 ≤ α)
   have hx : 1 ≤ x := Real.one_le_rpow (by exact_mod_cast hp) (by positivity)
   have he : ‖fun i => (indices hq j r i : ℝ) / q‖ ≤ 2 * x := by
     refine (pi_norm_le_iff_of_nonneg (by positivity)).mpr fun i => ?_
-    simp only [indices, Function.Embedding.coeFn_mk, Real.norm_eq_abs]
+    rw [Real.norm_eq_abs, show indices hq j r i = (q : ℤ) * ((j r i : ℤ) + 1) from rfl]
     push_cast
     rw [mul_div_cancel_left₀ _ (by positivity : (q : ℝ) ≠ 0), abs_of_nonneg (by positivity)]
     exact hj i

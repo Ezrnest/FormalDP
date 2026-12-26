@@ -68,7 +68,7 @@ variable [DecidableEq ι]
 the information in the channel averaging all other coordinates. -/
 private theorem site_information (i : ι) (s : Score (ν i) p) :
     secondMoment (R[(fun z : ((j : ι) → D j) × Y => s.toFun (z.1 i)) | F])
-      (s.memLp.comp_measurePreserving (data_preserving ν K i)).condExp =
+      ((s.memLp.comp_measurePreserving (data_preserving ν K i)).condExp (by norm_num)) =
       fisherInformation (kernelScore s (Kᵢ i)) := by
   have h : MeasurePreserving Prod.snd R (Kᵢ i ∘ₘ ν i) :=
     ⟨measurable_snd, (Measure.snd_compProd _ _).trans (independentRecord_mixture ν K i).symm⟩
@@ -109,8 +109,8 @@ theorem cross_eq_zero (h : HasProductPosterior ν K) (s : ∀ i, Score (ν i) p)
     filter_upwards [independentRecord_projection ν K i (s i),
       independentRecord_projection ν K j (s j)] with z hi hj
     exact congrArg₂ (· * ·) (congrArg (fun v => ⟪v,a⟫) hi) (congrArg (fun v => ⟪v,b⟫) hj)
-  · exact (((kernelScore_stronglyMeasurable _ _).inner stronglyMeasurable_const).mul
-      ((kernelScore_stronglyMeasurable _ _).inner stronglyMeasurable_const)).aestronglyMeasurable
+  · exact (((kernelScore_stronglyMeasurable _ _).inner (𝕜 := ℝ) stronglyMeasurable_const).fun_mul
+      ((kernelScore_stronglyMeasurable _ _).inner (𝕜 := ℝ) stronglyMeasurable_const)).aestronglyMeasurable
 
 /-- Corollary A.4 for an arbitrary channel with independent input and
 product posterior. No domination of the output laws is required. -/

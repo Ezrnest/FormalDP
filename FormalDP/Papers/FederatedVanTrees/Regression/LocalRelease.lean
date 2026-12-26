@@ -156,7 +156,7 @@ theorem achieves (hp : 0 < p) (hσ : 0 < σ) (hb : B ≤ R^2) (hb' : 0 ≤ B)
     unfold size
     positivity
   haveI prob (f : RegressionFunction μ) : IsProbabilityMeasure (law μ σ f.eval) :=
-    Measure.isProbabilityMeasure_map (observe_measurable f.measurable).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (observe_measurable f.measurable).aemeasurable).mpr inferInstance
   refine PrivateRecovery.achieves ι U (fun f => law μ σ f.eval) RegressionFunction.toLp
     (population V σ b) (vector V b) (measurable_vector V b) hn hρ hd (diameter V ht)
     (fun f _ => coordinate_memLp V ht _) (fun f _ => vector_mean V ht σ f) (weights p r b)

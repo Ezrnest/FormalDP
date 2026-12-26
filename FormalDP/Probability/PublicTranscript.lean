@@ -136,7 +136,7 @@ private theorem PosteriorFactors.revealOne [Fintype ι] [DecidableEq ι] {μ : M
     filter_upwards [hb] with x hx
     rw [show r x = ∏ j ∈ Finset.univ.erase i, μ[eventIndicator (A j) | F] x from rfl,
       norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun j _ => hx j)
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun j _ => hx j)
   have hJ : MeasurableSet[mΩ] (⋂ j, A j) := MeasurableSet.iInter fun j => hS j _ (hA j)
   have hH : H ≤ mΩ := sup_le hF (hS i)
   have hAi : MeasurableSet[H] (A i) := (show privateState i ≤ H from le_sup_right) _ (hA i)
@@ -146,7 +146,7 @@ private theorem PosteriorFactors.revealOne [Fintype ι] [DecidableEq ι] {μ : M
     refine (integrable_const (1 : ℝ)).mono' (hm.mono hH).aestronglyMeasurable ?_
     filter_upwards [hRb] with x hx
     rw [norm_mul]
-    exact mul_le_one₀ (indicator_norm_le _ _) (norm_nonneg _) hx
+    exact (mul_le_of_le_one_left (norm_nonneg _) (indicator_norm_le _ _)).trans hx
   refine (ae_eq_condExp_of_forall_setIntegral_eq hH (indicator_integrable (mΩ := mΩ) hJ)
     (fun _ _ _ => hi.integrableOn) (fun t ht _ => ?_) hm.aestronglyMeasurable).symm
   apply setIntegral_eq_of_rectangles (mΩ := mΩ) (μ := μ) hF (hS i) hi (indicator_integrable (mΩ := mΩ) hJ) _ t ht
@@ -195,7 +195,7 @@ private theorem PosteriorFactors.revealOne [Fintype ι] [DecidableEq ι] {μ : M
           (((hR.mono hF).mul (stronglyMeasurable_const.indicator (hS i _ (hD i)))).aestronglyMeasurable) ?_
         filter_upwards [hRb] with x hx
         rw [Pi.mul_apply, norm_mul]
-        exact mul_le_one₀ hx (norm_nonneg _) (indicator_norm_le _ _)
+        exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans (indicator_norm_le _ _)
       rw [show (fun x => eventIndicator (D i) x * r x) = r * eventIndicator (D i) by ext x; exact mul_comm _ _,
         ← setIntegral_condExp hF hr hB]
       apply setIntegral_congr_ae (hF _ hB)
@@ -290,7 +290,7 @@ theorem PosteriorFactors.adaptiveStep [Fintype ι] [MeasurableSpace ι] [Measura
       have hb := ae_all_iff.2 (fun j => condIndicator_norm_le (mΩ := mΩ) (μ := μ) (hF.trans hG) (hS j _ (hA j)))
       filter_upwards [hb] with x hx
       rw [show r x = ∏ j ∈ Finset.univ.erase i, μ[eventIndicator (A j) | F] x from rfl, norm_prod]
-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun j _ => hx j)
+      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun j _ => hx j)
     have htot := localized_condExp_tower (mΩ := mΩ) (μ := μ) hG hH hE (hlocal i)
       (indicator_integrable (mΩ := mΩ) hJ)
     refine (ae_restrict_iff' (hG _ hE)).1 ?_
@@ -401,7 +401,7 @@ theorem measurable_pastMessages (hseed : Measurable seed) (hstate : ∀ i, Measu
     ∀ n, Measurable (P.pastMessages seed state n) := by
   intro n
   induction n with
-  | zero => exact measurable_pi_lambda _ fun i => Fin.elim0 i
+  | zero => exact Measurable.of_eval fun i => Fin.elim0 i
   | succ n ih =>
     have hh : Measurable (P.history seed state n) := hseed.prodMk ih
     have hm : Measurable (P.nextMessage seed state n) := by
@@ -411,7 +411,7 @@ theorem measurable_pastMessages (hseed : Measurable seed) (hstate : ∀ i, Measu
       exact hselect.comp (measurable_id.prodMk ((P.measurable_sender n).comp hh))
     rw [show P.pastMessages seed state (n + 1) =
       fun x => Fin.snoc (P.pastMessages seed state n x) (P.nextMessage seed state n x) from rfl]
-    exact measurable_pi_lambda _ (Fin.lastCases (by simpa using hm)
+    exact Measurable.of_eval (Fin.lastCases (by simpa using hm)
       (fun i => by simpa [Function.comp_def] using (measurable_pi_apply i).comp ih))
 
 theorem measurable_history (hseed : Measurable seed) (hstate : ∀ i, Measurable (state i))
@@ -450,7 +450,7 @@ theorem stageSpace_succ (n : ℕ) :
     have hnext : Measurable[old ⊔ next] (P.nextMessage seed state n) :=
       Measurable.of_comap_le le_sup_right
     have hnew : Measurable[old ⊔ next] (P.pastMessages seed state (n + 1)) := by
-      apply @measurable_pi_lambda Ω _ (fun _ => Message) (old ⊔ next) _
+      apply @Measurable.of_eval Ω _ (fun _ => Message) (old ⊔ next) _
       intro i
       refine Fin.lastCases (by simpa [pastMessages_succ] using hnext) (fun j => ?_) i
       simpa [pastMessages_succ, Function.comp_def] using (measurable_pi_apply j).comp hpastMessages
@@ -460,7 +460,7 @@ theorem stageSpace_succ (n : ℕ) :
     have hpastMessages : Measurable[new] (P.pastMessages seed state (n + 1)) := measurable_snd.comp hhist
     apply sup_le
     · have hold : Measurable[new] (P.pastMessages seed state n) := by
-        apply @measurable_pi_lambda Ω _ (fun _ => Message) new _
+        apply @Measurable.of_eval Ω _ (fun _ => Message) new _
         intro i
         simpa [pastMessages_succ, Function.comp_def] using
           (measurable_pi_apply i.castSucc).comp hpastMessages
@@ -497,7 +497,7 @@ theorem complete_comap :
   apply le_antisymm
   · have hseed : Measurable[⨆ n, F n] seed := Measurable.of_comap_le (hseedle.trans (le_iSup F 0))
     have hmessages : Measurable[⨆ n, F n] (fun x n => P.nextMessage seed state n x) := by
-      apply @measurable_pi_lambda Ω _ (fun _ => Message) (⨆ n, F n) _
+      apply @Measurable.of_eval Ω _ (fun _ => Message) (⨆ n, F n) _
       intro n
       exact Measurable.of_comap_le ((hn n).trans (le_iSup F (n + 1)))
     exact (hseed.prodMk hmessages).comap_le
@@ -531,7 +531,7 @@ theorem completeWithSenders_comap :
     have hseed : Measurable[G] seed := measurable_fst.comp ht
     have hm : Measurable[G]
         (fun x n => (P.sender n (P.history seed state n x), P.nextMessage seed state n x)) := by
-      apply @measurable_pi_lambda Ω ℕ (fun _ => ι × Message) G _
+      apply @Measurable.of_eval Ω ℕ (fun _ => ι × Message) G _
       intro n
       have hh : Measurable[G] (P.history seed state n) := by
         apply Measurable.of_comap_le
@@ -545,7 +545,7 @@ theorem completeWithSenders_comap :
     have ht : Measurable[G'] (P.completeWithSenders seed state) := Measurable.of_comap_le le_rfl
     have hseed : Measurable[G'] seed := measurable_fst.comp ht
     have hm : Measurable[G'] (fun x n => P.nextMessage seed state n x) := by
-      apply @measurable_pi_lambda Ω ℕ (fun _ => Message) G' _
+      apply @Measurable.of_eval Ω ℕ (fun _ => Message) G' _
       intro n
       exact measurable_snd.comp ((measurable_pi_apply n).comp (measurable_snd.comp ht))
     exact hseed.prodMk hm
@@ -568,7 +568,7 @@ private theorem stageSpace_restrict_sender (n : ℕ) (i : ι) (B : Set Ω)
   let scheduled : Ω → PublicSeed × (Fin (n + 1) → Message) := fun x => (seed x, sent x)
   have hScheduled : Measurable[H] scheduled := by
     have hd : Measurable[H] sent := by
-      apply @measurable_pi_lambda Ω _ (fun _ => Message) H _
+      apply @Measurable.of_eval Ω _ (fun _ => Message) H _
       intro j
       refine Fin.lastCases (by simpa [sent] using hm) (fun k => ?_) j
       simpa [sent, Function.comp_def] using (measurable_pi_apply k).comp hp

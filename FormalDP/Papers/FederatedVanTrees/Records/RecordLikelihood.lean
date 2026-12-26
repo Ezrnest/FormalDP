@@ -65,18 +65,12 @@ theorem record_independent {θ} (hθ : θ ∈ Θ) :
 theorem fullGradient_integrable {θ} (hθ : θ ∈ Θ)
     (hi : ∀ i j, Integrable ((F i).recordGradient θ j) ((F i).recordLaw θ j)) :
     Integrable (F.fullGradient θ) (Measure.pi (F.law θ)) := by
-  letI : ∀ i, IsProbabilityMeasure (F.law θ i) := F.probability hθ
-  unfold fullGradient
+  unfold fullGradient DominatedSite.gradientSum
   apply integrable_finsetSum
   intro i _
-  suffices hh : Integrable ((F i).gradientSum θ) (F.law θ i) from
-    (measurePreserving_eval (F.law θ) i).integrable_comp_of_integrable hh
-  letI : ∀ j, IsProbabilityMeasure ((F i).recordLaw θ j) :=
-    fun j => (F i).probability j θ hθ
-  unfold DominatedSite.gradientSum
   apply integrable_finsetSum
   intro j _
-  exact (measurePreserving_eval ((F i).recordLaw θ) j).integrable_comp_of_integrable (hi i j)
+  exact (F.record_marginal hθ i j).integrable_comp_of_integrable (hi i j)
 
 variable (hΘ : MeasurableSet Θ) (hne : Θ.Nonempty)
 
@@ -104,7 +98,9 @@ theorem private_density [MeasurableSpace.CountablyGenerated V] (hp : IsRecordPri
       ((Measure.pi (F.law θ₀)).bind K).withDensity (fun y => (q θ y : ℝ≥0∞)) =
         (Measure.pi (F.law θ)).bind K := by
   letI := F.data_probability θ₀.property
-  exact hp.positive_density (F.dataKernel hΘ ⟨θ₀,θ₀.property⟩) (Measure.pi (F.law θ₀))
+  let P := F.dataKernel hΘ ⟨θ₀,θ₀.property⟩
+  letI : IsMarkovKernel P := ⟨fun θ => F.data_probability θ.property⟩
+  exact hp.positive_density P (Measure.pi (F.law θ₀))
 
 variable [∀ i j, StandardBorelSpace (D i j)]
 

@@ -42,11 +42,8 @@ theorem tendsto_actual_bernoulli_count_output_onePoint_of_embedded_lattice
           (⟨iidCountLaw (dpBernoulliProbability (p (u n))) (u n), by
             infer_instance⟩ :
             ProbabilityMeasure (DatasetCountProfile Bool (u n)))
-          ((measurable_of_countable
-            (dpBernoulliScaledCount p₀.val
-              (fun m => dpGamma (ε m) (δ m)) (u n))) :
-            Measurable (dpBernoulliScaledCount p₀.val
-              (fun m => dpGamma (ε m) (δ m)) (u n))).aemeasurable)) atTop (𝓝 Q))
+          (dpBernoulliScaledCount p₀.val
+            (fun m => dpGamma (ε m) (δ m)) (u n)))) atTop (𝓝 Q))
     (L : Kernel ℝ (OnePoint (Fin d → ℝ))) [IsMarkovKernel L]
     (hfiber : ∀ x, Tendsto
       (fun n =>
@@ -85,7 +82,7 @@ theorem tendsto_actual_bernoulli_count_output_onePoint_of_embedded_lattice
     exact dpBernoulliScaledCount_measurableEmbedding p₀.val
       (dpGamma (ε (u n)) (δ (u n))) (hγne n) (u n)
   have hP : Tendsto
-      (fun n => (P n).map (he n).measurable.aemeasurable) atTop (𝓝 Q) := by
+      (fun n => (P n).map (e n)) atTop (𝓝 Q) := by
     simpa [P, e, he] using hinput
   have ha : ∀ x, Tendsto (fun n => e n (a n x)) atTop (𝓝 x) := by
     intro x
@@ -109,10 +106,10 @@ theorem tendsto_actual_bernoulli_count_output_onePoint_of_embedded_lattice
     letI : IsProbabilityMeasure (R c') := by infer_instance
     letI : IsProbabilityMeasure ((R c).map
         (fun z : Fin d → ℝ => (z : OnePoint (Fin d → ℝ)))) :=
-      Measure.isProbabilityMeasure_map OnePoint.continuous_coe.measurable.aemeasurable
+      (Measure.isProbabilityMeasure_map_iff OnePoint.continuous_coe.measurable.aemeasurable).mpr inferInstance
     letI : IsProbabilityMeasure ((R c').map
         (fun z : Fin d → ℝ => (z : OnePoint (Fin d → ℝ)))) :=
-      Measure.isProbabilityMeasure_map OnePoint.continuous_coe.measurable.aemeasurable
+      (Measure.isProbabilityMeasure_map_iff OnePoint.continuous_coe.measurable.aemeasurable).mpr inferInstance
     have hmap : probabilityTV (K n c) (K n c') ≤
         probabilityTV (R c) (R c') := by
       have hmap' := probabilityTV_map_le (R c) (R c')
@@ -173,8 +170,7 @@ theorem tendsto_actual_bernoulli_count_output_onePoint_of_embedded_lattice
     change ((M (u n)).countReadoutChannel (f (u n)) (hf (u n))).map
         (fun z : Fin d → ℝ => (z : OnePoint (Fin d → ℝ))) ∘ₘ
           iidCountLaw (dpBernoulliProbability (p (u n))) (u n) = _
-    simpa [P, K, onePointMap] using
-      compactified_countReadoutChannel_iidLaw (M := M (u n))
+    exact compactified_countReadoutChannel_iidLaw (M := M (u n))
         (f := f (u n)) (hf := hf (u n))
         (dpBernoulliProbability (p (u n)))
   apply hmix.congr'
@@ -200,11 +196,8 @@ theorem tendsto_actual_bernoulli_iid_output_onePoint_of_embedded_lattice
           (⟨iidCountLaw (dpBernoulliProbability (p (u n))) (u n), by
             infer_instance⟩ :
             ProbabilityMeasure (DatasetCountProfile Bool (u n)))
-          ((measurable_of_countable
-            (dpBernoulliScaledCount p₀.val
-              (fun m => dpGamma (ε m) (δ m)) (u n))) :
-            Measurable (dpBernoulliScaledCount p₀.val
-              (fun m => dpGamma (ε m) (δ m)) (u n))).aemeasurable))
+          (dpBernoulliScaledCount p₀.val
+            (fun m => dpGamma (ε m) (δ m)) (u n))))
       atTop (𝓝 Q))
     (L : Kernel ℝ (OnePoint (Fin d → ℝ))) [IsMarkovKernel L]
     (hfiber : ∀ x, Tendsto
@@ -266,7 +259,7 @@ theorem exists_dpBernoulli_actual_iid_output_profile_subseq_of_preselected
                 ⟨lambda_lim * (p₀.val * (1 - p₀.val)), by
                   exact mul_nonneg (dpLambda_tendsto_limit_nonneg ε δ hlambda)
                     (mul_nonneg p₀.property.1.le (sub_nonneg.mpr p₀.property.2.le))⟩,
-                inferInstance⟩ : ProbabilityMeasure ℝ))) := by
+                instIsProbabilityMeasureGaussianReal _ _⟩ : ProbabilityMeasure ℝ))) := by
   have hlambda0 : 0 ≤ lambda_lim :=
     dpLambda_tendsto_limit_nonneg ε δ hlambda
   have hγ0 : Tendsto (fun n => dpGamma (ε n) (δ n)) atTop (𝓝 0) := by
@@ -320,7 +313,7 @@ theorem exists_dpBernoulli_actual_iid_output_profile_subseq_of_preselected
       ⟨lambda_lim * (p₀.val * (1 - p₀.val)), by
         exact mul_nonneg hlambda0
           (mul_nonneg p₀.property.1.le (sub_nonneg.mpr p₀.property.2.le))⟩,
-      inferInstance⟩
+      instIsProbabilityMeasureGaussianReal _ _⟩
   have hclt := dpBernoulliBoolScaledCountLaw_tendsto_gaussian
     p₀.val p₀.property h h_lim ε δ hh hε hδ hτ hlambda
   have hcltQ : Tendsto
@@ -338,14 +331,14 @@ theorem exists_dpBernoulli_actual_iid_output_profile_subseq_of_preselected
         (ProbabilityMeasure.map
           (⟨iidCountLaw (dpBernoulliProbability (p (s n))) (s n), by
             infer_instance⟩ : ProbabilityMeasure (DatasetCountProfile Bool (s n)))
-          (he n).measurable.aemeasurable)) atTop (𝓝 Q) := by
+          (e n))) atTop (𝓝 Q) := by
     have hsub := hcltQ.comp hs.tendsto_atTop
     apply hsub.congr'
     filter_upwards [] with n
     apply Subtype.ext
     have heq := bernoulliBoolScaledCountLaw_eq_iidCountLaw_map_apply
       p γ p₀.val (s n)
-    simpa [p, γ] using heq
+    exact heq
   have hmix :=
     tendsto_actual_bernoulli_count_output_onePoint_of_embedded_lattice
       p₀ ε δ hε hδ hγ0 hτ M hM f hf s hs hγne p Q hinput
@@ -353,6 +346,5 @@ theorem exists_dpBernoulli_actual_iid_output_profile_subseq_of_preselected
   convert hmix using 1
   · funext n
     simp [p, s, Function.comp_def]
-    rfl
 
 end FormalDP

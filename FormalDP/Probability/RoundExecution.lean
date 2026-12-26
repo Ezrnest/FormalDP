@@ -63,8 +63,7 @@ def withinBlock (x : Data) (t k : ℕ) : Kernel (Stage t) (Serial (L.offset t + 
   kernelWithInput (P.drawKernel x t) (fun s => during L s k) (measurable_during L t k)
 
 instance (x : Data) (t k : ℕ) : IsMarkovKernel (P.withinBlock L x t k) := by
-  unfold withinBlock
-  infer_instance
+  exact ⟨fun s => inferInstanceAs (IsProbabilityMeasure ((P.drawKernel x t s).map (during L s k)))⟩
 
 theorem withinBlock_apply (x : Data) (t k : ℕ) (s : Stage t) :
     P.withinBlock L x t k s = (P.drawKernel x t s).map (during L s k) := rfl

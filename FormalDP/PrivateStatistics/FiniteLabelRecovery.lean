@@ -22,7 +22,7 @@ private theorem finite_label_mask_map [DecidableEq T] (L : Measure T) [IsProbabi
   let f (x : T) : Bool := decide (x = t)
   let p : Icc (0 : ℝ) 1 := ⟨L.real {t}, measureReal_nonneg, measureReal_le_one⟩
   change L.map f = bernoulliMeasure true false p
-  letI : IsProbabilityMeasure (L.map f) := Measure.isProbabilityMeasure_map (measurable_of_finite _).aemeasurable
+  letI : IsProbabilityMeasure (L.map f) := (Measure.isProbabilityMeasure_map_iff (measurable_of_finite _).aemeasurable).mpr inferInstance
   have he : f ⁻¹' {true} = {t} := by
     ext x
     simp [f]
@@ -46,7 +46,7 @@ private theorem finite_label_outputReal (L : Measure T) [IsProbabilityMeasure L]
       ∫ S, (M.kernel (fun i => f (S i))).real B ∂iidLaw L n := by
   have hf : Measurable f := measurable_of_finite _
   have hF : Measurable (fun S : Dataset T n => fun i => f (S i)) :=
-    measurable_pi_lambda _ (fun i => hf.comp (measurable_pi_apply i))
+    Measurable.of_eval (fun i => hf.comp (measurable_pi_apply i))
   rw [← iidLaw_map L n f hf, measureReal_def, Measure.bind_apply hB (Kernel.aemeasurable _),
     lintegral_map (Kernel.measurable_coe M.kernel hB) hF, lintegral_fintype,
     ENNReal.toReal_sum, integral_fintype (Integrable.of_finite)]
@@ -202,7 +202,7 @@ def multiTypePopulation {X J : Type*} [MeasurableSpace X] {k : ℕ} (hk : 0 < k)
     ProbabilityMeasure X := by
   letI := multiTypeLabelLaw_isProbability hk mass
   exact ⟨(multiTypeLabelLaw k mass).map (multiTypeRecord x x₀ u),
-    Measure.isProbabilityMeasure_map (measurable_of_finite _).aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff (measurable_of_finite _).aemeasurable).mpr inferInstance⟩
 
 /-- The exact mean of the population, including coincident records. -/
 theorem multiTypePopulation_mean {X J : Type*} [MeasurableSpace X] {k d : ℕ}
@@ -398,10 +398,10 @@ theorem iid_finiteType_private_trace_event_le (M : Mechanism X Y n)
   let H (k : Fin (n + 1)) := c k * γ + a k
   have hUi (S : Dataset T n) : Integrable (fun ω => (M.kernel (fun i => f ω (S i))).real
       (Prod.mk ω ⁻¹' B)) ρ :=
-    tracerSection_integrable M ρ _ (measurable_pi_lambda _ (fun i => hf (S i))) hB
+    tracerSection_integrable M ρ _ (Measurable.of_eval (fun i => hf (S i))) hB
   have hVi (S : Dataset T n) : Integrable (fun ω => (M.kernel (fun i => ref ω (S i))).real
       (Prod.mk ω ⁻¹' B)) ρ :=
-    tracerSection_integrable M ρ _ (measurable_pi_lambda _ (fun i => href (S i))) hB
+    tracerSection_integrable M ρ _ (Measurable.of_eval (fun i => href (S i))) hB
   have hMask : (iidLaw L n).map mask = bernoulliSampleLaw n p := by
     let g (x : T) : Bool := decide (x = t)
     change (iidLaw L n).map (fun S i => g (S i)) = _

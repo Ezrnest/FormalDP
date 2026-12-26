@@ -217,6 +217,7 @@ theorem affinePriorMap_volume (θ₀ : E p) (c : ℝ≥0) (hc : c ≠ 0) :
     ENNReal.ofReal_eq_coe_nnreal]
   apply NNReal.eq
   simp
+  exact (measurable_const_add θ₀).aemeasurable
 
 /-- Actual density of the location-scale prior. -/
 def affinePriorDensity (ρ : E p → ℝ≥0) (θ₀ : E p) (c : ℝ≥0) (hc : c ≠ 0) (θ : E p) : ℝ≥0 :=
@@ -250,7 +251,7 @@ theorem affinePriorDensity_probability (ρ : E p → ℝ≥0) (hρ : Measurable 
     IsProbabilityMeasure (volume.withDensity
       (fun θ => (affinePriorDensity ρ θ₀ c hc θ : ℝ≥0∞))) := by
   rw [← affinePriorDensity_law ρ hρ θ₀ c hc]
-  exact Measure.isProbabilityMeasure_map (affinePriorMap θ₀ c hc).measurable.aemeasurable
+  exact (Measure.isProbabilityMeasure_map_iff (affinePriorMap θ₀ c hc).measurable.aemeasurable).mpr inferInstance
 
 /-- Differentiability of the inverse affine parameter transformation. -/
 theorem affinePriorMap_symm_hasFDerivAt (θ₀ : E p) (c : ℝ≥0) (hc : c ≠ 0) (θ : E p) :
@@ -530,7 +531,7 @@ theorem experimentScore_memLp_of_integrable_trace (s : ∀ θ, Score (K θ) p)
     (htrace : Integrable (fun θ => Matrix.trace (operatorMatrix p (fisherInformation (s θ)))) π) :
     MemLp (fun z : Θ × Y => (s z.1).toFun z.2) 2 (π ⊗ₘ K) := by
   rw [memLp_two_iff_integrable_sq_norm hm]
-  apply (Measure.integrable_compProd_iff (hm.norm.pow 2)).mpr
+  apply (Measure.integrable_compProd_iff (hm.norm.fun_pow 2)).mpr
   refine ⟨Filter.Eventually.of_forall (fun θ => (s θ).memLp.norm.integrable_sq), ?_⟩
   have he : (fun θ => ∫ y, ‖‖(s θ).toFun y‖^2‖ ∂K θ) =
       (fun θ => Matrix.trace (operatorMatrix p (fisherInformation (s θ)))) := by
@@ -628,9 +629,9 @@ theorem fisherInformation_stronglyMeasurable (K : Kernel Θ X) [IsSFiniteKernel 
   letI : BorelSpace (Matrix (Fin p) (Fin p) ℝ) :=
     inferInstanceAs (BorelSpace (Fin p → Fin p → ℝ))
   have hm : Measurable (fun θ => operatorMatrix p (fisherInformation (s θ))) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     simp_rw [fisherInformation_matrix_apply, EuclideanSpace.inner_basisFun_real]
     have hcoord (k : Fin p) : Measurable (fun z : Θ × X => (s z.1).toFun z.2 k) :=

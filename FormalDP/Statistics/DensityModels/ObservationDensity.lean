@@ -42,8 +42,9 @@ theorem measurable_outputDensity :
       ((measurable_fst.comp measurable_fst).prodMk measurable_snd)).stronglyMeasurable
   exact (hm.integral_kernel_prod_right' (κ := L)).measurable.real_toNNReal
 
-theorem measurable_outputDensity_at (θ) : Measurable (A.outputDensity K θ) :=
-  (A.measurable_outputDensity K).comp measurable_prodMk_left
+theorem measurable_outputDensity_at (θ) : Measurable (A.outputDensity K θ) := by
+  simpa only [Function.comp_def] using
+    (A.measurable_outputDensity K).comp (measurable_prodMk_left (x := θ) (β := Y))
 
 variable {θ : E p} {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B]
 

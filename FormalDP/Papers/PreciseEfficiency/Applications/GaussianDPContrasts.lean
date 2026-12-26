@@ -406,7 +406,7 @@ theorem gaussianDPContrastMechanism_fallback (B : E p ≃L[ℝ] E p) (θ₀ a : 
   apply Kernel.ext
   intro S
   unfold gaussianDPContrastMechanism dpFiniteBudgetAffineMeanMechanism dpFiniteBudgetMeanMechanism
-  rw [if_pos hz, Mechanism.postprocess_apply, Mechanism.deterministic_apply]
+  rw [ite_eq_left hz, Mechanism.postprocess_apply, Mechanism.deterministic_apply]
   simp [Mechanism.deterministic_apply]
 
 /-- The actual Gaussian risk obeys the source's variance envelope. -/

@@ -226,7 +226,7 @@ theorem gaussianDPBoundedStatisticMechanism_squaredRisk {f : ℝ → ℝ} (hf : 
   change mechanismRisk (gaussianDPBoundedStatisticMechanism f hf hu hl θ₀ n ε δ hε hδ)
     (iidLaw P n) (fun z => ENNReal.ofReal (‖z - scalarE1 θ‖ ^ 2)) = _ at hr
   unfold gaussianDPUnitStatistic at hr
-  rw [dpUnitScalarStatistic_trace, dpUnitScalarStatistic_mean] at hr
+  erw [dpUnitScalarStatistic_trace, dpUnitScalarStatistic_mean] at hr
   change _ = ENNReal.ofReal (scalarOscillation f ^ 2 * variance g P / n + _ +
     ‖scalarE1 θ - scalarE1 (θ₀ + gaussianDPMidpoint f) -
       scalarOscillation f • scalarE1 (∫ x, g x ∂P)‖ ^ 2) at hr

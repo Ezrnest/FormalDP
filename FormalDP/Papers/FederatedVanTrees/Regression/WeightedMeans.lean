@@ -44,7 +44,7 @@ theorem coordinate {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsProbabili
         rw [← he,precision,zero_mul,zero_div,min_eq_right (by positivity)]
       simp only [hw,zero_mul]
       exact MeanVariance.constant _ _
-    rw [privateAverage,if_pos hb]
+    rw [privateAverage,ite_eq_left hb]
     apply ((boundedGaussianMean_moments hf hn hb j h).scale (precision p N β)).mono
     rw [sq,mul_assoc]
     exact mul_le_mul_of_nonneg_left (weight_bound hp hn hb hv D)
@@ -106,9 +106,9 @@ theorem achieves (hp : 0 < p) (n : ι → ℕ) (hρ : ∀ i, 0 ≤ ρ i)
   have hw : 0 < ∑ i, w i := by
     refine lt_of_le_of_ne (Finset.sum_nonneg fun i _ =>
       precision_nonneg (by positivity) (by positivity) (hρ i)) ?_
-    exact fun he => h (if_pos he.symm)
+    exact fun he => h (ite_eq_left he.symm)
   have he : capped A (c * cost p v D) (∑ i, w i) = c * (cost p v D / ∑ i, w i) := by
-    rw [capped, if_neg hw.ne'] at h ⊢
+    rw [capped, ite_eq_right hw.ne'] at h ⊢
     rw [min_eq_right (le_of_not_ge (fun hge => h (min_eq_left hge))),mul_div_assoc]
   rw [show (∑ i, precision p (n i) (ρ i)) = ∑ i, w i from rfl,he]
   apply OneRound.achieves K hk (T ∘ average w) (hT.comp (measurable_average w))

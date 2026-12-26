@@ -221,7 +221,7 @@ def categoricalCountInput (lam L : ℝ) (h : E m) :
   (countStateLimitLaw
     (categoricalCountCovarianceFactor
       (D.categoricalParameter e (stratifiedBinaryInteriorCenter m).val))
-    lam L (D.categoricalDerivative e h)).map countStateCenteredEmbedding_measurable.aemeasurable
+    lam L (D.categoricalDerivative e h)).map countStateCenteredEmbedding
 
 theorem categoricalCountInput_decodeLaw (lam L : ℝ) (h : E m) :
     (D.categoricalCountInput e lam L h : Measure _).map (CountChannelCentered.reindex e).symm =
@@ -288,7 +288,7 @@ private theorem categorical_sequence_liminf
     dpExpandingWindowValue κ (fun h =>
       (countStateLimitLaw (categoricalCountCovarianceFactor (D.categoricalParameter D.recordEquiv θ₀.val))
         lam (Real.sqrt (1+lam)) (D.categoricalDerivative D.recordEquiv h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss (coordinateWeightOperator w) h z) Set.univ ≤
       liminf (fun n => ENNReal.ofReal ((dpSigmaSq n (ε n) (δ n))⁻¹) *
         worstCaseQuadraticRisk D.law stratifiedBinaryParameterVector (M n)
@@ -466,7 +466,7 @@ theorem sequence_privacy_liminf
   have hinput : (fun h =>
       (countStateLimitLaw (categoricalCountCovarianceFactor (D.categoricalParameter e θ₀.val))
         0 (Real.sqrt (1+0)) (D.categoricalDerivative e h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable) =
+          countStateCenteredEmbedding) =
       D.categoricalCountInput e 0 (Real.sqrt (1+0)) := by
     funext h
     have hz : countStateLimitLaw
@@ -481,7 +481,7 @@ theorem sequence_privacy_liminf
       ext x i
       simp
     exact congrArg (fun P : ProbabilityMeasure (E (2*m-1)) =>
-      P.map countStateCenteredEmbedding_measurable.aemeasurable) hz
+      P.map countStateCenteredEmbedding) hz
   rw [hinput, D.categoricalCount_value e 0 (by norm_num) hκ hκ1 w hw] at hbound
   simpa only [zero_mul, zero_add, add_zero, div_one] using hbound
 

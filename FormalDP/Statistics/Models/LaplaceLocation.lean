@@ -60,13 +60,13 @@ theorem laplaceLocation_halfSign_mean (θ t : ℝ) {b : ℝ} (hb : 0 < b) :
     (by norm_num : (1 : ℝ≥0∞) ≠ ⊤), ENNReal.toReal_one, smul_eq_mul]
   rw [hupper]
   rcases lt_trichotomy t 0 with ht | rfl | ht
-  · rw [if_pos ht.le, ENNReal.toReal_ofReal (by positivity), Real.sign_of_neg ht,
+  · rw [ite_eq_left ht.le, ENNReal.toReal_ofReal (by positivity), Real.sign_of_neg ht,
       abs_of_neg ht, neg_neg]
     ring
   · norm_num
   · have hexp : Real.exp (-t / b) ≤ 1 := Real.exp_le_one_iff.mpr
       (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr ht.le) hb.le)
-    rw [if_neg (not_le.mpr ht), ENNReal.toReal_ofReal (by linarith),
+    rw [ite_eq_right (not_le.mpr ht), ENNReal.toReal_ofReal (by linarith),
       Real.sign_of_pos ht, abs_of_pos ht]
     ring
 
@@ -127,10 +127,10 @@ theorem laplaceDisplacement_hasDerivAt (θ x : ℝ) (hx : x ≠ θ) :
     HasDerivAt (fun t : ℝ => |x-t|) (if θ ≤ x then -1 else 1) θ := by
   rcases lt_or_gt_of_ne hx with h | h
   · have hh := (hasDerivAt_abs_neg (sub_neg.mpr h)).comp θ ((hasDerivAt_id θ).const_sub x)
-    simp only [if_neg (not_le.mpr h)]
+    simp only [ite_eq_right (not_le.mpr h)]
     convert! hh using 1; simp
   · have hh := (hasDerivAt_abs_pos (sub_pos.mpr h)).comp θ ((hasDerivAt_id θ).const_sub x)
-    simp only [if_pos h.le]
+    simp only [ite_eq_left h.le]
     convert! hh using 1; simp
 
 /-- The fixed-law sign score is the actual density derivative divided by density,
@@ -346,7 +346,7 @@ theorem laplaceLocationSqrtPDF_slope_error_tendsto (θ : ℝ) {b : ℝ} (hb : 0 
     ((laplaceLocationPDF_integrable θ hb).const_mul 4).div_const _
   have hsmall : ∀ᶠ h : ℝ in 𝓝[≠] 0, |h| ≤ 2*b := by
     have hh : ∀ᶠ h : ℝ in 𝓝 0, h ∈ Metric.ball 0 (2*b) :=
-      Metric.ball_mem_nhds (0 : ℝ) (by positivity)
+      Metric.ball_mem_nhds (0 : ℝ) (ε := 2*b) (by positivity)
     filter_upwards [hh.filter_mono nhdsWithin_le_nhds] with h hh
     exact (by simpa only [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs] using hh : |h| < 2*b).le
   have hbound : ∀ᶠ h : ℝ in 𝓝[≠] 0, ∀ᵐ x ∂volume,
@@ -406,11 +406,11 @@ theorem laplaceLocationScoreValue_continuousAt (θ x b : ℝ) (hx : x ≠ θ) :
   rcases lt_or_gt_of_ne hx with h | h
   · have he : (fun t => laplaceLocationScoreValue t b x) =ᶠ[𝓝 θ] fun _ => -b⁻¹ := by
       filter_upwards [lt_mem_nhds h] with t ht
-      simp only [laplaceLocationScoreValue, if_neg (not_le.mpr ht)]
+      simp only [laplaceLocationScoreValue, ite_eq_right (not_le.mpr ht)]
     exact (continuousAt_congr he).mpr continuousAt_const
   · have he : (fun t => laplaceLocationScoreValue t b x) =ᶠ[𝓝 θ] fun _ => b⁻¹ := by
       filter_upwards [gt_mem_nhds h] with t ht
-      simp only [laplaceLocationScoreValue, if_pos ht.le]
+      simp only [laplaceLocationScoreValue, ite_eq_left ht.le]
     exact (continuousAt_congr he).mpr continuousAt_const
 
 /-- The actual L2 derivative is continuous despite the moving pointwise jump. -/
@@ -429,7 +429,7 @@ theorem laplaceLocationSqrtTangentMap_continuous {b : ℝ} (hb : 0 < b) :
     fun_prop
   have hi : Integrable (fun x => 4*C x) := (laplaceLocationSqrtTangent_local_bound θ 1 hb).1.const_mul 4
   have hnear : ∀ᶠ t : ℝ in 𝓝 θ, |t-θ| ≤ 1 := by
-    have hh : ∀ᶠ t : ℝ in 𝓝 θ, t ∈ Metric.ball θ 1 := Metric.ball_mem_nhds θ (by norm_num)
+    have hh : ∀ᶠ t : ℝ in 𝓝 θ, t ∈ Metric.ball θ 1 := Metric.ball_mem_nhds θ (ε := 1) (by norm_num)
     filter_upwards [hh] with t ht
     exact (by simpa only [Metric.mem_ball, Real.dist_eq] using ht : |t-θ| < 1).le
   have hbound : ∀ᶠ t in 𝓝 θ, ∀ᵐ x ∂volume, ‖(T t x-T θ x)^2‖ ≤ 4*C x := by
@@ -474,7 +474,7 @@ theorem laplaceLocationSqrtMap_contDiff {b : ℝ} (hb : 0 < b) :
   · apply continuous_clm_apply.mpr
     intro v
     change Continuous (fun θ => v • laplaceLocationSqrtTangentMap θ b hb)
-    exact continuous_const.smul (laplaceLocationSqrtTangentMap_continuous hb)
+    exact continuous_const.fun_smul (laplaceLocationSqrtTangentMap_continuous hb)
   · intro θ
     exact (laplaceLocationSqrtMap_hasDerivAt θ hb).hasFDerivAt
 
@@ -492,7 +492,8 @@ def laplaceLocationDQM (b : ℝ) (hb : 0 < b) :
   density θ := laplaceLocationDensity (θ 0) b hb
   measurable_density θ := by
     apply Measurable.aemeasurable
-    apply Measurable.subtype_mk
+    apply measurable_coe_nnreal_real_iff.mp
+    change Measurable (laplaceLocationPDF (θ.val 0) b)
     unfold laplaceLocationPDF standardLaplacePDF
     fun_prop
   probability θ := by rw [laplaceLocationDensity_law (θ.val 0) hb]; infer_instance

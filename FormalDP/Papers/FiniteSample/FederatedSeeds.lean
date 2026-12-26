@@ -1,3 +1,4 @@
+import FormalDP.Probability.UniformPMF
 import FormalDP.Papers.FiniteSample.FederatedMultiplicative
 import FormalDP.Papers.FiniteSample.FederatedAdditive
 import FormalDP.PrivateStatistics.BernoulliRounding
@@ -32,8 +33,8 @@ theorem federatedMultiplicativeSeedMap_law (f : X → ℝ) (hf : Measurable f) (
       (federatedMultiplicativeSiteRelease f hf d ε slope).kernel S := by
   unfold federatedMultiplicativeSeedMap federatedMultiplicativeSiteRelease
   by_cases ha : 0 < ε ∧ slope ≠ 0
-  · simp only [if_pos ha, federatedSiteLaplaceRelease, laplaceRelease_apply, laplaceLocationLaw]
-  · simp only [if_neg ha, Mechanism.deterministic_apply, Measure.map_const, measure_univ, one_smul]
+  · simp only [ite_eq_left ha, federatedSiteLaplaceRelease, laplaceRelease_apply, laplaceLocationLaw]
+  · simp only [ite_eq_right ha, Mechanism.deterministic_apply, Measure.map_const, measure_univ, one_smul]
 
 /-- Uniform randomization on the real unit interval, represented as its
 unit-mass Lebesgue restriction. -/
@@ -92,7 +93,7 @@ theorem unitBernoulliSeedLaw_map (p : Icc (0:ℝ) 1) :
 draws before the site publishes its offset and bin together. -/
 def shiftedBinomialSeedLaw (n L : ℕ) (hL : 0 < L) : Measure (Dataset ℝ n × Fin L) :=
   letI : Nonempty (Fin L) := ⟨⟨0,hL⟩⟩
-  (iidLaw unitBernoulliSeedLaw n).prod (PMF.uniformOfFintype (Fin L)).toMeasure
+  (iidLaw unitBernoulliSeedLaw n).prod (uniformOfFintype (Fin L)).toMeasure
 
 instance (n L : ℕ) (hL : 0 < L) : IsProbabilityMeasure (shiftedBinomialSeedLaw n L hL) := by
   letI : Nonempty (Fin L) := ⟨⟨0,hL⟩⟩
@@ -109,12 +110,12 @@ theorem shiftedBinomialSeedMap_measurable (p : X → Icc (0:ℝ) 1) (hp : Measur
     Measurable (shiftedBinomialSeedMap (n := n) (L := L) p) := by
   have hbit : Measurable (fun z : Dataset X n × (Dataset ℝ n × Fin L) =>
       fun i : Fin n => decide (z.2.1 i ≤ (p (z.1 i)).val)) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     apply measurable_decide_of_measurableSet
     apply measurableSet_le
     · exact (measurable_pi_apply i).comp (measurable_fst.comp measurable_snd)
-    · exact (measurable_subtype_coe.comp hp).comp ((measurable_pi_apply i).comp measurable_fst)
+    · exact (measurable_subtypeVal.comp hp).comp ((measurable_pi_apply i).comp measurable_fst)
   let f (z : Dataset Bool n × Fin L) := shiftedCountReport (bernoulliPositiveCount z.1).val z.2
   exact (measurable_of_countable f).comp (hbit.prodMk (measurable_snd.comp measurable_snd))
 
@@ -125,11 +126,11 @@ theorem shiftedBinomialSeedMap_law (p : X → Icc (0:ℝ) 1) (hp : Measurable p)
     (shiftedBinomialSeedLaw n L hL).map (fun z => shiftedBinomialSeedMap p (S,z)) =
       (bernoulliRoundedMechanism (shiftedBinaryCountRelease n L hL) p hp).kernel S := by
   letI : Nonempty (Fin L) := ⟨⟨0,hL⟩⟩
-  let U := (PMF.uniformOfFintype (Fin L)).toMeasure
+  let U := (uniformOfFintype (Fin L)).toMeasure
   let r (u : Dataset ℝ n) (i : Fin n) := decide (u i ≤ (p (S i)).val)
   let g (a : Dataset Bool n × Fin L) := shiftedCountReport (bernoulliPositiveCount a.1).val a.2
   have hr : Measurable r :=
-    measurable_pi_lambda _ (fun i => (measurable_bernoulliThreshold (p (S i))).comp (measurable_pi_apply i))
+    Measurable.of_eval (fun i => (measurable_bernoulliThreshold (p (S i))).comp (measurable_pi_apply i))
   have hg : Measurable g := measurable_of_countable _
   have hmap : (iidLaw unitBernoulliSeedLaw n).map r = bernoulliRoundingKernel n p hp S := by
     haveI (i : Fin n) : IsProbabilityMeasure (unitBernoulliSeedLaw.map (fun u : ℝ => decide (u ≤ (p (S i)).val))) := by
@@ -167,7 +168,7 @@ instance (n L : ℕ) (active : Prop) [Decidable active] (hL : active → 0 < L) 
     IsProbabilityMeasure (optionalShiftedBinomialSeedLaw n L active hL) := by
   unfold optionalShiftedBinomialSeedLaw
   split_ifs
-  · exact Measure.isProbabilityMeasure_map ((measurable_id.prodMap (measurable_of_countable _)).aemeasurable)
+  · exact (Measure.isProbabilityMeasure_map_iff ((measurable_id.prodMap (measurable_of_countable _)).aemeasurable)).mpr inferInstance
   · infer_instance
 
 /-- A site with zero budget or zero slope sends the fixed no-report value. -/
@@ -183,12 +184,12 @@ theorem optionalShiftedBinomialSeedMap_measurable (L : ℕ) (p : X → Icc (0:�
   let q (z : Dataset X n × (Dataset ℝ n × ℕ)) :=
     fun i : Fin n => decide (z.2.1 i ≤ (p (z.1 i)).val)
   have hq : Measurable q := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     apply measurable_decide_of_measurableSet
     apply measurableSet_le
     · exact (measurable_pi_apply i).comp (measurable_fst.comp measurable_snd)
-    · exact (measurable_subtype_coe.comp hp).comp ((measurable_pi_apply i).comp measurable_fst)
+    · exact (measurable_subtypeVal.comp hp).comp ((measurable_pi_apply i).comp measurable_fst)
   let g (e : Dataset Bool n × ℕ) :=
     if active then (true,e.2, ((bernoulliPositiveCount e.1).val + e.2) / L) else (false,0,0)
   exact (measurable_of_countable g).comp (hq.prodMk (measurable_snd.comp measurable_snd))
@@ -201,20 +202,19 @@ theorem optionalShiftedBinomialSeedMap_active_law (L : ℕ) (p : X → Icc (0:�
     (optionalShiftedBinomialSeedMap_measurable L p hp active).comp (measurable_const.prodMk measurable_id)
   have h₂ : Measurable (fun z : Dataset ℝ n × Fin L => shiftedBinomialSeedMap p (S,z)) :=
     (shiftedBinomialSeedMap_measurable p hp).comp (measurable_const.prodMk measurable_id)
-  rw [optionalShiftedBinomialSeedLaw, dif_pos ha,
+  rw [optionalShiftedBinomialSeedLaw, dite_eq_left ha,
     Measure.map_map h₁ (measurable_id.prodMap (measurable_of_countable _)),
     ← shiftedBinomialSeedMap_law p hp n L (hL ha) S, Measure.map_map (measurable_of_countable _) h₂]
   congr 1
   funext z
-  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd, id_eq, optionalShiftedBinomialSeedMap, if_pos ha, shiftedBinomialSeedMap, shiftedCountReport, taggedShiftedReport]
-  rfl
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd, id_eq, optionalShiftedBinomialSeedMap, ite_eq_left ha, shiftedBinomialSeedMap, shiftedCountReport, taggedShiftedReport]
 
 omit [MeasurableSpace X] in
 theorem optionalShiftedBinomialSeedMap_inactive_law (L : ℕ) (p : X → Icc (0:ℝ) 1)
     (active : Prop) [Decidable active] (ha : ¬active) (hL : active → 0 < L) (S : Dataset X n) :
     (optionalShiftedBinomialSeedLaw n L active hL).map (fun z => optionalShiftedBinomialSeedMap L p active (S,z)) =
       Measure.dirac ((false,0,0) : Bool × ℕ × ℕ) := by
-  simp only [optionalShiftedBinomialSeedMap, if_neg ha, Measure.map_const, measure_univ, one_smul]
+  simp only [optionalShiftedBinomialSeedMap, ite_eq_right ha, Measure.map_const, measure_univ, one_smul]
 
 section Sites
 
@@ -296,7 +296,7 @@ def federatedOptionalAdditiveDecode (δ : ι → ℝ) (p : ι → ℝ →ᵃ[ℝ
 omit [Fintype ι] in
 theorem federatedOptionalAdditiveDecode_measurable (δ : ι → ℝ) (p : ι → ℝ →ᵃ[ℝ] ℝ) :
     Measurable (federatedOptionalAdditiveDecode δ p) :=
-  measurable_pi_lambda _ (fun i => (activeDecode_measurable i.property).comp (measurable_pi_apply i.val))
+  Measurable.of_eval (fun i => (activeDecode_measurable i.property).comp (measurable_pi_apply i.val))
 
 /-- On genuine active messages, decoding the seeded representation recovers
 the exact full-input additive kernel already used in the risk theorem. -/
@@ -311,10 +311,10 @@ theorem federatedOptionalAdditiveDecode_law (n : ι → ℕ) (δ : ι → ℝ) (
   have hmeas (i : ι) : Measurable (fun z =>
       federatedOptionalAdditiveSeedMap (r i) (δ i) ((p i).linear 1) (S i,z)) :=
     (federatedOptionalAdditiveSeedMap_measurable (r i) (hr i) _ _).comp (measurable_const.prodMk measurable_id)
-  letI (i : ι) : IsProbabilityMeasure (μ i) := Measure.isProbabilityMeasure_map (hmeas i).aemeasurable
+  letI (i : ι) : IsProbabilityMeasure (μ i) := (Measure.isProbabilityMeasure_map_iff (hmeas i).aemeasurable).mpr inferInstance
   let A := FederatedAdditiveSite δ p
   let select (y : ι → FederatedOptionalAdditiveOutput) (i : A) := y i.val
-  have hsel : Measurable select := measurable_pi_lambda _ (fun i => measurable_pi_apply i.val)
+  have hsel : Measurable select := Measurable.of_eval (fun i => measurable_pi_apply i.val)
   have hmap : (Measure.pi μ).map select = Measure.pi (fun i : A => μ i.val) := by
     let P (i : ι) := 0 < δ i ∧ (p i).linear 1 ≠ 0
     have hPres := (measurePreserving_fst (μ := Measure.pi (fun i : Subtype P => μ i.val))
@@ -323,7 +323,7 @@ theorem federatedOptionalAdditiveDecode_law (n : ι → ℕ) (δ : ι → ℝ) (
     exact hPres.map_eq
   let g (y : ∀ i : A, FederatedOptionalAdditiveOutput) (i : A) := activeDecode i.property (y i)
   have hg : Measurable g :=
-    measurable_pi_lambda _ (fun i => (activeDecode_measurable i.property).comp (measurable_pi_apply i))
+    Measurable.of_eval (fun i => (activeDecode_measurable i.property).comp (measurable_pi_apply i))
   have hlocal (i : A) : (μ i.val).map (activeDecode i.property) =
       (bernoulliRoundedMechanism
         (shiftedBinaryCountRelease (n i.val) (shiftedBinomialCeilWidth (min (1/2) (δ i.val)))
@@ -336,7 +336,8 @@ theorem federatedOptionalAdditiveDecode_law (n : ι → ℕ) (δ : ι → ℝ) (
       Measure.map_map (activeDecode_measurable i.property) (measurable_of_countable _)]
     have he : activeDecode i.property ∘ taggedShiftedReport = id := by
       funext y
-      simp only [Function.comp_apply, activeDecode, taggedShiftedReport, dif_pos y.1.isLt, id_eq]
+      simp only [Function.comp_apply, activeDecode, taggedShiftedReport, id_eq]
+      exact dif_pos y.1.isLt
     rw [he, Measure.map_id]
   letI (i : A) : IsProbabilityMeasure ((μ i.val).map (activeDecode i.property)) := by
     rw [hlocal]

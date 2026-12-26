@@ -99,7 +99,7 @@ def linear : CompactPrior (B ⁻¹' Θ) where
   smooth := π.linearDensity_smooth B
   probability := by
     rw [← π.linearDensity_law]
-    exact Measure.isProbabilityMeasure_map B.symm.continuous.measurable.aemeasurable
+    exact (Measure.isProbabilityMeasure_map_iff B.symm.continuous.measurable.aemeasurable).mpr inferInstance
   concentrated := by
     rw [← π.linearDensity_law]
     change ∀ᵐ θ ∂π.law.map B.symm, B θ ∈ Θ

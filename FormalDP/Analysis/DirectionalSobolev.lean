@@ -142,7 +142,7 @@ theorem differenceNormSq_le (j : Fin p ↪ (Fin d → ℕ)) (a : Fin p → ℝ)
     ring
   have hW : 0 ≤ ∑ r, (a r)^2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hC := directionalConstant_pos hα hm
-  have hi := ((series_continuous j 0 a).pow 2).integrable_of_hasCompactSupport
+  have hi := ((series_continuous j 0 a).fun_pow 2).integrable_of_hasCompactSupport
     (μ := uniform d) (HasCompactSupport.of_compactSpace _)
   rw [differenceNormSq, ← ofReal_integral_eq_lintegral_ofReal hi
     (Filter.Eventually.of_forall fun x => sq_nonneg _), series_norm_sq, ← he,

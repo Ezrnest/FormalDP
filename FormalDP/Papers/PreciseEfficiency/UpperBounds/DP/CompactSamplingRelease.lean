@@ -183,7 +183,7 @@ def dpCompactSamplingEstimator {n₁ n₂ : ℕ}
     (κ η c : ℝ) (ψ : S → E m) (hψ : Measurable ψ) :
     EstimatorKernel (Option (Fin d)) (n₁ + n₂) m :=
   (adaptiveBlockMechanism M (dpCompactInfluenceRelease q hq T hT κ η n₂)).postprocess
-    (fun tz => ψ tz.1 + c • tz.2) ((hψ.comp measurable_fst).add (measurable_const.smul measurable_snd))
+    (fun tz => ψ tz.1 + c • tz.2) ((hψ.comp measurable_fst).fun_add ((measurable_const (a := c)).fun_smul measurable_snd))
 
 theorem dpCompactSamplingEstimator_isApproxDP {n₁ n₂ : ℕ}
     (M : Mechanism (Option (Fin d)) S n₁)
@@ -221,7 +221,7 @@ theorem dpCompactSamplingEstimator_risk {n₁ n₂ : ℕ}
         ∂iidOutputLaw M (categoricalLaw r) := by
   dsimp only
   have hread : Measurable (fun tz : S × E m => ψ tz.1 + c • tz.2) :=
-    (hψ.comp measurable_fst).add (measurable_const.smul measurable_snd)
+    (hψ.comp measurable_fst).fun_add ((measurable_const (a := c)).fun_smul measurable_snd)
   have hloss := measurable_quadraticLoss W a
   have he (N : EstimatorKernel (Option (Fin d)) (n₁ + n₂) m) :
       mechanismRisk N (iidLaw (categoricalLaw r) (n₁ + n₂)) (quadraticLoss W a) =

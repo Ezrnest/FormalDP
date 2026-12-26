@@ -223,7 +223,7 @@ theorem exists_slowRadius_index_diagonal_with_conditions
     filter_upwards [hP] with n hn
     have heq : m n = hn.choose := by
       simp only [m]
-      exact dif_pos hn
+      exact dite_eq_left hn
     rw [heq]
     exact hn.choose_spec
   have hRtend : Tendsto R atTop atTop := tendsto_natCast_atTop_atTop.comp hk
@@ -356,7 +356,7 @@ theorem exists_slowIndex_of_eventual_window
     filter_upwards [hP] with n hn
     have heq : m n = hn.choose := by
       simp only [m]
-      exact dif_pos hn
+      exact dite_eq_left hn
     rw [heq]
     exact hn.choose_spec
   have hmtend : Tendsto m atTop atTop := by

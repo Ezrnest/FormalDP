@@ -66,7 +66,7 @@ theorem walshSign_orthogonal {k : ℕ} (u v : Fin k → Bool) :
   by_cases huv : u = v
   · subst v
     simp [w, walshSign, walshFactor, Fintype.card_pi, Fintype.card_bool]
-  rw [if_neg huv]
+  rw [ite_eq_right huv]
   have hw : ∃ i, w i = true := by
     by_contra! h
     apply huv
@@ -151,7 +151,7 @@ theorem exists_vectorSign_orthogonalPairs (d : ℕ) (hd : 0 < d) :
       rw [show D v (emb a) = _ from walshRecord_difference_apply v (emb a),
         show D u (emb a) = _ from walshRecord_difference_apply u (emb a)]
       have ha : (emb a).val < 2 ^ k := a.isLt
-      simp only [dif_pos ha]
+      simp only [dite_eq_left ha]
       have ha' : (⟨(emb a).val, ha⟩ : Fin (2 ^ k)) = a := rfl
       rw [ha']
       ring
@@ -161,7 +161,7 @@ theorem exists_vectorSign_orthogonalPairs (d : ℕ) (hd : 0 < d) :
     have huv : (u = v) ↔ i = j := (walshIndex k).symm.injective.eq_iff
     simp [huv, m, mul_ite]
   · have hn : ¬a.val < 2 ^ k := fun h => ha ((hmem a).2 h)
-    rw [show D v a = _ from walshRecord_difference_apply v a, dif_neg hn, zero_mul]
+    rw [show D v a = _ from walshRecord_difference_apply v a, dite_eq_right hn, zero_mul]
 
 /-- The orthogonal rare-record construction on the sign cube gives the
 dimension-sensitive additive privacy term up to a universal factor. -/

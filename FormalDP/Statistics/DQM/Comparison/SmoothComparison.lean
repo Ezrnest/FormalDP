@@ -27,7 +27,8 @@ def affineScoreVector (A : E p →L[ℝ] H) (t : X → E p) (θ : E p) (x : X) :
 
 theorem affineScoreVector_measurable (A : E p →L[ℝ] H) (t : X → E p)
     (ht : Measurable t) (θ : E p) : Measurable (affineScoreVector A t θ) :=
-  (((measurable_const.add (measurable_const.mul (ht.inner measurable_const))).inv).smul ht).sub measurable_const
+  (((measurable_const.fun_add (measurable_const.fun_mul
+    (ht.inner (𝕜 := ℝ) measurable_const))).fun_inv).fun_smul ht).fun_sub measurable_const
 
 omit [MeasurableSpace X] in
 /-- The affine likelihood factor stays uniformly away from zero on the local domain. -/
@@ -209,7 +210,9 @@ theorem boundedAffineDQM_fisher_continuous (θ₀ : U)
     (ht : Measurable t.toFun) (B : ℝ) (hB : ∀ x, ‖t.toFun x‖ ≤ B) :
     Continuous (fun θ => fisherInformation ((M.boundedAffineDQM θ₀ t ht B hB).score θ)) := by
   simp_rw [M.boundedAffineDQM_fisher θ₀ t ht B hB]
-  exact ((gram_continuous.comp (affineRootDerivative_continuous _ _)).const_smul 4).comp continuous_subtype_val
+  exact continuous_const.fun_smul (gram_continuous.comp
+    ((affineRootDerivative_continuous (M.sqrtDensityMap θ₀.val)
+      (boundedRootTangent (M.sqrtDensityMap θ₀.val) t.toFun ht B hB)).comp continuous_subtypeVal))
 
 /-- The actual comparison density is C¹ in L¹ by squaring its smooth L² root. -/
 theorem boundedAffineDQM_density_contDiff (θ₀ : U)
@@ -299,7 +302,7 @@ theorem exists_smoothDQM_comparison (θ₀ : U) {ε : ℝ} (hε : 0 < ε) :
       simp only [ContinuousLinearMap.comp_id, id_eq]
     simp_rw [he]
     exact (M.boundedAffineDQM_fisher_continuous θ₀ t ht B hB).comp
-      ((continuous_subtype_val.sub continuous_const).subtype_mk (fun θ => θ.property.2))
+      ((continuous_subtypeVal.sub continuous_const).subtype_mk (fun θ => θ.property.2))
   · change (μ.withDensity fun x => (C₀.density (θ₀.val - θ₀.val) x : ℝ≥0∞)) = _
     rw [sub_self]
     exact M.boundedAffine_center_law θ₀ t ht B hB

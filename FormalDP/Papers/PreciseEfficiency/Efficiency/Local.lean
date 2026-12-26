@@ -397,7 +397,7 @@ theorem samplingUnifiedLocal_minimax_tendsto (θ₀ : U)
       Real.sqrt (commonVarianceScale (n : ℝ) ((n : ℝ)^2 * ρ n)) • u}) (by
         rintro θ ⟨u, hu, rfl⟩
         exact hn u hu)
-  simpa only [id_eq, Set.mem_setOf_eq] using he
+  simpa only [id_eq, Set.mem_ofPred_eq] using he
 
 /-- The complete unified local minimax theorem `thm:local-minimax`, for every
 β∈[0,1], including both endpoints, with the original scales and arbitrary

@@ -93,7 +93,8 @@ theorem weak_features {p : ℕ} (hd : 0 < d) (hp : 0 < p) (hα : 0 ≤ α)
     ← mul_assoc, mul_comm _ (‖θ‖^2)] at h
   rw [div_div] at hθ
   have hc := weakConstant_pos d hα
-  exact h.trans (ENNReal.ofReal_le_ofReal ((le_div_iff₀ (by positivity)).mp hθ))
+  have hpα : 0 < weakConstant d α * (p : ℝ) ^ (2*α/d) := mul_pos hc (Real.rpow_pos_of_pos (by exact_mod_cast hp) _)
+  exact h.trans (ENNReal.ofReal_le_ofReal ((le_div_iff₀ hpα).mp hθ))
 
 theorem weak_blocks (hd : 0 < d) (hα : 0 ≤ α) (R : ℝ) :
     HasSpectralBlocks (weakBall d α R) (2 * α / d) (R^2 / weakConstant d α) := by

@@ -213,13 +213,13 @@ theorem sliceFolnerAverage_probabilityTV_le
         probabilityTV (uniformLocationLaw 0 (2*T)) (uniformLocationLaw a (2*T)) := by
   let π := uniformLocationLaw 0 (2*T)
   letI : IsProbabilityMeasure (π.map (fun s : ℝ => s+a)) :=
-    Measure.isProbabilityMeasure_map (by fun_prop)
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   have ht := sliceAverage_probabilityTV_le K B π (π.map (fun s : ℝ => s+a)) hκ hκ1 x
   simp only [← sliceAverage_translated_kernel K B π hκ hκ1 a x,
     sliceTranslated_kernel_apply] at ht
   letI : IsProbabilityMeasure
       (((sliceAverage K B π hκ hκ1).kernel (x+B a)).map (fun z : ℝ => z-a)) :=
-    Measure.isProbabilityMeasure_map (by fun_prop)
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   have hh := probabilityTV_map_le
     ((sliceAverage K B π hκ hκ1).kernel x)
     (((sliceAverage K B π hκ hκ1).kernel (x+B a)).map (fun z : ℝ => z-a))
@@ -230,8 +230,9 @@ theorem sliceFolnerAverage_probabilityTV_le
     Measure.map_id] at hh
   have he : π.map (fun s : ℝ => s+a) = uniformLocationLaw a (2*T) :=
     uniformLocationLaw_shift_map_add T a
-  simpa only [π, sliceFolnerAverage, translatedProbabilityMeasure_coe,
-    ProbabilityMeasure.coe_mk, he] using hh.trans ht
+  have hfinal := hh.trans ht
+  simp only [he] at hfinal
+  exact hfinal
 
 private def sliceFiberLaw (K : ProfileKernel κ E ℝ) (x : E) : ProbabilityMeasure ℝ :=
   ⟨K.kernel x, inferInstance⟩

@@ -330,7 +330,7 @@ theorem posDef_of_extendedInverseLoss_ne_top
   have hn := hH.dotProduct_mulVec_nonneg x
   by_contra hp
   have hz : star x ⬝ᵥ (H *ᵥ x) = 0 := le_antisymm (not_lt.mp hp) hn
-  have he := hk x ((hH.dotProduct_mulVec_zero_iff x).mp hz)
+  have he := hk x ((hH.dotProduct_mulVec_zero_iff).mp hz)
   have hw := hW.dotProduct_mulVec_pos hx
   rw [he, dotProduct_zero] at hw
   exact lt_irrefl _ hw

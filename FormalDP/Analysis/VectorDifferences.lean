@@ -62,7 +62,7 @@ theorem vectorShift_mem {m : ℕ} {h : Point d} {x : Box d}
 theorem vectorDomain_joint (d m : ℕ) :
     MeasurableSet {z : Point d × Box d | z.2 ∈ vectorDomain m z.1} := by
   change MeasurableSet {z : Point d × Box d | ∀ i, (z.2 i).val + m * z.1 i ∈ unitInterval}
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   refine MeasurableSet.iInter fun i => ?_
   exact measurableSet_Icc.preimage
     (show Measurable (fun z : Point d × Box d => (z.2 i).val + m * z.1 i) by fun_prop)
@@ -150,7 +150,7 @@ theorem vectorEnergy_planeSeries {N : ℝ} (hd : 0 < d) (hN : 0 ≤ N) (m : ℕ)
   have he : vectorEnergy (planeSeries j φ a) m h =
       ∫⁻ x in vectorDomain m h, ENNReal.ofReal (planeSeries j ψ b x ^ 2) ∂uniform d :=
     setLIntegral_congr_fun (vectorDomain_measurable m h) (fun x hx => by rw [hψ x hx])
-  have hi := ((planeSeries_continuous j ψ b).pow 2).integrable_of_hasCompactSupport
+  have hi := ((planeSeries_continuous j ψ b).fun_pow 2).integrable_of_hasCompactSupport
     (μ := uniform d) (HasCompactSupport.of_compactSpace _)
   rw [he]
   refine (setLIntegral_le_lintegral _ _).trans ?_

@@ -96,7 +96,7 @@ variable {X : Type*} [MeasurableSpace X] {μ : Measure X} [SigmaFinite μ]
 theorem probabilityReference_sqrt_mul_memLp (f : Lp ℝ 2 μ) :
     MemLp (fun x => Real.sqrt (probabilityReferenceWeight μ x : ℝ) * f x) 2 μ.toFinite := by
   apply (memLp_two_iff_integrable_sq
-    ((Real.continuous_sqrt.measurable.comp probabilityReferenceWeight_measurable.coe_nnreal_real).mul
+    ((Real.continuous_sqrt.measurable.comp probabilityReferenceWeight_measurable.coe_nnreal_real).fun_mul
       (Lp.stronglyMeasurable f).measurable).aestronglyMeasurable).mpr
   have hi := (Lp.memLp f).integrable_sq
   have hi' : Integrable (fun x => f x ^ 2)
@@ -320,7 +320,7 @@ theorem exists_sigmaFinite_restriction (θ₀ : U) :
   have hc : Continuous (fun θ : U => M.sqrtDensityMap θ.val) := by
     apply continuous_iff_continuousAt.mpr
     intro θ
-    exact (M.continuousAt_sqrtDensity θ).comp continuous_subtype_val.continuousAt
+    exact (M.continuousAt_sqrtDensity θ).comp continuous_subtypeVal.continuousAt
   obtain ⟨s, hs, hσ, hz⟩ := continuousLpFamily_exists_sigmaFinite_support
     (by norm_num : (2 : ℝ≥0∞) ≠ ∞) (fun θ : U => M.sqrtDensityMap θ.val) hc
   refine ⟨s, hs, hσ, fun θ => ?_⟩

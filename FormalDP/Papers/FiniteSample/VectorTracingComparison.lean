@@ -141,7 +141,7 @@ private theorem tracing_small_L {b₁ b₂ b₃ D A L ω : ℝ}
     linarith
   have hJ : vectorTracingLogCap D (Real.exp (-L)) ≤ 2 * L := by
     unfold vectorTracingLogCap
-    rw [if_neg (Real.exp_ne_zero _), div_eq_mul_inv, one_mul, ← Real.exp_neg, neg_neg,
+    rw [ite_eq_right (Real.exp_ne_zero _), div_eq_mul_inv, one_mul, ← Real.exp_neg, neg_neg,
       Real.log_exp, max_eq_right hLp.le]
     exact (min_le_right _ _).trans (by linarith)
   have hs : Real.sqrt (D * vectorTracingLogCap D (Real.exp (-L))) ≤ 2 * Real.sqrt (D * L) := by

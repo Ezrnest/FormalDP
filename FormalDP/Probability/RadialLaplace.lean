@@ -79,7 +79,7 @@ theorem radialLaplaceLaw_probability (hp : 0 < p) {b : ℝ} (hb : 0 < b) :
   norm_num
 
 theorem radialLaplaceLaw_noAtoms (hp : 0 < p) (b : ℝ) :
-    NoAtoms (radialLaplaceLaw p b) := by
+    NullSingletonClass (radialLaplaceLaw p b) := by
   letI : Nonempty (Fin p) := ⟨⟨0, hp⟩⟩
   unfold radialLaplaceLaw
   infer_instance
@@ -105,7 +105,8 @@ def radialLaplaceLocationLaw (b : ℝ) (θ : E p) : Measure (E p) :=
 theorem radialLaplaceLocationLaw_probability (hp : 0 < p) {b : ℝ} (hb : 0 < b) (θ : E p) :
     IsProbabilityMeasure (radialLaplaceLocationLaw b θ) := by
   letI := radialLaplaceLaw_probability hp hb
-  exact Measure.isProbabilityMeasure_map (measurable_const.add measurable_id).aemeasurable
+  unfold radialLaplaceLocationLaw
+  infer_instance
 
 theorem radialLaplaceLocationLaw_density (b : ℝ) (θ : E p) :
     radialLaplaceLocationLaw b θ =
@@ -121,7 +122,7 @@ theorem radialLaplaceLocationLaw_density (b : ℝ) (θ : E p) :
   simpa only [add_sub_cancel_left] using h
 
 theorem radialLaplaceLocationLaw_noAtoms (hp : 0 < p) (b : ℝ) (θ : E p) :
-    NoAtoms (radialLaplaceLocationLaw b θ) := by
+    NullSingletonClass (radialLaplaceLocationLaw b θ) := by
   letI : Nonempty (Fin p) := ⟨⟨0, hp⟩⟩
   rw [radialLaplaceLocationLaw_density]
   infer_instance

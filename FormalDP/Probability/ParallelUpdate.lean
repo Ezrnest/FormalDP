@@ -57,9 +57,9 @@ theorem update_integral (Q : ∀ i, Kernel W (D i)) [∀ i, IsMarkovKernel (Q i)
   have he (i) : update Q L r i w = (μ i).map (r i) := by
     rw [update, Kernel.map_apply _ (hr i), Kernel.compProd_apply_eq_compProd_sectR]
   letI prob (i : ι) : IsProbabilityMeasure ((μ i).map (r i)) :=
-    Measure.isProbabilityMeasure_map (hr i).aemeasurable
+    inferInstance
   let R (z : ∀ i, D i × X i) (i : ι) := r i (z i)
-  have hR : Measurable R := measurable_pi_lambda _ fun i => (hr i).comp (measurable_pi_apply i)
+  have hR : Measurable R := Measurable.of_eval fun i => (hr i).comp (measurable_pi_apply i)
   rw [show (fun i => update Q L r i w) = _ from funext he,
     ← Measure.pi_map_pi (μ := μ) (f := r) (fun i => (hr i).aemeasurable), lintegral_map hf hR]
   exact (lintegral_compProd_pi (fun i => Q i w) K (f ∘ R) (hf.comp hR)).symm

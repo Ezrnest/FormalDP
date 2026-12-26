@@ -63,14 +63,14 @@ def mask (y : ∀ t, Y t) (t : ℕ) (g : Hist t) : Hist t := by
   exact (g.1,fun j => if cut j.isLt.le g ∈ S.byTime j.val then y j.val else g.2 j)
 
 theorem measurable_mask (y : ∀ t, Y t) (t : ℕ) : Measurable (S.mask y t) := by
-  exact measurable_fst.prodMk (measurable_pi_lambda _ fun j =>
+  exact measurable_fst.prodMk (Measurable.of_eval fun j =>
     Measurable.ite ((measurable_cut j.isLt.le) (S.measurable_byTime j.val)) measurable_const
       ((measurable_pi_apply j).comp measurable_snd))
 
 theorem mask_active (y : ∀ t, Y t) {g : Hist t} (h : g ∉ S.byTime t) : S.mask y t g = g := by
   classical
   refine Prod.ext rfl (funext fun j => ?_)
-  exact if_neg (fun hj => h (S.byTime_mono j.isLt.le hj))
+  exact ite_eq_right (fun hj => h (S.byTime_mono j.isLt.le hj))
 
 theorem mask_extend (y : ∀ t, Y t) (g : Hist t) (w : Y t) :
     S.mask y (t+1) (extend g w) =
@@ -82,12 +82,10 @@ theorem mask_extend (y : ∀ t, Y t) (g : Hist t) (w : Y t) :
     have he : cut (Nat.le_succ t) (extend g w) = g := cut_extend le_rfl g w
     unfold extend at he
     rw [he]
-    rfl
   · have he := cut_extend j.isLt.le g w
     unfold extend at he
     simp only [mask, extend, Fin.snoc_castSucc, Fin.val_castSucc]
     rw [he]
-    rfl
 
 theorem mask_byTime (y : ∀ t, Y t) (t : ℕ) (g : Hist t) :
     S.mask y t g ∈ S.byTime t ↔ g ∈ S.byTime t := by
@@ -103,7 +101,7 @@ theorem mask_byTime (y : ∀ t, Y t) (t : ℕ) (g : Hist t) :
       rw [he, mask_extend]
       by_cases h : previous g ∈ S.byTime t
       · exact S.byTime_extend (ih _ h) _
-      · rw [S.mask_active y h, if_neg h, ← he]
+      · rw [S.mask_active y h, ite_eq_right h, ← he]
         exact hg
   · rw [S.mask_active y hg]
 
@@ -111,7 +109,7 @@ def maskPath (y : ∀ t, Y t) (g : Path) : Path :=
   (g.1,fun t => if take t g ∈ S.byTime t then y t else g.2 t)
 
 theorem measurable_maskPath (y : ∀ t, Y t) : Measurable (S.maskPath y) :=
-  measurable_fst.prodMk (measurable_pi_lambda _ fun t =>
+  measurable_fst.prodMk (Measurable.of_eval fun t =>
     Measurable.ite (measurable_take _ (S.measurable_byTime t)) measurable_const
       ((measurable_pi_apply _).comp measurable_snd))
 
@@ -139,13 +137,13 @@ theorem time_maskPath (y : ∀ t, Y t) (g : Path) :
 
 theorem maskPath_of_never (y : ∀ t, Y t) {g : Path} (hg : ¬S.terminates g) :
     S.maskPath y g = g :=
-  Prod.ext rfl (funext fun t => if_neg (fun ht => hg ((S.byTime_take g t).mp ht).1))
+  Prod.ext rfl (funext fun t => ite_eq_right (fun ht => hg ((S.byTime_take g t).mp ht).1))
 
 theorem record_maskPath (y : ∀ t, Y t) (g : Path) : S.record (S.maskPath y g) = S.record g := by
   rw [record, record, time_maskPath]
   apply congrArg (Sigma.mk (S.time g))
   refine Prod.ext rfl (funext fun j => ?_)
-  exact if_neg (fun h => j.isLt.not_ge ((S.byTime_take g j.val).mp h).2)
+  exact ite_eq_right (fun h => j.isLt.not_ge ((S.byTime_take g j.val).mp h).2)
 
 theorem terminal_maskPath (y : ∀ t, Y t) (g : Path) :
     S.terminal (S.maskPath y g) = S.terminal g := by
@@ -161,7 +159,7 @@ theorem measurable_pad (y : ∀ t, Y t) : Measurable (pad (G := G) y) := by
   intro s hs
   refine MeasurableSpace.measurableSet_iInf.mpr fun t => ?_
   have h : Measurable (fun g : Hist t => pad y ⟨t,g⟩) := by
-    refine measurable_fst.prodMk (measurable_pi_lambda _ fun j => ?_)
+    refine measurable_fst.prodMk (Measurable.of_eval fun j => ?_)
     change Measurable (fun c : Hist t => if h : j < t then c.2 ⟨j,h⟩ else y j)
     split_ifs
     · exact (measurable_pi_apply _).comp measurable_snd
@@ -180,9 +178,8 @@ theorem fill_terminal (y : ∀ t, Y t) (g : Path) :
     refine Prod.ext rfl (funext fun t => ?_)
     simp only [pad, record, maskPath, byTime_take, hg, true_and]
     by_cases h : t < S.time g
-    · rw [dif_pos h, if_neg h.not_ge]
-      rfl
-    · rw [dif_neg h, if_pos (le_of_not_gt h)]
+    · simp [h, h.not_ge, take]
+    · simp [h, le_of_not_gt h]
   · rw [S.terminal_of_never hg,fill,Sum.elim_inr,S.maskPath_of_never _ hg]
     rfl
 

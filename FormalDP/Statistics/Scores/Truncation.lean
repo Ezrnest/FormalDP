@@ -41,7 +41,7 @@ theorem truncateScoreVector_eventually_eq (z : E p) :
   obtain ⟨N, hN⟩ := exists_nat_gt ‖z‖
   filter_upwards [Filter.eventually_ge_atTop N] with n hn
   have hh : (N : ℝ) ≤ n := by exact_mod_cast hn
-  simp only [truncateScoreVector, if_pos (by linarith : ‖z‖ ≤ (n : ℝ) + 1)]
+  simp only [truncateScoreVector, ite_eq_left (by linarith : ‖z‖ ≤ (n : ℝ) + 1)]
 
 theorem truncateScoreVector_tendsto (z : E p) :
     Filter.Tendsto (fun n => truncateScoreVector n z) Filter.atTop (nhds z) :=
@@ -92,7 +92,7 @@ theorem truncatedScore_mean_tendsto_zero (s : Score μ p) :
 /-- Global diameter-one statistics used by the manuscript's sampling attainment sequence. -/
 def truncatedScoreStatistic (s : Score μ p) (n : ℕ) : UnitDiameterStatistic X (E p) where
   toFun := fun x => (2 * ((n : ℝ) + 1))⁻¹ • truncatedScore s n x
-  measurable_toFun := measurable_const.smul (truncatedScore_measurable s n)
+  measurable_toFun := measurable_const.fun_smul (truncatedScore_measurable s n)
   diameter_le := by
     intro x y
     have hn : 0 < 2 * ((n : ℝ) + 1) := by positivity
@@ -344,7 +344,7 @@ theorem statisticCovarianceMatrix_truncated (s : Score μ p) (n : ℕ) :
     statisticCovarianceMatrix (truncatedScoreStatistic s n) μ =
       ((2 * ((n : ℝ) + 1))⁻¹ ^ 2) • truncatedCovarianceMatrix s n := by
   rw [statisticCovarianceMatrix_eq_coordinate]
-  exact coordinateCovarianceMatrix_smul (truncatedScore s n) _
+  exact coordinateCovarianceMatrix_smul (μ := μ) (truncatedScore s n) (2 * ((n : ℝ) + 1))⁻¹
 
 theorem statisticScoreMatrix_apply (s : Score μ p) {d : ℕ} (Φ : UnitDiameterStatistic X (E d))
     (i : Fin d) (j : Fin p) :

@@ -46,8 +46,9 @@ theorem privateOutputScore_sub_norm_le [MeasurableSpace.CountablyGenerated Y] (M
     ‖scoreDirectionOperator (kernelScore (iidScore s n) M.kernel) -
       scoreDirectionOperator (kernelScore (iidScore t n) M.kernel)‖ ≤
         ((n : ℝ) * Real.sqrt (densityDiameterBound ρ)) * ∫ x, ‖s.toFun x - t.toFun x‖ ∂P := by
-  rw [privateAverageStatistic_operator M s hρ hM, privateAverageStatistic_operator M t hρ hM,
-    ← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  rw [privateAverageStatistic_operator M s hρ hM, privateAverageStatistic_operator M t hρ hM]
+  erw [← smul_sub]
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
   exact mul_le_mul_of_nonneg_left
     (scoreOperator_sub_norm_le s t (privateAverageStatistic (P := P) M hρ hM)) (by positivity)
 

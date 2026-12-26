@@ -111,7 +111,7 @@ theorem affineScalarStatistic_cross (S : X → ℝ) (hS : MemLp S 2 μ)
     (∫ x, S x*(affineScalarStatistic Φ a b ha).toFun x ∂μ) =
       a*(∫ x, S x*Φ.toFun x ∂μ) := by
   have hprod : Integrable (fun x => S x*Φ.toFun x) μ :=
-    memLp_one_iff_integrable.mp ((Φ.memLp μ 2).mul hS)
+    memLp_one_iff_integrable.mp (hS.mul (Φ.memLp μ 2))
   have he : (fun x => S x*(affineScalarStatistic Φ a b ha).toFun x) =
       (fun x => a*(S x*Φ.toFun x)+b*S x) := by funext x; dsimp [affineScalarStatistic]; ring
   rw [he, integral_add (hprod.const_mul a) ((hS.integrable (by norm_num)).const_mul b),

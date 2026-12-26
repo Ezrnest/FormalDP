@@ -185,6 +185,7 @@ variable {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X] (μ : Measure �
 
 include ha hf hT
 
+set_option maxHeartbeats 1200000 in
 /-- Average the conditional bounds before taking the worst parameter.
 The invisible subspace can depend on the seed. No measurable choice
 of bases is needed. -/
@@ -196,17 +197,26 @@ theorem mixture (V : Ω → Submodule ℝ (E p))
   have hm : Measurable (Function.uncurry R) := by
     let H (z : E p × X) (y : Y) := ENNReal.ofReal (‖T y - z.1‖^2)
     have hu : Measurable (Function.uncurry H) := by unfold H Function.uncurry; fun_prop
-    exact hu.lintegral_kernel_prod_right (κ := L.comap Prod.snd measurable_snd)
+    unfold Function.uncurry R
+    simpa only [H, Kernel.comap_apply] using
+      hu.lintegral_kernel_prod_right (κ := L.comap Prod.snd measurable_snd)
   let G (θ : E p) (ω : Ω) := R θ (f θ ω)
-  have hg : Measurable (Function.uncurry G) := hm.comp (measurable_fst.prodMk hf)
+  have hg : Measurable (Function.uncurry G) := by
+    unfold Function.uncurry G
+    simpa only [Function.comp_def, Function.uncurry] using hm.comp (measurable_fst.prodMk hf)
   haveI := CosinePrior.probability p ha
   refine le_trans (b := ∫⁻ ω, ∫⁻ θ, G θ ω ∂CosinePrior.prior p a ∂μ) ?_ ?_
   · apply lintegral_mono_ae
     filter_upwards [h] with ω hω
-    let Kω := L.comap (fun θ => f θ ω) (hf.comp measurable_prodMk_right)
-    refine cube Kω (V ω) ?_ ha T hT
-    intro θ b hb
-    simp only [Kω,Kernel.comap_apply,hω θ b hb]
+    have hfω : Measurable (fun θ => f θ ω) := by
+      simpa only [Function.comp_def, Function.uncurry] using
+        hf.comp (measurable_prodMk_right (y := ω) (α := E p))
+    let Kω := L.comap (fun θ => f θ ω) hfω
+    haveI : IsMarkovKernel Kω := Kernel.IsMarkovKernel.comap L hfω
+    have hK : ∀ θ, ∀ b ∈ V ω, Kω (θ + b) = Kω θ := by
+      intro θ b hb
+      exact congrArg (fun x => L x) (hω θ b hb)
+    exact cube Kω (V ω) hK ha T hT
   rw [← lintegral_lintegral_swap hg.aemeasurable]
   refine le_trans (lintegral_mono_ae (g := fun _ => ⨆ θ ∈ CosinePrior.cube p a,
     ∫⁻ y, ENNReal.ofReal (‖T y - θ‖^2) ∂(μ.map (f θ)).bind L) ?_) (by simp)
@@ -215,8 +225,9 @@ theorem mixture (V : Ω → Submodule ℝ (E p))
   refine le_iSup_of_le θ (le_iSup_of_le hθ ?_)
   rw [Measure.lintegral_bind L.aemeasurable (by fun_prop)]
   change _ ≤ ∫⁻ x, R θ x ∂μ.map (f θ)
-  have hm' : Measurable (R θ) := hm.comp measurable_prodMk_left
-  rw [lintegral_map hm' (show Measurable (f θ) from hf.comp measurable_prodMk_left)]
+  have hm' : Measurable (R θ) := by
+    simpa only [Function.uncurry, Function.comp_def] using hm.comp (measurable_prodMk_left (x := θ) (β := X))
+  rw [lintegral_map hm' (show Measurable (f θ) from hf.comp (measurable_prodMk_left (x := θ)))]
 
 /-- At most n scalar linear measurements in any fixed seed leave at
 least p − n dimensions unobserved, even with no measurement noise. -/

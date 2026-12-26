@@ -34,7 +34,7 @@ theorem bayes_product_density_law (ρ : E p → ℝ≥0) (hρ : Measurable ρ)
     ((hρ.comp measurable_fst).mul hf).coe_nnreal_ennreal
   rw [lintegral_withDensity_eq_lintegral_mul₀ hprod.aemeasurable hφ.aemeasurable]
   simp only [Pi.mul_apply]
-  rw [lintegral_prod _ (hprod.mul hφ).aemeasurable, Measure.lintegral_compProd hφ,
+  rw [lintegral_prod _ (hprod.fun_mul hφ).aemeasurable, Measure.lintegral_compProd hφ,
     lintegral_withDensity_eq_lintegral_mul₀ hρ.coe_nnreal_ennreal.aemeasurable]
   · apply lintegral_congr
     intro θ

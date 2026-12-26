@@ -50,8 +50,8 @@ theorem gaussianDPAllRegimeConstant_center_eq (B : E p ≃L[ℝ] E p) (θ η : E
   unfold DQMDensityModel.allRegimeEfficiencyConstant
   dsimp only
   by_cases htop : lam = ⊤
-  · simp only [htop, if_pos, gaussianLinearLocationDQM_fisher]
-  · simp only [if_neg htop]
+  · simp only [htop, ite_eq_left, gaussianLinearLocationDQM_fisher]
+  · simp only [ite_eq_right htop]
     exact dpCanonicalProjectiveConstant_ambient_recordEquiv M.centerLaw N.centerLaw e he
       M.score (M.score_integrable.integrable (by norm_num)) M.score_centered
       N.score (N.score_integrable.integrable (by norm_num)) N.score_centered hs κ lam.toNNReal J W

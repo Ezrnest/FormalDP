@@ -21,7 +21,7 @@ variable {G Y : Type*} [MeasurableSpace G] [MeasurableSpace Y]
 
 theorem maskPath_of_never (y : Y) {g : PublicPath G Y} (hg : ¬S.terminates g) :
     S.maskPath y g = g :=
-  Prod.ext rfl (funext fun t => if_neg (fun ht => hg ⟨t,ht⟩))
+  Prod.ext rfl (funext fun t => ite_eq_right (fun ht => hg ⟨t,ht⟩))
 
 end PublicStopping
 
@@ -55,10 +55,10 @@ def terminal (g : Path) : Full :=
   if S.terminates g then .inl (S.record g) else .inr g
 
 theorem terminal_of_stop {g : Path} (hg : S.terminates g) :
-    S.terminal g = .inl (S.record g) := if_pos hg
+    S.terminal g = .inl (S.record g) := ite_eq_left hg
 
 theorem terminal_of_never {g : Path} (hg : ¬ S.terminates g) :
-    S.terminal g = .inr g := if_neg hg
+    S.terminal g = .inr g := ite_eq_right hg
 
 theorem measurable_terminal : Measurable S.terminal :=
   Measurable.ite S.measurable_terminates (measurable_inl.comp S.measurable_record) measurable_inr
@@ -119,9 +119,9 @@ theorem readTerminal_pad (z : Z) (g : Path) :
   have he := ((S.encoded e c).terminates_maskPath z ((path e c).encode g)).trans
     (S.terminates_iff e c g)
   by_cases hg : S.terminates g
-  · rw [if_pos (he.mpr hg),PublicStopping.record_maskPath,S.record_encode,
+  · rw [ite_eq_left (he.mpr hg),PublicStopping.record_maskPath,S.record_encode,
       MeasurableEncoding.decode_encode,S.terminal_of_stop hg]
-  · rw [if_neg (mt he.mp hg), (S.encoded e c).maskPath_of_never z
+  · rw [ite_eq_right (mt he.mp hg), (S.encoded e c).maskPath_of_never z
       (mt (S.terminates_iff e c g).mp hg),MeasurableEncoding.decode_encode,S.terminal_of_never hg]
 
 end IndexedStopping

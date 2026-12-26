@@ -287,11 +287,11 @@ theorem productBernoulliLaw_eq_withDensity (q : ProductBernoulliParameter p) :
 
 
 theorem openBernoulliCube_isOpen (p : ℕ) : IsOpen (openBernoulliCube p) := by
-  simp only [openBernoulliCube, Set.setOf_forall]
+  simp only [openBernoulliCube, Set.ofPred_forall]
   apply isOpen_iInter_of_finite
   intro i
-  exact (isOpen_lt continuous_const (EuclideanSpace.proj (𝕜 := ℝ) i).continuous).inter
-    (isOpen_lt (EuclideanSpace.proj (𝕜 := ℝ) i).continuous continuous_const)
+  exact (isOpen_lt (continuous_const (y := (0 : ℝ))) (EuclideanSpace.proj (𝕜 := ℝ) i).continuous).inter
+    (isOpen_lt (EuclideanSpace.proj (𝕜 := ℝ) i).continuous (continuous_const (y := (1 : ℝ))))
 
 def productBernoulliSqrtDensity (q : E p) : Lp ℝ 2 (Measure.count : Measure (Fin p → Bool)) :=
   finiteCountingL2 (fun y => Real.sqrt (productBernoulliWeight q y))

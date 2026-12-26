@@ -27,7 +27,7 @@ theorem embed_map (d : ℕ) : (uniform d).map embed =
     map_comap_subtype_coe measurableSet_Icc _
   unfold uniform embed
   rw [Measure.pi_map_pi (X := fun _ => unitInterval) (Y := fun _ => ℝ)
-    (f := fun _ => Subtype.val) (fun _ => measurable_subtype_coe.aemeasurable)]
+    (f := fun _ => Subtype.val) (fun _ => measurable_subtypeVal.aemeasurable)]
   simp_rw [he, ← Measure.restrict_pi_pi]
   rfl
 
@@ -60,7 +60,7 @@ theorem gagliardo_le_translations (s : ℝ) (F : Point d → ℝ) (hF : Measurab
       unfold g
       fun_prop
     have hl := lintegral_mono' (displacement_map_le x) (le_refl (g x))
-    rw [lintegral_map hgm (hc.sub measurable_const)] at hl
+    rw [lintegral_map hgm (hc.fun_sub measurable_const)] at hl
     simpa only [g, ← add_sub_assoc, add_sub_cancel_left, Function.comp_apply] using hl
   · rw [lintegral_lintegral_swap hm.aemeasurable]
     exact le_of_eq (lintegral_congr fun h => lintegral_const_mul' _ _ ENNReal.ofReal_ne_top)

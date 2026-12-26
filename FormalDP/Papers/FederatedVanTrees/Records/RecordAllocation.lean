@@ -45,7 +45,7 @@ theorem allocation_independent (π' : CompactPrior Θ) :
 
 omit [IsMarkovKernel K] in
 theorem allocation_zero {θ : E p} (hθ : θ ∉ interior Θ) (i : ι) :
-    F.allocation K h π θ i = 0 := dif_neg hθ
+    F.allocation K h π θ i = 0 := dite_eq_right hθ
 
 omit [IsMarkovKernel K] in
 /-- A feasible representation of these site contributions, zero off
@@ -59,7 +59,7 @@ theorem allocation_unique (B : Alloc) (hb : IsAllocationOn Θ F.info n ρ B)
   by_cases hθ : θ ∈ interior Θ
   · have hj := F.info_posSemidef h (F.regularAt_of_interior h π.compact.measurableSet hθ) i
     obtain ⟨hp,hu,hr,_⟩ := (hb i).2 θ (interior_subset hθ)
-    rw [allocation, dif_pos hθ]
+    rw [allocation, dite_eq_left hθ]
     exact informationAllocation_unique hj hp ((allocation_range_iff hj hp).mpr ⟨hu,hr⟩)
       (he θ hθ i).symm
   · rw [F.allocation_zero K h π hθ i, hz θ hθ i]
@@ -91,7 +91,7 @@ theorem allocation_site {θ : E p} (hθ : θ ∈ interior Θ) (i : ι) :
   have hj := F.info_posSemidef h hr i
   obtain ⟨s,_,ht⟩ := F.exists_projection K θ
   have hb := (F.matrix_contraction K h hr ht hρ hK).2 i
-  rw [allocation, dif_pos hθ]
+  rw [allocation, dite_eq_left hθ]
   exact (informationAllocation_spec hj hb.1 hb.2.1).2.2.1.symm
 
 theorem allocation_trace {θ : E p} (hθ : θ ∈ interior Θ) (i : ι) :
@@ -102,7 +102,7 @@ theorem allocation_trace {θ : E p} (hθ : θ ∈ interior Θ) (i : ι) :
   obtain ⟨_,_,ht⟩ := F.exists_projection K θ
   have ha := (F.matrix_contraction K h (F.regularAt_of_interior h π.compact.measurableSet hθ)
     ht hρ hK).2 i
-  rw [allocation, dif_pos hθ]
+  rw [allocation, dite_eq_left hθ]
   exact (informationAllocation_spec hj ha.1 ha.2.1).2.2.2
 
 theorem allocation_apply {θ : E p} (hθ : θ ∈ interior Θ)

@@ -210,16 +210,15 @@ theorem poissonClippedCount_variance_balance (r : ℝ≥0) {a b q : ℝ} (hab : 
     dsimp [G]
     nlinarith
   rw [← poisson_stein r hi (poissonClippedCount_shift_integrable r hab), variance_eq_sub hG]
-  change (∫ n : ℕ, ((n : ℝ)-(r : ℝ))*G n ∂poissonMeasure r) -
-    ((∫ n, (G n)^2 ∂poissonMeasure r)-(∫ n, G n ∂poissonMeasure r)^2) = _
-  simp_rw [he]
+  have hsq : poissonClippedCount a b ^ 2 = fun n => (G n)^2 := rfl
+  rw [hsq, show (fun n : ℕ => ((n : ℝ)-(r : ℝ))*poissonClippedCount a b n) = _ from funext he]
   have hsum : Integrable (fun n => (G n)^2+(a-(r : ℝ))*G n) (poissonMeasure r) :=
     hG.integrable_sq.add (hi.const_mul _)
   rw [integral_add hsum ((poissonUpperTail_integrable r b).const_mul (b-a)),
     integral_add hG.integrable_sq (hi.const_mul (a-(r : ℝ))), integral_const_mul, integral_const_mul,
     hmean]
-  change _+(b-a)*poissonUpperTail r b-_ = _
-  rw [hU]
+  have htail : (∫ n : ℕ, max ((n : ℝ) - b) 0 ∂poissonMeasure r) = q := hU
+  rw [htail]
   ring
 
 /-- Balanced clipping controls pairing with every [0,1]-valued competitor,
@@ -761,8 +760,8 @@ theorem poissonSqrtMeanTangentMap_continuousOn :
   let Q : ℝ → ℝ → Lp ℝ 2 (Measure.count : Measure ℕ) :=
     fun t x => t⁻¹ • (poissonSqrtMeanMap (x+t)-poissonSqrtMeanMap x)
   have hQ (t : ℝ) (ht : 0 < t) : ContinuousOn (Q t) (Set.Ioi 0) := by
-    apply continuousOn_const.smul
-    apply ContinuousOn.sub _ hF
+    apply continuousOn_const.fun_smul
+    apply ContinuousOn.fun_sub _ hF
     exact hF.comp (continuous_id.add continuous_const).continuousOn
       (fun x hx => show 0 < x+t from add_pos hx ht)
   have hbound (t : ℝ) (ht : 0 < t) (x : ℝ) (hx : 0 < x) : ‖Q t x-T x‖ ≤ t := by
@@ -850,7 +849,7 @@ theorem poissonMeanDQM_fisher_continuous :
       operatorMatrix 1 (fisherInformation (poissonMeanDQM.score θ))) := by
   simp_rw [poissonMeanDQM_fisher, map_smul]
   have hc : Continuous (fun θ : poissonMeanDomain => θ.val 0) :=
-    (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 1)).continuous.comp continuous_subtype_val
+    (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 1)).continuous.comp continuous_subtypeVal
   exact (hc.inv₀ (fun θ => ne_of_gt θ.property)).smul continuous_const
 
 /-- Identifiability also holds in the fixed-reference DQM representation. -/

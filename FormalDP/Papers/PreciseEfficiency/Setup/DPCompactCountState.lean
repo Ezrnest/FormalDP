@@ -94,7 +94,7 @@ instance countStateGaussianKernel_isMarkov (v : ℝ) (hv : 0 ≤ v) :
     (q : CategoricalParameter d) :
     countStateGaussianKernel v hv q =
       ((countStateLimitLaw (categoricalCountCovarianceFactor q) v 1 0).map
-        countStateCenteredEmbedding_measurable.aemeasurable : Measure _) := by
+        countStateCenteredEmbedding : Measure _) := by
   rw [countStateGaussianKernel, Kernel.map_apply _ countStateCenteredEmbedding_measurable]
   rfl
 
@@ -151,9 +151,9 @@ theorem countStateLaw_uniform_map_of_contDiffOn
     (hvar : Tendsto (fun n => (m n : ℝ) * c n ^ 2) atTop (𝓝 v))
     (hmean : Tendsto (fun n => (c n * (m n : ℝ)) * s n) atTop (𝓝 L)) :
     TendstoUniformlyOn (fun n (th : E p × E p) => boundedLipschitzDist
-      ((countStateLaw (q (th.1 + s n • th.2)) (q th.1) (c n) (m n)).map hg.measurable.aemeasurable)
+      ((countStateLaw (q (th.1 + s n • th.2)) (q th.1) (c n) (m n)).map g)
       ((countStateLimitLaw (categoricalCountCovarianceFactor (q th.1)) v L
-        (fderiv ℝ (fun t => (q t).val) th.1 th.2)).map hg.measurable.aemeasurable))
+        (fderiv ℝ (fun t => (q t).val) th.1 th.2)).map g))
       (fun _ => 0) atTop (K ×ˢ H) := by
   apply tendstoUniformlyOn_zero_of_compact_subsequences (hK.prod hH)
   intro u hu x x₀ hx₀ hx hxlim
@@ -206,7 +206,7 @@ theorem countStateLaw_uniform_of_contDiffOn
       (countStateLaw (q (th.1 + s n • th.2)) (q th.1) (c n) (m n))
       (countStateLimitLaw (categoricalCountCovarianceFactor (q th.1)) v L
         (fderiv ℝ (fun t => (q t).val) th.1 th.2))) (fun _ => 0) atTop (K ×ˢ H) := by
-  have hid (P : ProbabilityMeasure (E d)) : P.map measurable_id.aemeasurable = P := by
+  have hid (P : ProbabilityMeasure (E d)) : P.map id = P := by
     apply Subtype.ext
     exact Measure.map_id
   simpa only [hid] using countStateLaw_uniform_map_of_contDiffOn id continuous_id
@@ -262,7 +262,7 @@ theorem dpCompact_countChannelState_uniform
         (categoricalWeight (q th.1).val) (categoricalWeight_sum (q th.1).val) (m n))
       ((countStateLimitLaw (categoricalCountCovarianceFactor (q th.1)) (a * lam)
         (Real.sqrt (1 + a * lam)) (fderiv ℝ (fun t => (q t).val) th.1 th.2)).map
-          countStateCenteredEmbedding_measurable.aemeasurable))
+          countStateCenteredEmbedding))
       (fun _ => 0) atTop (K ×ˢ H) := by
   obtain ⟨hmnat, hc, hs, hvar, hmean⟩ :=
     dpCalibratedEta_block_scale_limits m ha hm ε δ hκ hκ1 hε hδ hτ hshare hlambda
@@ -315,12 +315,12 @@ plus an independent Gaussian perturbation in the same zero-sum half-L¹ space. -
 theorem countStateCompletedLaw_map_eq (qData qCenter : CategoricalParameter d)
     (c : ℝ) (n : ℕ) (a lam : ℝ) :
     (countStateCompletedLaw qData qCenter c n a lam).map
-      countStateCenteredEmbedding_measurable.aemeasurable =
+      countStateCenteredEmbedding =
     additiveOutputProbabilityMeasure
       (countChannelStateLaw ⟨categoricalLaw qData, inferInstance⟩ (fun _ => c)
         (categoricalWeight qCenter.val) (categoricalWeight_sum qCenter.val) n)
       ((countStateLimitLaw (categoricalCountCovarianceFactor qCenter) ((1 - a) * lam) 1 0).map
-        countStateCenteredEmbedding_measurable.aemeasurable) := by
+        countStateCenteredEmbedding) := by
   rw [countStateCompletedLaw, countChannelStateLaw_eq_countStateLaw_map]
   exact additiveOutputProbabilityMeasure_map _ _ countStateCenteredEmbedding
     countStateCenteredEmbedding_lipschitz.continuous countStateCenteredEmbedding_add
@@ -334,7 +334,7 @@ def countChannelCompletedLaw {d : ℕ}
     (countChannelStateLaw P (fun _ => c) (categoricalWeight qCenter.val)
       (categoricalWeight_sum qCenter.val) n)
     ((countStateLimitLaw (categoricalCountCovarianceFactor qCenter) ((1 - a) * lam) 1 0).map
-      countStateCenteredEmbedding_measurable.aemeasurable)
+      countStateCenteredEmbedding)
 
 /-- On a valid categorical chart this is exactly the previously constructed
 completed count law, with no change to its covariance or normalization. -/
@@ -342,7 +342,7 @@ theorem countChannelCompletedLaw_categorical {d : ℕ}
     (qData qCenter : CategoricalParameter d) (c : ℝ) (n : ℕ) (a lam : ℝ) :
     countChannelCompletedLaw ⟨categoricalLaw qData, inferInstance⟩ qCenter c n a lam =
       (countStateCompletedLaw qData qCenter c n a lam).map
-        countStateCenteredEmbedding_measurable.aemeasurable :=
+        countStateCenteredEmbedding :=
   (countStateCompletedLaw_map_eq qData qCenter c n a lam).symm
 
 /-- Gaussian covariance completion is exact, also for singular covariance. -/
@@ -431,10 +431,10 @@ theorem dpCompact_countChannelState_completed_uniform
       ((countStateCompletedLaw
         (q (th.1 + Real.sqrt (dpSigmaSq (m n) (ε n) (δ n)) • th.2))
         (q th.1) (dpCalibratedEta κ (ε n) (δ n)) (m n) a lam).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       ((countStateLimitLaw (categoricalCountCovarianceFactor (q th.1)) lam
         (Real.sqrt (1 + a * lam)) (fderiv ℝ (fun t => (q t).val) th.1 th.2)).map
-          countStateCenteredEmbedding_measurable.aemeasurable))
+          countStateCenteredEmbedding))
       (fun _ => 0) atTop (K ×ˢ H) := by
   exact boundedLipschitzDist_map_tendstoUniformlyOn _ _ countStateCenteredEmbedding
     countStateCenteredEmbedding_lipschitz
@@ -448,7 +448,7 @@ def dpCompactCountInput {T : Type*} {d p : ℕ}
     (lam : ℝ) (t : T) (h : E p) :
     ProbabilityMeasure (CountChannelCentered (Option (Fin d))) :=
   (countStateLimitLaw (categoricalCountCovarianceFactor (q t)) lam
-    (Real.sqrt (1 + lam)) (B t h)).map countStateCenteredEmbedding_measurable.aemeasurable
+    (Real.sqrt (1 + lam)) (B t h)).map countStateCenteredEmbedding
 
 /-- Local count-state continuity uses the actual covariance and does not
 require a globally continuous categorical chart. -/
@@ -485,7 +485,7 @@ theorem dpCompactCountInput_continuous {T : Type*}
   apply continuous_iff_seqContinuous.mpr
   intro a x hx
   have hmean : Continuous (fun th : T × E p => Real.sqrt (1 + lam) • B th.1 th.2) :=
-    continuous_const.smul ((hB.comp continuous_fst).clm_apply continuous_snd)
+    (continuous_const (y := Real.sqrt (1 + lam))).fun_smul ((hB.comp continuous_fst).clm_apply continuous_snd)
   have hi := countStateLimitLaw_tendsto_of_parameter_and_mean
     (fun n => q (a n).1) (q x.1) (((hq.comp continuous_fst).tendsto x).comp hx)
     (fun n => Real.sqrt (1 + lam) • B (a n).1 (a n).2)
@@ -513,7 +513,7 @@ theorem countChannelStateLaw_uniform_of_differentiable_model
         (fun n => dpGamma (ε n) (δ n))
         (categoricalWeight (q θ₀).val) (categoricalWeight_sum (q θ₀).val) n)
       ((countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
-        lam (Real.sqrt (1 + lam)) (B h)).map countStateCenteredEmbedding_measurable.aemeasurable))
+        lam (Real.sqrt (1 + lam)) (B h)).map countStateCenteredEmbedding))
       (fun _ => 0) atTop H := by
   let σ := fun n => Real.sqrt (dpSigmaSq n (ε n) (δ n))
   let γ := fun n => dpGamma (ε n) (δ n)

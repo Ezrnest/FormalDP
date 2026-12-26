@@ -42,7 +42,7 @@ theorem countChannelModel_minimax_tendsto
       (𝓝 (dpExpandingWindowValue κ
         (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
           lam (Real.sqrt (1 + lam)) (B h)).map
-            countStateCenteredEmbedding_measurable.aemeasurable)
+            countStateCenteredEmbedding)
         (fun h z => quadraticLoss W (J h) z) H)) := by
   have hγne := dpGamma_eventually_ne_zero_of_dpTau_tendsto_atTop ε δ hε hδ hτ
   have hκ0 : 0 ≤ κ := ge_of_tendsto hk (hγne.mono fun n hn =>
@@ -84,7 +84,7 @@ theorem countChannelModel_minimax_tendsto_of_localLaw
       (𝓝 (dpExpandingWindowValue κ
         (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
           lam (Real.sqrt (1 + lam)) (B h)).map
-            countStateCenteredEmbedding_measurable.aemeasurable)
+            countStateCenteredEmbedding)
         (fun h z => quadraticLoss W (J h) z) H)) := by
   have hσ : Tendsto (fun n => Real.sqrt (dpSigmaSq n (ε n) (δ n))) atTop (𝓝 0) := by
     simpa only [Function.comp_def, Real.sqrt_zero] using
@@ -97,7 +97,7 @@ theorem countChannelModel_minimax_tendsto_of_localLaw
   apply (countChannelModel_minimax_tendsto q θ₀ B hq ψ J hψ W hW
     ε δ hε hδ hτ hlam hk hH).congr'
   filter_upwards [hwin] with n hn
-  congr 1
+  apply congrArg (ENNReal.ofReal ((dpSigmaSq n (ε n) (δ n))⁻¹) * ·)
   symm
   apply approxDPMinimaxRisk_congr_law
   rintro θ ⟨h, hh, rfl⟩
@@ -108,14 +108,15 @@ space. The half is inside the L¹ coordinate, so the metric is unchanged. -/
 def dpCountPartitionCoordinate (d : ℕ) :
     CountChannelCentered (Option (Fin d)) → dpPartitionProfileSpace d :=
   fun x => halfTangentCoordinate x.val (dpPartitionIntegrableCount x.val)
-    (by rw [integral_count]; exact x.property)
+    (by erw [integral_count]; exact x.property)
 
 theorem dpCountPartitionCoordinate_dist (x y : CountChannelCentered (Option (Fin d))) :
     dist (dpCountPartitionCoordinate d x) (dpCountPartitionCoordinate d y) = dist x y := by
-  rw [dpCountPartitionCoordinate, dpCountPartitionCoordinate,
+  erw [dpCountPartitionCoordinate, dpCountPartitionCoordinate,
     dpPartitionHalfTangentCoordinate_dist_count, CountChannelCentered.dist_eq_halfL1]
-  simp only [dpPartitionCellHalfNorm, halfL1, Pi.sub_apply]
-  ring
+  simp only [dpPartitionCellHalfNorm, halfL1]
+  ring_nf
+  rfl
 
 theorem dpCountPartitionCoordinate_isometry : Isometry (dpCountPartitionCoordinate d) :=
   Isometry.of_dist_eq dpCountPartitionCoordinate_dist
@@ -206,7 +207,7 @@ theorem dpCountPartitionKernel_risk {κ : ℝ}
     profileRisk (dpCountPartitionKernel K hκ hκ1)
         ((countStateLimitLaw (categoricalCountCovarianceFactor q) lam
           (Real.sqrt (1 + (lam : ℝ))) (B h)).map
-            countStateCenteredEmbedding_measurable.aemeasurable)
+            countStateCenteredEmbedding)
         (quadraticLoss W (J h)) =
       dpProjectiveConditionalRisk κ K ((dpPartitionGaussianEmbedding d).comp B)
         (dpPartitionStateLaw (dpPartitionGaussianEmbedding d) q) J W lam h := by
@@ -239,7 +240,7 @@ theorem countWindowValue_le_partitionProfileConstant {κ : ℝ}
     dpExpandingWindowValue κ
         (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor q) lam
           (Real.sqrt (1 + (lam : ℝ))) (B h)).map
-            countStateCenteredEmbedding_measurable.aemeasurable)
+            countStateCenteredEmbedding)
         (fun h z => quadraticLoss W (J h) z) {h | ‖A h‖ ≤ (R : ℝ)} ≤
       dpPartitionProfileConstant κ lam A ((dpPartitionGaussianEmbedding d).comp B)
         (dpPartitionStateLaw (dpPartitionGaussianEmbedding d) q) J W R := by
@@ -265,7 +266,7 @@ theorem countWindowValue_eq_partitionProfileConstant {κ : ℝ}
     dpExpandingWindowValue κ
         (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor q) lam
           (Real.sqrt (1 + (lam : ℝ))) (B h)).map
-            countStateCenteredEmbedding_measurable.aemeasurable)
+            countStateCenteredEmbedding)
         (fun h z => quadraticLoss W (J h) z) {h | ‖A h‖ ≤ (R : ℝ)} =
       dpPartitionProfileConstant κ lam A ((dpPartitionGaussianEmbedding d).comp B)
         (dpPartitionStateLaw (dpPartitionGaussianEmbedding d) q) J W R := by
@@ -278,10 +279,10 @@ theorem countWindowValue_eq_partitionProfileConstant {κ : ℝ}
   have hk : profileRisk (dpCountPartitionKernel (dpPartitionCountKernel K hκ hκ1) hκ hκ1)
       ((countStateLimitLaw (categoricalCountCovarianceFactor q) lam
         (Real.sqrt (1 + (lam : ℝ))) (B h.val)).map
-          countStateCenteredEmbedding_measurable.aemeasurable) (quadraticLoss W (J h.val)) =
+          countStateCenteredEmbedding) (quadraticLoss W (J h.val)) =
     profileRisk K ((countStateLimitLaw (categoricalCountCovarianceFactor q) lam
         (Real.sqrt (1 + (lam : ℝ))) (B h.val)).map
-          countStateCenteredEmbedding_measurable.aemeasurable) (quadraticLoss W (J h.val)) := by
+          countStateCenteredEmbedding) (quadraticLoss W (J h.val)) := by
     unfold profileRisk
     rw [dpCountPartitionKernel_inverse]
   rw [hk] at hr
@@ -302,7 +303,7 @@ theorem countPartitionDerivative_eq_scoreMap
         (M.score_integrable.integrable (by norm_num)) M.score_centered f hf := by
   apply ContinuousLinearMap.ext
   intro h
-  rw [ContinuousLinearMap.comp_apply, ← dpCountPartitionCoordinate_countState,
+  erw [ContinuousLinearMap.comp_apply, ← dpCountPartitionCoordinate_countState,
     dpPartitionScoreMap_apply]
   unfold dpCountPartitionCoordinate
   apply dpHalfTangentCoordinate_congr
@@ -326,9 +327,9 @@ theorem canonicalProjectiveConstant_eq_countValue_of_recoverable
       dpExpandingWindowValue κ
         (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor q) lam
           (Real.sqrt (1 + (lam : ℝ))) (M.partitionDerivative f hf h)).map
-            countStateCenteredEmbedding_measurable.aemeasurable)
+            countStateCenteredEmbedding)
         (fun h z => quadraticLoss W (J h) z) Set.univ := by
-  rw [dpCanonicalProjectiveConstant_eq_iSup_of_recoverable _ _ _ _ _ _ _ _ _
+  erw [dpCanonicalProjectiveConstant_eq_iSup_of_recoverable _ _ _ _ _ _ _ _ _
     hκ hκ1 f hf decode hdecode]
   have hG := dpPartitionGaussianLaw_of_law M.centerLaw f hf q hlaw
   have he (R : ℝ≥0) :
@@ -337,7 +338,7 @@ theorem canonicalProjectiveConstant_eq_countValue_of_recoverable
         dpExpandingWindowValue κ
           (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor q) lam
             (Real.sqrt (1 + (lam : ℝ))) (M.partitionDerivative f hf h)).map
-              countStateCenteredEmbedding_measurable.aemeasurable)
+              countStateCenteredEmbedding)
           (fun h z => quadraticLoss W (J h) z) {h | ‖A h‖ ≤ (R : ℝ)} := by
     rw [countWindowValue_eq_partitionProfileConstant hκ hκ1 A q
       (M.partitionDerivative f hf) J W lam R, M.countPartitionDerivative_eq_scoreMap f hf]
@@ -430,7 +431,7 @@ theorem exists_partitionProfile_expanding_attainment_of_partitions
   let σ := fun n => Real.sqrt (dpSigmaSq n (ε n) (δ n))
   let input := fun i h => (countStateLimitLaw (categoricalCountCovarianceFactor (q₀ i))
     lam (Real.sqrt (1 + (lam : ℝ))) (M.partitionDerivative (f i) (hf i) h)).map
-      countStateCenteredEmbedding_measurable.aemeasurable
+      countStateCenteredEmbedding
   have hσ : Tendsto σ atTop (𝓝 0) := by
     simpa only [Function.comp_def, Real.sqrt_zero] using
       Real.continuous_sqrt.continuousAt.tendsto.comp
@@ -856,7 +857,7 @@ theorem fixedPartition_q0Risk_lower
       dpExpandingWindowValue κ
         (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q M.center))
           lam (Real.sqrt (1 + (lam : ℝ))) (M₀.partitionDerivative f hf h)).map
-            countStateCenteredEmbedding_measurable.aemeasurable)
+            countStateCenteredEmbedding)
         (fun h z => quadraticLoss W (J h) z) {h : E p | ‖h‖ ≤ S} := by
     unfold dpCanonicalPartitionConstant
     rw [← heq]

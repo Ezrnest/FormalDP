@@ -19,7 +19,7 @@ namespace FormalDP
 def coordinateL1ProductLaw {m : ℕ} (P : Fin m → ProbabilityMeasure ℝ) :
     ProbabilityMeasure (CoordinateL1 m) :=
   ⟨(Measure.pi (fun i => (P i : Measure ℝ))).map (WithLp.toLp 1),
-    Measure.isProbabilityMeasure_map (by fun_prop)⟩
+    inferInstance⟩
 
 @[simp] theorem coordinateL1ProductLaw_coe {m : ℕ} (P : Fin m → ProbabilityMeasure ℝ) :
     (coordinateL1ProductLaw P : Measure (CoordinateL1 m)) =

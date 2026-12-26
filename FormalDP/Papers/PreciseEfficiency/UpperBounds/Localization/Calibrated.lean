@@ -45,7 +45,7 @@ theorem singleton_localization_error_zero
     measurableSet_lt measurable_const (by fun_prop)
   have hempty : F ⁻¹' {z | r < dist z θ} = ∅ := by
     ext y
-    simp only [mem_preimage, mem_setOf_eq, hK (hFK y) hθ, dist_self, not_lt.mpr hr,
+    simp only [mem_preimage, mem_ofPred_eq, hK (hFK y) hθ, dist_self, not_lt.mpr hr,
       mem_empty_iff_false]
   rw [he, measureReal_def, Measure.map_apply hF hs, hempty]
   simp
@@ -80,7 +80,7 @@ theorem exists_calibrated_private_localization
   obtain ⟨g, hg, hmin⟩ := exists_measurable_closest_mean
     (fun θ : K => ∫ x, f x ∂P θ.val) hc.restrict
   let F : E d → E p := fun y => (g y).val
-  have hF : Measurable F := measurable_subtype_coe.comp hg
+  have hF : Measurable F := measurable_subtypeVal.comp hg
   have hFK (y) : F y ∈ K := (g y).property
   have hopt (y) (θ) (hθ : θ ∈ K) :
       dist y (∫ x, f x ∂P (F y)) ≤ dist y (∫ x, f x ∂P θ) := hmin y ⟨θ, hθ⟩

@@ -138,8 +138,7 @@ def modelProbability (θ : E p) : ProbabilityMeasure X := by
 
 theorem modelProbability_coe_of_mem {θ : E p} (hθ : θ ∈ U) :
     (M.modelProbability θ : Measure X) = M.modelLaw ⟨θ, hθ⟩ := by
-  simp only [modelProbability, dif_pos hθ]
-  rfl
+  simp [modelProbability, hθ]
 
 theorem modelProbability_coe_center :
     (M.modelProbability M.center : Measure X) = M.centerLaw :=
@@ -284,7 +283,7 @@ theorem probabilityTV_tendsto_zero_of_tendsto_center
       (μ.withDensity fun x => M.density M.center x)) l (𝓝 0) := by
   have hθval : Tendsto (fun i => (θ i).val) l (𝓝 M.center) := by
     change Tendsto (Subtype.val ∘ θ) l (𝓝 M.center)
-    exact (continuous_subtype_val.tendsto
+    exact (continuous_subtypeVal.tendsto
       (⟨M.center, M.center_mem⟩ : U)).comp hθ
   have hmap : Tendsto (fun i => M.densityMap (θ i).val)
       l (𝓝 (M.densityMap M.center)) :=

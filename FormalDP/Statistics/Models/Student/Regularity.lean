@@ -68,7 +68,7 @@ theorem studentSqrtPDF_memLp (hp : 0 < p) {ν σ : ℝ}
     (hν : 0 < ν) (hσ : 0 < σ) (θ : E p) :
     MemLp (fun x => Real.sqrt (studentPDF p ν σ (x-θ))) 2 volume := by
   apply (memLp_two_iff_integrable_sq (((studentPDF_continuous p ν σ).comp
-    (continuous_id.sub continuous_const)).sqrt.measurable.aestronglyMeasurable)).mpr
+    (continuous_id.fun_sub continuous_const)).sqrt.measurable.aestronglyMeasurable)).mpr
   simpa only [Function.comp_def, id_eq, Real.sq_sqrt (studentPDF_pos hp hν hσ _).le] using
     (studentPDF_integrable hp hν hσ).comp_sub_right θ
 
@@ -296,7 +296,7 @@ def studentDQM (hp : 0 < p) {ν σ : ℝ}
   density := studentDensity hp hν hσ
   measurable_density θ := by
     apply Measurable.aemeasurable
-    apply Measurable.subtype_mk
+    apply measurable_coe_nnreal_real_iff.mp
     exact (studentPDF_continuous p ν σ).measurable.comp (measurable_id.sub measurable_const)
   probability θ := by rw [studentDensity_law hp hν hσ θ.val]; exact studentLocationLaw_probability hp hν hσ θ.val
   score θ := studentDensityScore hp hν hσ θ.val

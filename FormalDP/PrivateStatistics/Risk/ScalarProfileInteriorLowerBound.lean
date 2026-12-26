@@ -184,7 +184,7 @@ theorem scalarProfileInterior_tail_integral
         -(κ * (scalarProfileInteriorThreshold κ / κ)) by ring,
         hκL, Real.exp_neg]
     rw [hexpL, hexpT]
-    simp only [scalarProfileMoment, if_neg hκ0, if_neg (ne_of_lt hκ1)]
+    simp only [scalarProfileMoment, ite_eq_right hκ0, ite_eq_right (ne_of_lt hκ1)]
     unfold truncatedLaplaceMomentProfile
     simp
     have hnegT : Real.exp (-scalarProfileInteriorThreshold κ) =

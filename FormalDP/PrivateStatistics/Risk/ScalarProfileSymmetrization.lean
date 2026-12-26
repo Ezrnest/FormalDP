@@ -55,7 +55,7 @@ theorem additiveProfile_secondMoment_lower_bound_of_symmetrization
   have hAdd : ∀ x : ℝ, Ksym.kernel x = ν.map (fun z : ℝ => x + z) := by
     intro x
     rw [hν, Measure.map_add _ _ (by fun_prop : Measurable (fun z : ℝ => x + z)),
-      Measure.map_smul, Measure.map_smul]
+      Measure.map_smul _ (by fun_prop), Measure.map_smul _ (by fun_prop)]
     exact hKsym x
   have hnegneg : μr.map (fun z : ℝ => -z) = μ := by
     rw [show μr = μ.map (fun z : ℝ => -z) by rfl]
@@ -69,7 +69,7 @@ theorem additiveProfile_secondMoment_lower_bound_of_symmetrization
     intro A hA
     have hmap : ν.map (fun z : ℝ => -z) = ν := by
       rw [hν, Measure.map_add _ _ (by fun_prop : Measurable (fun z : ℝ => -z)),
-        Measure.map_smul, Measure.map_smul]
+        Measure.map_smul _ (by fun_prop), Measure.map_smul _ (by fun_prop)]
       rw [show μ.map (fun z : ℝ => -z) = μr by rfl, hnegneg]
       rw [add_comm]
     have hmapA := congrArg (fun m : Measure ℝ => m A) hmap

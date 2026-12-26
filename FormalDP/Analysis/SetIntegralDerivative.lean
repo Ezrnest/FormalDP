@@ -26,9 +26,9 @@ private theorem ae_nonpos_of_setIntegral {f : ℕ → X → ℝ} (hm : ∀ n, Me
     let A := {x | ∀ n ≥ N, c k ≤ f n x}
     have hA : MeasurableSet A := by
       unfold A
-      rw [Set.setOf_forall]
+      rw [Set.ofPred_forall]
       exact MeasurableSet.iInter fun n => by
-        rw [Set.setOf_forall]
+        rw [Set.ofPred_forall]
         exact MeasurableSet.iInter fun _ => measurableSet_le measurable_const (hm n)
     have hb (n : ℕ) (hn : N ≤ n) : ∀ᵐ x ∂μ.restrict A, c k ≤ f n x :=
       (ae_restrict_iff' hA).mpr (Eventually.of_forall fun _ hx => hx n hn)

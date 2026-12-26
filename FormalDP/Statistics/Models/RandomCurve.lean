@@ -55,7 +55,7 @@ def privateRead (k : ℕ) (z : P.Ω × Dataset (X × E 1) k) : Dataset (X × E 1
   fun i => observe (P.path z.1).eval (z.2 i)
 
 theorem privateRead_measurable (k : ℕ) : Measurable (P.privateRead k) := by
-  refine measurable_pi_lambda _ fun i => ?_
+  refine Measurable.of_eval fun i => ?_
   have hi : Measurable (fun z : P.Ω × Dataset (X × E 1) k => z.2 i) :=
     (measurable_pi_apply i).comp measurable_snd
   exact hi.fst.prodMk ((response_measurable.comp
@@ -66,7 +66,7 @@ def independent (Q : Measure X) (k : ℕ) :=
 
 instance (Q : Measure X) [IsProbabilityMeasure Q] (k : ℕ) :
     IsProbabilityMeasure (P.independent Q k) :=
-  Measure.isProbabilityMeasure_map (P.privateRead_measurable k).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (P.privateRead_measurable k).aemeasurable).mpr inferInstance
 
 /-- Zero L² fluctuation gives an almost everywhere identity, separately
 for almost every latent path. It gives no identity on a fixed grid. -/
@@ -84,7 +84,7 @@ theorem independent_zero_variation {S : Set (RegressionFunction μ)} (h : P ∈ 
     P.independent Q k = iidLaw (FeatureRegression.law Q 1 P.mean.eval) k := by
   let R := iidLaw (input Q 1) k
   let T (z : Dataset (X × E 1) k) (j : Fin k) := observe P.mean.eval (z j)
-  have ht : Measurable T := measurable_pi_lambda _ fun j =>
+  have ht : Measurable T := Measurable.of_eval fun j =>
     (observe_measurable P.mean.measurable).comp (measurable_pi_apply j)
   have ha (j : Fin k) : ∀ᵐ z ∂P.law.prod R, (P.path z.1).eval (z.2 j).1 =
       P.mean.eval (z.2 j).1 := by
@@ -113,14 +113,14 @@ def gridRead (t : Fin k → X) (z : P.Ω × Dataset (E 1) k) : Dataset (E 1) k :
   fun i => response ((P.path z.1).eval (t i)) + z.2 i
 
 theorem gridRead_measurable (t : Fin k → X) : Measurable (P.gridRead t) := by
-  refine measurable_pi_lambda _ fun i => ?_
+  refine Measurable.of_eval fun i => ?_
   exact (response_measurable.comp (P.joint.comp (measurable_fst.prodMk measurable_const))).add
     ((measurable_pi_apply i).comp measurable_snd)
 
 def common (t : Fin k → X) := (P.law.prod (noise k)).map (P.gridRead t)
 
 instance (t : Fin k → X) : IsProbabilityMeasure (P.common t) :=
-  Measure.isProbabilityMeasure_map (P.gridRead_measurable t).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (P.gridRead_measurable t).aemeasurable).mpr inferInstance
 
 theorem common_eq {f g : RegressionFunction μ} {t : Fin k → X}
     (h : ∀ i, f.eval (t i) = g.eval (t i)) :

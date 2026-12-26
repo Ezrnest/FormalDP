@@ -19,7 +19,7 @@ theorem vectorGaussianTypeWeightedError_measurable :
     Measurable (vectorGaussianTypeWeightedError (d := d)) := by
   unfold vectorGaussianTypeWeightedError
   apply (euclideanCoordinateEquiv d).measurable.comp
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   have hproj := (EuclideanSpace.proj (𝕜 := ℝ) j).continuous.measurable
   have hθ : Measurable (fun x : E d × E d => x.1 j) := hproj.comp measurable_fst
@@ -285,7 +285,7 @@ private theorem scalarUniformPrior_coordinate_integral [NeZero m]
     (show MeasurePreserving (euclideanCoordinateEquiv (d + 1)) μ ν from
       ⟨(euclideanCoordinateEquiv _).measurable, rfl⟩).comp (he.symm e)
   haveI : IsProbabilityMeasure ν :=
-    Measure.isProbabilityMeasure_map (euclideanCoordinateEquiv _).measurable.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (euclideanCoordinateEquiv _).measurable.aemeasurable).mpr inferInstance
   change (∫ b, F b ∂ν.prod Q) = _
   rw [integral_prod_symm _ hF]
   apply integral_congr_ae
@@ -364,7 +364,7 @@ private theorem gaussianTypeOutputReadout_coordinate_identity [NeZero m]
   have hread (t : ℝ) (H : Dataset (E (d + 1)) m) :
       gaussianTypeOutputReadout K a (θ t,labels) H = f (v + t • u + flattenGaussianTypes H) := by
     unfold gaussianTypeOutputReadout f
-    congr 1
+    apply congrArg (fun μ : Measure Y => ∫ y, a y ∂μ)
     rw [Kernel.comp_apply, Kernel.comp_apply, hS]
   have hes (z : E (m * (d + 1))) : ⟪z,u⟫ = innerSL ℝ u z := real_inner_comm _ _
   have Scenter : (∫ z : E (m * (d + 1)), ⟪z,u⟫ ∂ρ) = 0 := by
@@ -516,7 +516,7 @@ private theorem vectorGaussianSignExperiment_coordinate_sharedScore [NeZero m]
     refine ⟨?_, max_le (by norm_num) (min_le_left _ _)⟩
     simpa only [neg_div] using le_max_left (-1 / 2 : ℝ) (min (1 / 2) (b.1 k))
   haveI : IsProbabilityMeasure ν :=
-    Measure.isProbabilityMeasure_map (euclideanCoordinateEquiv _).measurable.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (euclideanCoordinateEquiv _).measurable.aemeasurable).mpr inferInstance
   haveI : IsProbabilityMeasure μ := by unfold μ; infer_instance
   obtain ⟨_, hLi, hL⟩ := gaussianTypeOutputReadout_integral μ K a ha hC
     B hBm hB W hWm (fun H => ‖S H‖) hSi.norm hWD

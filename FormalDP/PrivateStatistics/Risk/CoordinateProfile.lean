@@ -90,8 +90,8 @@ def scalarCoordinateProductProfile {κ : ℝ}
       (WithLp.toLp 1) (by fun_prop)
   additive := by
     intro x
-    rw [ProfileKernel.postprocess_kernel, ProfileKernel.finiteProductPullback_apply,
-      coordinateL1ProductLaw_coe]
+    rw [ProfileKernel.postprocess_kernel, ProfileKernel.finiteProductPullback_apply]
+    change _ = ((Measure.pi (fun _ : Fin m => A.noise)).map (WithLp.toLp 1)).map (fun z => x + z)
     simp_rw [A.additive]
     rw [← Measure.pi_map_pi (fun i => by fun_prop),
       Measure.map_map (by fun_prop) (by fun_prop), Measure.map_map (by fun_prop) (by fun_prop)]
@@ -126,7 +126,7 @@ theorem CenteredAdditiveProfile.weightedCoordinate_secondMoment_lower {κ : ℝ}
     ENNReal.ofReal (scalarProfileMoment κ / (π i)^2) ≤
       ∫⁻ z : CoordinateL1 m, ENNReal.ofReal ((z i / π i)^2) ∂(A.noise : Measure (CoordinateL1 m)) := by
   let μ := (A.noise : Measure (CoordinateL1 m)).map (fun z => z i / π i)
-  letI : IsProbabilityMeasure μ := Measure.isProbabilityMeasure_map (by fun_prop)
+  letI : IsProbabilityMeasure μ := (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   have hline : Isometry (fun t : ℝ => (WithLp.toLp 1 (Pi.single i t) : CoordinateL1 m)) :=
     Isometry.of_dist_eq (coordinateL1_single_dist i)
   let K : ProfileKernel κ ℝ ℝ :=

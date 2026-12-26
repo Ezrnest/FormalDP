@@ -128,11 +128,12 @@ theorem second_moment {Z : Ω → E p} (hm : Measurable Z) (hv : 0 < v)
 theorem gaussian_coordinate {Z : Ω → E p}
     (hZ : MeasurePreserving Z μ (coordinateGaussian 0 v)) (i : Fin p) :
     HasSubgaussianMGF (fun z => Z z i) v μ := by
+  have hm : Measurable (fun x : E p => x i) := by fun_prop
   have he : μ.map (fun z => Z z i) = gaussianReal 0 v := by
-    have hm : Measurable (fun x : E p => x i) := by fun_prop
     rw [← Function.comp_def (fun x : E p => x i) Z,← Measure.map_map hm hZ.measurable,
       hZ.map_eq,coordinateGaussian,Measure.map_map hm (euclideanCoordinateEquiv p).measurable]
     exact (measurePreserving_eval (fun _ : Fin p => gaussianReal 0 v) i).map_eq
+  have he : HasLaw (fun z => Z z i) (gaussianReal 0 v) μ := ⟨(hm.comp hZ.measurable).aemeasurable, he⟩
   exact ⟨fun t => mgf_pos_iff.mp (by rw [mgf_gaussianReal he]; positivity),
     fun t => by rw [mgf_gaussianReal he,zero_mul,zero_add]⟩
 

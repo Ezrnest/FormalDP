@@ -100,7 +100,7 @@ private theorem one_sub_prod_le_sum {t : ι → ℝ}
   | insert i s hi ih =>
     rw [Finset.prod_insert hi, Finset.sum_insert hi]
     have hm := mul_nonneg (sub_nonneg.mpr (h1 i))
-      (sub_nonneg.mpr (Finset.prod_le_one (fun j _ => h0 j) (fun j _ => h1 j) : ∏ j ∈ s, t j ≤ 1))
+      (sub_nonneg.mpr (Finset.prod_le_one₀ (fun j _ => h0 j) (fun j _ => h1 j) : ∏ j ∈ s, t j ≤ 1))
     linarith
 
 private theorem integral_deficit_prod_le [IsProbabilityMeasure μ] {t : ι → Ω → ℝ}
@@ -116,7 +116,7 @@ private theorem integral_deficit_prod_le [IsProbabilityMeasure μ] {t : ι → �
       (Finset.measurable_fun_prod _ (fun i _ => ht i)).aestronglyMeasurable ?_
     filter_upwards [ht0, ht1] with x hx0 hx1
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ =>
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ =>
       (Real.norm_of_nonneg (hx0 i)).le.trans (hx1 i)
   calc
     1 - (∫ x, ∏ i, t i x ∂μ) = ∫ x, 1 - ∏ i, t i x ∂μ := by
@@ -256,8 +256,8 @@ theorem transcriptAffinity_product_midpoint [IsProbabilityMeasure μ]
     (Finset.measurable_fun_prod _ (fun i _ => hqm i))
     (fun x => Finset.prod_nonneg fun i _ => hpos i x)
     (fun x => Finset.prod_nonneg fun i _ => hneg i x)
-    (fun x => Finset.prod_le_prod (fun i _ => hpos i x) (fun i _ => hp2 i x))
-    (fun x => Finset.prod_le_prod (fun i _ => hneg i x) (fun i _ => hq2 i x)) hPcond hQcond]
+    (fun x => Finset.prod_le_prod₀ (fun i _ => hpos i x) (fun i _ => hp2 i x))
+    (fun x => Finset.prod_le_prod₀ (fun i _ => hneg i x) (fun i _ => hq2 i x)) hPcond hQcond]
   have hsingle (i : ι) :
       transcriptAffinity (@Measure.map Ω Y mΩ _ T μ)
         (@Measure.map Ω Y mΩ _ T (μ.withDensity (fun x => ENNReal.ofReal (1 + f i (state i x)))))

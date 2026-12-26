@@ -60,9 +60,7 @@ theorem plane_noncommuting {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
   intro hc
   have h := congrArg (fun M : Plane => M 0 2) hc.eq
   norm_num [P₁,P₂,Matrix.mul_apply,Matrix.smul_apply,Fin.sum_univ_succ] at h
-  change a * (b * (1/2)) = b * (1/2) * 0 + b * (1/2) * 0 at h
-  rw [mul_zero,add_zero] at h
-  exact (mul_ne_zero ha (mul_ne_zero hb (by norm_num : (1 / 2 : ℝ) ≠ 0))) h
+  exact h.elim ha hb
 
 theorem no_common_basis {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
     ¬ ∃ U : Plane, Uᴴ * U = 1 ∧ ∃ x y,

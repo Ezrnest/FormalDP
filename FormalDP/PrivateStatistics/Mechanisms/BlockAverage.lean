@@ -34,7 +34,7 @@ theorem measurable_pack {X : Type*} [MeasurableSpace X] {z : X → Fin p → Fin
     Measurable (fun x => pack (z x)) := by
   unfold pack
   apply (PiLp.continuous_toLp 2 _).measurable.comp
-  exact measurable_pi_lambda _ fun t => h _ _ _
+  exact Measurable.of_eval fun t => h _ _ _
 
 def weights (p r : ℕ) (b : Fin k → ℝ) (t : Fin (p*(k*r))) :=
   b ((index p k r).symm t).2.1

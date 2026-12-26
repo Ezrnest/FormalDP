@@ -82,7 +82,7 @@ theorem joint_score_of_continuous (v : E p → D i → E p)
     have hs := hm θ θ.property
     have hg := (ae_withDensity_iff (M.measurable i θ θ.property).coe_nnreal_ennreal).mp
       ((he θ θ.property).and hs.ae_eq_mk)
-    apply (hq.prodMk (hq.smul (hq.smul hs.measurable_mk))).aemeasurable.congr
+    apply (hq.prodMk (hq.fun_smul (hq.fun_smul hs.measurable_mk))).aemeasurable.congr
     filter_upwards [hg] with x hx
     by_cases hz : (M.density i θ x : ℝ≥0∞) = 0
     · have hq0 : q θ x = 0 := by unfold q; exact_mod_cast hz

@@ -248,7 +248,7 @@ private theorem vectorEmpiricalMeanSharpRate_sqrtSample_calibration :
     ring
   have hJ : J = min x (1 + l / 6) := by
     dsimp only [J, vectorMeanPrivacyLog, relativeGaussianLog]
-    rw [if_neg hδ₀.ne']
+    rw [ite_eq_right hδ₀.ne']
     change min x (1 + max 0 (Real.log (a / δ))) = _
     rw [hlogratio, max_eq_right (by positivity)]
   have hJlo : l / 6 ≤ J := by

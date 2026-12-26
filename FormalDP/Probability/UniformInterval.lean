@@ -209,8 +209,9 @@ theorem uniformRadiusPDF_law (L : ℝ) (hL : 0 < L) :
       simp only [Set.indicator_of_notMem hx, Set.indicator_of_notMem hxc, mul_zero]
 
 instance uniformLocationLaw_probability (θ b : ℝ) :
-    IsProbabilityMeasure (uniformLocationLaw θ b) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+    IsProbabilityMeasure (uniformLocationLaw θ b) := by
+  unfold uniformLocationLaw
+  infer_instance
 
 theorem uniformLocationLaw_centered_integral (θ b : ℝ) :
     (∫ x : ℝ, (x - θ) ∂uniformLocationLaw θ b) = 0 := by

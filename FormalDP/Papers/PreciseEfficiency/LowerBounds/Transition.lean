@@ -24,7 +24,7 @@ open scoped Topology Matrix.Norms.Elementwise ENNReal
 namespace FormalDP
 variable {p : ℕ}
 local instance : ContinuousENorm (Matrix (Fin p) (Fin p) ℝ) :=
-  SeminormedAddGroup.toContinuousENorm
+  SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm
 
 namespace DQMDensityModel
 variable {Y : Type*} [MeasurableSpace Y] {ν : Measure Y} {U : Set (E p)}
@@ -62,7 +62,7 @@ theorem transition_bayesRisk_eventually_lower (M : DQMDensityModel μ U)
   obtain ⟨A, hl, _, hm, _⟩ := M.exists_privateIIDOutput_information N θ₀
   let πU := π.law.map (domainRetraction U θ₀)
   have hret := domainRetraction_measurable M.open_domain.measurableSet θ₀
-  have hπU : IsProbabilityMeasure πU := Measure.isProbabilityMeasure_map hret.aemeasurable
+  have hπU : IsProbabilityMeasure πU := (Measure.isProbabilityMeasure_map_iff hret.aemeasurable).mpr inferInstance
   have hmem : ∀ᵐ θ ∂π.law, θ ∈ U :=
     prior_ae_mem_of_tsupport_subset π.density π.measurable hsupport
   have hw : ∀ᵐ θ ∂πU, dist θ.val θ₀.val ≤ r n := by

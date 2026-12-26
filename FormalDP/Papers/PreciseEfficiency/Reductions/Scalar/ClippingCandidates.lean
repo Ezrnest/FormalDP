@@ -318,7 +318,7 @@ theorem clippedAffineStatistic_tendsto_thresholdWithTie {r : ℕ → ℝ}
     filter_upwards [he] with n hn
     have ha : z - (c-q*r n) ≤ 0 := by nlinarith [hr n]
     have hd : 0 ≤ c-q*r n+r n-(c-q*r n) := by linarith [hr n]
-    simp only [thresholdStatisticWithTie, thresholdValueWithTie, if_pos hz,
+    simp only [thresholdStatisticWithTie, thresholdValueWithTie, ite_eq_left hz,
       clippedAffineStatistic, clippedAffineValue, max_eq_right ha, min_eq_left hd, zero_div]
   · apply tendsto_const_nhds.congr'
     filter_upwards [] with n
@@ -335,8 +335,8 @@ theorem clippedAffineStatistic_tendsto_thresholdWithTie {r : ℕ → ℝ}
     have ha : 0 ≤ z - (c-q*r n) := by nlinarith [hr n]
     have hb : c-q*r n+r n-(c-q*r n) ≤ z-(c-q*r n) := by nlinarith [hr n]
     have hd : c-q*r n+r n-(c-q*r n) ≠ 0 := by linarith [hr n]
-    simp only [thresholdStatisticWithTie, thresholdValueWithTie, if_neg (not_lt.mpr hz.le),
-      if_pos hz, clippedAffineStatistic, clippedAffineValue, max_eq_left ha,
+    simp only [thresholdStatisticWithTie, thresholdValueWithTie, ite_eq_right (not_lt.mpr hz.le),
+      ite_eq_left hz, clippedAffineStatistic, clippedAffineValue, max_eq_left ha,
       min_eq_right hb, div_self hd]
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsProbabilityMeasure μ]

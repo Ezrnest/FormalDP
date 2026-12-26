@@ -36,9 +36,9 @@ theorem rareLabelRecovery_le_half (n M : ℕ) {p ε δ : ℝ}
     nlinarith [mul_nonneg hMP.le (sub_nonneg.mpr hM16)]
   change mom / (M : ℝ) + (if ε = 0 then (n : ℝ) * p * δ else δ * (mom - 1) / v) ≤ _
   rcases hε.eq_or_lt with hzer | hpos
-  · rw [if_pos hzer.symm]
+  · rw [ite_eq_left hzer.symm]
     linarith [hZero hzer.symm]
-  rw [if_neg hpos.ne']
+  rw [ite_eq_right hpos.ne']
   rcases hδ.eq_or_lt with hz | hδpos
   · simp only [← hz, zero_mul, zero_div, add_zero]
     linarith
@@ -262,7 +262,7 @@ theorem exists_vectorRarePacking_parameters (d n : ℕ) (hd : 8000 ≤ d)
     rw [he]
     have hbound : J * f ≤ 3 * Real.log (1 + v / δ) := by
       have hJ' : J ≤ 1 + max 0 (Real.log (v / δ)) := by
-        simp only [J, if_neg hδp.ne', relativeGaussianLog]
+        simp only [J, ite_eq_right hδp.ne', relativeGaussianLog]
         exact min_le_right _ _
       have hr : f = (v / δ) / (1 + v / δ) := by
         dsimp [f]

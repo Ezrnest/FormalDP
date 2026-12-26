@@ -250,14 +250,14 @@ theorem enveloped_density (h : M.Enveloped) (K : Kernel X Y) [IsMarkovKernel K] 
     ⟨hq.coe_nnreal_real,?_,?_⟩,fun θ hθ => ⟨?_,?_⟩⟩
   · intro y
     by_cases hys : y ∈ s
-    · simp only [q,if_pos hys]; exact contDiff_const
-    simp only [q,if_neg hys, A.outputDensity_coe]
+    · simp only [q,ite_eq_left hys]; exact contDiff_const
+    simp only [q,ite_eq_right hys, A.outputDensity_coe]
     exact (hc y hys).integral_smooth
   · intro n
     refine ⟨_,(integrable_posterior_integral A.ref K (hi n)).norm,fun y t ht => ?_⟩
     by_cases hy : y ∈ s
     · simp [q,hy]
-    simp only [q,if_neg hy, A.outputDensity_coe]
+    simp only [q,ite_eq_right hy, A.outputDensity_coe]
     exact ((hc y hy).integral_bound t (hp y hy n) (fun x => hb n x t ht)).trans
       (le_abs_self _)
   · refine (withDensity_congr_ae ?_).trans (A.output_law K hθ)
@@ -273,7 +273,7 @@ theorem enveloped_density (h : M.Enveloped) (K : Kernel X Y) [IsMarkovKernel K] 
   filter_upwards [(A.output_ac K hθ).ae_le ha,
     A.hasGradientAt_log_output_of_score K hθ hi (M.normalized_gradient h.smooth θ hθ) hd]
     with y hy hh
-  simp only [q, if_neg hy]
+  simp only [q, ite_eq_right hy]
   exact hh.gradient
 
 /-- The output density is globally continuously differentiable,

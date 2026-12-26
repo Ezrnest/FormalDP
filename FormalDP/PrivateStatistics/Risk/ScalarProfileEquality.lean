@@ -31,15 +31,18 @@ theorem scalarProfileAbsTail_continuous (κ : ℝ) : Continuous (scalarProfileAb
   unfold scalarProfileAbsTail
   have hd := dpProfileDelta_continuous κ
   apply ENNReal.continuous_ofReal.comp
-  exact continuous_const.mul (continuous_const.max
-    ((continuous_const.sub hd).div (Real.continuous_exp.comp (continuous_const.mul continuous_id))
-      (fun t => Real.exp_ne_zero _)))
+  have he : Continuous (fun t : ℝ => Real.exp (κ * t)) :=
+    Real.continuous_exp.comp (continuous_const.fun_mul continuous_id)
+  have hq := ((continuous_const (y := (1/2 : ℝ))).fun_sub hd).div he
+    (fun t => Real.exp_ne_zero _)
+  simp only [Pi.div_def] at hq
+  exact continuous_const.fun_mul (continuous_const.max hq)
 
 private theorem scalar_absTail_sum (μ : Measure ℝ) {t : ℝ} (ht : 0 ≤ t) :
     μ {a : ℝ | t < |a|} = μ (Ioi t) + μ (Iio (-t)) := by
   have he : {a : ℝ | t < |a|} = Ioi t ∪ Iio (-t) := by
     ext a
-    simp only [mem_setOf_eq, mem_union, mem_Ioi, mem_Iio, lt_abs]
+    simp only [mem_ofPred_eq, mem_union, mem_Ioi, mem_Iio, lt_abs]
     constructor
     · rintro (ha | ha)
       · exact Or.inl ha
@@ -74,7 +77,7 @@ theorem additiveProfile_negative_survival_lower_bound_of_mass
     max 0 (((μ (Iio (0 : ℝ))).toReal - dpProfileDelta κ t) / Real.exp (κ*t)) ≤
       (μ (Iio (-t))).toReal := by
   let ν := μ.map (fun z : ℝ => -z)
-  letI : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map (by fun_prop)
+  letI : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   have hb := additiveProfile_survival_lower_bound_of_mass ν K.reflected
     (scalar_reflected_additive μ K hK) hκ hκ1 ht
   have he (x : ℝ) : ν (Ioi x) = μ (Iio (-x)) := by
@@ -213,7 +216,7 @@ theorem additiveProfile_absTail_eq_of_minimal_secondMoment
     (hm.trans (scalarProfileAbsTail_integral hκ hκ1).symm)
 
 private theorem scalar_halfLine_mass_sum
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] :
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ] :
     (μ (Ioi (0 : ℝ))).toReal + (μ (Iio (0 : ℝ))).toReal = 1 := by
   rw [measure_congr (Iio_ae_eq_Iic (μ := μ)),
     ← ENNReal.toReal_add (measure_ne_top μ _) (measure_ne_top μ _),
@@ -348,7 +351,7 @@ theorem additiveProfile_half_of_minimal_secondMoment
   · subst κ
     have hp := additiveProfile_pure_half_le μ K hK hm
     let ν := μ.map (fun z : ℝ => -z)
-    letI : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map (by fun_prop)
+    letI : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
     have hνm : (∫⁻ z : ℝ, ENNReal.ofReal (z^2) ∂ν) = ENNReal.ofReal (scalarProfileMoment 1) := by
       rw [show ν = μ.map (fun z : ℝ => -z) from rfl,
         lintegral_map (by fun_prop) (by fun_prop)]
@@ -480,7 +483,7 @@ theorem scaledAdditiveProfile_secondMoment_lower_bound
     (hκ : 0 ≤ κ) (hκ1 : κ ≤ 1) (hd : d ≠ 0) :
     ENNReal.ofReal (d^2 * scalarProfileMoment κ) ≤ ∫⁻ z : ℝ, ENNReal.ofReal (z^2) ∂μ := by
   let ν := μ.map (fun z : ℝ => z/d)
-  letI : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map (by fun_prop)
+  letI : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   have h := additiveProfile_secondMoment_lower_bound_of_symmetrization ν
     (K.postprocess (fun z : ℝ => z/d) (by fun_prop))
     (scalar_scaled_profile_normalized μ K hK hd) hκ hκ1
@@ -503,7 +506,7 @@ theorem scaledAdditiveProfile_secondMoment_eq_iff_optimalLaw
     (∫⁻ z : ℝ, ENNReal.ofReal (z^2) ∂μ) = ENNReal.ofReal (d^2 * scalarProfileMoment κ) ↔
       μ = (scalarProfileOptimalLaw κ).map (fun z : ℝ => d*z) := by
   let ν := μ.map (fun z : ℝ => z/d)
-  letI : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map (by fun_prop)
+  letI : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   constructor
   · intro hm
     have hν : (∫⁻ z : ℝ, ENNReal.ofReal (z^2) ∂ν) = ENNReal.ofReal (scalarProfileMoment κ) := by
@@ -543,7 +546,7 @@ theorem scalarProfileOptimalLaw_scaled_not_additiveProfile
   obtain ⟨A, hA, hm⟩ := exists_scalarProfileMoment_attaining_additive_eq_optimalLaw hκ hκ1
   rw [← hA]
   letI : IsProbabilityMeasure (A.noise.map (fun z : ℝ => d*z)) :=
-    Measure.isProbabilityMeasure_map (by fun_prop)
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   apply not_additiveProfile_of_secondMoment_lt _ hκ hκ1
   rw [scalarSecondMoment_map_mul]
   change ENNReal.ofReal (d^2) * A.noiseSecondMoment < _

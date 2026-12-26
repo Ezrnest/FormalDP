@@ -104,8 +104,8 @@ theorem poissonLogResponse_residual_memLp (η : ℝ) :
 theorem poissonLogResponse_residual_centered (η : ℝ) :
     (∫ n : ℕ, (n : ℝ)-Real.exp η ∂poissonLogResponseLaw η) = 0 := by
   rw [poissonLogResponseLaw_eq, integral_sub (poisson_integrable_id _) (integrable_const _), poisson_integral_id]
-  simp only [integral_const, probReal_univ, smul_eq_mul, one_mul, poissonLogRate]
-  exact sub_self _
+  rw [integral_const, probReal_univ, one_smul]
+  exact sub_self (Real.exp η)
 
 theorem poissonLogResponse_residual_secondMoment (η : ℝ) :
     (∫ n : ℕ, ((n : ℝ)-Real.exp η)^2 ∂poissonLogResponseLaw η) = Real.exp η := by

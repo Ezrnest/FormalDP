@@ -171,7 +171,7 @@ theorem stdGaussian_logisticSign_tailTransfer (T : ℝ) (u : E p) (hu : ‖u‖ 
     Finset.prod_nonneg (fun i _ => (logisticSignLikelihood_bounds (b i) (l y i)).1)
   have hL1 (y) : |L y| ≤ 1 := by
     rw [abs_of_nonneg (hL0 y)]
-    apply Finset.prod_le_one
+    apply Finset.prod_le_one₀
     · exact fun i _ => (logisticSignLikelihood_bounds (b i) (l y i)).1
     · exact fun i _ => (logisticSignLikelihood_bounds (b i) (l y i)).2
   let D := ∑ i, 2 * |v i|

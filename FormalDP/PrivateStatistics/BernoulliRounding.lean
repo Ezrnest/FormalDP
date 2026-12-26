@@ -77,7 +77,7 @@ private theorem integral_rounding_singleton (P : Measure X) [IsProbabilityMeasur
     (p : X → Icc (0:ℝ) 1) (hp : Measurable p) (q : Icc (0:ℝ) 1)
     (hmean : ∫ x, (p x).val ∂P = q.val) (b : Bool) :
     (∫⁻ x, bernoulliMeasure true false (p x) {b} ∂P) = bernoulliMeasure true false q {b} := by
-  have hme : Measurable (fun x => (p x).val) := measurable_subtype_coe.comp hp
+  have hme : Measurable (fun x => (p x).val) := measurable_subtypeVal.comp hp
   have hi : Integrable (fun x => (p x).val) P :=
     (Integrable.of_bound hme.aestronglyMeasurable 1
       (ae_of_all _ (fun x => by rw [Real.norm_eq_abs, abs_of_nonneg (p x).property.1]; exact (p x).property.2)))
@@ -144,13 +144,13 @@ def boundedMeanRoundingProbability (x : Icc (-1:ℝ) 1) : Icc (0:ℝ) 1 :=
 
 theorem boundedMeanRoundingProbability_measurable : Measurable boundedMeanRoundingProbability := by
   apply Measurable.subtype_mk
-  exact measurable_const.add (measurable_subtype_coe.div_const _)
+  exact measurable_const.add (measurable_subtypeVal.div_const _)
 
 theorem boundedMeanRoundingProbability_mean (P : Measure (Icc (-1:ℝ) 1)) [IsProbabilityMeasure P] :
     (∫ x, (boundedMeanRoundingProbability x).val ∂P) =
       1/2+(∫ x, x.val ∂P)/4 := by
   have hIntegrable : Integrable (fun x : Icc (-1:ℝ) 1 => x.val) P :=
-    Integrable.of_bound measurable_subtype_coe.aestronglyMeasurable 1 (ae_of_all _ (fun x => by
+    Integrable.of_bound measurable_subtypeVal.aestronglyMeasurable 1 (ae_of_all _ (fun x => by
       rw [Real.norm_eq_abs, abs_le]
       exact x.property))
   change (∫ x : Icc (-1:ℝ) 1, 1/2+x.val/4 ∂P) = _

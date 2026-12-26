@@ -227,11 +227,11 @@ private theorem posteriorBitLaw_singleton {n : ℕ} (c : Dataset Bool n) (b : Bo
       ENNReal.ofReal (if b then (posteriorBias c).val else 1 - (posteriorBias c).val) := by
   unfold posteriorBitLaw
   cases b
-  · rw [if_neg Bool.false_ne_true, bernoulliMeasure_apply_of_notMem_of_mem _ (measurableSet_singleton _)
+  · rw [ite_eq_right Bool.false_ne_true, bernoulliMeasure_apply_of_notMem_of_mem _ (measurableSet_singleton _)
       (by simp) (by simp)]
     rw [← ENNReal.ofReal_coe_nnreal, unitInterval.coe_toNNReal]
     rfl
-  · rw [if_pos rfl, bernoulliMeasure_apply_of_mem_of_notMem _ (measurableSet_singleton _)
+  · rw [ite_eq_left rfl, bernoulliMeasure_apply_of_mem_of_notMem _ (measurableSet_singleton _)
       (by simp) (by simp)]
     rw [← ENNReal.ofReal_coe_nnreal, unitInterval.coe_toNNReal]
 
@@ -563,7 +563,7 @@ private theorem traceAccusation_measurable {d m : ℕ} (i : Fin m) :
   exact ((measurable_of_finite (fun ω : Fin d → Dataset Bool (m+1) =>
       traceSign (firstObserved (ω j) i) - traceSign (ω j (Fin.last m)))).comp measurable_fst).mul
     ((EuclideanSpace.proj (𝕜 := ℝ) j).continuous.measurable.comp
-      (measurable_subtype_coe.comp measurable_snd))
+      (measurable_subtypeVal.comp measurable_snd))
 
 private theorem augmentedTracingLaw_complete {d m : ℕ} (hd : 0 < d) (hm : 2 ≤ m)
     (answer : VectorTraceCode d m → VectorCubeRecord d) :

@@ -33,7 +33,7 @@ def kernelWithInput (K : Kernel U V) [IsMarkovKernel K] (f : U → V → W)
 
 instance (K : Kernel U V) [IsMarkovKernel K] (f : U → V → W)
     (hf : Measurable (Function.uncurry f)) : IsMarkovKernel (kernelWithInput K f hf) :=
-  ⟨fun _ => Measure.isProbabilityMeasure_map (hf.comp measurable_prodMk_left).aemeasurable⟩
+  ⟨fun u => inferInstanceAs (IsProbabilityMeasure ((K u).map (f u)))⟩
 
 theorem bind_map_input (μ : Measure U) (f : U → V) (hf : Measurable f)
     (K : V → Measure W) (hK : Measurable K) :
@@ -109,7 +109,8 @@ def finishKernel (t : ℕ) : Kernel (Stage t × Pick) (Stage (t+1)) :=
     (fun z : Stage t × Pick => (z.1.1,fun i => (z.2 i).1)) (by fun_prop))
     (fun z => finish z.1 z.2) measurable_finish
 
-instance (t : ℕ) : IsMarkovKernel (P.finishKernel t) := by unfold finishKernel; infer_instance
+instance (t : ℕ) : IsMarkovKernel (P.finishKernel t) :=
+  ⟨fun z => inferInstanceAs (IsProbabilityMeasure ((P.response z.1 z.2).map (finish z.1 z.2)))⟩
 
 theorem finishKernel_apply {t : ℕ} (s : Stage t) (r : Pick) :
     P.finishKernel t (s,r) = (P.response s r).map (finish s r) := rfl
@@ -162,8 +163,9 @@ instance (x : Data) (t : ℕ) : IsProbabilityMeasure (P.stateLaw x t) := by
 /-- The full observed record, with all private states integrated out. -/
 def publicAt (x : Data) (t : ℕ) : Measure (Hist t) := (P.stateLaw x t).map Prod.fst
 
-instance (x : Data) (t : ℕ) : IsProbabilityMeasure (P.publicAt x t) :=
-  Measure.isProbabilityMeasure_map measurable_fst.aemeasurable
+instance (x : Data) (t : ℕ) : IsProbabilityMeasure (P.publicAt x t) := by
+  unfold publicAt
+  infer_instance
 
 end RoundProtocol
 end FormalDP

@@ -28,7 +28,10 @@ theorem scalarDPSensitivity_eq_support (a : E p →L[ℝ] ℝ) :
   unfold scalarDPSensitivity scalarSliceDualNorm
   congr 1
   ext r
-  simp only [dpAmbientScoreMap_norm, ambientNorm]
+  refine exists_congr fun h => and_congr ?_ Iff.rfl
+  exact iff_of_eq (congrArg (fun t : ℝ => t ≤ 1)
+    (dpAmbientScoreMap_norm M.centerLaw M.score
+      (M.score_integrable.integrable (by norm_num)) M.score_centered h))
 
 theorem scalarDPSensitivity_pos
     (hident : Function.Injective (dpAmbientScoreMap M.centerLaw M.score
@@ -204,7 +207,8 @@ theorem scalarDPSensitivity_le_oscillation
     hm.aestronglyMeasurable hi
     (diameterLE_scalarOscillation f hu hl) (M.scoreDirection_integral_zero h)
   have hq : (∫ x, |⟪M.score x, h⟫| ∂M.centerLaw) / 2 ≤ 1 := by
-    simpa only [A, dpAmbientScoreMap_norm, ambientNorm] using hh
+    exact (dpAmbientScoreMap_norm M.centerLaw M.score
+      (M.score_integrable.integrable (by norm_num)) M.score_centered h).symm.le.trans hh
   have hah' : M.scalarDPSensitivity a = a h := hah.symm
   calc
     _ = a h := hah'
@@ -491,7 +495,7 @@ theorem exists_scalarDPQuery_slowWindow
   let R' : ℕ → ℝ := fun n => if N ≤ n then R n else 0
   have heq : R' =ᶠ[atTop] R := by
     filter_upwards [eventually_ge_atTop N] with n hn
-    simp only [R', if_pos hn]
+    simp only [R', ite_eq_left hn]
   refine ⟨R', ?_, hR.congr' heq.symm, hRphys.congr' ?_, ?_, ?_⟩
   · intro n
     dsimp [R', R]
@@ -502,10 +506,10 @@ theorem exists_scalarDPQuery_slowWindow
     rintro θ ⟨h, hh, rfl⟩
     by_cases hn : N ≤ n
     · have hh' : ‖M.scoreHalfTangentCoordinate h‖ ≤ R n := by
-        simpa only [Set.mem_setOf_eq, R', if_pos hn] using hh
+        simpa only [Set.mem_ofPred_eq, R', ite_eq_left hn] using hh
       exact hN n hn h (hrbound n h hh')
     · have hh' : ‖M.scoreHalfTangentCoordinate h‖ ≤ 0 := by
-        simpa only [Set.mem_setOf_eq, R', if_neg hn] using hh
+        simpa only [Set.mem_ofPred_eq, R', ite_eq_right hn] using hh
       have hz : A h = A 0 := by
         rw [map_zero]
         exact norm_eq_zero.mp (le_antisymm hh' (norm_nonneg _))

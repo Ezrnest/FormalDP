@@ -31,7 +31,7 @@ theorem exists_measurable_perturbed_minimum (hS : IsCompact S) (hne : S.Nonempty
       ((hf.sub (continuous_const.inner continuous_id : Continuous (fun t => ⟪y,t⟫))).continuousOn)
     exact ⟨⟨x,hx⟩,mem_iInter.mpr fun t => hu t.property⟩
   obtain ⟨T,hm,ht⟩ := exists_measurable_compact_selection hc hh
-  exact ⟨fun y => T y, measurable_subtype_coe.comp hm, fun y =>
+  exact ⟨fun y => T y, measurable_subtypeVal.comp hm, fun y =>
     ⟨(T y).property, fun x hx => mem_iInter.mp (ht y) ⟨x,hx⟩⟩⟩
 
 theorem perturbed_minimum_inequality (hc : Convex ℝ S) {x y t : E p}

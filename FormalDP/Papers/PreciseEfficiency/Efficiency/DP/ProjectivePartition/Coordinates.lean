@@ -464,7 +464,7 @@ theorem dpPartition_exists_categoricalParameter_range (P₀ : Measure X)
   let g : X → Option (Fin (Fintype.card C - 1)) := φ ∘ f
   have hg : Measurable g := (measurable_of_countable φ).comp hf
   have hgx : ∀ x, g x = e₀.symm ⟨f x, Set.mem_range_self x⟩ := fun x =>
-    dif_pos (Set.mem_range_self x)
+    dite_eq_left (Set.mem_range_self x)
   have hφeq : ∀ x, f x = (e₀ (g x)).val := by
     intro x
     rw [hgx x]

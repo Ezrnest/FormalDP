@@ -29,7 +29,7 @@ def statistic (τ : ℝ) (z : Row) : E 1 := WithLp.toLp 2 fun _ => clip 2 (ratio
 @[fun_prop]
 theorem measurable_statistic (τ : ℝ) : Measurable (statistic τ) :=
   (PiLp.continuous_toLp 2 (fun _ : Fin 1 => ℝ)).measurable.comp
-    (measurable_pi_lambda _ fun _ => (continuous_clip _).measurable.comp (measurable_ratio _))
+    (Measurable.of_eval fun _ => (continuous_clip _).measurable.comp (measurable_ratio _))
 
 theorem diameter (τ : ℝ) : DiameterLE (statistic τ) 4 := by
   intro x y

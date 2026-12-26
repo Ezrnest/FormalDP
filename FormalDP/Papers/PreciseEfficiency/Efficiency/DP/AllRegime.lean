@@ -140,7 +140,7 @@ theorem exists_allRegime_efficiency_attaining_sequence
       simpa only [Function.comp_def, ENNReal.toReal_ofReal (dpLambda_nonneg _ _ _),
         ENNReal.coe_toNNReal_eq_toReal] using
         (ENNReal.tendsto_toReal htop).comp hlam
-    simpa only [allRegimeEfficiencyConstant, if_neg htop] using
+    simpa only [allRegimeEfficiencyConstant, ite_eq_right htop] using
       M.exists_projective_efficiency_attaining_sequence  hI ψ J hψ W hW
         ε δ hε hδ hτ lam.toNNReal hlreal hshare
 
@@ -272,7 +272,7 @@ theorem allRegime_q0_sequence_liminf
           hshare hκ hκ1 R hR
     · have hpos : 0 < lam.toNNReal := by
         exact ENNReal.toNNReal_pos hz htop
-      simpa only [allRegimeEfficiencyConstant, if_neg htop] using
+      simpa only [allRegimeEfficiencyConstant, ite_eq_right htop] using
         M.canonicalProjective_le_q0_sequence_liminf hI N ψ J hψ W hW
           ε δ hε hδ hN hτ lam.toNNReal hpos hlreal hshare R hR
 

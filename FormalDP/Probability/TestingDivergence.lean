@@ -57,7 +57,7 @@ theorem randomizedTest_rejection_le_of_event_le (P Q : Measure Y)
         filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
         have hempty : {y | t < f y} = ∅ := by
           ext y
-          simp only [mem_setOf_eq, mem_empty_iff_false]
+          simp only [mem_ofPred_eq, mem_empty_iff_false]
           exact iff_false_intro (not_lt.mpr ((hf_le_one y).trans ht.le))
         simp only [hempty, measure_empty]
       exact (lintegral_congr_ae hz_ae).trans lintegral_zero

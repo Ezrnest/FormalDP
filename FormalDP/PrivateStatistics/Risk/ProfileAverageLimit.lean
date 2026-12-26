@@ -55,7 +55,7 @@ private theorem translationAverage_fiber_probabilityTV_le_shift
   simp only [translatedVector_kernel_apply, zero_add] at h
   letI : IsProbabilityMeasure
       (((translationAverage K π hκ hκ1).kernel x).map (fun z : E => z - x)) :=
-    Measure.isProbabilityMeasure_map (by fun_prop)
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   have hh := probabilityTV_map_le
     ((translationAverage K π hκ hκ1).kernel 0)
     (((translationAverage K π hκ hκ1).kernel x).map (fun z : E => z - x))
@@ -66,7 +66,7 @@ private theorem translationAverage_fiber_probabilityTV_le_shift
       funext z; simp, Measure.map_id] at hh
   letI : IsProbabilityMeasure
       (((translationAverage K π hκ hκ1).kernel 0).map (fun z : E => x + z)) :=
-    Measure.isProbabilityMeasure_map (by fun_prop)
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   change probabilityTV
       (((translationAverage K π hκ hκ1).kernel 0).map (fun z : E => x + z))
       ((translationAverage K π hκ hκ1).kernel x) ≤ _
@@ -80,7 +80,7 @@ theorem translationAverage_fiber_tendsto_additive_of_zero
     (hπshift : ∀ h : E, Tendsto
       (fun n => @probabilityTV E _ (π n : Measure E)
         ((π n : Measure E).map (fun a : E => a + h)) inferInstance
-        (Measure.isProbabilityMeasure_map (by fun_prop)))
+        ((Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance))
       atTop (𝓝 0))
     (μ : ProbabilityMeasure E)
     (hμ : Tendsto (β := ProbabilityMeasure E)
@@ -102,7 +102,7 @@ theorem translationAverage_fiber_tendsto_additive_of_zero
   intro n
   letI : IsProbabilityMeasure
       ((π n : Measure E).map (fun a : E => a + x)) :=
-    Measure.isProbabilityMeasure_map (by fun_prop)
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   exact translationAverage_fiber_probabilityTV_le_shift K (π n : Measure E)
     hκ hκ1 x
 
@@ -235,7 +235,7 @@ theorem translationAverageOutputProbabilityMeasure_tendsto
     (hπshift : ∀ h : E, Tendsto
       (fun n => @probabilityTV E _ (π n : Measure E)
         ((π n : Measure E).map (fun a : E => a + h)) inferInstance
-        (Measure.isProbabilityMeasure_map (by fun_prop)))
+        ((Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance))
       atTop (𝓝 0))
     (μ : ProbabilityMeasure E)
     (hμ : Tendsto (β := ProbabilityMeasure E)
@@ -333,7 +333,7 @@ theorem translationAverageOutputProbabilityMeasure_loss_le
     (hπshift : ∀ h : E, Tendsto
       (fun n => @probabilityTV E _ (π n : Measure E)
         ((π n : Measure E).map (fun a : E => a + h)) inferInstance
-        (Measure.isProbabilityMeasure_map (by fun_prop)))
+        ((Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance))
       atTop (𝓝 0))
     (μ : ProbabilityMeasure E)
     (hμ : Tendsto (β := ProbabilityMeasure E)

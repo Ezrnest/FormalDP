@@ -99,7 +99,7 @@ theorem message_law (hf : Measurable f) (D : ℝ) (n : ℕ) (ρ : ℝ) :
   intro v g
   have hg : Measurable g := (measurable_sample hf n).add measurable_snd
   haveI : IsProbabilityMeasure ((seed μ p n v).map g) :=
-    Measure.isProbabilityMeasure_map hg.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hg.aemeasurable).mpr inferInstance
   refine (Measure.pi_map_pi (μ := fun _ : ι => seed μ p n v)
     (f := fun _ => g) (fun _ => hg.aemeasurable)).trans ?_
   apply congrArg Measure.pi
@@ -156,7 +156,7 @@ theorem risk (hf : Measurable f) (hn : 0 < n) (hρ : 0 < ρ) (hD : 0 < D)
     exact add_le_add (mul_le_mul_of_nonneg_left (add_le_add (add_le_add le_rfl
       (hl.trans (by gcongr))) (mul_le_mul_of_nonneg_left hu hc)) ha) le_rfl
   have hmsg : Measurable (fun z : ι → Dataset X n × E p =>
-      fun i => sample n f (z i) + (z i).2) := measurable_pi_lambda _ fun i =>
+      fun i => sample n f (z i) + (z i).2) := Measurable.of_eval fun i =>
     ((measurable_sample hf n).add measurable_snd).comp (measurable_pi_apply i)
   have hm' := measurable_mean ι (measurable_id (α := E p))
   rw [← message_law ι (μ := μ) hf D n ρ,lintegral_map (by fun_prop) hmsg]

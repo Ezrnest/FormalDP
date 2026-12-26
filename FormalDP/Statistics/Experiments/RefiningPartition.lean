@@ -28,7 +28,7 @@ def finitePartitionScore (s : Score P p) (f : X → C) (hf : Measurable f)
     (hp : ∀ c, P (f ⁻¹' {c}) ≠ 0) : Score P p where
   toFun := fun x => finiteCellMean P f s.toFun (f x)
   memLp := (memLp_congr_ae (finiteCellMean_eq_condExp f hf hp s.toFun
-    (s.memLp.integrable (by norm_num)))).mpr s.memLp.condExp
+    (s.memLp.integrable (by norm_num)))).mpr (s.memLp.condExp (by norm_num))
   centered := (integral_congr_ae (finiteCellMean_eq_condExp f hf hp s.toFun
     (s.memLp.integrable (by norm_num)))).trans (conditionalScore s hf.comap_le).centered
 

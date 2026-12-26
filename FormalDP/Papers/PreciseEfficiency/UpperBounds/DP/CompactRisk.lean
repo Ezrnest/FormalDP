@@ -93,7 +93,7 @@ def dpCompactCompletedCountSample (q : E p → CategoricalParameter d)
     ProbabilityMeasure (CountChannelCentered (Option (Fin d))) :=
   (countStateCompletedLaw (q (t + Real.sqrt (dpSigmaSq n ε δ) • h))
     (q t) (dpCalibratedEta κ ε δ) n a lam).map
-      countStateCenteredEmbedding_measurable.aemeasurable
+      countStateCenteredEmbedding
 
 /-- Completed count states transfer projected risk uniformly over all charts
 and compact center/direction sets. The Gaussian chart is evaluated at `h/b_a`;
@@ -277,7 +277,7 @@ theorem dpCompact_profile_affine_target_risk_le {X : Type*}
         simpa only [centeredScaledReadout, sub_zero] using
           centeredScaledReadout_quadraticLoss 0 u (c • z) σ W
   have hm (w : E m) : Measurable (fun z : E m => quadraticLoss W w (c • z)) :=
-    (measurable_quadraticLoss W w).comp (measurable_const.smul measurable_id)
+    (measurable_quadraticLoss W w).comp ((measurable_const (a := c)).fun_smul measurable_id)
   have hv : profileRisk (L.postprocess (fun z => c • z) (by fun_prop)) P
       (quadraticLoss W v) = ∫⁻ z, quadraticLoss W v (c • z) ∂((P : Measure X).bind L.kernel) := by
     unfold profileRisk
@@ -288,7 +288,7 @@ theorem dpCompact_profile_affine_target_risk_le {X : Type*}
   have hphysical : Measurable (fun z : E m =>
       quadraticLoss W (s + σ • u) (s + (σ * c) • z)) :=
     (measurable_quadraticLoss W (s + σ • u)).comp
-      (measurable_const.add (measurable_const.smul measurable_id))
+      ((measurable_const (a := s)).fun_add ((measurable_const (a := σ * c)).fun_smul measurable_id))
   rw [profileRisk_eq_bind L P _ hphysical, hv]
   simp_rw [hscale]
   rw [lintegral_const_mul _ (hm u)]
@@ -355,7 +355,7 @@ theorem dpCompactTwoStageEstimator_projected_risk_le
     (hgood : ∀ t, d₀ t ≤ R →
       profileRisk (dpCompactProjectedKernel (L (j t)) W ρ)
         ((countStateCompletedLaw r (q t) η n₂ a lam).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
         (fun z => quadraticLoss W θ (ψ t + c • z)) ≤ g t) :
     mechanismRisk (dpCompactTwoStageEstimator (n₂ := n₂) M q hq
       (fun i => dpCompactProjectedKernel (L i) W ρ) j hj ((1 - a) * lam) hv η c ψ hψ)

@@ -34,7 +34,7 @@ theorem densityScore_fisher_posDef (hq : Measurable q) (r : Score πq p)
     unfold HasLineDerivAt
     simpa [f, d, Function.comp_def, inner_add_left, real_inner_smul_left,
       real_inner_self_eq_norm_sq] using
-      (Real.hasDerivAt_arctan (⟪x,b⟫ + 0 * ‖b‖^2)).comp (0 : ℝ) hg
+      hg.arctan
   have hf : Integrable f πq := by
     apply Integrable.of_bound (by unfold f; fun_prop) (Real.pi / 2)
     exact Filter.Eventually.of_forall fun x => (Real.norm_eq_abs _).trans_le

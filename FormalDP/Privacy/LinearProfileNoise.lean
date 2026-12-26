@@ -146,8 +146,8 @@ theorem linearQueryLaplaceNoise_kernel_eq_product (T : D →L[ℝ] E m) (a : ℝ
   rw [FiniteDimensionalCenteredNoise.noiseKernel_apply,
     linearQueryLaplaceNoise, vectorLaplaceNoise_translatedLaw]
   rw [Kernel.finiteProd_apply_eq_pi m _ (fun _ => inferInstance)]
-  congr 1
-  congr 1
+  refine congrArg (Measure.map (WithLp.toLp 2)) ?_
+  refine congrArg Measure.pi ?_
   funext i
   rw [Kernel.comap_apply, laplaceKernel_apply, linearQueryRow_apply]
 
@@ -247,7 +247,7 @@ theorem linearProfileNoise_event (T : D →L[ℝ] E m) {κ : ℝ} (hκ : 0 ≤ �
     · exact hA
   · have hpos : 0 < κ := lt_of_le_of_ne hκ (Ne.symm hk)
     have hp := linearQueryLaplaceNoise_pure T hpos x y A hA
-    simp only [linearProfileNoise, linearProfileNoiseRate, if_neg hk, profileFactor]
+    simp only [linearProfileNoise, linearProfileNoiseRate, ite_eq_right hk, profileFactor]
     exact hp.trans (le_add_right le_rfl)
 
 /-- The measurable Markov profile channel x ↦ Law(Tx + ζ), with actual noise

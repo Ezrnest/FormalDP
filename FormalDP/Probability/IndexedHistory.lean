@@ -38,7 +38,7 @@ variable [MeasurableSpace G] [∀ i, MeasurableSpace (Y i)]
 
 theorem measurable_extend :
     Measurable (Function.uncurry (extend (G := G) (Y := Y) (t := t))) := by
-  refine (measurable_fst.comp measurable_fst).prodMk (measurable_pi_lambda _ ?_)
+  refine (measurable_fst.comp measurable_fst).prodMk (Measurable.of_eval ?_)
   refine Fin.lastCases ?_ (fun i => ?_)
   · simpa [extend, Function.uncurry] using!
       (measurable_snd : Measurable (Prod.snd : IndexedHistory G Y t × Y t → Y t))
@@ -47,7 +47,7 @@ theorem measurable_extend :
         (measurable_fst : Measurable (Prod.fst : IndexedHistory G Y t × Y t → IndexedHistory G Y t)))
 
 theorem measurable_take (t : ℕ) : Measurable (take (G := G) (Y := Y) t) :=
-  measurable_fst.prodMk (measurable_pi_lambda _ fun j =>
+  measurable_fst.prodMk (Measurable.of_eval fun j =>
     (measurable_pi_apply j.val).comp measurable_snd)
 
 variable {G' Z : Type*} [MeasurableSpace G'] [MeasurableSpace Z]

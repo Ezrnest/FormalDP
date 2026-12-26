@@ -15,7 +15,7 @@ variable {ι : Type*} [Fintype ι] {Y : ι → Type*} [∀ i, MeasurableSpace (Y
 omit [Fintype ι] in
 private theorem measurable_dependentUpdate (i : ι) :
     Measurable (fun z : (∀ i, Y i) × Y i => Function.update z.1 i z.2) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   by_cases hji : j=i
   · subst j

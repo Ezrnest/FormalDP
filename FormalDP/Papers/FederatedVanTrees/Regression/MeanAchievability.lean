@@ -19,7 +19,7 @@ open CosinePrior ClippedLocation FedRate
 namespace FedGaussian
 variable {p : ℕ} {a b σ : ℝ}
 
-def noise (σ : ℝ) := gaussianReal 0 ⟨σ^2,sq_nonneg σ⟩
+def noise (σ : ℝ) := gaussianReal 0 (NNReal.mk (σ^2) (sq_nonneg σ))
 
 instance noise_probability (σ : ℝ) : IsProbabilityMeasure (noise σ) := by
   unfold noise

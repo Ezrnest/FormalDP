@@ -28,10 +28,10 @@ theorem matrix_integral_posSemidef (F : X → Matrix n n ℝ)
     intro A hA B hB a b ha hb hab
     exact (hA.smul ha).add (hB.smul hb)
   have hclosed : IsClosed {A : Matrix n n ℝ | A.PosSemidef} := by
-    simp only [Matrix.posSemidef_iff_dotProduct_mulVec, Set.setOf_and]
+    simp only [Matrix.posSemidef_iff_dotProduct_mulVec, Set.ofPred_and]
     apply IsClosed.inter
     · exact isClosed_eq (by fun_prop) continuous_id
-    · simp only [Set.setOf_forall]
+    · simp only [Set.ofPred_forall]
       apply isClosed_iInter
       intro v
       exact isClosed_le continuous_const (by fun_prop)
@@ -62,13 +62,17 @@ theorem matrix_integral_posDef (F : X → Matrix n n ℝ)
     ∑ i, ∑ j, (v i * v j) • ((ContinuousLinearMap.proj j : (n → ℝ) →L[ℝ] ℝ).comp
       (ContinuousLinearMap.proj i : (n → n → ℝ) →L[ℝ] (n → ℝ)))
   have hL (A : Matrix n n ℝ) : L A = star v ⬝ᵥ A.mulVec v := by
-    simp [L, dotProduct, Matrix.mulVec, Finset.mul_sum, mul_left_comm, mul_comm]
+    let ev : ((n → n → ℝ) →L[ℝ] ℝ) →ₗ[ℝ] ℝ :=
+      { toFun := fun φ => φ A, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
+    change ev L = _
+    simp only [L, map_sum, map_smul]
+    simp [ev, dotProduct, Matrix.mulVec, Finset.mul_sum, mul_comm, mul_assoc]
+    rfl
   have hp : ∀ᵐ x ∂μ, 0 < L (F x) := hF.mono fun x hx => by
     rw [hL]
     exact hx.dotProduct_mulVec_pos hv
   have hs : Function.support (fun x => L (F x)) =ᵐ[μ] Set.univ := by
     filter_upwards [hp] with x hx
-    apply propext
     change (L (F x) ≠ 0) ↔ True
     exact iff_true_intro hx.ne'
   have hpos : 0 < ∫ x, L (F x) ∂μ := by
@@ -161,7 +165,7 @@ namespace FormalDP
 variable {d p : ℕ}
 
 local instance : ContinuousENorm (Matrix (Fin p) (Fin p) ℝ) :=
-  SeminormedAddGroup.toContinuousENorm
+  SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm
 
 /-- All matrices dominated by some information matrix from the same feasible set. -/
 def informationLowerEnvelope (K : Set (Matrix (Fin d) (Fin d) ℝ))
@@ -181,7 +185,7 @@ theorem informationLowerEnvelope_isClosed
   have hi := isClosedMap_fst_of_compactSpace _ hc
   convert hi using 1
   ext A
-  simp only [informationLowerEnvelope, Set.mem_setOf_eq, Set.mem_image, Prod.exists, Subtype.exists]
+  simp only [informationLowerEnvelope, Set.mem_ofPred_eq, Set.mem_image, Prod.exists, Subtype.exists]
   aesop
 
 /-- Loewner concavity is exactly what keeps the same feasible family after convex averaging. -/

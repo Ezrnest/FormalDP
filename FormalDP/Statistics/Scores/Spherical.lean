@@ -22,7 +22,7 @@ theorem Score.IsSpherical.fisher_commutes {s : Score μ p} (hs : s.IsSpherical)
   change (∫ x, ⟪s.toFun x, G v⟫ • s.toFun x ∂μ) =
     G (∫ x, ⟪s.toFun x, v⟫ • s.toFun x ∂μ)
   have he := ((hs G).comp
-    (((continuous_id.inner continuous_const).smul continuous_id).measurable :
+    (((continuous_id.inner (𝕜 := ℝ) continuous_const).fun_smul continuous_id).measurable :
       Measurable (fun z : E p => ⟪z, G v⟫ • z))).integral_eq
   simp only [Function.comp_apply, id_eq, G.inner_map_map] at he
   rw [he]
@@ -412,7 +412,7 @@ theorem sphericalScore_equivariant_scoreOperator (s : Score μ p) (hs : s.IsSphe
       G (scoreOperator s Φ.toFun (Φ.memLp μ 2) v) := by
     simp only [happ]
     have he := ((hs G).comp
-      ((((continuous_id.inner continuous_const).measurable).smul hf) :
+      ((((continuous_id.inner (𝕜 := ℝ) continuous_const).measurable).fun_smul hf) :
         Measurable (fun z : E p => ⟪z, G v⟫ • f z))).integral_eq
     simp only [Function.comp_apply, id_eq, heq, G.inner_map_map] at he
     rw [he]
@@ -436,7 +436,7 @@ theorem sphericalScore_equivariant_scoreOperator (s : Score μ p) (hs : s.IsSphe
 including the zero-score atom. -/
 def directionStatistic (s : Score μ p) : UnitDiameterStatistic X (E p) where
   toFun x := (1/2 : ℝ) • unitDirection (s.memLp.aestronglyMeasurable.mk s.toFun x)
-  measurable_toFun := measurable_const.smul (unitDirection_measurable.comp
+  measurable_toFun := measurable_const.fun_smul (unitDirection_measurable.comp
     s.memLp.aestronglyMeasurable.stronglyMeasurable_mk.measurable)
   diameter_le x y := by
     have hb (z : E p) : ‖(1/2 : ℝ) • unitDirection z‖ ≤ 1/2 := by
@@ -458,7 +458,7 @@ theorem directionStatistic_scoreOperator (s : Score μ p) (hs : s.IsSpherical) (
     scoreOperator s (directionStatistic s).toFun ((directionStatistic s).memLp μ 2) =
       ((∫ x, ‖s.toFun x‖ ∂μ)/(2*(p : ℝ))) • ContinuousLinearMap.id ℝ (E p) := by
   rw [sphericalScore_equivariant_scoreOperator s hs hp (directionStatistic s)
-    (fun z => (1/2 : ℝ) • unitDirection z) (measurable_const.smul unitDirection_measurable)
+    (fun z => (1/2 : ℝ) • unitDirection z) (measurable_const.fun_smul unitDirection_measurable)
     (by intro G z; simp only [unitDirection_isometry, map_smul]) (directionStatistic_ae_eq s)]
   simp only [inner_smul_right, unitDirection_inner, integral_const_mul]
   congr 1
@@ -519,7 +519,7 @@ theorem Score.IsSpherical.orthogonalAverage_moments {s : Score μ p} (hs : s.IsS
     (∀ h : E p, (∫ x, ⟪s.toFun x, h⟫ • orthogonalAverage ψ (s.toFun x) ∂μ) = h) ∧
     (∫ x, ‖orthogonalAverage ψ (s.toFun x)‖^2 ∂μ) ≤ ∫ x, ‖ψ (s.toFun x)‖^2 ∂μ := by
   let P := μ.map s.toFun
-  haveI : IsProbabilityMeasure P := Measure.isProbabilityMeasure_map s.memLp.aemeasurable
+  haveI : IsProbabilityMeasure P := (Measure.isProbabilityMeasure_map_iff s.memLp.aemeasurable).mpr inferInstance
   have hId : MemLp (id : E p → E p) 2 P :=
     (memLp_map_measure_iff stronglyMeasurable_id.aestronglyMeasurable s.memLp.aemeasurable).mpr
       (by simpa only [Function.comp_def, id_eq] using s.memLp)
@@ -529,7 +529,7 @@ theorem Score.IsSpherical.orthogonalAverage_moments {s : Score μ p} (hs : s.IsS
     exact hmean
   have hc (h : E p) : (∫ v, ⟪v, h⟫ • ψ v ∂P) = h := by
     rw [show (∫ v, ⟪v, h⟫ • ψ v ∂P) = ∫ x, ⟪s.toFun x, h⟫ • ψ (s.toFun x) ∂μ from
-      integral_map s.memLp.aemeasurable ((continuous_id.inner continuous_const).stronglyMeasurable.smul hψ).aestronglyMeasurable]
+      integral_map s.memLp.aemeasurable ((continuous_id.inner (𝕜 := ℝ) continuous_const).stronglyMeasurable.fun_smul hψ).aestronglyMeasurable]
     exact hcal h
   have ha := stronglyMeasurable_orthogonalAverage hψ
   have ha0 := integral_orthogonalAverage_eq_zero hψ hC hm hs.orthogonalLaw_preserving
@@ -541,7 +541,7 @@ theorem Score.IsSpherical.orthogonalAverage_moments {s : Score μ p} (hs : s.IsS
         ∫ x, ⟪s.toFun x, h⟫ • orthogonalAverage ψ (s.toFun x) ∂μ :=
       integral_map s.memLp.aemeasurable
         (show AEStronglyMeasurable (fun v : E p => ⟪v, h⟫ • orthogonalAverage ψ v) P from
-          ((continuous_id.inner continuous_const).stronglyMeasurable.smul ha).aestronglyMeasurable)
+          ((continuous_id.inner (𝕜 := ℝ) continuous_const).stronglyMeasurable.fun_smul ha).aestronglyMeasurable)
     exact he.symm.trans (ha1 h)
   have heA : (∫ v, ‖orthogonalAverage ψ v‖^2 ∂P) =
       ∫ x, ‖orthogonalAverage ψ (s.toFun x)‖^2 ∂μ :=
@@ -563,7 +563,7 @@ theorem independentScalarScore_isSpherical (s : Score μ p) {A : X → ℝ} {D :
   have hind : IndepFun A (fun x => G (D x)) μ := by
     simpa only [Function.comp_def, id_eq] using hInd.comp measurable_id G.continuous.measurable
   have hj := (IdentDistrib.refl hA).prodMk (hSphere G) hInd hind
-  have hd := hj.comp (measurable_fst.smul measurable_snd : Measurable (fun z : ℝ × E p => z.1 • z.2))
+  have hd := hj.comp (measurable_fst.fun_smul measurable_snd : Measurable (fun z : ℝ × E p => z.1 • z.2))
   have he := IdentDistrib.of_ae_eq s.memLp.aestronglyMeasurable.aemeasurable hS
   apply he.trans
   apply IdentDistrib.trans _ (he.comp G.continuous.measurable).symm
@@ -579,7 +579,8 @@ theorem independentScalarScore_norm_mean (s : Score μ p) {A : X → ℝ} {D : X
     filter_upwards [hS] with x hx
     rw [hx, norm_smul, Real.norm_eq_abs]
   rw [integral_congr_ae he]
-  exact (hInd.comp measurable_abs continuous_norm.measurable).integral_mul_eq_mul_integral
-    hA.abs.aestronglyMeasurable hD.norm.aestronglyMeasurable
+  simpa only [Real.norm_eq_abs, Pi.mul_apply, Function.comp_apply] using
+    (hInd.comp continuous_norm.measurable continuous_norm.measurable).integral_mul_eq_mul_integral
+      hA.norm.aestronglyMeasurable hD.norm.aestronglyMeasurable
 
 end FormalDP

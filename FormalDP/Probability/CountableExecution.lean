@@ -26,7 +26,7 @@ def tapePrefix (T : ℕ) (u : StreamTape) : Tape T := fun j => u j.val
 
 theorem tapePrefix_preserving (T : ℕ) :
     MeasurePreserving (tapePrefix T) streamLaw (Measure.pi fun _ => volume) := by
-  refine ⟨measurable_pi_lambda _ fun _ => measurable_pi_apply _, ?_⟩
+  refine ⟨Measurable.of_eval fun _ => measurable_pi_apply _, ?_⟩
   have hi : iIndepFun (fun n (u : StreamTape) => u n) streamLaw :=
     iIndepFun_infinitePi (P := fun _ : ℕ => (volume : Measure I)) (X := fun _ => id)
       (fun _ => measurable_id)
@@ -72,7 +72,7 @@ theorem replay_prefix {T U : ℕ} (i : ι) (t : ℕ) (ht : t ≤ T) (hu : t ≤ 
 
 theorem send_prefix {t T : ℕ} (ht : t < T) (i : ι) (g : Hist t) (x : D i) (u : StreamTape) :
     P.streamProtocol.send t i (g,x,u) = (P.compiled T).send t i (g,x,tapePrefix T u) := by
-  simp only [streamProtocol, compiled, if_pos ht, if_pos (Nat.lt_succ_self t),
+  simp only [streamProtocol, compiled, ite_eq_left ht, ite_eq_left (Nat.lt_succ_self t),
     P.replay_prefix i t (Nat.le_succ t) ht.le, slot_prefix ht, slot_prefix (Nat.lt_succ_self t)]
 
 def seedPrefix (T : ℕ) (z : Seeds) : G × (ι → Tape T) :=

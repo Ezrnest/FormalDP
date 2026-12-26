@@ -390,7 +390,7 @@ theorem vectorScoreRowExperiment_sharedScore {d n : ℕ}
       (Measure.ae_compProd_of_ae_fst (vectorScoreRowsKernel (d + 1) n)
         (measurable_pi_apply j measurableSet_Icc) h)
   have hyP (j : Fin (d + 1)) : ∀ᵐ z : B ∂P, |z.2 j| ≤ 1 := by
-    refine Measure.ae_compProd_of_ae_ae (measurableSet_le (hy j).abs measurable_const) ?_
+    refine Measure.ae_compProd_of_ae_ae (measurableSet_le (continuous_abs.measurable.comp (hy j)) measurable_const) ?_
     exact Filter.Eventually.of_forall fun z => hY z.2 j
   have hCi (i : Fin n) (j : Fin (d + 1)) : Integrable (C i j) P := by
     have hw : Measurable vectorScorePriorWeight := by unfold vectorScorePriorWeight; fun_prop
@@ -462,7 +462,7 @@ def clipVectorScoreOutput {d : ℕ} (y : E d) : E d :=
 theorem clipVectorScoreOutput_measurable (d : ℕ) :
     Measurable (clipVectorScoreOutput (d := d)) := by
   apply (euclideanCoordinateEquiv d).measurable.comp
-  exact measurable_pi_lambda _ fun j =>
+  exact Measurable.of_eval fun j =>
     measurable_const.max (measurable_const.min (EuclideanSpace.proj j).continuous.measurable)
 
 theorem clipVectorScoreOutput_abs_le {d : ℕ} (y : E d) (j : Fin d) :
@@ -500,17 +500,17 @@ private theorem scoreParameter_joint_moment {d n : ℕ}
   let P := μ ⊗ₘ K
   let f := fun z : (T × S) × E d => fun j : Fin d => (z.1.1 j, fun i : Fin n => z.1.2 i j)
   let g := fun z : Fin d → ℝ × (Fin n → Bool) => ‖(WithLp.toLp 2 (fun j => (z j).1) : E d)‖ ^ 2
-  have hf : Measurable f := (measurable_pi_lambda _ fun j =>
+  have hf : Measurable f := (Measurable.of_eval fun j =>
     ((measurable_pi_apply j).comp measurable_fst).prodMk
       ((measurable_of_finite (fun (S : S) i => S i j)).comp measurable_snd)).comp measurable_fst
   have hg : Measurable g := ((euclideanCoordinateEquiv d).measurable.comp
-    (measurable_pi_lambda _ fun j => measurable_fst.comp (measurable_pi_apply j))).norm.pow_const _
+    (Measurable.of_eval fun j => measurable_fst.comp (measurable_pi_apply j))).norm.pow_const _
   have hmap : P.map f = vectorPriorSignMatrixLaw d n := by
     rw [show f = (fun z : T × S => fun j : Fin d => (z.1 j, fun i : Fin n => z.2 i j)) ∘ Prod.fst
       from rfl, ← Measure.map_map _ measurable_fst]
     · rw [show P.map Prod.fst = μ from Measure.fst_compProd _ _]
       exact vectorPriorSignMatrixLaw_eq_conditional_rows d n
-    · apply measurable_pi_lambda
+    · apply Measurable.of_eval
       intro j
       exact ((measurable_pi_apply j).comp measurable_fst).prodMk
         ((measurable_of_finite (fun (S : S) i => S i j)).comp measurable_snd)
@@ -669,7 +669,7 @@ theorem vectorSignProductMinimaxRisk_independentScore_lower
   have hQout (S : S) (j : Fin d) : ∀ᵐ y ∂Q.kernel S, |y j| ≤ 1 := by
     rw [Mechanism.postprocess_apply]
     exact (ae_map_iff (clipVectorScoreOutput_measurable d).aemeasurable
-      (measurableSet_le (EuclideanSpace.proj j).continuous.measurable.abs measurable_const)).2
+      (measurableSet_le (continuous_abs.measurable.comp (EuclideanSpace.proj j).continuous.measurable) measurable_const)).2
         (Filter.Eventually.of_forall (fun y => clipVectorScoreOutput_abs_le y j))
   have hθm : MeasurableSet {t : T | ∀ j : Fin d, t j ∈ Icc (-1 / 2 : ℝ) (1 / 2)} := by
     have he : {t : T | ∀ j : Fin d, t j ∈ Icc (-1 / 2 : ℝ) (1 / 2)} =
@@ -684,7 +684,7 @@ theorem vectorSignProductMinimaxRisk_independentScore_lower
     intro j
     have hm : Measurable (fun z : B => z.2 j) :=
       (EuclideanSpace.proj j).continuous.measurable.comp measurable_snd
-    apply Measure.ae_compProd_of_ae_ae (measurableSet_le hm.abs measurable_const)
+    apply Measure.ae_compProd_of_ae_ae (measurableSet_le (continuous_abs.measurable.comp hm) measurable_const)
     exact Filter.Eventually.of_forall fun z => hQout z.2 j
   have hbound : b ≤ ENNReal.ofReal (4 * (d : ℝ)) := by
     refine (lintegral_mono_ae (g := fun _ : B => ENNReal.ofReal (4 * (d : ℝ))) ?_).trans_eq (by simp)
@@ -768,7 +768,7 @@ theorem vectorScoreClippedMechanism_bounded {d n : ℕ}
     ∀ᵐ y ∂(vectorScoreClippedMechanism M).kernel S, |y j| ≤ 1 := by
   rw [vectorScoreClippedMechanism, Mechanism.postprocess_apply]
   exact (ae_map_iff (clipVectorScoreOutput_measurable d).aemeasurable
-    (measurableSet_le (EuclideanSpace.proj j).continuous.measurable.abs measurable_const)).2
+    (measurableSet_le (continuous_abs.measurable.comp (EuclideanSpace.proj j).continuous.measurable) measurable_const)).2
       (Filter.Eventually.of_forall (fun y => clipVectorScoreOutput_abs_le y j))
 
 /-- Clipping can only decrease squared risk at every sign population mean. -/

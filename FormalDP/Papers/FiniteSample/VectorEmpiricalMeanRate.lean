@@ -156,7 +156,7 @@ private theorem vectorEmpiricalMeanMinimaxRisk_scaled_embedding
     (hε : 0 ≤ ε) (hδ : 0 ≤ δ) :
     ENNReal.ofReal (s ^ 2) * vectorEmpiricalMeanMinimaxRisk f n ε δ ≤
       vectorEmpiricalMeanMinimaxRisk g n ε δ := by
-  let e (P : ProbabilityMeasure X) := P.map hu.aemeasurable
+  let e (P : ProbabilityMeasure X) := P.map u
   have hmap (P : ProbabilityMeasure X) : (P : Measure X).map u = (e P : Measure Y) := rfl
   have htarget (P : ProbabilityMeasure X) :
       (∫ y, g y ∂(e P : Measure Y)) = s • ∫ x, f x ∂(P : Measure X) := by
@@ -223,7 +223,7 @@ theorem vectorSignEmpiricalMeanMinimaxRisk_le_cube (d n : ℕ) {ε δ : ℝ}
   let u (x : VectorSignRecord d) : VectorCubeRecord d :=
     ⟨vectorSignRecordValue x, fun j => (vectorSignRecordValue_abs x j).le⟩
   simpa using vectorEmpiricalMeanMinimaxRisk_scaled_embedding (n := n)
-    vectorSignRecordValue Subtype.val measurable_subtype_coe u (measurable_of_finite u)
+    vectorSignRecordValue Subtype.val measurable_subtypeVal u (measurable_of_finite u)
       zero_lt_one (fun x => by simp [u]) hε hδ
 
 /-- Scaling the sign cube into the unit ball preserves the empirical-mean
@@ -239,7 +239,7 @@ theorem vectorSignEmpiricalMeanMinimaxRisk_scaled_le_ball (d n : ℕ) (hd : 0 < 
     rw [norm_smul, vectorSignRecordValue_norm, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr hs.le)]
     exact (inv_mul_cancel₀ hs.ne').le⟩
   have h := vectorEmpiricalMeanMinimaxRisk_scaled_embedding (n := n) vectorSignRecordValue Subtype.val
-    measurable_subtype_coe u (measurable_of_finite u) (inv_pos.mpr hs) (fun _ => rfl) hε hδ
+    measurable_subtypeVal u (measurable_of_finite u) (inv_pos.mpr hs) (fun _ => rfl) hε hδ
   have hscale : ENNReal.ofReal (s ^ 2) = (d : ℝ≥0∞)⁻¹ := by
     rw [show s ^ 2 = (d : ℝ)⁻¹ by dsimp [s]; rw [inv_pow, Real.sq_sqrt hdR.le],
       ENNReal.ofReal_inv_of_pos hdR, ENNReal.ofReal_natCast]

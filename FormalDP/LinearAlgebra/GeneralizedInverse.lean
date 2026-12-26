@@ -69,7 +69,7 @@ theorem extendedInverseLoss_diagonal_ne_top_iff {W : Matrix (Fin p) (Fin p) ℝ}
     (hW : W.PosSemidef) (d : Fin p → ℝ) (hd : ∀ i, 0 ≤ d i) :
     extendedInverseLoss W (Matrix.diagonal d) ≠ ⊤ ↔ ∀ i, d i = 0 → W i i = 0 := by
   rw [extendedInverseLoss_diagonal hW d hd, ENNReal.sum_ne_top]
-  simp only [Finset.mem_univ, forall_true_left, ne_eq, ENNReal.div_eq_top,
+  simp only [Finset.mem_univ, forall_true_left, ne_eq, ENNReal.div_eq_top_iff,
     ENNReal.ofReal_ne_top, false_and, or_false, not_and]
   simp only [ENNReal.ofReal_eq_zero, not_le]
   constructor

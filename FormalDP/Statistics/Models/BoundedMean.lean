@@ -62,7 +62,7 @@ theorem meanBoxScale_dimension_sq : (p : ℝ) * (meanBoxScale p l r)^2 = (p : �
 /-- The normalized raw observation is a globally diameter-one statistic. -/
 def boundedMeanStatistic (p : ℕ) (l r : ℝ) (hlr : l < r) : UnitDiameterStatistic (MeanBox p l r) (E p) where
   toFun x := (meanBoxScale p l r)⁻¹ • x.val
-  measurable_toFun := by exact (measurable_subtype_coe : Measurable (fun x : MeanBox p l r => x.val)).const_smul ((meanBoxScale p l r)⁻¹)
+  measurable_toFun := by exact (measurable_subtypeVal : Measurable (fun x : MeanBox p l r => x.val)).const_smul ((meanBoxScale p l r)⁻¹)
   diameter_le x y := by
     rw [← smul_sub, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (meanBoxScale_pos hlr).le)]
     have hs : ‖x.val - y.val‖ ≤ meanBoxScale p l r := by
@@ -138,7 +138,7 @@ def meanBoxEndpoint (p : ℕ) (l r : ℝ) (hlr : l ≤ r) (a : Option (Fin 1)) :
 def boundedMeanEndpointLaw (p : ℕ) (l r : ℝ) (hlr : l ≤ r) (q : ClosedCategoricalParameter 1) :
     BoundedMeanLaw p l r := by
   let μ := (closedCategoricalLaw q).map (meanBoxEndpoint p l r hlr)
-  haveI : IsProbabilityMeasure μ := Measure.isProbabilityMeasure_map (measurable_of_finite _).aemeasurable
+  haveI : IsProbabilityMeasure μ := (Measure.isProbabilityMeasure_map_iff (measurable_of_finite _).aemeasurable).mpr inferInstance
   exact ⟨μ, inferInstance⟩
 
 /-- Actual integrals in the endpoint submodel retain both masses. -/
@@ -156,7 +156,7 @@ theorem boundedMeanEndpointLaw_mean (hlr : l ≤ r) (q : ClosedCategoricalParame
     boundedMean (boundedMeanEndpointLaw p l r hlr q) =
       WithLp.toLp 2 (fun _ : Fin p => l + (r - l) * q.val 0) := by
   rw [boundedMean, boundedMeanEndpointLaw_integral hlr q _
-    (measurable_subtype_coe.stronglyMeasurable)]
+    (measurable_subtypeVal.stronglyMeasurable)]
   ext i
   simp only [meanBoxEndpoint, PiLp.add_apply, PiLp.smul_apply,
     Option.elim_none, Option.elim_some, smul_eq_mul]
@@ -217,7 +217,7 @@ theorem meanBoxProductEndpoint_injective (hlr : l < r) :
 def boundedMeanProductLaw (p : ℕ) (l r : ℝ) (hlr : l ≤ r)
     (q : ProductBernoulliParameter p) : BoundedMeanLaw p l r :=
   ⟨(productBernoulliLaw q).map (meanBoxProductEndpoint p l r hlr),
-    Measure.isProbabilityMeasure_map (measurable_of_finite _).aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff (measurable_of_finite _).aemeasurable).mpr inferInstance⟩
 
 /-- The target map of the product endpoint submodel in ambient parameter coordinates. -/
 def meanBoxMeanMap (p : ℕ) (l r : ℝ) (q : E p) : E p :=
@@ -228,7 +228,7 @@ theorem boundedMeanProductLaw_mean (hlr : l ≤ r) (q : ProductBernoulliParamete
   change (∫ x : MeanBox p l r, x.val ∂(productBernoulliLaw q).map
     (meanBoxProductEndpoint p l r hlr)) = _
   rw [integral_map (measurable_of_finite _).aemeasurable
-    measurable_subtype_coe.aestronglyMeasurable]
+    measurable_subtypeVal.aestronglyMeasurable]
   ext i
   rw [productBernoulliLaw_integral_apply]
   change (∫ y, (if y i then r else l) ∂productBernoulliLaw q) = l + (r - l) * q.val i

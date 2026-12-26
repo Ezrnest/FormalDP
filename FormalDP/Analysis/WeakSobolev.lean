@@ -62,7 +62,7 @@ theorem jet_lintegral {N : ℝ} (hN : 0 ≤ N) (j : Fin p ↪ (Fin d → ℕ))
     (hj : ∀ r i, (j r i : ℝ) + 1 ≤ 2 * N) (a : Fin p → ℝ) (w : List (Fin d)) :
     (∫⁻ x, ENNReal.ofReal ((jet j a w x)^2) ∂uniform d) ≤
       ENNReal.ofReal (((4 * Real.pi * N)^2)^w.length * ∑ r, (a r)^2) := by
-  have hi := ((jet_continuous j a w).pow 2).integrable_of_hasCompactSupport
+  have hi := ((jet_continuous j a w).fun_pow 2).integrable_of_hasCompactSupport
     (μ := uniform d) (HasCompactSupport.of_compactSpace _)
   rw [← ofReal_integral_eq_lintegral_ofReal hi (Filter.Eventually.of_forall fun _ => sq_nonneg _)]
   exact ENNReal.ofReal_le_ofReal (jet_norm_sq hN j hj a w)
@@ -85,11 +85,11 @@ theorem derivativeEnergy_le (hd : 0 < d) (hs : 0 ≤ s) (hs' : s < 1) (hN : 1 �
     refine add_le_add ((jet_lintegral hN'.le j hj a w).trans
       (ENNReal.ofReal_le_ofReal (le_mul_of_one_le_left hA ht))) ?_
     by_cases hw' : w.length = m
-    · simp only [if_pos hw']
+    · simp only [ite_eq_left hw']
       by_cases hz : s = 0
-      · rw [if_pos hz]
+      · rw [ite_eq_left hz]
         exact zero_le
-      · rw [if_neg hz, fractionalCost, if_neg hz]
+      · rw [ite_eq_right hz, fractionalCost, ite_eq_right hz]
         exact gagliardo_jet hd (hs.lt_of_ne (Ne.symm hz)) hs' hN' j hj a w
     · simp [hw']
   refine ENNReal.ofReal_le_ofReal ?_

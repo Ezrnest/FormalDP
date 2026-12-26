@@ -104,7 +104,7 @@ theorem noDataRisk_le_of_coupling (P : Θ → Measure X) (U : Set Θ) (φ : Θ �
         ∀ᵐ ω ∂Q, ∀ᶠ m in atTop, g m ω = f ω)
     (K : Kernel X Z) [IsMarkovKernel K] {δ : Z → Y} (hδ : Measurable δ) :
     noDataRisk S ψ ≤ ⨆ θ ∈ U, ∫⁻ z, ENNReal.ofReal (‖δ z - φ θ‖^2) ∂(P θ).bind K := by
-  haveI : IsProbabilityMeasure (Q.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  haveI : IsProbabilityMeasure (Q.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   refine (noDataRisk_const S ψ (∫ z, δ z ∂(Q.map f).bind K)).trans (iSup₂_le fun t ht => ?_)
   obtain ⟨θ,g,hθ,he⟩ := h t ht
   refine (constant_mean_le_loss _ hδ _).trans ((coupled_limit_loss Q hf

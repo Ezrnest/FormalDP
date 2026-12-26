@@ -8,6 +8,7 @@ import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import FormalDP.LinearAlgebra.Euclidean
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
@@ -137,7 +138,7 @@ omit [SFinite μ] [SFinite ν] in
 theorem memLp_product (f : Lp ℝ 2 μ) (g : Lp ℝ 2 ν) :
     MemLp (fun z : X × Y => f z.1 * g z.2) 2 (μ.prod ν) := by
   apply (memLp_two_iff_integrable_sq
-    ((Lp.aestronglyMeasurable f).aemeasurable.comp_fst.mul
+    ((Lp.aestronglyMeasurable f).aemeasurable.comp_fst.fun_mul
       (Lp.aestronglyMeasurable g).aemeasurable.comp_snd).aestronglyMeasurable).mpr
   simpa only [mul_pow] using (Lp.memLp f).integrable_sq.mul_prod (Lp.memLp g).integrable_sq
 
@@ -322,7 +323,7 @@ theorem initialSegmentExtension_memLp {n : ℕ} (f : Fin n → ℝ) (r : ℝ≥0
     funext x
     by_cases hx : x < n <;> simp [Set.indicator, initialSegmentExtension, hx]
   rw [← he]
-  exact (memLp_indicator_iff_restrict (measurableSet_lt measurable_id measurable_const)).mpr hh
+  exact (memLp_indicator_iff_restrict (measurableSet_lt measurable_id measurable_const).nullMeasurableSet).mpr hh
 
 /-- A continuous linear realization of finite-support functions in counting Lp. -/
 def initialSegmentCountingLp (n : ℕ) (r : ℝ≥0∞) [Fact (1 ≤ r)] :
@@ -491,7 +492,7 @@ def lpRestrict (s : Set X) : Lp F r μ →L[ℝ] Lp F r (μ.restrict s) :=
     1 (fun f => by
       change ‖((Lp.memLp f).restrict s).toLp f‖ ≤ 1 * ‖f‖
       rw [Lp.norm_toLp, one_mul, Lp.norm_def]
-      exact ENNReal.toReal_mono (Lp.memLp f).2.ne
+      exact ENNReal.toReal_mono (Lp.memLp f).eLpNorm_lt_top.ne
         (eLpNorm_mono_measure f Measure.restrict_le_self))
 
 theorem lpRestrict_coe (s : Set X) (f : Lp F r μ) :
@@ -502,7 +503,7 @@ theorem lpRestrict_norm_le (s : Set X) (f : Lp F r μ) :
     ‖lpRestrict s f‖ ≤ ‖f‖ := by
   change ‖((Lp.memLp f).restrict s).toLp f‖ ≤ ‖f‖
   rw [Lp.norm_toLp, Lp.norm_def]
-  exact ENNReal.toReal_mono (Lp.memLp f).2.ne
+  exact ENNReal.toReal_mono (Lp.memLp f).eLpNorm_lt_top.ne
     (eLpNorm_mono_measure f Measure.restrict_le_self)
 end FormalDP
 
@@ -522,8 +523,7 @@ theorem continuousLpFamily_exists_sigmaFinite_support
     ∃ s : Set X, MeasurableSet s ∧ SigmaFinite (μ.restrict s) ∧
       ∀ t, f t =ᵐ[μ.restrict sᶜ] 0 := by
   let d := TopologicalSpace.denseSeq T
-  have h0 : r ≠ 0 := ne_of_gt (lt_of_lt_of_le (by norm_num : (0 : ℝ≥0∞) < 1) Fact.out)
-  have hex (n : ℕ) := ((Lp.memLp (f (d n))).aefinStronglyMeasurable h0 hr).exists_set_sigmaFinite
+  have hex (n : ℕ) := ((Lp.memLp (f (d n))).aefinStronglyMeasurable hr).exists_set_sigmaFinite
   choose s hs hz hσ using hex
   letI (n : ℕ) : SigmaFinite (μ.restrict (s n)) := hσ n
   let S : Set X := ⋃ n, s n

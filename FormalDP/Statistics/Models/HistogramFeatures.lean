@@ -118,7 +118,7 @@ theorem weak_fractional {f : RegressionFunction (uniform d)} (hα : 0 < α) (hα
   have he : ⌊α⌋₊ = 0 := Nat.floor_eq_zero.mpr hα'
   simp only [weakNormSq,remainder,he,zero_add,Finset.range_one,Finset.sum_singleton,multiIndices_zero,
     List.ofFn_zero,Finset.sum_const,Finset.card_univ,Fintype.card_fun,Fintype.card_fin,
-    pow_zero,one_smul,if_true,Nat.cast_zero,sub_zero,hD.1,derivativeEnergy,if_neg hα.ne'] at h
+    pow_zero,one_smul,if_true,Nat.cast_zero,sub_zero,hD.1,derivativeEnergy,ite_eq_right hα.ne'] at h
   exact le_trans (le_add_left le_rfl) h
 
 theorem histogram_error (p : ℕ) [NeZero p] (hα : 0 < α) (hα' : α < 1)

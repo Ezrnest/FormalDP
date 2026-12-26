@@ -27,7 +27,7 @@ theorem datasetCounts_zero_event (a : X) :
     {S : Dataset X n | datasetCounts S a = 0} = Set.univ.pi (fun _ => ({a} : Set X)ᶜ) := by
   classical
   ext S
-  simp only [Set.mem_setOf_eq, Set.mem_pi, Set.mem_univ, Set.mem_compl_iff,
+  simp only [Set.mem_ofPred_eq, Set.mem_pi, Set.mem_univ, Set.mem_compl_iff,
     Set.mem_singleton_iff, forall_true_left]
   have h := datasetCounts_pos_iff S a
   constructor

@@ -71,7 +71,7 @@ theorem integrable_posterior_integral (hu : Integrable u μ) :
   rw [show μ.bind K = (μ ⊗ₘ K).map Prod.snd from (Measure.snd_compProd μ K).symm]
   rw [posterior_eq_condDistrib]
   exact Integrable.integral_condDistrib_map (X := Prod.snd) (Y := Prod.fst)
-    (f := fun z : Y × X => u z.2) measurable_fst.aemeasurable (swap_integrable μ K hu)
+    (f := fun z : Y × X => u z.2) measurable_snd.aemeasurable measurable_fst.aemeasurable (swap_integrable μ K hu)
 
 variable [CompleteSpace B]
 

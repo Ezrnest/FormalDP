@@ -85,7 +85,7 @@ def parameterWindowFilter {T : Type*} (W : ℕ → Set T) : Filter (ℕ × T) :=
 theorem eventually_parameterWindowFilter {T : Type*} (W : ℕ → Set T)
     (R : ℕ × T → Prop) :
     (∀ᶠ q in parameterWindowFilter W, R q) ↔ ∀ᶠ n : ℕ in atTop, ∀ t ∈ W n, R (n, t) := by
-  simp only [parameterWindowFilter, eventually_inf_principal, eventually_comap, Set.mem_setOf_eq]
+  simp only [parameterWindowFilter, eventually_inf_principal, eventually_comap, Set.mem_ofPred_eq]
   constructor
   · intro h
     exact h.mono fun n hn t ht => hn (n, t) rfl ht
@@ -351,7 +351,7 @@ theorem momentInverse_output_risk_tendsto {ι : Type*} {l : Filter ι}
     exact (inv_le_inv₀ (by positivity : 0 < 2 * T i) hi).mpr (by linarith)
   have hrem := momentInverse_output_meanSquare Φ hF
     (M.statisticMeanMap_hasFDerivAt Φ θ₀).continuousAt hleft hd
-    (fun i => (θ i).val) P n v s (continuous_subtype_val.continuousAt.tendsto.comp hθ)
+    (fun i => (θ i).val) P n v s (continuous_subtypeVal.continuousAt.tendsto.comp hθ)
     hn (fun i => rfl) hs hscale
   have hy (i : ι) : MemLp (fun y : E p => y) 2 (Q i) :=
     gaussianOutput_memLp (P := P i) Φ (n i) (v i) 2 (by norm_num)

@@ -79,14 +79,15 @@ theorem basis_indices (hq : 0 < q) (j : Fin p ↪ (Fin d → ℕ)) (r : Fin p)
   have he : 0 < indices hq j r i := by
     change 0 < (q : ℤ) * ((j r i : ℤ) + 1)
     positivity
-  rw [basis, if_neg he.ne', if_pos he, mode, wave]
-  simp only [indices, Function.Embedding.coeFn_mk]
+  rw [basis, ite_eq_right he.ne', ite_eq_left he, mode, wave]
+  rw [show indices hq j r i = (q : ℤ) * ((j r i : ℤ) + 1) from rfl]
   push_cast
   rw [mul_div_cancel_left₀ _ (by positivity : (q : ℝ) ≠ 0)]
 
 theorem weight_indices (hq : 0 < q) (j : Fin p ↪ (Fin d → ℕ)) (r : Fin p) (α : ℝ) :
     weight q α (indices hq j r) = (1 + ∑ i, ((j r i : ℝ) + 1)^2) ^ α := by
-  simp only [weight, indices, Function.Embedding.coeFn_mk]
+  have he (i : Fin d) : indices hq j r i = (q : ℤ) * ((j r i : ℤ) + 1) := rfl
+  simp only [weight, he]
   push_cast
   simp_rw [mul_div_cancel_left₀ _ (by positivity : (q : ℝ) ≠ 0)]
 

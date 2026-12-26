@@ -39,21 +39,21 @@ def curve (X : Type*) [MeasurableSpace X] (k : ℕ) :=
 def grid (t : Fin k → X) : MeasurableEncoding (Dataset (E 1) k) (Dataset (X × ℝ) k) where
   encode y j := (t j, one.encode (y j))
   decode z j := one.decode (z j).2
-  measurable_encode := measurable_pi_lambda _ fun j =>
+  measurable_encode := Measurable.of_eval fun j =>
     measurable_const.prodMk (one.measurable_encode.comp (measurable_pi_apply j))
-  measurable_decode := measurable_pi_lambda _ fun j =>
+  measurable_decode := Measurable.of_eval fun j =>
     one.measurable_decode.comp (measurable_pi_apply j).snd
   leftInverse _ := funext fun _ => one.leftInverse _
 
 /-- All scales, including a zero error, transport to the scalar law. -/
 theorem gaussian (θ : E 1) (σ : ℝ) :
-    (gaussianLocationLaw θ σ).map one.encode = gaussianReal (θ 0) ⟨σ^2,sq_nonneg σ⟩ := by
+    (gaussianLocationLaw θ σ).map one.encode = gaussianReal (θ 0) (NNReal.mk (σ^2) (sq_nonneg σ)) := by
   rw [gaussianLocationLaw_eq_coordinateGaussian,coordinateGaussian,
     Measure.map_map one.measurable_encode (euclideanCoordinateEquiv 1).measurable]
-  exact (measurePreserving_eval (fun j => gaussianReal (θ j) ⟨σ^2,sq_nonneg σ⟩) 0).map_eq
+  exact (measurePreserving_eval (fun j => gaussianReal (θ j) (NNReal.mk (σ^2) (sq_nonneg σ))) 0).map_eq
 
 def inputReal (Q : Measure X) (σ : ℝ) :=
-  Q.prod (gaussianReal 0 ⟨σ^2,sq_nonneg σ⟩)
+  Q.prod (gaussianReal 0 (NNReal.mk (σ^2) (sq_nonneg σ)))
 
 instance (Q : Measure X) [IsProbabilityMeasure Q] (σ : ℝ) :
     IsProbabilityMeasure (inputReal Q σ) := by unfold inputReal; infer_instance
@@ -90,8 +90,10 @@ theorem linear_map (Q : Measure (E p)) [IsProbabilityMeasure Q] {σ : ℝ}
     (hσ : 0 < σ) (θ : E p) :
     (gaussianRegressionLaw Q σ θ).map (pair (E p)).encode =
       regression Q σ (fun x => ⟪x,θ⟫) := by
-  rw [gaussianRegressionLaw_eq_map hσ]
-  exact regression_map Q σ (by fun_prop : Measurable (fun x : E p => ⟪x,θ⟫))
+  have he : (fun z : E p × E 1 => (z.1, linearRegressionPredictor z.1 θ + z.2)) =
+      observe (fun x : E p => ⟪x,θ⟫) := rfl
+  rw [gaussianRegressionLaw_eq_map hσ, he]
+  exact regression_map Q σ (f := fun x : E p => ⟪x,θ⟫) (by fun_prop)
 
 variable (P : RandomCurve μ)
 
@@ -99,7 +101,7 @@ def privateRead (k : ℕ) (z : P.Ω × Dataset (X × ℝ) k) : Dataset (X × ℝ
   fun j => read (P.path z.1).eval (z.2 j)
 
 theorem measurable_privateRead (k : ℕ) : Measurable (privateRead P k) := by
-  refine measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun j => ?_
   have h : Measurable (fun z : P.Ω × Dataset (X × ℝ) k => z.2 j) :=
     (measurable_pi_apply j).comp measurable_snd
   exact h.fst.prodMk ((P.joint.comp (measurable_fst.prodMk h.fst)).add h.snd)
@@ -126,7 +128,7 @@ def publicRead (t : Fin k → X) (z : P.Ω × Dataset ℝ k) : Dataset (X × ℝ
   fun j => (t j, (P.path z.1).eval (t j) + z.2 j)
 
 theorem measurable_publicRead (t : Fin k → X) : Measurable (publicRead P t) :=
-  measurable_pi_lambda _ fun i => measurable_const.prodMk
+  Measurable.of_eval fun i => measurable_const.prodMk
     ((P.joint.comp (measurable_fst.prodMk measurable_const)).add
       ((measurable_pi_apply i).comp measurable_snd))
 
@@ -138,7 +140,7 @@ theorem common_map (t : Fin k → X) :
   let e := MeasurableEncoding.pi (fun _ : Fin k => one)
   have hx : (RandomCurve.noise k).map e.encode = iidLaw (gaussianReal 0 1) k := by
     have hu := iidLaw_map (gaussianLocationLaw (0 : E 1) 1) k _ one.measurable_encode
-    have hv : (⟨1^2,sq_nonneg (1 : ℝ)⟩ : ℝ≥0) = 1 := Subtype.ext (one_pow 2)
+    have hv : NNReal.mk (1^2) (sq_nonneg (1 : ℝ)) = 1 := NNReal.eq (one_pow 2)
     rw [gaussian,hv] at hu
     exact hu
   have he := Measure.map_prod_map P.law (RandomCurve.noise k) measurable_id e.measurable_encode
@@ -162,7 +164,7 @@ def located (T : Measure (Dataset X k)) :=
 private theorem located_measurable :
     Measurable (fun (z : P.Ω × Dataset X k × Dataset ℝ k) j =>
       (z.2.1 j, (P.path z.1).eval (z.2.1 j) + z.2.2 j)) := by
-  refine measurable_pi_lambda _ fun j => ?_
+  refine Measurable.of_eval fun j => ?_
   have h := (measurable_pi_apply j).comp
     (measurable_snd.fst : Measurable (fun z : P.Ω × Dataset X k × Dataset ℝ k => z.2.1))
   exact h.prodMk ((P.joint.comp (measurable_fst.prodMk h)).add (by fun_prop))
@@ -175,7 +177,7 @@ theorem independent_model (Q : Measure X) [IsProbabilityMeasure Q] (k : ℕ) :
     (fun _ => Q) (fun _ => gaussianReal 0 1)).symm
   have hx : ((iidLaw Q k).prod (iidLaw (gaussianReal 0 1) k)).map
       (MeasurableEquiv.arrowProdEquivProdArrow X ℝ (Fin k)).symm = iidLaw (inputReal Q 1) k := by
-    have hv : (⟨1^2,sq_nonneg (1 : ℝ)⟩ : ℝ≥0) = 1 := Subtype.ext (one_pow 2)
+    have hv : NNReal.mk (1^2) (sq_nonneg (1 : ℝ)) = 1 := NNReal.eq (one_pow 2)
     unfold inputReal
     rw [hv]
     exact hm.map_eq

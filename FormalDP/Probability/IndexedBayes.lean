@@ -41,7 +41,7 @@ variable [MeasurableSpace G] [∀ j, MeasurableSpace (Y j)]
 
 @[fun_prop] theorem measurable_previous :
     Measurable (previous (G := G) (Y := Y) (t := t)) :=
-  measurable_fst.prodMk (measurable_pi_lambda _ fun j =>
+  measurable_fst.prodMk (Measurable.of_eval fun j =>
     (measurable_pi_apply j.castSucc).comp measurable_snd)
 
 @[fun_prop] theorem measurable_latest :

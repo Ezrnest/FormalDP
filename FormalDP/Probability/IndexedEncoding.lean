@@ -48,7 +48,7 @@ def localInput (D : ι → Type*) [∀ i, MeasurableSpace (D i)] (t : ℕ) (i : 
   (E.history t).prod ((MeasurableEncoding.refl (D i)).prod (E.state t i))
 
 def protocol : RoundProtocol ℝ D (fun _ => ℝ) ℝ ℝ where
-  publicLaw := P.publicLaw.map E.initial.measurable_encode.aemeasurable
+  publicLaw := P.publicLaw.map E.initial.encode
   null := 0
   blank := 0
   initial i := (E.initial.prod (MeasurableEncoding.refl _)).transfer (E.state 0 i) (P.initial i)

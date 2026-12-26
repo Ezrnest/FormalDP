@@ -177,14 +177,14 @@ an arbitrary finite-dimensional coordinate space. -/
 def cubeLocationLawMap (T : ℝ) (e : (Fin d → ℝ) ≃L[ℝ] E) :
     ProbabilityMeasure E :=
   ⟨Measure.map e (cubeLocationLaw T d : Measure (Fin d → ℝ)),
-    Measure.isProbabilityMeasure_map e.continuous.measurable.aemeasurable⟩
+    inferInstance⟩
 
 /-- The transported cube law after translating by `v` in the target space. -/
 def cubeLocationLawMapShift (T : ℝ) (e : (Fin d → ℝ) ≃L[ℝ] E) (v : E) :
     ProbabilityMeasure E :=
   ⟨Measure.map e
       (cubeLocationLawShift T d (e.symm v) : Measure (Fin d → ℝ)),
-    Measure.isProbabilityMeasure_map e.continuous.measurable.aemeasurable⟩
+    inferInstance⟩
 
 @[simp] theorem cubeLocationLawMap_coe (T : ℝ) (e : (Fin d → ℝ) ≃L[ℝ] E) :
     (cubeLocationLawMap T e : Measure E) =
@@ -235,11 +235,11 @@ theorem cubeLocationLawMap_probabilityTV_shift_le
         ENNReal.ofReal (min 1 (|e.symm v i| / (2 * T))) := by
   letI : IsProbabilityMeasure
       (Measure.map e (cubeLocationLaw T d : Measure (Fin d → ℝ))) :=
-    Measure.isProbabilityMeasure_map e.continuous.measurable.aemeasurable
+    inferInstance
   letI : IsProbabilityMeasure
       (Measure.map e
         (cubeLocationLawShift T d (e.symm v) : Measure (Fin d → ℝ))) :=
-    Measure.isProbabilityMeasure_map e.continuous.measurable.aemeasurable
+    inferInstance
   change probabilityTV
       (Measure.map e (cubeLocationLaw T d : Measure (Fin d → ℝ)))
       (Measure.map e
@@ -283,11 +283,11 @@ theorem cubeLocationLawMap_probabilityTV_shift_tendsto_zero
     filter_upwards [] with T
     letI : IsProbabilityMeasure
         (Measure.map e (cubeLocationLaw T d : Measure (Fin d → ℝ))) :=
-      Measure.isProbabilityMeasure_map e.continuous.measurable.aemeasurable
+      inferInstance
     letI : IsProbabilityMeasure
         (Measure.map e
           (cubeLocationLawShift T d (e.symm v) : Measure (Fin d → ℝ))) :=
-      Measure.isProbabilityMeasure_map e.continuous.measurable.aemeasurable
+      inferInstance
     have hmap := probabilityTV_map_le
       (cubeLocationLaw T d : Measure (Fin d → ℝ))
       (cubeLocationLawShift T d (e.symm v) : Measure (Fin d → ℝ))

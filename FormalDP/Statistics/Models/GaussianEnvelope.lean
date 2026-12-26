@@ -127,8 +127,9 @@ private theorem regression_integrable (P : Measure (E p)) [IsProbabilityMeasure 
   have hm : Measurable (fun z : E p × E 1 => majorant σ R ‖z.1‖ z.2) := by
     simp only [majorant,gaussianLocationPDF_eq_radial]
     fun_prop
-  refine (integrable_prod_iff hm.aestronglyMeasurable).mpr ⟨?_,?_⟩
-  · exact Filter.Eventually.of_forall fun x => majorant_integrable hσ R (norm_nonneg x)
+  refine (integrable_prod_iff (μ := P) (ν := gaussianLocationReference 1) hm.aestronglyMeasurable).mpr ⟨?_,?_⟩
+  · filter_upwards [] with x
+    exact majorant_integrable (d := 1) hσ R (norm_nonneg x)
   simp only [majorant_norm_integral hσ R (norm_nonneg _)]
   exact ((memLp_const (1:ℝ)).add hP.norm).integrable_sq.const_mul _
 
@@ -164,7 +165,7 @@ same envelope even when the feature map is many-to-one. -/
 theorem experiment_enveloped {X : Type*} [MeasurableSpace X] (P : Measure X)
     [IsProbabilityMeasure P] (v : X → E p) (hv : Measurable v) (hm : MemLp v 2 P)
     (U : Set (E p)) : (experiment hσ P v hv hm U).Enveloped := by
-  letI : IsProbabilityMeasure (P.map v) := Measure.isProbabilityMeasure_map hv.aemeasurable
+  letI : IsProbabilityMeasure (P.map v) := (Measure.isProbabilityMeasure_map_iff hv.aemeasurable).mpr inferInstance
   have hp : MeasurePreserving (design v) (P.prod (gaussianLocationReference 1))
       (gaussianRegressionReference (P.map v)) := by
     refine ⟨design_measurable v hv,?_⟩

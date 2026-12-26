@@ -255,17 +255,7 @@ theorem bernoulliDP_sampling_approxDP_minimax_lower
         approxDPMinimaxRisk closedCategoricalLaw Subtype.val n (ε n) (δ n)
           (ContinuousLinearMap.id ℝ (E 1)) (bernoulliMeanWindow p₀ (r n))) atTop := by
     apply hopen.trans
-    apply liminf_le_liminf (f := atTop) (u := fun n : ℕ =>
-      ENNReal.ofReal (n : ℝ) *
-        approxDPMinimaxRisk
-          (fun θ : E 1 => (Measure.count : Measure (Option (Fin 1))).withDensity
-            (fun x => ((categoricalDQM 1).density θ x : ℝ≥0∞)))
-          id n (ε n) (δ n) (ContinuousLinearMap.id ℝ (E 1))
-          (bernoulliDPOpenWindow p₀ (r n) hp₀))
-      (v := fun n : ℕ => ENNReal.ofReal (n : ℝ) *
-        approxDPMinimaxRisk closedCategoricalLaw Subtype.val n (ε n) (δ n)
-          (ContinuousLinearMap.id ℝ (E 1)) (bernoulliMeanWindow p₀ (r n)))
-      (Filter.Eventually.of_forall hraw_mono)
+    exact liminf_le_liminf (Filter.Eventually.of_forall hraw_mono)
       (by isBoundedDefault) (by isBoundedDefault)
   have hscale : Tendsto (fun n : ℕ =>
       (n : ℝ) * dpSigmaSq n (ε n) (δ n)) atTop (𝓝 1) :=
@@ -481,15 +471,7 @@ theorem bernoulliDP_sampling_projected_mechanism_tendsto
           (fun q : ClosedCategoricalParameter 1 => q.val)
           (M n) (fun z : E 1 => z) (ContinuousLinearMap.id ℝ (E 1)) (T n)) atTop := by
     apply hminimax_lower.trans
-    apply liminf_le_liminf (f := atTop) (u := fun n : ℕ =>
-      ENNReal.ofReal (a n) *
-        approxDPMinimaxRisk closedCategoricalLaw Subtype.val n (ε n) (δ n)
-          (ContinuousLinearMap.id ℝ (E 1)) (T n))
-      (v := fun n : ℕ => ENNReal.ofReal (a n) *
-        mechanismWorstCaseRisk closedCategoricalLaw
-          (fun q : ClosedCategoricalParameter 1 => q.val)
-          (M n) (fun z : E 1 => z) (ContinuousLinearMap.id ℝ (E 1)) (T n))
-      (Filter.Eventually.of_forall hpoint)
+    exact liminf_le_liminf (Filter.Eventually.of_forall hpoint)
       (by isBoundedDefault) (by isBoundedDefault)
   have hactual_upper :
       limsup (fun n : ℕ => ENNReal.ofReal (a n) *
@@ -756,7 +738,7 @@ lemma bernoulli_normalized_finite_risk_le
     rw [heqparam] at hmap'
     simpa [q] using hmap'
   rw [heq]
-  exact mul_le_mul_left' hquad _
+  exact mul_le_mul_right hquad _
 
 def bernoulliNormalizedOutputLaw
     (M : ∀ n : ℕ, Mechanism Bool (E 1) n)
@@ -811,7 +793,7 @@ theorem bernoulli_finite_profile_lower_for_sequence_core
                 ⟨l * (p₀ * (1 - p₀)), by
                   exact mul_nonneg hl0
                     (mul_nonneg hp₀.1.le (sub_nonneg.mpr hp₀.2.le))⟩,
-                inferInstance⟩ : ProbabilityMeasure ℝ)))) :
+                instIsProbabilityMeasureGaussianReal _ _⟩ : ProbabilityMeasure ℝ)))) :
     ENNReal.ofReal ((l * (p₀ * (1 - p₀)) + scalarProfileMoment κ) / (1 + l)) ≤ C := by
   obtain ⟨u, hu, L, hL⟩ := hactual
   let σ : ℕ → ℝ := fun n => Real.sqrt (dpSigmaSq n (ε n) (δ n))
@@ -907,7 +889,7 @@ theorem bernoulli_finite_profile_lower_for_sequence_core
           ⟨l * (p₀ * (1 - p₀)), by
             exact mul_nonneg hl0
               (mul_nonneg hp₀.1.le (sub_nonneg.mpr hp₀.2.le))⟩,
-          inferInstance⟩ : ProbabilityMeasure ℝ))) := by
+          instIsProbabilityMeasureGaussianReal _ _⟩ : ProbabilityMeasure ℝ))) := by
     intro h
     have hh := hL (fun _ : ℕ => h) h (tendsto_const_nhds)
     simpa [μ, idx, pLocal, σ, bernoulliNormalizedOutputLaw, iidOutputLaw] using hh
@@ -1053,7 +1035,7 @@ theorem bernoulli_finite_profile_lower_for_sequence
                 ⟨l * (p₀ * (1 - p₀)), by
                   exact mul_nonneg hl0x
                     (mul_nonneg hp₀.1.le (sub_nonneg.mpr hp₀.2.le))⟩,
-                inferInstance⟩ : ProbabilityMeasure ℝ))) := by
+                instIsProbabilityMeasureGaussianReal _ _⟩ : ProbabilityMeasure ℝ))) := by
     obtain ⟨u, hu, L, hL⟩ := hactual₀
     refine ⟨u, hu, L, ?_⟩
     intro h h_lim hh

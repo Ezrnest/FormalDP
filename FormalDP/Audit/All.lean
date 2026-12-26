@@ -1,5 +1,9 @@
 import FormalDP
 
+#print axioms FormalDP.uniformOfFinset_apply
+#print axioms FormalDP.uniformOfFintype_apply
+#print axioms FormalDP.toMeasure_uniformOfFintype_apply
+
 #print axioms FormalDP.disclosureKernel_isMarkov
 #print axioms FormalDP.disclosureMechanism_isApproxDP
 #print axioms FormalDP.disclosureKernel_not_absolutelyContinuous

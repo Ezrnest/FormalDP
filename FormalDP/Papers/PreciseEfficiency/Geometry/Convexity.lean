@@ -380,7 +380,7 @@ theorem unifiedInformationRegion_downward_closed (s : Score μ p)
       exact (loewnerLE_iff_matrix _ _).mp hle
     · exact (unifiedInformationRegion_closed s hβ).preimage hc
   have hm := hall hA
-  simpa only [Set.mem_setOf_eq, hcomp, hB, ContinuousLinearEquiv.apply_symm_apply] using hm
+  simpa only [Set.mem_ofPred_eq, hcomp, hB, ContinuousLinearEquiv.apply_symm_apply] using hm
 end FormalDP
 end
 
@@ -423,10 +423,10 @@ theorem unifiedInformationRegion_convex (s : Score μ p)
         {K | a • J + b • K ∈ unifiedInformationRegion s hβ} := by
       apply closure_minimal
       · intro K hK
-        rw [Set.mem_setOf_eq, hb']
+        rw [Set.mem_ofPred_eq, hb']
         exact unifiedInformationGenerators_combo_mem_region s hβ hlt hJ hK a ha ha1
       · exact (unifiedInformationRegion_closed s hβ).preimage
-          (continuous_const.add (continuous_const.smul continuous_id))
+          (show Continuous (fun K => a • J + b • K) by fun_prop)
     exact hall hK
   have hall : unifiedInformationRegion s hβ ⊆
       {J | a • J + b • K ∈ unifiedInformationRegion s hβ} := by
@@ -434,7 +434,7 @@ theorem unifiedInformationRegion_convex (s : Score μ p)
     · intro J hJ
       exact hfirst J hJ K hK
     · exact (unifiedInformationRegion_closed s hβ).preimage
-        ((continuous_const.smul continuous_id).add continuous_const)
+        (show Continuous (fun J => a • J + b • K) by fun_prop)
   exact hall hJ
 end FormalDP
 end

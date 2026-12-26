@@ -188,9 +188,9 @@ theorem dpExpandingWindow_lintegral_le_liminf_of_caps
   rw [hQ]
   refine iSup_le fun k => ?_
   let F : W →ᵇ ℝ≥0 := BoundedContinuousFunction.mkOfCompact
-    ⟨fun w => ⟨cap k w, hnn k w⟩, (hcont k).subtype_mk _⟩
+    ⟨fun w => (cap k w).toNNReal, continuous_real_toNNReal.comp (hcont k)⟩
   have hFcoe (w : W) : (F w : ℝ≥0∞) = ENNReal.ofReal (cap k w) :=
-    ENNReal.ofReal_coe_nnreal.symm
+    rfl
   have htend := (ProbabilityMeasure.tendsto_iff_forall_lintegral_tendsto.mp hP) F
   have hQeq : (∫⁻ w, ENNReal.ofReal (cap k w) ∂(Q : Measure W)) =
       ∫⁻ w, (F w : ℝ≥0∞) ∂(Q : Measure W) :=

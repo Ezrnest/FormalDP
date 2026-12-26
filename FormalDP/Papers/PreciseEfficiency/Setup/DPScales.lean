@@ -579,7 +579,7 @@ theorem dpCalibratedEta_nonneg {κ ε δ : ℝ} (hκ : 0 ≤ κ) (hε : 0 ≤ ε
   by_cases hκone : κ = 1
   · simp [dpCalibratedEta, hκone, hε]
   · have hκzero : κ ≠ 0 := ne_of_gt hκpos
-    simp only [dpCalibratedEta, if_neg hκzero, if_neg hκone]
+    simp only [dpCalibratedEta, ite_eq_right hκzero, ite_eq_right hκone]
     apply (le_min_iff).mpr
     constructor
     · exact div_nonneg hε hκpos.le
@@ -600,7 +600,7 @@ theorem dpCalibratedEta_mul_kappa_le_epsilon {κ ε δ : ℝ}
   by_cases hκone : κ = 1
   · simp [dpCalibratedEta, hκone]
   · have hκzero : κ ≠ 0 := ne_of_gt hκpos
-    simp only [dpCalibratedEta, if_neg hκzero, if_neg hκone]
+    simp only [dpCalibratedEta, ite_eq_right hκzero, ite_eq_right hκone]
     change κ * min (ε / κ)
       (Real.log (1 + κ * δ / (1 - κ)) / κ) ≤ ε
     calc
@@ -640,7 +640,7 @@ theorem dpCalibratedEta_eq_zero_of_zero_budgets {κ ε δ : ℝ}
   · simp [dpCalibratedEta]
   by_cases hκone : κ = 1
   · simp [dpCalibratedEta, hκone]
-  · simp only [dpCalibratedEta, if_neg hκpos.ne', if_neg hκone]
+  · simp only [dpCalibratedEta, ite_eq_right hκpos.ne', ite_eq_right hκone]
     simp
 
 theorem dpCalibrationRatio_eq_one_of_zero_budgets {κ ε δ : ℝ}
@@ -716,7 +716,7 @@ theorem dpEpsilonToShareRatio_tendsto_one (ε δ : ℕ → ℝ)
     simpa [a] using log_one_add_div_tendsto a a ha0 haa
   apply hea.congr'
   filter_upwards [hγ] with n hn
-  rw [dpKappa, if_neg hn]
+  rw [dpKappa, ite_eq_right hn]
   dsimp [a]
   field_simp
 
@@ -769,7 +769,7 @@ theorem dpCalibrationRatio_tendsto_one (ε δ : ℕ → ℝ) {κ : ℝ}
   apply hm.congr'
   filter_upwards [hγ] with n hn
   rw [dpCalibrationRatio_eq_eta_div_gamma hn.ne']
-  simp only [dpCalibratedEta, if_neg hκ0, if_neg hκone]
+  simp only [dpCalibratedEta, ite_eq_right hκ0, ite_eq_right hκone]
   exact min_div_div_right hn.le _ _
 
 

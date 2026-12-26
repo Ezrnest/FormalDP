@@ -81,7 +81,7 @@ theorem shiftedBinomialBinMass_visible_tail (n k : ℕ) (p : ℝ) (v : Fin L)
     intro j _
     by_cases hgb : g j = b
     · have he : (j.val + v.val) / L = b.val := congrArg Fin.val hgb
-      simp only [if_pos he, if_pos hgb, f]
+      simp only [ite_eq_left he, ite_eq_left hgb, f]
       rw [← hgb]
       simp only [hth]
     · have he : (j.val + v.val) / L ≠ b.val := fun h => hgb (Fin.ext h)
@@ -166,7 +166,7 @@ theorem shiftedBinomialAffinity_eq_tsum (n L : ℕ) (hL : 0 < L)
       apply Finset.sum_eq_zero
       intro k _
       have hk := shiftedCountBin_le v k
-      rw [if_neg (show (k.val + v.val) / L ≠ b by omega)]
+      rw [ite_eq_right (show (k.val + v.val) / L ≠ b by omega)]
     rw [hm, hz, zero_div, zero_mul, Real.sqrt_zero]
 
 private theorem bin_square_difference (n : ℕ) {p q : ℝ}
@@ -483,9 +483,9 @@ private theorem binomialEventMass_le_quarter (n : ℕ) (hn : 0 < n)
       apply Finset.sum_le_sum
       intro j _
       by_cases hj : E j
-      · simp only [if_pos hj, mul_one]
+      · simp only [ite_eq_left hj, mul_one]
         exact mul_le_mul_of_nonneg_right (hE j hj) (bernoulliCountMass_nonneg n hp hp' j)
-      · simp only [if_neg hj, mul_zero]
+      · simp only [ite_eq_right hj, mul_zero]
         exact mul_nonneg (sq_nonneg _) (bernoulliCountMass_nonneg n hp hp' j)
     _ = (n : ℝ) * p * (1 - p) := bernoulliCountMass_centered_secondMoment n p
     _ ≤ (n : ℝ) * (1 / 4) := by

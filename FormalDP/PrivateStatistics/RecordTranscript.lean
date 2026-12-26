@@ -38,7 +38,7 @@ def mapRecords (f : ∀ i j, Y i j → D i j) (x : RecordData Y) : RecordData D 
 
 theorem measurable_mapRecords {f : ∀ i j, Y i j → D i j} (hf : ∀ i j, Measurable (f i j)) :
     Measurable (mapRecords f) :=
-  measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j =>
+  Measurable.of_eval fun i => Measurable.of_eval fun j =>
     (hf i j).comp ((measurable_pi_apply j).comp (measurable_pi_apply i))
 
 variable {K : Kernel (RecordData D) W} [IsMarkovKernel K]
@@ -111,7 +111,7 @@ theorem preprocess [∀ i j, StandardBorelSpace (Y i j)] (h : IsRecordTranscript
     IsRecordTranscript (K.comap (mapRecords f) (measurable_mapRecords hf)) ρ :=
   ⟨h.privacy.preprocess hρ f hf, fun ν _ => HasProductPosterior.preprocess h.posterior
     (fun i (x : ∀ j, Y i j) j => f i j (x j))
-    (fun i => measurable_pi_lambda _ fun j => (hf i j).comp (measurable_pi_apply j)) ν⟩
+    (fun i => Measurable.of_eval fun j => (hf i j).comp (measurable_pi_apply j)) ν⟩
 
 /-- An encoding transports both properties in either direction. -/
 theorem decode_iff [∀ i j, StandardBorelSpace (Y i j)] (hρ : ∀ i, 0 ≤ ρ i)

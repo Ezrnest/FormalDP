@@ -134,8 +134,10 @@ theorem regularizedGramResolvent_continuousOn (V : Matrix (Fin m) (Fin m) ℝ)
       (posDef_inverse_continuousAt (gramResolventDenominator_posDef (V := V) hG ha hc)) hden.continuousAt
   apply ContinuousAt.continuousWithinAt
   unfold regularizedGramResolvent
-  exact (continuousAt_const.smul continuousAt_id).sub
-    (continuousAt_const.smul (((continuousAt_id.mul continuousAt_const).mul hi).mul continuousAt_const |>.mul continuousAt_id))
+  apply ContinuousAt.fun_sub
+  · exact continuousAt_const.fun_smul continuousAt_id
+  · apply ContinuousAt.fun_smul continuousAt_const
+    exact (((continuousAt_id.fun_mul continuousAt_const).fun_mul hi).fun_mul continuousAt_const).fun_mul continuousAt_id
 
 /-- At zero sampling weight the full resolvent is just inverse-noise scaling. -/
 theorem regularizedGramResolvent_zero (G V : Matrix (Fin m) (Fin m) ℝ) (c : ℝ) :

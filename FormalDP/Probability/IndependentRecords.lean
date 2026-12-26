@@ -37,7 +37,7 @@ theorem measurable_pi_probability {Θ I : Type*} [MeasurableSpace Θ] [Fintype I
 theorem measurable_dependent_update {I : Type*} [DecidableEq I] {D : I → Type*}
     [∀ i, MeasurableSpace (D i)] (i : I) :
     Measurable (fun z : D i × ((j : I) → D j) => Function.update z.2 i z.1) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   by_cases hj : j = i
   · subst j

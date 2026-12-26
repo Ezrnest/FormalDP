@@ -282,7 +282,7 @@ theorem truncatedLaplaceRelease_constant_approxDP_minimax_limsup_le
             (dpTruncatedLaplaceRadius (ε n) (δ n)))) atTop := by
   apply limsup_le_limsup _ (by isBoundedDefault) (by isBoundedDefault)
   exact Eventually.of_forall fun n =>
-    mul_le_mul_left' (truncatedLaplaceRelease_constant_approxDP_minimax_le
+    mul_le_mul_right (truncatedLaplaceRelease_constant_approxDP_minimax_le
       P n (ε n) (δ n) (c n) (R n) (hε n) (hδ n) (T n) (hT n)) _
 
 /-! ### Interior profile endpoint -/

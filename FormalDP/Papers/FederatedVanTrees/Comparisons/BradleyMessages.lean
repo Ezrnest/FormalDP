@@ -28,7 +28,7 @@ def precision (n : ℕ) (ρ : ℝ) :=
 theorem precision_bounds (n : ℕ) (ρ : ℝ) :
     2 * weight 1 n ρ ≤ precision n ρ ∧ precision n ρ ≤ 4 * weight 1 n ρ := by
   by_cases h : 0 < n ∧ 0 < ρ
-  · rw [precision, weight, if_pos h, if_pos h]
+  · rw [precision, weight, ite_eq_left h, ite_eq_left h]
     obtain ⟨hn,hρ⟩ := h
     constructor <;> field_simp <;> nlinarith
   · simp [precision, weight, h]
@@ -88,7 +88,7 @@ theorem message_moments (θ : E (p+1)) (i : ι) :
   apply privateAverage_weighted _ 0 (win_moments e θ i)
   by_cases h : 0 < n i ∧ 0 < ρ i
   · exact Or.inr ⟨h.1,h.2,by simp [precisions, precision, h]⟩
-  · exact Or.inl (if_neg h)
+  · exact Or.inl (ite_eq_right h)
 
 
 instance (θ : E (p+1)) (i : ι) : IsProbabilityMeasure (records e n θ i) := by

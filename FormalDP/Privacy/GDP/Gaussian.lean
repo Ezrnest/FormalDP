@@ -186,7 +186,7 @@ theorem gaussianTradeoff_le_coordinateGaussian {p : ℕ} (b c : E p) (v : ℝ≥
   let s := Real.sqrt (v : ℝ)
   have hs : 0 < s := Real.sqrt_pos.mpr (by exact_mod_cast (pos_iff_ne_zero.mpr hv))
   have hvv : (⟨s ^ 2, sq_nonneg s⟩ : ℝ≥0) = v := by
-    apply Subtype.ext
+    apply NNReal.eq
     exact Real.sq_sqrt v.coe_nonneg
   have hc : b + (s * (‖c-b‖ / s)) • u = c := by
     rw [mul_div_cancel₀ _ hs.ne']
@@ -236,8 +236,9 @@ theorem isGDP_gaussianMechanism_calibrated {X : Type*} [MeasurableSpace X] {n p 
     intro S T hST
     have he : f T = f S := sub_eq_zero.mp (norm_eq_zero.mp
       (le_antisymm (by simpa only [hΔ0] using hs S T hST) (norm_nonneg _)))
-    rw [gaussianMechanism_apply, gaussianMechanism_apply]
-    rw [he]
+    let v : ℝ≥0 := ⟨(Δ / μ) ^ 2, sq_nonneg _⟩
+    exact (gaussianMechanism_apply f hf v S).trans
+      ((congrArg (fun m => coordinateGaussian m v) he.symm).trans (gaussianMechanism_apply f hf v T).symm)
   · have hv : (⟨(Δ / μ) ^ 2, sq_nonneg _⟩ : ℝ≥0) ≠ 0 := by
       intro he
       have hz := congrArg (fun x : ℝ≥0 => (x : ℝ)) he
@@ -275,7 +276,6 @@ theorem gaussian_testingAdvantage_add_tail (μ c : ℝ) (hμ : 0 < μ) :
       (gaussianReal_absolutelyContinuous' 0 (by norm_num : (1 : ℝ≥0) ≠ 0))
   have he : {x | t < (gaussianReal μ 1).rnDeriv (gaussianReal 0 1) x} =ᵐ[gaussianReal 0 1] Ioi c := by
     filter_upwards [rnDeriv_gaussianReal_ratio μ 0 1 (by norm_num)] with x hx
-    apply propext
     change (t < (gaussianReal μ 1).rnDeriv (gaussianReal 0 1) x) ↔ c < x
     simp only [hx, NNReal.coe_one, sub_zero, div_one,
       zero_pow (by norm_num : 2 ≠ 0), zero_sub, mul_one, neg_div, t]

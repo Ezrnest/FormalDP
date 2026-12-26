@@ -25,7 +25,7 @@ theorem block_posDef_of_cross_isUnit {A R Z : Matrix (Fin p) (Fin p) ℝ}
   have he : star (Sum.elim x (0 : Fin p → ℝ)) ⬝ᵥ
       (Matrix.fromBlocks A R R.transpose Z *ᵥ Sum.elim x 0) = 0 := by
     simpa [Matrix.mulVec, dotProduct, Fintype.sum_sum_type] using hz.symm
-  have hk := (h.dotProduct_mulVec_zero_iff _).mp he
+  have hk := (h.dotProduct_mulVec_zero_iff).mp he
   have hr : R.transpose *ᵥ x = 0 := by
     have hh := congrArg (fun v => fun i => v (Sum.inr i)) hk
     rw [Matrix.fromBlocks_mulVec] at hh

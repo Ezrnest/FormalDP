@@ -145,11 +145,11 @@ theorem federatedRateThreshold_quadratic (b : ι → ℝ) (hb : ∀ i, 0 ≤ b i
   have hq (t : ℝ) : federatedRateProfile b 0 0 t = (∑ i, b i) * t ^ 2 := by
     simp [federatedRateProfile, Finset.sum_mul]
   by_cases h : (∑ i, b i) = 0
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact federatedRateThreshold_eq_top_of_zero b 0 0 (fun t _ => by simp [hq, h])
   have hpos : 0 < ∑ i, b i := lt_of_le_of_ne (Finset.sum_nonneg fun i _ => hb i) (Ne.symm h)
   have hs : 0 < Real.sqrt (∑ i, b i) := Real.sqrt_pos.2 hpos
-  rw [if_neg h]
+  rw [ite_eq_right h]
   apply federatedRateThreshold_eq_of_root b 0 0 hb (fun _ => le_rfl) (inv_pos.2 hs)
   rw [hq, inv_pow, Real.sq_sqrt hpos.le, mul_inv_cancel₀ h]
 
@@ -362,10 +362,10 @@ theorem federatedCappedRadius_quadratic_sq (b : ι → ℝ) (hb : ∀ i, 0 ≤ b
   unfold federatedCappedRadius
   rw [federatedRateThreshold_quadratic b hb]
   by_cases hz : (∑ i, b i) = 0
-  · rw [if_pos hz, if_pos hz, min_eq_left le_top, ENNReal.toReal_ofReal hh]
+  · rw [ite_eq_left hz, ite_eq_left hz, min_eq_left le_top, ENNReal.toReal_ofReal hh]
   have hp : 0 < ∑ i, b i := lt_of_le_of_ne (Finset.sum_nonneg fun i _ => hb i) (Ne.symm hz)
   have hs : 0 ≤ (Real.sqrt (∑ i, b i))⁻¹ := inv_nonneg.mpr (Real.sqrt_nonneg _)
-  rw [if_neg hz, if_neg hz, ← ENNReal.ofReal_min, ENNReal.toReal_ofReal (le_min hh hs)]
+  rw [ite_eq_right hz, ite_eq_right hz, ← ENNReal.ofReal_min, ENNReal.toReal_ofReal (le_min hh hs)]
   rcases le_total h (Real.sqrt (∑ i, b i))⁻¹ with hl | hr
   · have hsq := (sq_le_sq₀ hh hs).2 hl
     rw [inv_pow, Real.sq_sqrt hp.le] at hsq

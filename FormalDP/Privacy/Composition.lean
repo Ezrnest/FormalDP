@@ -34,7 +34,7 @@ theorem rnDeriv_joint_same_base (P : Measure X) [IsProbabilityMeasure P]
     (P ⊗ₘ K).rnDeriv (P ⊗ₘ L) =ᵐ[P ⊗ₘ L] fun z => K.rnDeriv L z.1 z.2 := by
   have heq := kernel_withDensity_rnDeriv_eq K L hac
   haveI : IsMarkovKernel (L.withDensity (K.rnDeriv L)) := heq.symm ▸ inferInstance
-  have hden := Measure.compProd_withDensity (μ := P) (κ := L) (Kernel.measurable_rnDeriv K L)
+  have hden := Measure.compProd_withDensity (μ := P) (κ := L) (g := K.rnDeriv L) (Kernel.measurable_rnDeriv K L)
   rw [heq] at hden
   rw [hden]
   exact Measure.rnDeriv_withDensity _ (Kernel.measurable_rnDeriv K L)

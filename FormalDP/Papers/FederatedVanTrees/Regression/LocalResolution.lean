@@ -215,7 +215,7 @@ theorem rate_achieves (hα : 0 < α) (hR : 0 < R) (hσ : 0 < σ)
   have hp : 0 < p := Nat.ceil_pos.mpr (by unfold levels; positivity)
   obtain ⟨V,hV⟩ := ha p hp
   haveI prob (f : RegressionFunction μ) : IsProbabilityMeasure (FeatureRegression.law μ σ f.eval) :=
-    Measure.isProbabilityMeasure_map (FeatureRegression.observe_measurable f.measurable).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (FeatureRegression.observe_measurable f.measurable).aemeasurable).mpr inferInstance
   have hz : OneRound.Achieves (X := fun _ : ι => X × E 1) (E (p*(depth p*r)))
       (fun _ => n) (fun _ => ρ) U (fun f _ => iidLaw (FeatureRegression.law μ σ f.eval) n)
       RegressionFunction.toLp (ENNReal.ofReal (R^2)) :=

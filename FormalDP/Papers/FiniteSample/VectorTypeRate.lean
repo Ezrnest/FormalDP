@@ -50,7 +50,7 @@ private theorem vectorGaussianTypeHinge_counts [NeZero m]
     by_cases h : q.1.2 i = j
     · obtain ⟨hw₀,hw₁⟩ : 0 ≤ W j q ∧ W j q ≤ 1 :=
         standardNormalHingeStein_bounds T (vectorGaussianTypeProjection U j q)
-      rw [show f i j q = W j q * ‖v q‖ from if_pos h,
+      rw [show f i j q = W j q * ‖v q‖ from ite_eq_left h,
         norm_mul, Real.norm_of_nonneg hw₀, Real.norm_of_nonneg (norm_nonneg _)]
       exact (mul_le_of_le_one_left (norm_nonneg _) hw₁).trans (hC _)
     · simpa [f, h] using hC₀
@@ -252,7 +252,7 @@ theorem vectorSignMinimaxRisk_twoLevel_largeL_lower :
     (le_mul_of_one_le_left (mul_nonneg hn₀.le ha.le) hD).trans hdim
   have hJ : J ≤ 1 + Real.log (1/(δ/a)) := by
     unfold J vectorMeanPrivacyLog relativeGaussianLog
-    rw [if_neg hδ.ne', one_div_div, max_eq_right (Real.log_nonneg ((one_le_div hδ).2 hδa.le))]
+    rw [ite_eq_right hδ.ne', one_div_div, max_eq_right (Real.log_nonneg ((one_le_div hδ).2 hδa.le))]
     exact min_le_right _ _
   obtain ⟨_,_,_,hm,hmean,hT,_,_,_⟩ :=
     vectorTwoLevelScore_bracket hd₀ hn₀ ha ha₂ hδ hnd₀ hAd hC.le hJ hL

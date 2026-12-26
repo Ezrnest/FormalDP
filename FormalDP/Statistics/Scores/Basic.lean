@@ -31,7 +31,7 @@ omit [CompleteSpace H] [IsProbabilityMeasure μ] in
 theorem score_integrand_integrable (s : Score μ p) {Φ : X → H}
     (hΦ : MemLp Φ 2 μ) (h : E p) :
     Integrable (fun x => ⟪s.toFun x, h⟫ • Φ x) μ :=
-  memLp_one_iff_integrable.mp (hΦ.smul (s.memLp.inner_const h))
+  memLp_one_iff_integrable.mp ((s.memLp.inner_const (𝕜 := ℝ) h).smul hΦ)
 
 /-- Bochner integral is used only after proving integrability from L². -/
 def scoreOperator (s : Score μ p) (Φ : X → H) (hΦ : MemLp Φ 2 μ) : E p →L[ℝ] H :=
@@ -91,7 +91,7 @@ theorem scoreOperator_adjoint_apply (s : Score μ p) {Φ : X → H}
     (hΦ : MemLp Φ 2 μ) (v : H) :
     (scoreOperator s Φ hΦ).adjoint v = ∫ x, ⟪Φ x, v⟫ • s.toFun x ∂μ := by
   have hi : Integrable (fun x => ⟪Φ x, v⟫ • s.toFun x) μ :=
-    memLp_one_iff_integrable.mp (s.memLp.smul (r := 1) (hΦ.inner_const (𝕜 := ℝ) v))
+    memLp_one_iff_integrable.mp ((hΦ.inner_const (𝕜 := ℝ) v).smul (r := 1) s.memLp)
   apply ext_inner_left ℝ
   intro h
   rw [ContinuousLinearMap.adjoint_inner_right, ← integral_inner hi]
@@ -282,7 +282,7 @@ theorem weightedScore_integrand_integrable (s : Score P p) {Φ : X → H}
     (hw : Integrable (fun x => ‖Φ x‖^2 * ‖s.toFun x‖^2) P) (a : E p) :
     Integrable (fun x => ⟪s.toFun x, a⟫ • Φ x) P := by
   apply ((score_weight_integrable s hΦ hw).mul_const ‖a‖).mono'
-    ((s.memLp.inner_const a).aestronglyMeasurable.smul hΦ)
+    ((s.memLp.inner_const a).aestronglyMeasurable.fun_smul hΦ)
   exact Filter.Eventually.of_forall fun x => by
     rw [norm_smul]
     calc

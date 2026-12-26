@@ -123,9 +123,9 @@ theorem federatedUpper_from_branch_bounds (A : ℝ → Prop)
     have he := federatedCappedRadius_quadratic_sq b hb h hh
     change Rp ^ 2 = _ at he
     by_cases hz : (∑ i, b i) = 0
-    · rw [he, if_pos hz]
+    · rw [he, ite_eq_left hz]
       exact hmono (by simpa using mul_le_mul_of_nonneg_right hC (sq_nonneg h)) hZero
-    rw [he, if_neg hz]
+    rw [he, ite_eq_right hz]
     have hp : 0 < ∑ i, b i := lt_of_le_of_ne (Finset.sum_nonneg fun i _ => hb i) (Ne.symm hz)
     exact hmono (mul_le_mul_of_nonneg_right hCp
       (le_min (sq_nonneg _) (inv_nonneg.2 hp.le))) (hPure hp)

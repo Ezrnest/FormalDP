@@ -177,8 +177,8 @@ theorem isApproxDP_countChannelRelease_constFallback
   classical
   intro n
   by_cases hn : n ∈ T
-  · simpa only [if_pos hn] using hmain n hn
-  · simpa only [if_neg hn] using isApproxDP_countChannelRelease_const c (hε n)
+  · simpa only [ite_eq_left hn] using hmain n hn
+  · simpa only [ite_eq_right hn] using isApproxDP_countChannelRelease_const c (hε n)
 
 /-! ## Deterministic post-processing to the original scale
 

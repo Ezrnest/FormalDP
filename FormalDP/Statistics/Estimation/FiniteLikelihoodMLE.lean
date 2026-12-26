@@ -62,7 +62,7 @@ theorem finiteMLE_abs_tail_le {Y : Type*} [Fintype Y] {a b : ℝ}
       (∑ y, p u y * (if v ∈ uIcc u (f y) then 1 else 0)) ≤ g t := by
     by_cases hv' : v ∈ Icc a b
     · exact (finiteMLE_between_tail_le_affinity p hp hc f hf hm hu hv').trans (hv ▸ haff u hu v hv')
-    · simp only [if_neg (hz v hv' _), mul_zero, Finset.sum_const_zero]
+    · simp only [ite_eq_right (hz v hv' _), mul_zero, Finset.sum_const_zero]
       exact hg t ht
   have hright : |u+t-u| = t := by rw [show u+t-u = t by ring, abs_of_pos ht]
   have hleft : |u-t-u| = t := by rw [show u-t-u = -t by ring, abs_neg, abs_of_pos ht]
@@ -73,21 +73,21 @@ theorem finiteMLE_abs_tail_le {Y : Type*} [Fintype Y] {a b : ℝ}
       apply Finset.sum_le_sum
       intro y _
       by_cases hy : t ≤ |f y-u|
-      · rw [if_pos hy, mul_one]
+      · rw [ite_eq_left hy, mul_one]
         rcases (le_abs.mp hy) with h | h
         · have hr : u+t ≤ f y := by linarith only [h]
           have hr' : u ≤ u+t := by linarith only [ht]
           rw [uIcc_of_le (hr'.trans hr)]
           have he : u+t ∈ Icc u (f y) := ⟨hr', hr⟩
-          rw [if_pos he, mul_one]
+          rw [ite_eq_left he, mul_one]
           exact le_add_of_nonneg_right (mul_nonneg (hp u hu y).le (by split_ifs <;> norm_num))
         · have hl : f y ≤ u-t := by linarith only [h]
           have hl' : u-t ≤ u := by linarith only [ht]
           rw [uIcc_of_ge (hl.trans hl')]
           have he : u-t ∈ Icc (f y) u := ⟨hl, hl'⟩
-          rw [if_pos he, mul_one]
+          rw [ite_eq_left he, mul_one]
           exact le_add_of_nonneg_left (mul_nonneg (hp u hu y).le (by split_ifs <;> norm_num))
-      · rw [if_neg hy, mul_zero]
+      · rw [ite_eq_right hy, mul_zero]
         exact add_nonneg
           (mul_nonneg (hp u hu y).le (by split_ifs <;> norm_num))
           (mul_nonneg (hp u hu y).le (by split_ifs <;> norm_num))

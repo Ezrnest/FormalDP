@@ -56,7 +56,7 @@ private def slot (x : Family D) (i : ι) : Dataset (D i) 1 := fun _ => x i
 
 omit [Fintype ι] in
 private theorem slot_measurable : Measurable (slot (D := D)) :=
-  measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun _ => measurable_pi_apply i
+  Measurable.of_eval fun i => Measurable.of_eval fun _ => measurable_pi_apply i
 
 variable [StandardBorelSpace G] [∀ t i, StandardBorelSpace (M t i)]
     [∀ t i, StandardBorelSpace (H t i)] [∀ t, StandardBorelSpace (A t)]
@@ -79,7 +79,7 @@ theorem history_finite (x : Family D) (t : ℕ) :
   rfl
 
 theorem history_take (x : Family D) (t : ℕ) :
-    (P.historyKernel .all x).map (IndexedHistory.take t) = P.publicAt x t := by
+    (P.historyKernel .all x : Measure (IndexedPath G (IndexedBatch M A))).map (IndexedHistory.take (Y := IndexedBatch M A) t) = P.publicAt x t := by
   change (P.packed.pathKernel (slot x)).map (IndexedHistory.take t) = _
   rw [path_take, packed, publicAt_preprocess]
   rfl
@@ -146,7 +146,7 @@ variable [∀ i, StandardBorelSpace (D i)]
 theorem history_posterior (T : RoundHorizon) :
     HasProductPosterior ν (P.historyKernel T) :=
   HasProductPosterior.preprocess (fun μ _ => P.packed.product_posterior μ T)
-    (fun _ x _ => x) (fun _ => measurable_pi_lambda _ fun _ => measurable_id) ν
+    (fun _ x _ => x) (fun _ => Measurable.of_eval fun _ => measurable_id) ν
 
 theorem stoppedHistory_posterior (hs : P.HistoryStops S) :
     HasProductPosterior ν (P.stoppedHistoryKernel S) := by
@@ -159,7 +159,7 @@ theorem stoppedHistory_posterior (hs : P.HistoryStops S) :
     change ∀ᵐ g ∂P.packed.pathKernel (slot (fun i => x i 0)), S.terminates g at hu
     rwa [he] at hu
   have hp := HasProductPosterior.preprocess (fun μ _ => P.packed.stopped_product_posterior μ S hh)
-    (fun _ x _ => x) (fun _ => measurable_pi_lambda _ fun _ => measurable_id) ν
+    (fun _ x _ => x) (fun _ => Measurable.of_eval fun _ => measurable_id) ν
   have he : (P.packed.stoppedKernel S).comap slot slot_measurable = P.stoppedHistoryKernel S := by
     ext1 x
     rw [Kernel.comap_apply, stoppedKernel_apply, stoppedHistory_apply]

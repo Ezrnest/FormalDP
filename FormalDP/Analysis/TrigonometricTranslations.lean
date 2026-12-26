@@ -39,7 +39,7 @@ theorem polynomial_add (j : Fin p ↪ (Fin d → ℕ)) (φ : Fin d → ℕ → �
 private theorem cos_prod_le (u : Fin d → ℝ) (s : Finset (Fin d)) :
     |∏ i ∈ s, Real.cos (u i)| ≤ 1 := by
   rw [Finset.abs_prod]
-  exact Finset.prod_le_one (fun _ _ => abs_nonneg _) fun _ _ => Real.abs_cos_le_one _
+  exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) fun _ _ => Real.abs_cos_le_one _
 
 theorem cos_product_distance (u : Fin d → ℝ) (s : Finset (Fin d)) :
     2 * (1 - ∏ i ∈ s, Real.cos (u i)) ≤ ∑ i ∈ s, (u i)^2 := by

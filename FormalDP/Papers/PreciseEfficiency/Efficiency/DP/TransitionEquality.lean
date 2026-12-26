@@ -191,7 +191,7 @@ theorem exists_transition_efficiency_attaining_sequence
   let R := fun n => if n₀ ≤ n then r n else 0
   have heq : R =ᶠ[atTop] r := by
     filter_upwards [eventually_ge_atTop n₀] with n hn
-    simp only [R, if_pos hn]
+    simp only [R, ite_eq_left hn]
   have hident : Function.Injective A :=
     dpAmbientScoreMap_injective_of_fisher_pos _ M.score hI
   refine ⟨R, N, ?_, hr.congr' heq.symm, ?_, hN, ?_, ?_, ?_⟩
@@ -205,10 +205,10 @@ theorem exists_transition_efficiency_attaining_sequence
     by_cases hn : n₀ ≤ n
     · have hdomain : (fun h => M.center + σ n • h) '' {h | ‖A h‖ ≤ r n} ⊆ U :=
         hn₀ n hn
-      simpa only [R, if_pos hn] using hdomain
+      simpa only [R, ite_eq_left hn] using hdomain
     · rintro θ ⟨h, hh, rfl⟩
       change ‖A h‖ ≤ R n at hh
-      simp only [R, if_neg hn] at hh
+      simp only [R, ite_eq_right hn] at hh
       have hz : A h = 0 := norm_eq_zero.mp (le_antisymm hh (norm_nonneg _))
       have hh0 : h = 0 := hident (hz.trans A.map_zero.symm)
       simpa only [hh0, smul_zero, add_zero] using M.center_mem
@@ -288,7 +288,7 @@ theorem exists_projective_efficiency_attaining_sequence
     (mul_pos_iff_of_pos_left (hτpos n hz)).mp hz
   have heq : R =ᶠ[atTop] (fun n => S n / (τ n * σ n)) := by
     filter_upwards [hpos] with n hn
-    simp only [R, if_pos hn]
+    simp only [R, ite_eq_left hn]
   have hR : Tendsto R atTop atTop := by
     have hi : Tendsto (fun n => (τ n * σ n)⁻¹) atTop (𝓝 1) := by
       simpa only [inv_one] using hscale.inv₀ one_ne_zero
@@ -300,7 +300,7 @@ theorem exists_projective_efficiency_attaining_sequence
       (fun h => M.center + (τ n)⁻¹ • h) '' {h | ‖A h‖ ≤ S n} := by
     have ht := hτpos n hz
     have hs := hsigpos n hz
-    simp only [R, if_pos hz]
+    simp only [R, ite_eq_left hz]
     ext θ
     constructor
     · rintro ⟨h, hh, rfl⟩
@@ -369,7 +369,7 @@ theorem exists_projective_efficiency_attaining_sequence
     have ht := hτpos n hn
     have hs := hsigpos n hn
     dsimp [R]
-    rw [if_pos hn]
+    rw [ite_eq_left hn]
     change S n / τ n = S n / (τ n * σ n) * σ n
     field_simp [ht.ne', hs.ne']
   · intro n
@@ -378,7 +378,7 @@ theorem exists_projective_efficiency_attaining_sequence
       exact hU n
     · rintro θ ⟨h, hh, rfl⟩
       change ‖A h‖ ≤ R n at hh
-      simp only [R, if_neg hn] at hh
+      simp only [R, ite_eq_right hn] at hh
       have hz : A h = 0 := norm_eq_zero.mp (le_antisymm hh (norm_nonneg _))
       have hh0 : h = 0 := hident (hz.trans A.map_zero.symm)
       simpa only [hh0, smul_zero, add_zero] using M.center_mem

@@ -43,7 +43,7 @@ theorem observe_divergence (a : RenyiOrder) (x y : RecordData D) :
   apply le_antisymm
   · exact renyiDivergence_map_le a _ _ _ c.measurable_encode
   · letI (z : RecordData D) : IsProbabilityMeasure ((P.observe O z).map c.encode) :=
-      Measure.isProbabilityMeasure_map c.measurable_encode.aemeasurable
+      (Measure.isProbabilityMeasure_map_iff c.measurable_encode.aemeasurable).mpr inferInstance
     have h := renyiDivergence_map_le a ((P.observe O x).map c.encode)
       ((P.observe O y).map c.encode) _ c.measurable_decode
     rw [c.map_decode,c.map_decode] at h

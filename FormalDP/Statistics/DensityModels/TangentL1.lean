@@ -61,7 +61,8 @@ theorem halfNorm_smul (a : ℝ) (f : TangentL1 μ) :
 
 @[simp] theorem halfNorm_neg (f : TangentL1 μ) :
     halfNorm (-f) = halfNorm f := by
-  simpa using halfNorm_smul (-1 : ℝ) f
+  change ‖-(f : Lp ℝ 1 μ)‖ / 2 = ‖(f : Lp ℝ 1 μ)‖ / 2
+  rw [norm_neg]
 
 theorem halfNorm_nonneg (f : TangentL1 μ) : 0 ≤ halfNorm f := by
   unfold halfNorm

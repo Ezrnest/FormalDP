@@ -90,7 +90,7 @@ theorem mergeNullCells_ae_eq
     (f : X → C) (c₀ : C) :
     mergeNullCells (P := P) f c₀ =ᵐ[P] f := by
   filter_upwards [finitePartition_ae_positive_fiber (P := P) f] with x hx
-  simp only [mergeNullCells_apply, if_neg hx]
+  simp only [mergeNullCells_apply, ite_eq_right hx]
 
 /-- A retained positive fiber is unchanged by null-cell merging. -/
 theorem mergeNullCells_preimage_eq_of_ne
@@ -105,7 +105,7 @@ theorem mergeNullCells_preimage_eq_of_ne
     · intro _
       exact hfx
     · intro _
-      rw [mergeNullCells_apply, if_neg hmass, hfx]
+      rw [mergeNullCells_apply, ite_eq_right hmass, hfx]
   · have hnot : mergeNullCells (P := P) f c₀ x ≠ c := by
       by_cases hmass : P (f ⁻¹' {f x}) = 0
       · simp [mergeNullCells_apply, hmass, hc₀]
@@ -177,7 +177,7 @@ theorem exists_positive_finite_partition_equivalent (f : X → C) (hf : Measurab
   have htg (x : X) : t (g x) = F x := by simp [t, g]
   have hr (x : X) : r (f x) = g x := by
     change (if h : F x ∈ Set.range F then e ⟨F x, h⟩ else none) = g x
-    rw [dif_pos (Set.mem_range_self x)]
+    rw [dite_eq_left (Set.mem_range_self x)]
   have hg : Measurable g := (measurable_of_finite e).comp hF.subtype_mk
   refine ⟨d, g, hg, ?_, r, t, (funext hr).symm, ?_⟩
   · intro b

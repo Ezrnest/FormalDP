@@ -97,19 +97,19 @@ These links cover the lower bounds. IV.2, IV.4, IV.5 and IV.8 use Gaussian noise
 | [Assumption 1, p. 17](papers/van-trees/FedVanTrees_main.pdf#page=17) | Raw scores and regularity of the observed likelihood | [`RecordSample.Likelihood.AssumptionOne.raw_identities`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L53)<br>[`RecordSample.Regularity.assumptionOne`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L199) |
 | [Lemma A.1, p. 18](papers/van-trees/FedVanTrees_main.pdf#page=18) | One client's i.i.d. Fisher trace | [`singleClient_likelihood_trace`](FormalDP/Papers/FederatedVanTrees/Information/DominatedClient.lean#L51) |
 | [Lemma A.2, p. 18](papers/van-trees/FedVanTrees_main.pdf#page=18) | Independent records with different laws | [`singleClient_dominated_matrix`](FormalDP/Papers/FederatedVanTrees/Information/DominatedClient.lean#L85) |
-| [Lemma A.3, p. 19](papers/van-trees/FedVanTrees_main.pdf#page=19) | Posterior product law with private client state | [`IndexedProtocol.conditional_observation`](FormalDP/Probability/IndexedObservation.lean#L136)<br>[`IndexedProtocol.stopped_private_posterior`](FormalDP/Probability/StoppedPrivateState.lean#L112) |
+| [Lemma A.3, p. 19](papers/van-trees/FedVanTrees_main.pdf#page=19) | Posterior product law with private client state | [`IndexedProtocol.conditional_observation`](FormalDP/Probability/IndexedObservation.lean#L136)<br>[`IndexedProtocol.stopped_private_posterior`](FormalDP/Probability/StoppedPrivateState.lean#L116) |
 | [Corollary A.4, p. 21](papers/van-trees/FedVanTrees_main.pdf#page=21) | Score decomposition and vanishing cross terms | [`IndexedProtocol.pointwise_decomposition`](FormalDP/Papers/FederatedVanTrees/Likelihood/PublicLikelihood.lean#L138) |
 | [Lemma A.5, p. 21](papers/van-trees/FedVanTrees_main.pdf#page=21) | Trace contraction at each client | [`IndexedProtocol.likelihood_trace_contraction`](FormalDP/Papers/FederatedVanTrees/Likelihood/LikelihoodTrace.lean#L115) |
 | [Theorem B.1, p. 24](papers/van-trees/FedVanTrees_main.pdf#page=24) | Matrix van Trees inequality and identity target | [`RecordSample.Likelihood.AssumptionOne.error_matrix`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L173)<br>[`RecordSample.Likelihood.AssumptionOne.contrasts`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L185)<br>[`RecordSample.Likelihood.AssumptionOne.identity_risk`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L150) |
 | [Theorem B.2, p. 25](papers/van-trees/FedVanTrees_main.pdf#page=25) | Differentiable targets and the rectangular dual | [`IndexedProtocol.likelihood_functional_van_trees`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L277) |
 | [Corollary B.3, p. 25](papers/van-trees/FedVanTrees_main.pdf#page=25) | Scalar targets with capped client weights | [`IndexedProtocol.likelihood_scalar_van_trees`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L299) |
-| [Corollary C.1, p. 26](papers/van-trees/FedVanTrees_main.pdf#page=26) | Prediction with arbitrary ancillary clients | [`FeatureRecords.targetJoint_projection_lower`](FormalDP/Papers/FederatedVanTrees/Regression/FeatureRates.lean#L425)<br>[`FeatureRecords.targetJoint_lower`](FormalDP/Papers/FederatedVanTrees/Regression/FeatureRates.lean#L345) |
+| [Corollary C.1, p. 26](papers/van-trees/FedVanTrees_main.pdf#page=26) | Prediction with arbitrary ancillary clients | [`FeatureRecords.targetJoint_projection_lower`](FormalDP/Papers/FederatedVanTrees/Regression/FeatureRates.lean#L428)<br>[`FeatureRecords.targetJoint_lower`](FormalDP/Papers/FederatedVanTrees/Regression/FeatureRates.lean#L349) |
 
 </details>
 
 ## Build and check
 
-Install Lean via elan, Git and Python 3.11 or newer. Run these commands from the repository root. Elan reads the [Lean version](lean-toolchain) and Lake uses the [locked dependencies](lake-manifest.json).
+Install Lean via elan, Git and Python 3.11 or newer. Run these commands from the repository root. Elan selects [Lean 4.37.1](lean-toolchain) and Lake uses the [locked dependencies](lake-manifest.json).
 
 ```sh
 lake exe cache get

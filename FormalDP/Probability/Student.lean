@@ -265,7 +265,7 @@ theorem studentLaw_probability (hp : 0 < p) {ν σ : ℝ} (hν : 0 < ν) (hσ : 
     (Eventually.of_forall fun x => (studentPDF_pos hp hν hσ x).le), studentPDF_integral hp hν hσ]
   simp
 
-theorem studentLaw_noAtoms (hp : 0 < p) (ν σ : ℝ) : NoAtoms (studentLaw p ν σ) := by
+theorem studentLaw_noAtoms (hp : 0 < p) (ν σ : ℝ) : NullSingletonClass (studentLaw p ν σ) := by
   letI : Nonempty (Fin p) := ⟨⟨0,hp⟩⟩
   unfold studentLaw
   infer_instance
@@ -360,7 +360,8 @@ theorem studentLocationLaw_probability (hp : 0 < p)
     {ν σ : ℝ} (hν : 0 < ν) (hσ : 0 < σ) (θ : E p) :
     IsProbabilityMeasure (studentLocationLaw ν σ θ) := by
   letI := studentLaw_probability hp hν hσ
-  exact Measure.isProbabilityMeasure_map (measurable_const.add measurable_id).aemeasurable
+  unfold studentLocationLaw
+  infer_instance
 
 theorem studentLocationLaw_density (ν σ : ℝ) (θ : E p) :
     studentLocationLaw ν σ θ =
@@ -383,7 +384,7 @@ theorem studentLocationLaw_centered_hasLaw (ν σ : ℝ) (θ : E p) :
   exact Measure.map_id
 
 theorem studentLocationLaw_noAtoms (hp : 0 < p) (ν σ : ℝ) (θ : E p) :
-    NoAtoms (studentLocationLaw ν σ θ) := by
+    NullSingletonClass (studentLocationLaw ν σ θ) := by
   letI : Nonempty (Fin p) := ⟨⟨0, hp⟩⟩
   rw [studentLocationLaw_density]
   infer_instance

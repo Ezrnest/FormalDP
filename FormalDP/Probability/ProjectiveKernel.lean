@@ -33,7 +33,7 @@ theorem exists_projective_probability_measure
   let e (n : ℕ) := MeasurableEquiv.IicProdIoc (X := Z) (Nat.le_succ n)
   let ρ (n : ℕ) := (P (Iic (n + 1))).map (e n).symm
   haveI : ∀ n, IsProbabilityMeasure (ρ n) := fun n =>
-    Measure.isProbabilityMeasure_map (e n).symm.measurable.aemeasurable
+    inferInstance
   have hfst (n : ℕ) : (ρ n).fst = P (Iic n) := by
     rw [Measure.fst, show ρ n = _ from rfl, Measure.map_map measurable_fst (e n).symm.measurable]
     exact (hP (Iic (n + 1)) (Iic n) (Iic_subset_Iic.mpr (Nat.le_succ n))).symm

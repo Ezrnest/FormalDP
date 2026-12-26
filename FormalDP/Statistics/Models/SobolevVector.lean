@@ -79,7 +79,8 @@ theorem vector_blocks (hd : 0 < d) (hα : 0 < α) (R : ℝ) :
   have hs : ∑ r, (θ r)^2 = ‖θ‖^2 := by simp [EuclideanSpace.norm_sq_eq]
   rw [hs, ← mul_assoc, mul_comm _ (‖θ‖^2)]
   rw [div_div] at hθ
-  exact ENNReal.ofReal_le_ofReal ((le_div_iff₀ (by positivity)).mp hθ)
+  have hpα : 0 < vectorBound α * (p : ℝ) ^ (2*α/d) := mul_pos hc (Real.rpow_pos_of_pos (by exact_mod_cast hp) _)
+  exact ENNReal.ofReal_le_ofReal ((le_div_iff₀ hpα).mp hθ)
 
 end Sobolev
 end FormalDP

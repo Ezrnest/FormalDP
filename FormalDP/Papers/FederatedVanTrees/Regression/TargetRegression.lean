@@ -209,9 +209,9 @@ theorem target (L : E r →L[ℝ] E p) (hr : 0 < r)
     rw [FederatedSample.restrict_info, show F.info (L θ) i = _ from hu, Matrix.mul_smul, Matrix.smul_mul]
     by_cases hi : i ∈ A
     · obtain ⟨h1,h2,_,h4⟩ := hrel i hi
-      rw [h1,h2,h4, ← Matrix.mul_assoc, hL, Matrix.one_mul, hL, show c i = _ from if_pos hi,
+      rw [h1,h2,h4, ← Matrix.mul_assoc, hL, Matrix.one_mul, hL, show c i = _ from ite_eq_left hi,
         inv_pow, mul_comm]
-    · rw [restrict_design _ hL _ (hother i hi), smul_zero, show c i = _ from if_neg hi, zero_smul]
+    · rw [restrict_design _ hL _ (hother i hi), smul_zero, show c i = _ from ite_eq_right hi, zero_smul]
   have hf := factor_pos C
   have hp := precision_nonneg hr' (Nat.cast_nonneg N) hβ
   have he' := capped_lower hr' ha (pow_pos hs 2) hf.le
@@ -315,9 +315,9 @@ theorem target_no_information (L : E r →L[ℝ] E p)
       (Metric.closedBall 0 1) (regressionLaw P σ) L.adjoint =
         if r = 0 then 0 else 1 := by
   rcases Nat.eq_zero_or_pos r with rfl | hr
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
     exact projectedMinimaxRisk_zero n hρ _ _ _
-  rw [if_neg hr.ne']
+  rw [ite_eq_right hr.ne']
   let u := EuclideanSpace.single (⟨0,hr⟩ : Fin r) (1:ℝ)
   apply target_null_direction P hP S hcov hσ hρ L hL u (by simp [u])
   intro i hn hb
@@ -325,7 +325,7 @@ theorem target_no_information (L : E r →L[ℝ] E p)
     rw [← hcov i ⟨0,hn⟩]
     exact designMoment_posSemidef _ (hP _ _)
   have he := restrict_design _ hL (S i) (h i hn hb)
-  apply (hs.dotProduct_mulVec_zero_iff _).mp
+  apply (hs.dotProduct_mulVec_zero_iff).mp
   rw [star_trivial, ← rectangularOperatorMatrix_mulVec,
     ← Matrix.vecMul_transpose, ← Matrix.dotProduct_mulVec, Matrix.vecMul_transpose,
     Matrix.mulVec_mulVec,

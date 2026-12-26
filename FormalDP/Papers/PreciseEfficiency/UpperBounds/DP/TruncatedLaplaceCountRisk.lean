@@ -96,7 +96,7 @@ theorem dpTruncatedLaplaceCount_iidOutputLaw_tendsto
         (categoricalLaw (q n)), by infer_instance⟩ : ProbabilityMeasure (E 1))) atTop
       (@nhds (ProbabilityMeasure (E 1)) ProbabilityMeasure.instTopologicalSpace
         (additiveNoiseBindProbabilityMeasure
-          (⟨(stdGaussian (E 1)).map A, Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩)
+          (⟨(stdGaussian (E 1)).map A, (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩)
           (centeredNoiseProbabilityMeasure (dpTruncatedLaplaceLimitNoise κ hκ hκ1)))) := by
   exact normalizedCategoricalCountNoiseMechanism_iidOutputLaw_tendsto q q₀ hq
     (fun n => dpTruncatedLaplaceNormalizedNoise (ε n) (δ n) (hεpos n) (hδpos n))

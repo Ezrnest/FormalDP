@@ -68,7 +68,7 @@ theorem encode_probability {θ : E p} (hθ : θ ∈ Θ) (i : ι) :
   letI : IsProbabilityMeasure (F.law θ i) := F.probability hθ i
   rw [show (F.encode e).law θ i = (F.law θ i).map (MeasurableEncoding.pi (e i)).encode from
     (F i).encode_law (e i) hθ]
-  exact Measure.isProbabilityMeasure_map (MeasurableEncoding.pi (e i)).measurable_encode.aemeasurable
+  exact (Measure.isProbabilityMeasure_map_iff (MeasurableEncoding.pi (e i)).measurable_encode.aemeasurable).mpr inferInstance
 
 theorem encode_data {θ : E p} (hθ : θ ∈ Θ) :
     Measure.pi ((F.encode e).law θ) = (Measure.pi (F.law θ)).map (dataEncoding e).encode := by

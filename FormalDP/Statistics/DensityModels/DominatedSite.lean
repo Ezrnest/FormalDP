@@ -28,15 +28,15 @@ theorem ae_parameter_gradient {Y : Type*} [MeasurableSpace Y]
   let g (y : Y) := gradient (fun t => f t y) θ
   change AEStronglyMeasurable (fun y => WithLp.toLp 2 (fun i : Fin p => g y i)) μ
   refine ((PiLp.continuous_toLp 2 _).measurable.comp_aemeasurable
-    (aemeasurable_pi_lambda _ fun i => ?_)).aestronglyMeasurable
+    (aemeasurable_pi_lambda fun i => ?_)).aestronglyMeasurable
   let b := EuclideanSpace.basisFun (Fin p) ℝ i
   let h (t : ℝ) (y : Y) :=
     if θ + t • b ∈ Θ then t⁻¹ • (f (θ + t • b) y - f θ y) else 0
   have hm (t : ℝ) : Measurable (h t) := by
     by_cases ht : θ + t • b ∈ Θ
-    · simp only [h, if_pos ht]
-      exact measurable_const.smul ((hf _ ht).sub (hf _ (interior_subset hθ)))
-    · simp only [h, if_neg ht, measurable_const]
+    · simp only [h, ite_eq_left ht]
+      exact measurable_const.fun_smul ((hf _ ht).fun_sub (hf _ (interior_subset hθ)))
+    · simp only [h, ite_eq_right ht, measurable_const]
   refine aemeasurable_of_tendsto_metrizable_ae (f := h) (𝓝[≠] (0 : ℝ))
     (fun t => (hm t).aemeasurable) ?_
   have hu : ∀ᶠ t : ℝ in 𝓝[≠] 0, θ + t • b ∈ Θ := by
@@ -157,7 +157,8 @@ theorem information_eq_sum_at {θ : E p} (hr : ∀ i, (M.record h i).RegularAt �
   let s (i) := (M.record h i).pointScore (hr i)
   have he : fisherInformation (independentScore (M.recordLaw θ) s) = M.information θ :=
     fisher_eq_scoreInformation _ Filter.EventuallyEq.rfl
-  rw [← he, independentScore_fisher]
+  rw [← he]
+  refine (independentScore_fisher (M.recordLaw θ) s).trans ?_
   exact Finset.sum_congr rfl fun i _ => (M.record h i).pointScore_fisher (hr i)
 
 theorem information_eq_sum (hΘ : MeasurableSet Θ) {θ : E p} (hθ : θ ∈ interior Θ) :

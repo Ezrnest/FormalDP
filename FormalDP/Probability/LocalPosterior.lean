@@ -88,10 +88,10 @@ theorem of_disintegration (η : Measure V) [IsProbabilityMeasure η]
     change μ.snd = η
     rw [← Measure.fst_map_swap, show μ.map Prod.swap = _ from h, Measure.fst_compProd]
   have hc : ⇑(condDistrib Prod.fst Prod.snd μ) =ᵐ[μ.map Prod.snd] ⇑(independentKernel Q) :=
-    condDistrib_ae_eq_of_measure_eq_compProd Prod.snd measurable_fst.aemeasurable (by rw [he]; exact h)
+    condDistrib_ae_eq_of_measure_eq_compProd measurable_snd.aemeasurable measurable_fst.aemeasurable (by rw [he]; exact h)
   have hi (i : ι) :
       ⇑(condDistrib (fun z => z.1 i) Prod.snd μ) =ᵐ[μ.map Prod.snd] ⇑(Q i) := by
-    have hu := condDistrib_comp (μ := μ) (mβ := ‹MeasurableSpace V›) Prod.snd measurable_fst.aemeasurable
+    have hu := condDistrib_comp (μ := μ) (mβ := ‹MeasurableSpace V›) measurable_snd.aemeasurable measurable_fst.aemeasurable
       (show Measurable (Function.eval (β := D) i) from measurable_pi_apply _)
     filter_upwards [hc,hu] with v hv hv'
     refine hv'.trans ?_
@@ -125,11 +125,12 @@ theorem disintegration (h : HasProductPosterior ν K) :
   let μ := Measure.pi ν ⊗ₘ K
   let Q (i : ι) := condDistrib (fun z => z.1 i) Prod.snd μ
   have hm : μ.map Prod.snd = (Measure.pi ν).bind K := Measure.snd_compProd _ _
-  refine ⟨Q, fun i => inferInstanceAs (IsMarkovKernel (condDistrib (fun z => z.1 i) Prod.snd μ)), ?_⟩
+  refine ⟨Q, fun i => by unfold Q; infer_instance, ?_⟩
   have hi : ⇑(condDistrib Prod.fst Prod.snd μ) =ᵐ[(Measure.pi ν).bind K] ⇑(independentKernel Q) :=
     h.condDistrib_pi
   rw [← Measure.compProd_congr hi, ← hm]
-  exact (compProd_map_condDistrib (μ := μ) (X := Prod.snd) measurable_fst.aemeasurable).symm
+  exact (compProd_map_condDistrib (μ := μ) (X := Prod.snd)
+    measurable_snd.aemeasurable measurable_fst.aemeasurable).symm
 
 variable {ν K} [∀ i, StandardBorelSpace (X i)]
 
@@ -139,14 +140,14 @@ theorem comap (h : HasProductPosterior ν K)
     (μ : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure (μ i)]
     (f : ∀ i, X i → D i) (hf : ∀ i, MeasurePreserving (f i) (μ i) (ν i)) :
     HasProductPosterior μ (K.comap (fun x i => f i (x i))
-      (measurable_pi_lambda _ fun i => (hf i).measurable.comp (measurable_pi_apply i))) := by
+      (Measurable.of_eval fun i => (hf i).measurable.comp (measurable_pi_apply i))) := by
   letI : ∀ i, Nonempty (X i) := fun i => nonempty_of_isProbabilityMeasure (μ i)
   let R (i) := condDistrib id (f i) (μ i)
   have he := LocalKernels.disintegrate_pi μ f (fun i => (hf i).measurable)
   rw [show (fun i => (μ i).map (f i)) = ν from funext fun i => (hf i).map_eq] at he
   obtain ⟨Q,hQ,hq⟩ := h.disintegration
   have hh := disintegrate_comap (fun (x : ∀ i, X i) i => f i (x i))
-    (measurable_pi_lambda _ fun i => (hf i).measurable.comp (measurable_pi_apply i))
+    (Measurable.of_eval fun i => (hf i).measurable.comp (measurable_pi_apply i))
     K (localKernels R) (independentKernel Q) he hq
   rw [LocalKernels.comp_independent] at hh
   exact of_disintegration μ _ ((Measure.pi ν).bind K) (fun i => R i ∘ₖ Q i) hh
@@ -158,10 +159,10 @@ theorem preprocess
     (f : ∀ i, X i → D i) (hf : ∀ i, Measurable (f i))
     (μ : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure (μ i)] :
     HasProductPosterior μ (K.comap (fun x i => f i (x i))
-      (measurable_pi_lambda _ fun i => (hf i).comp (measurable_pi_apply i))) := by
+      (Measurable.of_eval fun i => (hf i).comp (measurable_pi_apply i))) := by
   let ν := fun i => (μ i).map (f i)
   letI (i : ι) : IsProbabilityMeasure (ν i) :=
-    Measure.isProbabilityMeasure_map (hf i).aemeasurable
+    inferInstance
   exact (h ν).comap μ f (fun i => ⟨hf i, rfl⟩)
 
 end HasProductPosterior

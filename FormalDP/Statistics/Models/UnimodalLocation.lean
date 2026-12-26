@@ -189,7 +189,7 @@ theorem central_derivative_eq {U : Set (E 1)}
         (-deriv D.density (x - M.center 0)) (M.center 0 + (0 : ℝ) * h 0) := by
       simpa only [zero_mul, add_zero, D.density_mul_score] using
         D.density_hasDerivAt_location (M.center 0) x hx
-    have hd := hout.comp 0 hp
+    have hd := hout.comp_of_eq 0 hp rfl
     apply hd.congr_of_eventuallyEq
     filter_upwards [M.parameterLine_eventually_eq h] with t ht
     simp [f, ht, PiLp.add_apply, PiLp.smul_apply]

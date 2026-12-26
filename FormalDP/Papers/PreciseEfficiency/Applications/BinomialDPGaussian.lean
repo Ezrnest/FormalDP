@@ -49,7 +49,7 @@ def binomialDPAncillaryGaussianLaw (lam : ℝ≥0) : Measure (E 2) :=
 
 instance binomialDPAncillaryGaussianLaw_probability (lam : ℝ≥0) :
     IsProbabilityMeasure (binomialDPAncillaryGaussianLaw lam) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+  (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
 
 /-- The product of the efficient Gaussian coordinate and both ancillary
 coordinates, in the manuscript's (u,r₁,r₂) order. -/
@@ -59,7 +59,7 @@ def binomialDPCountGaussianLaw (lam : ℝ≥0) (m : ℝ) : Measure (E 3) :=
 
 instance binomialDPCountGaussianLaw_probability (lam : ℝ≥0) (m : ℝ) :
     IsProbabilityMeasure (binomialDPCountGaussianLaw lam m) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+  (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
 
 private theorem binomialDPAncillaryGaussianLaw_charFun (lam : ℝ≥0) (t : E 2) :
     charFun (binomialDPAncillaryGaussianLaw lam) t =

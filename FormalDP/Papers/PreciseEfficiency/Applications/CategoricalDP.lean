@@ -82,7 +82,7 @@ theorem dpCategorical_finiteConfiguration_value {d : ℕ} {κ lam : ℝ}
   let A := Real.sqrt lam • categoricalCountCovarianceFactor q
   let N := (standardGaussianProfileNoise d).mapLinearNoise A
   let P : ProbabilityMeasure G :=
-    (centeredNoiseProbabilityMeasure N).map countStateCenteredEmbedding_measurable.aemeasurable
+    (centeredNoiseProbabilityMeasure N).map countStateCenteredEmbedding
   have hP : (P : Measure G) = (N.law).map countStateCenteredEmbedding := rfl
   letI : IsGaussian (P : Measure G) := by
     rw [hP]
@@ -204,7 +204,7 @@ theorem dpCategoricalHistogramRaw_apply
       (A.noise : Measure (CountChannelCentered (Option (Fin d)))).map
         (fun z => (n : ℝ)⁻¹ • categoricalCountVector S +
           ((n : ℝ) * η)⁻¹ • countStateCenteredEquiv.symm z) := by
-  simp only [dpCategoricalHistogramRaw, if_neg hne, Mechanism.postprocess_apply,
+  simp only [dpCategoricalHistogramRaw, ite_eq_right hne, Mechanism.postprocess_apply,
     FiniteDimensionalCenteredNoise.mechanism_apply,
     FiniteDimensionalCenteredNoise.noiseKernel_apply,
     FiniteDimensionalCenteredNoise.translatedLaw, CenteredAdditiveProfile.linearNoise]
@@ -271,7 +271,7 @@ theorem dpCategoricalHistogramRaw_risk
   let N := A.linearNoise countStateCenteredEquiv.symm.toContinuousLinearMap
   have hn : (n : ℝ) ≠ 0 := (mul_ne_zero_iff.mp hne).1
   have hη : η ≠ 0 := (mul_ne_zero_iff.mp hne).2
-  rw [dpCategoricalHistogramRaw, if_neg hne,
+  rw [dpCategoricalHistogramRaw, ite_eq_right hne,
     mechanismRisk_postprocess _ _ _ _ _ (measurable_quadraticLoss W q.val)]
   have hr := N.mechanismRisk_affine_noise_quadratic_of_mean W hW
     (iidLaw (closedCategoricalLaw q) n) (fun S => categoricalCountVector S)
@@ -334,7 +334,8 @@ theorem dpCategoricalHistogram_output_simplex
   have hpre : proj ⁻¹' closedCategoricalSimplex d = univ := by
     apply Set.eq_univ_iff_forall.mpr
     intro x
-    exact weightedCompactProjection_mem W hW _ _ _ x
+    exact weightedCompactProjection_mem W hW (closedCategoricalSimplex_isCompact d)
+      (closedCategoricalSimplex_nonempty d) (closedCategoricalSimplex_convex d) x
   change ((dpCategoricalHistogramRaw A n η).postprocess proj hm).kernel S _ = _
   rw [Mechanism.postprocess_apply, Measure.map_apply hm
     (closedCategoricalSimplex_isCompact d).isClosed.measurableSet, hpre]

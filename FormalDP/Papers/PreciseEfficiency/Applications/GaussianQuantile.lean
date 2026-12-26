@@ -63,11 +63,11 @@ theorem gaussianQuantileResidual_zero_set_ae (zα a : ℝ) :
     ∀ᵐ z : ℝ ∂gaussianReal 0 1, gaussianQuantileResidual zα a z ≠ 0 := by
   rw [ae_iff]
   have hfinite := gaussianQuantileResidual_zero_set_finite zα a
-  letI : NoAtoms (gaussianReal 0 1) := noAtoms_gaussianReal (by norm_num)
+  letI : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal (by norm_num)
   have hzero : gaussianReal 0 1
       {z : ℝ | gaussianQuantileResidual zα a z = 0} = 0 :=
     hfinite.measure_zero (gaussianReal 0 1)
-  simpa only [Set.mem_setOf_eq, not_ne_iff] using hzero
+  simpa only [Set.mem_ofPred_eq, not_ne_iff] using hzero
 
 theorem gaussianQuantileResidual_abs_hasDerivAt
     (zα a z : ℝ) (hz : gaussianQuantileResidual zα a z ≠ 0) :
@@ -759,8 +759,8 @@ theorem gaussianQuantileResidualSign_scoreOperator_apply
     change ⟪∑ i : Fin 2, gaussianLocationScaleCoordinate μ σ i x •
         EuclideanSpace.basisFun (Fin 2) ℝ i, h⟫ = _
     simp only [Fin.sum_univ_two, inner_add_left, real_inner_smul_left,
-      gaussianLocationScaleCoordinate, if_pos rfl,
-      if_neg (by norm_num : (1 : Fin 2) ≠ 0), EuclideanSpace.basisFun_apply,
+      gaussianLocationScaleCoordinate, ite_eq_left rfl,
+      ite_eq_right (by norm_num : (1 : Fin 2) ≠ 0), EuclideanSpace.basisFun_apply,
       EuclideanSpace.inner_single_left, Pi.single_apply, if_true, if_false]
     dsimp [gaussianLocationScaleStandardize]
     field_simp [hσ.ne']
@@ -917,7 +917,7 @@ theorem gaussianQuantileResidualSign_gram_eq_pullback
   · intro h
     rw [gram_inner, gaussianQuantileResidualSign_scoreOperator_apply hσ
       hstationary h, real_inner_self_eq_norm_sq]
-    rw [ContinuousLinearMap.smul_apply, inner_smul_right,
+    rw [smul_apply, inner_smul_right,
       gaussianQuantilePullbackWeight_quadratic]
     rw [Real.norm_eq_abs, sq_abs]
     ring
@@ -1128,12 +1128,12 @@ theorem gaussianQuantile_extendedInverseLoss_eq_rank_one
     refine ⟨?_, ?_⟩
     · simp [hB.1]
     · intro h
-      rw [ContinuousLinearMap.smul_apply, inner_smul_right]
+      rw [smul_apply, inner_smul_right]
       exact mul_nonneg (sq_nonneg c) (hB.2 h)
   let v : E 2 := (c ^ 2 * n)⁻¹ • g
   have hv : (c ^ 2 • B) v = g := by
     dsimp [v, g, B, n]
-    rw [ContinuousLinearMap.smul_apply, map_smul,
+    rw [smul_apply, map_smul,
       gaussianQuantilePullbackWeight_gradient]
     simp only [smul_smul, one_smul, starRingEnd_apply, star_trivial]
     field_simp [ne_of_gt hcn, hden]

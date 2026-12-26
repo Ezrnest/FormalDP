@@ -73,7 +73,7 @@ theorem recordMinimax_eq_real (Q : (i : ι) → Fin (n i) → Measure X)
     (fun f i j => ScalarObservation.regression (Q i j) σ f.eval)
     (fun _ _ => ScalarObservation.pair X)
     (fun f _ _ _ =>
-      Measure.isProbabilityMeasure_map (FeatureRegression.observe_measurable f.measurable).aemeasurable)
+      (Measure.isProbabilityMeasure_map_iff (FeatureRegression.observe_measurable f.measurable).aemeasurable).mpr inferInstance)
     (fun f _ i j => ScalarObservation.regression_map (Q i j) σ f.measurable)
 
 end SobolevRegression

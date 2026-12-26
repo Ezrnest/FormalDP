@@ -130,7 +130,7 @@ private theorem probabilityTVLimitReal_finset_le
   have hsum : Tendsto
       (fun n => ∑ i ∈ Finset.range k, (μ n : Measure Z).real (f i)) atTop
       (𝓝 (∑ i ∈ Finset.range k, probabilityTVLimitReal μ (f i))) := by
-    apply tendsto_finset_sum
+    apply tendsto_finsetSum
     intro i hi
     exact probabilityTVLimitReal_tendsto hμ (f i) (hf i)
   have hle : ∀ n,
@@ -374,7 +374,7 @@ private theorem probabilityTVLimitReal_iUnion
     have hsumT : Tendsto
         (fun n => ∑ i ∈ Finset.range K, (μ n : Measure Z).real (f i)) atTop
           (𝓝 (∑ i ∈ Finset.range K, probabilityTVLimitReal μ (f i))) := by
-      apply tendsto_finset_sum
+      apply tendsto_finsetSum
       intro i hi
       exact probabilityTVLimitReal_tendsto hμ (f i) (hf i)
     have hsumEventually : ∀ᶠ n in atTop,

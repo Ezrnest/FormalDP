@@ -96,7 +96,7 @@ theorem domain_of_feasible {B : Alloc} (hb : B ∈ D.feasible) :
   letI : PolishSpace Mat := inferInstanceAs (PolishSpace (Fin p → Fin p → ℝ))
   intro i
   constructor
-  · have h := ((hb i).1.measurable.indicator hm).comp (measurable_subtype_coe (p := (· ∈ S)))
+  · have h := ((hb i).1.measurable.indicator hm).comp (measurable_subtypeVal (p := (· ∈ S)))
     convert! h.stronglyMeasurable using 1
     funext θ
     by_cases hθ : θ.val ∈ U <;> simp [hθ]

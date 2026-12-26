@@ -252,7 +252,6 @@ theorem retained_resources_preserve_scale_and_share
           (M k / N k) * (η k / ρ k) * (N k * ρ k / (1 + N k * ρ k))))
         atTop (𝓝 β) := by
       convert hnum.div hden one_ne_zero using 1
-      · funext k; rfl
       · simp
     apply h.congr'
     filter_upwards [hN, hM, hρ, hη] with k hn hm hr he
@@ -568,7 +567,7 @@ theorem transition_commonScale_conversion {n : ℕ} (hn : 0 < n) {ρ : ℝ} (hρ
   have hnp : 0 < (n : ℝ) := by exact_mod_cast hn
   have ht : 0 < privacyLocalRate n ρ := by unfold privacyLocalRate; positivity
   have hs := commonVarianceScale_pos hnp (sq_pos_of_pos ht)
-  apply (eq_div_iff hs.ne').mpr
+  rw [← div_eq_mul_inv, eq_div_iff hs.ne']
   unfold commonVarianceScale privacyLocalRate
   rw [mul_pow, Real.sq_sqrt hρ.le]
   field_simp
@@ -728,7 +727,7 @@ theorem privacy_commonScale_conversion {n : ℕ} (hn : 0 < n) {ρ : ℝ} (hρ : 
   have hnp : 0 < (n : ℝ) := by exact_mod_cast hn
   have ht : 0 < privacyLocalRate n ρ := by unfold privacyLocalRate; positivity
   have hs := commonVarianceScale_pos hnp (sq_pos_of_pos ht)
-  apply (eq_div_iff hs.ne').mpr
+  rw [← div_eq_mul_inv, eq_div_iff hs.ne']
   unfold commonVarianceScale privacyLocalRate
   rw [mul_pow, Real.sq_sqrt hρ.le]
   field_simp

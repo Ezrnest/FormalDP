@@ -240,18 +240,24 @@ private theorem exists_binomialCount_neighbor_coupling_ordered (n : ℕ) (p q : 
       PMF.map_apply, tsum_fintype, Fintype.sum_prod_type, bernoulliSampleLaw_map_positiveCount_singleton]
     simp only [P, PMF.ofFintype_apply]
     rw [Finset.sum_comm]
-    simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true]
-    rw [← ENNReal.ofReal_sum_of_nonneg (fun j _ => hW (i, j))]
-    simp [W, binomialNeighborWeight_sum_right]
+    rw [← binomialNeighborWeight_sum_right n p q i, ENNReal.ofReal_sum_of_nonneg (fun j _ => hW (i, j))]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [Finset.sum_eq_single_of_mem i (Finset.mem_univ _)]
+    · simp [W]
+    · intro x _ hx
+      simp [Ne.symm hx]
   · apply Measure.ext_of_singleton
     intro j
     rw [PMF.toMeasure_map _ _ measurable_snd, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _),
       PMF.map_apply, tsum_fintype, Fintype.sum_prod_type_right, bernoulliSampleLaw_map_positiveCount_singleton]
     simp only [P, PMF.ofFintype_apply]
     rw [Finset.sum_comm]
-    simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true]
-    rw [← ENNReal.ofReal_sum_of_nonneg (fun i _ => hW (i, j))]
-    simp [W, binomialNeighborWeight_sum_left]
+    rw [← binomialNeighborWeight_sum_left n p q j, ENNReal.ofReal_sum_of_nonneg (fun i _ => hW (i, j))]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ _)]
+    · simp [W]
+    · intro x _ hx
+      simp [Ne.symm hx]
   · rw [ae_iff]
     let bad := (Finset.univ.filter fun z : Fin (n + 1) × Fin (n + 1) =>
         ¬ (z.1.val ≤ z.2.val ∧ z.2.val ≤ z.1.val + 1))
@@ -284,7 +290,7 @@ theorem exists_binomialCount_neighbor_coupling (n : ℕ) (p q : Icc (0 : ℝ) 1)
   · rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hqp)] at hwidth
     obtain ⟨μ, hμ, hfst, hsnd, h⟩ := exists_binomialCount_neighbor_coupling_ordered n q p
       hq.1 hqp hp.2 hwidth
-    refine ⟨μ.map Prod.swap, Measure.isProbabilityMeasure_map measurable_swap.aemeasurable, ?_, ?_, ?_⟩
+    refine ⟨μ.map Prod.swap, (Measure.isProbabilityMeasure_map_iff measurable_swap.aemeasurable).mpr inferInstance, ?_, ?_, ?_⟩
     · rwa [Measure.map_map measurable_fst measurable_swap]
     · rwa [Measure.map_map measurable_snd measurable_swap]
     · apply (ae_map_iff measurable_swap.aemeasurable MeasurableSet.of_discrete).2

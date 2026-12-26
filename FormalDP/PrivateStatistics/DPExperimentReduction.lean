@@ -1,3 +1,4 @@
+import FormalDP.Probability.UniformPMF
 import FormalDP.PrivateStatistics.ExperimentReduction
 import FormalDP.Privacy.ApproximateDP
 
@@ -82,7 +83,7 @@ theorem Mechanism.exists_frozenPartition_isApproxDP
       ∀ c, N.kernel c = M.kernel ∘ₘ Measure.pi (fun i => P[|f ⁻¹' {c i}]) := by
   letI (c : C) : IsProbabilityMeasure P[|f ⁻¹' {c}] :=
     cond_isProbabilityMeasure (hpos c)
-  letI : IsProbabilityMeasure (P.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  letI : IsProbabilityMeasure (P.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   refine ⟨M.frozenCell (fun c => P[|f ⁻¹' {c}]),
     M.frozenCell_isApproxDP _ hε hδ hM, ?_, ?_⟩
   · exact M.frozenCell_iidLaw _ _ P (cellKernel_conditional_mix P f hf)
@@ -107,7 +108,7 @@ theorem Mechanism.symmetrize_isApproxDP
     IsApproxDP M.symmetrize ε δ := by
   intro S T hST A hA
   rw [M.symmetrize_event S hA, M.symmetrize_event T hA]
-  let π : Measure (Equiv.Perm (Fin n)) := (PMF.uniformOfFintype _).toMeasure
+  let π : Measure (Equiv.Perm (Fin n)) := (uniformOfFintype _).toMeasure
   letI : IsProbabilityMeasure π := by
     dsimp [π]
     infer_instance
@@ -121,7 +122,7 @@ theorem Mechanism.symmetrize_isApproxDP
   change (∫⁻ σ, u σ ∂π) ≤ approxDPFactor ε * (∫⁻ σ, v σ ∂π) +
     approxDPDefect δ at hm
   simp only [lintegral_fintype] at hm
-  simpa [π, u, v, PMF.uniformOfFintype_apply] using hm
+  simpa [π, u, v, uniformOfFintype_apply] using hm
 
 /-! The count channel inherits the same event-wise DP inequality on every
 attainable pair of neighboring count profiles. -/

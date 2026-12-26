@@ -61,7 +61,7 @@ theorem categoricalCountVectorLaplaceRelease_kernel_eq_pi_map
       (categoricalCountCoordinate_measurable (n := n) j)
       (ε / (d : ℝ))⁻¹).markov
   rw [Kernel.finiteProd_eq_pi_laplace d _ hmarkov S]
-  congr 1
+  apply congrArg (Measure.map (fun z : Fin d → ℝ => WithLp.toLp 2 z))
   apply congrArg Measure.pi
   funext j
   rw [laplaceRelease_apply]

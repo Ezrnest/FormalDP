@@ -336,8 +336,8 @@ theorem categoricalDQM_fisher (θ : stratifiedBinaryDomain m) :
     ← D.massInformation_matrix θ]
   ext i j
   simp only [finiteProbabilityInformation]
-  rw [Matrix.mul_apply]
-  conv_rhs => rw [Matrix.mul_apply]
+  conv_lhs => erw [Matrix.mul_apply]
+  conv_rhs => erw [Matrix.mul_apply]
   simp only [Matrix.mul_diagonal, Matrix.transpose_apply, D.categoricalParameter_weight]
   exact e.symm.sum_comp (fun x =>
     D.massDerivativeMatrix x i * (D.recordWeight (stratifiedBinaryInteriorParameter θ) x)⁻¹ *

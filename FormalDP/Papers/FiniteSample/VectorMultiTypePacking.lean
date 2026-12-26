@@ -217,16 +217,16 @@ private theorem iid_packing_count_tail {A : Type*} [MeasurableSpace A]
     (iidLaw P d).real {x | (datasetCounts (fun i => g (x i)) true : ℝ) < (d : ℝ) * τ / 2} ≤
       Real.exp (-(d : ℝ) * τ ^ 2 / 2) := by
   let Q := P.map g
-  letI : IsProbabilityMeasure Q := Measure.isProbabilityMeasure_map hg.aemeasurable
+  letI : IsProbabilityMeasure Q := (Measure.isProbabilityMeasure_map_iff hg.aemeasurable).mpr inferInstance
   let f (x : Dataset A d) : DatasetCountProfile Bool d :=
     datasetCountProfile (fun i => g (x i))
   have hf : Measurable f :=
     (measurable_of_finite (datasetCountProfile (n := d))).comp
-      (measurable_pi_lambda _ (fun i => hg.comp (measurable_pi_apply i)))
+      (Measurable.of_eval (fun i => hg.comp (measurable_pi_apply i)))
   have hmap : (iidLaw P d).map f = iidCountLaw Q d := by
     change (iidLaw P d).map (datasetCountProfile ∘ (fun x : Dataset A d => fun i => g (x i))) = _
     have hVec : Measurable (fun x : Dataset A d => fun i => g (x i)) :=
-      measurable_pi_lambda _ (fun i => hg.comp (measurable_pi_apply i))
+      Measurable.of_eval (fun i => hg.comp (measurable_pi_apply i))
     rw [← Measure.map_map (measurable_of_finite (datasetCountProfile (X := Bool) (n := d))) hVec,
       iidLaw_map P d g hg]
     rfl
@@ -302,13 +302,14 @@ private theorem exists_vectorSign_table_separation (d k M : ℕ) (hd : 0 < d) (h
         apply Finset.sum_le_sum
         intro i _
         by_cases hi : g (w i) = true
-        · simp only [if_pos hi, mul_one]
+        · simp only [ite_eq_left hi, mul_one]
           exact of_decide_eq_true hi
-        · simp only [if_neg hi, mul_zero]
+        · simp only [ite_eq_right hi, mul_zero]
           exact hs u v (w i)
       have hsub : bad (u,v) ⊆ {w | (datasetCounts (fun i => g (w i)) true : ℝ) < (d : ℝ) * τ / 2} := by
         intro w hw
         change (∑ i : Fin d, s u v (w i)) < ((d : ℝ) * τ / 2) * r u v at hw
+        change (datasetCounts (fun i => g (w i)) true : ℝ) < (d : ℝ) * τ / 2
         apply (mul_lt_mul_iff_right₀ (hr u v h)).mp
         calc
           _ ≤ ∑ i, s u v (w i) := hcount w
@@ -463,7 +464,7 @@ private theorem clippedPackingRow_small_ball {k M : ℕ} (hk : 0 < k) {h : ℝ}
     apply Or.inl
     change (hammingDist u v : ℝ) * h ^ 2 ≤
       (packingClip (h * packingRowSum u x) - packingClip (h * packingRowSum v x)) ^ 2
-    rw [he (le_of_not_gt hb), he (le_of_not_gt hc), ← mul_sub, mul_pow,
+    rw [he (t := packingRowSum u x) (le_of_not_gt hb), he (t := packingRowSum v x) (le_of_not_gt hc), ← mul_sub, mul_pow,
       show packingRowSum u x - packingRowSum v x = packingDifference u v x by
         unfold packingRowSum packingDifference
         rw [Finset.sum_sub_distrib], mul_comm _ (h ^ 2)]

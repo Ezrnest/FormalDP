@@ -76,7 +76,7 @@ reduction, even those with no measurability assumptions. -/
 theorem model_total (B : Alloc) :
     (F.model π).total π B = F.total π B := by
   unfold CompactSample.total total allocationInformation
-  congr 1
+  apply congrArg (π.information + ·)
   ext i j
   apply integral_congr_ae
   filter_upwards [π.ae_interior] with θ hθ

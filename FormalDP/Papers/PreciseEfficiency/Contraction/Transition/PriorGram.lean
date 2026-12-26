@@ -45,7 +45,7 @@ theorem Mechanism.countDifference_split (M : Mechanism (Option (Fin d)) Y n)
     (z : DatasetCountProfile (Option (Fin d)) n × Y) :
     M.countDifference q a z = countPriorDifference q a z.1 + M.countPrivacyDifference q a z := by
   by_cases hc : 0 < z.1.val none
-  · simp only [countDifference, countPriorDifference, countPrivacyDifference, dif_pos hc, if_pos hc]
+  · simp only [countDifference, countPriorDifference, countPrivacyDifference, dite_eq_left hc, ite_eq_left hc]
     ring
   · simp [countDifference, countPriorDifference, countPrivacyDifference, hc]
 
@@ -54,11 +54,11 @@ theorem Mechanism.countPrivacyDifference_measurable (M : Mechanism (Option (Fin 
     (q : CategoricalParameter d) (a : Fin d) (c : DatasetCountProfile (Option (Fin d)) n) :
     Measurable (fun y => M.countPrivacyDifference q a (c, y)) := by
   by_cases hc : 0 < c.val none
-  · simp only [countPrivacyDifference, dif_pos hc]
+  · simp only [countPrivacyDifference, dite_eq_left hc]
     have hl := (Measure.measurable_rnDeriv
       (M.countChannel (countShift c none (some a) (by simp) hc)) (M.countChannel c)).ennreal_toReal
     fun_prop
-  · simp only [countPrivacyDifference, dif_neg hc]
+  · simp only [countPrivacyDifference, dite_eq_right hc]
     exact measurable_const
 
 /-- Finite zCDP bounds imply L² integrability of each conditional privacy component.
@@ -81,7 +81,7 @@ theorem Mechanism.countPrivacyDifference_memLp (M : Mechanism (Option (Fin d)) Y
         (categoricalWeight q.val none * ((c.val (some a) : ℝ) + 1))) using 1
     funext y
     simp [countPrivacyDifference, hc, likelihoodRatio, c']
-  · simpa only [countPrivacyDifference, dif_neg hc] using (memLp_const (0 : ℝ) (p := 2) (μ := M.countChannel c))
+  · simpa only [countPrivacyDifference, dite_eq_right hc] using (memLp_const (0 : ℝ) (p := 2) (μ := M.countChannel c))
 
 /-- Conditioning on the count makes the privacy component mean zero. -/
 theorem Mechanism.countPrivacyDifference_centered (M : Mechanism (Option (Fin d)) Y n)
@@ -94,7 +94,7 @@ theorem Mechanism.countPrivacyDifference_centered (M : Mechanism (Option (Fin d)
     have hi : Integrable (fun y => ((M.countChannel c').rnDeriv (M.countChannel c) y).toReal) (M.countChannel c) :=
       (integrable_toReal_rnDeriv_mul_iff ha).mpr (integrable_const (1 : ℝ)) |>.congr
         (Filter.Eventually.of_forall (fun y => mul_one _))
-    simp only [countPrivacyDifference, dif_pos hc]
+    simp only [countPrivacyDifference, dite_eq_left hc]
     rw [integral_const_mul, integral_sub hi (integrable_const (1 : ℝ))]
     have he := likelihoodRatio_integral (M.countChannel c') (M.countChannel c) ha
     change (∫ y, ((M.countChannel c').rnDeriv (M.countChannel c) y).toReal ∂(M.countChannel c)) = 1 at he
@@ -304,7 +304,7 @@ theorem countPriorDifference_linearization (q : CategoricalParameter d)
   have hq0 := (categoricalWeight_pos q none).ne'
   have hqa := (categoricalWeight_pos q (some a)).ne'
   have hm : (c.val (some a) : ℝ) + 1 ≠ 0 := by positivity
-  simp only [countPriorDifference, if_pos hc, countPriorLinear, countPriorRemainder, centeredCountCoordinate]
+  simp only [countPriorDifference, ite_eq_left hc, countPriorLinear, countPriorRemainder, centeredCountCoordinate]
   field_simp
   ring
 

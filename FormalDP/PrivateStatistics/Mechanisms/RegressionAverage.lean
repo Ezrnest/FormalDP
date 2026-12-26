@@ -70,7 +70,7 @@ theorem coordinate (j : Fin p) :
   have hi := contribution_mem V f σ hV j
   refine MeanVariance.map (T := observe f.eval) (μ := input μ σ) ?_ (observe_measurable f.measurable)
     ((show Measurable (fun z : E p => z j) by fun_prop).comp (measurable_statistic V))
-  refine ⟨hi,?_,variance_le_expectation_sq hi.1⟩
+  refine ⟨hi,?_,variance_le_expectation_sq hi.aestronglyMeasurable⟩
   change (∫ z, contribution V f z j ∂input μ σ) = _
   rw [input,integral_prod _ (hi.integrable (by norm_num)),V.coefficient]
   apply integral_congr_ae
@@ -96,7 +96,7 @@ theorem initial_error (hk : 0 < k) :
     (∫⁻ y, ENNReal.ofReal (‖empiricalAverage (statistic V) k y - V.coefficients f‖^2)
       ∂iidLaw (law μ σ f.eval) k) ≤ ENNReal.ofReal (D^2 * (‖f.toLp‖^2 + σ^2) / k) := by
   haveI : IsProbabilityMeasure (law μ σ f.eval) :=
-    Measure.isProbabilityMeasure_map (observe_measurable f.measurable).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (observe_measurable f.measurable).aemeasurable).mpr inferInstance
   have hm (j : Fin p) : MeanVariance (iidLaw (law μ σ f.eval) k)
       (fun z => empiricalAverage (statistic V) k z j) (V.coefficients f j)
       ((∫ z, (contribution V f z j)^2 ∂input μ σ) / k) := by
@@ -124,7 +124,7 @@ theorem error (hf : ‖f.toLp‖ ≤ R) (hk : 0 < k) (hn : 0 < n) (hρ : 0 < ρ)
       ENNReal.ofReal (D^2 * (R^2 + σ^2) / k + 2*p*R^2 / ((n:ℝ)^2 * ρ) +
         ‖V.synthesis (V.coefficients f) - f.toLp‖^2) := by
   haveI : IsProbabilityMeasure (law μ σ f.eval) :=
-    Measure.isProbabilityMeasure_map (observe_measurable f.measurable).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (observe_measurable f.measurable).aemeasurable).mpr inferInstance
   let P := iidLaw (law μ σ f.eval) k
   let T := (iidLaw P n).bind (release V R k n ρ).kernel
   haveI : IsProbabilityMeasure P := by unfold P; infer_instance

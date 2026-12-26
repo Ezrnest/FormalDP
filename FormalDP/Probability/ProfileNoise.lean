@@ -176,8 +176,9 @@ def translatedLaw (a : E d) : Measure (E d) :=
   N.law.map (fun z => a + z)
 
 instance translatedLaw_probability (a : E d) :
-    IsProbabilityMeasure (N.translatedLaw a) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+    IsProbabilityMeasure (N.translatedLaw a) := by
+  unfold translatedLaw
+  infer_instance
 
 theorem translatedLaw_apply (a : E d) :
     N.translatedLaw a = N.law.map (fun z => a + z) := rfl
@@ -211,8 +212,9 @@ theorem translatedLaw_secondMoment (a : E d) :
 def scaledLaw (c : ℝ) : Measure (E d) :=
   N.law.map (fun z => c • z)
 
-instance scaledLaw_probability (c : ℝ) : IsProbabilityMeasure (N.scaledLaw c) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+instance scaledLaw_probability (c : ℝ) : IsProbabilityMeasure (N.scaledLaw c) := by
+  unfold scaledLaw
+  infer_instance
 
 theorem scaledLaw_centered (c : ℝ) :
     (∫ z : E d, z ∂N.scaledLaw c) = 0 := by
@@ -226,14 +228,9 @@ def scaledNoise (c : ℝ) : FiniteDimensionalCenteredNoise d where
   law := N.scaledLaw c
   probability := inferInstance
   memLp_two := by
-    refine ⟨by fun_prop, ?_⟩
-    rw [scaledLaw, eLpNorm_map_measure (by fun_prop) (by fun_prop)]
-    have hfun : (fun z : E d => z) ∘ (fun z => c • z) =
-        c • (fun z : E d => z) := by
-      funext z
-      simp
-    rw [hfun, eLpNorm_const_smul]
-    exact ENNReal.mul_lt_top (by simp) N.memLp_two.2
+    unfold scaledLaw
+    rw [memLp_map_measure_iff (by fun_prop) (by fun_prop)]
+    exact N.memLp_two.const_smul c
   centered := N.scaledLaw_centered c
 
 @[simp] theorem scaledNoise_law (c : ℝ) :
@@ -246,15 +243,10 @@ def scaledNoise (c : ℝ) : FiniteDimensionalCenteredNoise d where
 def mapLinearNoise {e : ℕ} (L : E d →L[ℝ] E e) :
     FiniteDimensionalCenteredNoise e where
   law := N.law.map L
-  probability := Measure.isProbabilityMeasure_map (by fun_prop)
+  probability := inferInstance
   memLp_two := by
-    refine ⟨by fun_prop, ?_⟩
-    rw [eLpNorm_map_measure (by fun_prop) (by fun_prop)]
-    have hfun : (fun z : E e => z) ∘ L = fun z : E d => L z := by
-      funext z
-      rfl
-    rw [hfun]
-    exact (N.memLp_two.continuousLinearMap_comp L).2
+    rw [memLp_map_measure_iff (by fun_prop) (by fun_prop)]
+    exact N.memLp_two.continuousLinearMap_comp L
   centered := by
     rw [integral_map (by fun_prop) (by fun_prop)]
     rw [L.integral_comp_comm N.integrable_id]
@@ -435,7 +427,7 @@ theorem standardGaussianProfileNoise_secondMoment (d : ℕ) :
 /- The normalized κ=0 scalar candidate, represented on `E 1` by one coordinate. -/
 def uniformProfileNoise : FiniteDimensionalCenteredNoise 1 where
   law := uniformHalfLaw.map (fun x : ℝ => euclideanCoordinateEquiv 1 (fun _ => x))
-  probability := Measure.isProbabilityMeasure_map (by fun_prop)
+  probability := inferInstance
   memLp_two := by
     let f : ℝ → E 1 := fun x => euclideanCoordinateEquiv 1 (fun _ => x)
     have hf : Measurable f := by fun_prop
@@ -530,7 +522,7 @@ def truncatedLaplaceProfileNoise (κ L : ℝ) (hκ : 0 < κ) (hL : 0 < L) :
   probability := by
     letI : IsProbabilityMeasure (truncatedLaplaceLaw κ L) :=
       truncatedLaplaceLaw_isProbability κ L hκ hL
-    exact Measure.isProbabilityMeasure_map (by fun_prop)
+    exact inferInstance
   memLp_two := by
     letI : IsProbabilityMeasure (truncatedLaplaceLaw κ L) :=
       truncatedLaplaceLaw_isProbability κ L hκ hL
@@ -685,7 +677,7 @@ def laplaceRateProfileNoise (κ : ℝ) (hκ : 0 < κ) :
     FiniteDimensionalCenteredNoise 1 where
   law := (laplaceLocationLaw 0 κ⁻¹).map
     (fun x : ℝ => euclideanCoordinateEquiv 1 (fun _ => x))
-  probability := Measure.isProbabilityMeasure_map (by fun_prop)
+  probability := inferInstance
   memLp_two := by
     let f : ℝ → E 1 := fun x => euclideanCoordinateEquiv 1 (fun _ => x)
     have hf : Measurable f := by fun_prop
@@ -931,7 +923,7 @@ theorem input_sub_fourthMoment_le_of_fourthMoment_le
       rw [lintegral_const]
       simp only [IsProbabilityMeasure.measure_univ, mul_one]
       simpa only [add_comm] using
-        (mul_le_mul_left' (add_le_add_right hCx (ENNReal.ofReal (‖θ‖ ^ 4))) 8)
+        (mul_le_mul_right (add_le_add_right hCx (ENNReal.ofReal (‖θ‖ ^ 4))) 8)
 
 
 theorem laplaceRateProfileNoise_secondMoment

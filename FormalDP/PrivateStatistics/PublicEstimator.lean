@@ -66,7 +66,7 @@ def localRead (i : ι) (x : ∀ j, X i j) (j : Fin (n i)) := f i j (x j)
 omit [Fintype ι] in
 include hf in
 theorem measurable_localRead (i : ι) : Measurable (localRead f i) :=
-  measurable_pi_lambda _ fun j => (hf i j).comp (measurable_pi_apply j)
+  Measurable.of_eval fun j => (hf i j).comp (measurable_pi_apply j)
 
 private theorem preprocess_stops {G : Type*} {H M : ℕ → ι → Type*} {A : ℕ → Type*}
     [MeasurableSpace G] [∀ t i, MeasurableSpace (H t i)]
@@ -162,7 +162,7 @@ theorem publicMinimaxRisk_encode (hρ : ∀ i, 0 ≤ ρ i)
   · intro θ hθ i
     letI := hm θ hθ i
     rw [← he θ hθ i]
-    exact Measure.isProbabilityMeasure_map (MeasurableEncoding.pi (e i)).measurable_encode.aemeasurable
+    exact (Measure.isProbabilityMeasure_map_iff (MeasurableEncoding.pi (e i)).measurable_encode.aemeasurable).mpr inferInstance
   · intro θ hθ i
     rw [← he θ hθ i]
     exact (MeasurableEncoding.pi (e i)).map_decode _

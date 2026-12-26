@@ -255,18 +255,18 @@ theorem normalizedCategoricalCount_profileQuadraticRisk_toReal_tendsto_of_unifor
     (hMoment_lim : (∫⁻ z, (quadraticLoss W θ z) ^ 2 ∂
       (profileKernelOutputProbabilityMeasure K
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d)) : Measure (E p))) ≤ C) :
     Tendsto
       (fun n => (profileRisk K (normalizedCategoricalCountLaw q n : Measure (E d))
         (quadraticLoss W θ)).toReal) atTop
       (𝓝 ((profileRisk K
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d)) (quadraticLoss W θ)).toReal)) := by
   let P_lim : ProbabilityMeasure (E d) :=
     ⟨(stdGaussian (E d)).map A,
-      Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩
+      (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩
   have hOutput := normalizedCategoricalCount_profileOutputProbabilityMeasure_tendsto
     q K hK A hA
   have hMoment_lim' : (∫⁻ z, (quadraticLoss W θ z) ^ 2 ∂

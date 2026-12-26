@@ -378,7 +378,7 @@ theorem unifiedMatrixPath_continuousAt_interior (A : Matrix (Fin d) (Fin p) ℝ)
   have hc := (ordinaryInformationPath_continuousAt A
     (mixedCovariance_posDef hV β.property.1 hβ)).comp continuousAt_subtype_val
   apply hc.congr_of_eventuallyEq
-  filter_upwards [(continuous_subtype_val.tendsto β).eventually (eventually_lt_nhds hβ)] with b hb
+  filter_upwards [(continuous_subtypeVal.tendsto β).eventually (eventually_lt_nhds hβ)] with b hb
   exact unifiedMatrixInformation_eq_inverse A hV b.property hb
 
 /-- Positive covariance gives continuity on the entire closed beta interval. -/

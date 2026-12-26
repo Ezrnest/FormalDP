@@ -47,7 +47,7 @@ private theorem repeatSignCoordinates_apply {d s k : ℕ} (e : Fin s × Fin k �
     (x : VectorSignRecord s) (j : Fin s) (a : Fin k) :
     repeatSignCoordinates e x (e (j,a)) = x j := by
   unfold repeatSignCoordinates
-  rw [dif_pos (Set.mem_range_self (j,a))]
+  rw [dite_eq_left (Set.mem_range_self (j,a))]
   rw [e.injective (Classical.choose_spec (Set.mem_range_self (f := e) (j,a)))]
 
 private theorem blockAverage_repeatSignCoordinates {d s k : ℕ} (e : Fin s × Fin k ↪ Fin d)
@@ -71,7 +71,7 @@ theorem vectorSignMinimaxRisk_repeated_coordinates (d s k n : ℕ)
   let u := repeatSignCoordinates e
   let hu : Measurable u := measurable_of_finite u
   let F := blockAverage e
-  let Pembed (P : ProbabilityMeasure (VectorSignRecord s)) := P.map hu.aemeasurable
+  let Pembed (P : ProbabilityMeasure (VectorSignRecord s)) := P.map u
   have hmap (P : ProbabilityMeasure (VectorSignRecord s)) :
       (P : Measure (VectorSignRecord s)).map u = (Pembed P : Measure (VectorSignRecord d)) := rfl
   have hTarget (P : ProbabilityMeasure (VectorSignRecord s)) :

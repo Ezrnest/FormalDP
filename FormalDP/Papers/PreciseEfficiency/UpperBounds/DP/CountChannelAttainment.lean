@@ -47,13 +47,13 @@ theorem countChannelEstimator_worstCase_limsup_le
       dpExpandingWindowRisk κ K
         (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor q₀)
           lam (Real.sqrt (1 + lam)) (M.partitionDerivative f hf h)).map
-            countStateCenteredEmbedding_measurable.aemeasurable)
+            countStateCenteredEmbedding)
         (fun h z => quadraticLoss W (J h) z) H := by
   dsimp only
   let input := fun h => (countStateLimitLaw
     (categoricalCountCovarianceFactor (M.partitionParameter f hf hp M.center))
     lam (Real.sqrt (1 + lam)) (M.partitionDerivative f hf h)).map
-      countStateCenteredEmbedding_measurable.aemeasurable
+      countStateCenteredEmbedding
   have hr := M.countChannelEstimator_uniform_normalizedRisk f hf hp K hκ hκ1
     hHc ε δ hε hδ hτ hlam hshare W hW 0 hρ Ψ J hΨ hmargin
   refine ENNReal.le_of_forall_pos_le_add fun e he _ => ?_
@@ -97,7 +97,7 @@ theorem exists_countChannel_expanding_attainment
     let q₀ := M.partitionParameter f hf hp M.center
     let input := fun h => (countStateLimitLaw (categoricalCountCovarianceFactor q₀)
       lam (Real.sqrt (1 + lam)) (M.partitionDerivative f hf h)).map
-        countStateCenteredEmbedding_measurable.aemeasurable
+        countStateCenteredEmbedding
     let window := fun j : ℕ => (fun h : E a => ((j : ℝ) + 1) • h) '' H
     ∃ K : ℕ → ProfileKernel κ (CountChannelCentered (Option (Fin d))) (E p),
       ∃ ρ : ℕ → ℝ, (∀ j, 0 < ρ j) ∧ ∃ k : ℕ → ℕ,
@@ -129,7 +129,7 @@ theorem exists_countChannel_expanding_attainment
       Real.continuous_sqrt.continuousAt.tendsto.comp
         (dpSigmaSq_tendsto_zero_of_tau_atTop ε δ hτ)
   have hcompact (j : ℕ) : IsCompact (window j) :=
-    hHc.image (continuous_const.smul continuous_id)
+    hHc.image ((continuous_const (y := (j : ℝ) + 1)).fun_smul continuous_id)
   have hradii : ∀ j : ℕ, ∃ ρ : ℝ, 0 < ρ ∧
       ∃ η > 0, ∀ h ∈ window j, weightedNorm W (J h - 0) ≤ ρ - η := by
     intro j

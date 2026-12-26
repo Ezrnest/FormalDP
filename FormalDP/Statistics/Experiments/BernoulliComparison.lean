@@ -107,9 +107,8 @@ theorem bernoulliSignLaw_iidTV_le (t : ℝ) (ht : 0 ≤ t) (ht1 : t ≤ 1 / 2) (
   have hnorm : ‖hf.toLp F - hg.toLp G‖ ≤ 2 * t := by
     rw [← MemLp.toLp_sub hf hg, Lp.norm_toLp]
     have hb := eLpNorm_le_of_ae_bound (p := (2 : ℝ≥0∞)) (μ := fairBool)
-      (Filter.Eventually.of_forall hfg)
+      (hf.sub hg).aestronglyMeasurable (Filter.Eventually.of_forall hfg)
     have hb' : eLpNorm (F - G) 2 fairBool ≤ ENNReal.ofReal (2 * t) := by
-      rw [show F - G = (fun b => F b - G b) by ext b; rfl]
       simpa only [measure_univ, ENNReal.one_rpow, one_mul] using hb
     exact (ENNReal.toReal_le_toReal (hf.sub hg).eLpNorm_ne_top ENNReal.ofReal_ne_top).2 hb'
       |>.trans_eq (ENNReal.toReal_ofReal (by positivity))

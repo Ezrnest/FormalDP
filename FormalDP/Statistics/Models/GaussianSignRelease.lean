@@ -52,7 +52,7 @@ private instance {X : Type*} [MeasurableSpace X] (l : X → ι → ℝ)
 def gaussianLogisticSignKernel (offset slope : ι → ℝ) (coord : ι → Fin p) :
     Kernel (E p) (ι → Bool) :=
   logisticSignKernel (gaussianLogisticSignParameter offset slope coord) (by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     unfold gaussianLogisticSignParameter
     fun_prop)
@@ -232,7 +232,7 @@ and the fixed labels. -/
 def gaussianTypeSignKernel (center : ι → ℝ) (coord : ι → Fin p) (label : ι → Fin m) :
     Kernel (Dataset (E p) m) (ι → Bool) :=
   logisticSignKernel (gaussianTypeSignParameter center coord label) (by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     exact measurable_const.add
       ((EuclideanSpace.proj (coord i)).continuous.measurable.comp (measurable_pi_apply (label i))))
@@ -337,9 +337,9 @@ theorem stdGaussian_typeSign_tailTransfer_release {Y : Type*} [MeasurableSpace Y
       linarith [Real.abs_tanh_lt_one (gaussianTypeSignParameter center coord label q.1.1 i)]
     have hv : |if label i = j then U q.2 (coord i) else (0 : ℝ)| ≤ C := by
       by_cases h : label i = j
-      · rw [if_pos h, ← Real.norm_eq_abs]
+      · rw [ite_eq_left h, ← Real.norm_eq_abs]
         exact (PiLp.norm_apply_le _ _).trans (hC q.2)
-      · rw [if_neg h, abs_zero]
+      · rw [ite_eq_right h, abs_zero]
         exact (norm_nonneg (U q.2)).trans (hC q.2)
     exact mul_le_mul hn hv (abs_nonneg _) (by norm_num)
   change (∫ q, F q ∂P) = ∫ q, G q ∂P
@@ -350,7 +350,7 @@ theorem stdGaussian_typeSign_tailTransfer_release {Y : Type*} [MeasurableSpace Y
   refine Eventually.of_forall fun y => ?_
   let h := fun w : Dataset (E p) m × E p => Function.update w.1 j w.2
   have hh : Measurable h := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro k
     by_cases hk : k = j
     · subst k
@@ -575,9 +575,9 @@ theorem gaussianTypeSignFamily_tailTransfer {B Y : Type*} [MeasurableSpace B] [M
       linarith [Real.abs_tanh_lt_one (gaussianTypeSignParameter (center q.1) coord (label q.1) (H q) i)]
     have hvb : |if label q.1 i = j then v q (coord i) else (0 : ℝ)| ≤ C := by
       by_cases h : label q.1 i = j
-      · rw [if_pos h, ← Real.norm_eq_abs]
+      · rw [ite_eq_left h, ← Real.norm_eq_abs]
         exact (PiLp.norm_apply_le _ _).trans (hC _)
-      · rw [if_neg h, abs_zero]
+      · rw [ite_eq_right h, abs_zero]
         exact (norm_nonneg (v q)).trans (hC _)
     exact mul_le_mul hn hvb (abs_nonneg _) (by norm_num)
   change (∫ q, F q ∂P) = ∫ q, G q ∂P

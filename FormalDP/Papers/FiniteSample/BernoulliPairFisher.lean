@@ -29,7 +29,7 @@ private theorem bernoulliPairMechanism_law (n : ℕ) (ε δ : ℝ) (p : Icc (0:�
       (bernoulliPairSample n p).bind (bernoulliPairLocalKernel n ε δ) := by
   rw [bernoulliPairSample_eq_map]
   have hF : Measurable (fun (S : Dataset Bool n) i => bernoulliPairRecord (S i)) :=
-    measurable_pi_lambda _ (fun i => (measurable_of_finite bernoulliPairRecord).comp (measurable_pi_apply i))
+    Measurable.of_eval (fun i => (measurable_of_finite bernoulliPairRecord).comp (measurable_pi_apply i))
   ext A hA
   rw [Measure.bind_apply hA (Kernel.aemeasurable _), Measure.bind_apply hA (Kernel.aemeasurable _),
     lintegral_map ((bernoulliPairLocalKernel n ε δ).measurable_coe hA) hF]

@@ -84,7 +84,7 @@ theorem dpPilotMeanMechanism_eq_noisyMean
     dpPilotMeanMechanism Φ n κ ε δ =
       ((dpPilotMeanNoise d κ).scaledNoise ((n : ℝ) * dpCalibratedEta κ ε δ)⁻¹).mechanism
         (empiricalMean Φ n) (empiricalMean_measurable Φ n) := by
-  rw [dpPilotMeanMechanism, if_neg hs, dpPilotMeanRaw,
+  rw [dpPilotMeanMechanism, ite_eq_right hs, dpPilotMeanRaw,
     ← FiniteDimensionalCenteredNoise.scaledNoise_mechanism_eq_postprocess]
   congr 1
   funext S

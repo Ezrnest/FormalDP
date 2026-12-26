@@ -1,11 +1,13 @@
 name = "FormalDP"
 version = "0.1.0"
+# Keep the library and its audit on the same full-import semantics.
+allowNonModules = true
 defaultTargets = ["FormalDP", "FormalDPAudit"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
 
 [[lean_lib]]
 name = "FormalDP"

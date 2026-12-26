@@ -208,7 +208,7 @@ theorem twoStageChartEstimator_risk_le
           {t : K | r < dist θ.val t.val} := by
   rw [twoStageChartEstimator_iid_lintegral ψ hψ _ _ _ _ _ _ _ (measurable_quadraticLoss L (ψ θ.val))]
   have hA : MeasurableSet {t : K | dist θ.val t.val ≤ r} :=
-    (isClosed_le (continuous_const.dist continuous_subtype_val) continuous_const).measurableSet
+    (isClosed_le (continuous_const.dist continuous_subtypeVal) continuous_const).measurableSet
   simpa only [compl_setOf, not_le] using lintegral_le_good_add_bad
     (iidOutputLaw M₀ (μ.withDensity (fun x => M.density θ.val x)))
     (fun t => ∫⁻ y, quadraticLoss L (ψ θ.val) y ∂iidOutputLaw ((c (j t)).targetEstimator ψ hψ n₂ ρ₂)

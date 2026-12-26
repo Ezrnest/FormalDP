@@ -65,7 +65,7 @@ def encode : DominatedSite Θ X where
       ((fun d => (M.density i θ d : ℝ≥0∞)) ∘ (e i).decode))
     rw [(e i).density_map]
     letI := M.probability i θ hθ
-    exact Measure.isProbabilityMeasure_map (e i).measurable_encode.aemeasurable
+    exact (Measure.isProbabilityMeasure_map_iff (e i).measurable_encode.aemeasurable).mpr inferInstance
   smooth i := by
     rw [(e i).embedding.ae_map_iff]
     simp only [Function.comp_apply, MeasurableEncoding.decode_encode]

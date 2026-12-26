@@ -56,8 +56,8 @@ def normalizedCategoricalCountLawVaryingScaledShifted
     ProbabilityMeasure (E d) :=
   ⟨(vectorIIDSumLaw (categoricalLaw (q n)) (categoricalCenteredIndicator (q n))
       (measurable_of_countable _) n (γ n) : Measure (E d)).map (β n + ·),
-    Measure.isProbabilityMeasure_map
-      (show Measurable (β n + ·) by fun_prop).aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff
+      (show Measurable (β n + ·) by fun_prop).aemeasurable).mpr inferInstance⟩
 
 @[simp] theorem normalizedCategoricalCountLawVaryingScaledShifted_coe
     (q : ℕ → CategoricalParameter d) (γ : ℕ → ℝ) (β : ℕ → E d) (n : ℕ) :

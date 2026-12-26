@@ -47,12 +47,12 @@ theorem powerProfile_integral {d : ℕ} (hd : 0 < d) (ht : 0 < t) (ht' : t < k)
   have h₁ : EqOn f (fun r => (C*N)^k * r^((k : ℝ)-1-t)) (Ioc 0 N⁻¹) := by
     intro r hr
     dsimp only
-    rw [he r hr.1, if_pos hr.2, show (k : ℝ) - 1 - t = (-1 - t) + k by ring,
+    rw [he r hr.1, ite_eq_left hr.2, show (k : ℝ) - 1 - t = (-1 - t) + k by ring,
       Real.rpow_add hr.1,Real.rpow_natCast,mul_pow]
     ring
   have h₂ : EqOn f (fun r => 2^k * r^(-1-t)) (Ioi N⁻¹) := by
     intro r hr
-    rw [he r (hN'.trans hr), if_neg (not_le_of_gt hr), mul_comm]
+    rw [he r (hN'.trans hr), ite_eq_right (not_le_of_gt hr), mul_comm]
   have hnear : -1 < (k : ℝ) - 1 - t := by linarith
   have hfar : -1 - t < -1 := by linarith
   have hi : IntegrableOn f (Ioc 0 N⁻¹) :=

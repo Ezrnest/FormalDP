@@ -383,7 +383,7 @@ theorem approxDPMinimaxRisk_liminf_ge_centralL1_tangent_pair_full
           (ε n) (δ n) W (T n)) atTop := by
     apply liminf_le_liminf _ (by isBoundedDefault) (by isBoundedDefault)
     filter_upwards [] with n
-    exact mul_le_mul_left' (hmono n)
+    exact mul_le_mul_right (hmono n)
       (ENNReal.ofReal (dpSigmaSq n (ε n) (δ n)))
   exact hline.trans hliminf
 
@@ -470,7 +470,7 @@ theorem approxDPMinimaxRisk_liminf_ge_centralL1_tangent_pair_full_zero_share
           (ε n) (δ n) W (T n)) atTop := by
     apply liminf_le_liminf _ (by isBoundedDefault) (by isBoundedDefault)
     filter_upwards [] with n
-    exact mul_le_mul_left' (hmono n)
+    exact mul_le_mul_right (hmono n)
       (ENNReal.ofReal (dpSigmaSq n (ε n) (δ n)))
   exact hline.trans hliminf
 

@@ -233,7 +233,7 @@ theorem cellVector_memLp (M : CentralDQMDensityModel μ U) (f : X → Option (Fi
     (hf : Measurable f) (a : Option (Fin d)) :
     MemLp ((f ⁻¹' {a}).indicator fun x => Real.sqrt (M.density M.center x : ℝ)) 2 μ :=
   ((Lp.memLp (M.sqrtDensityMap M.center)).ae_eq (M.sqrtDensityMap_eq M.centerPoint)).indicator
-    (hf (measurableSet_singleton a))
+    (hf (measurableSet_singleton a)).nullMeasurableSet
 
 /-- The fixed `L²(μ)` vector `1_{B_a} √p₀`, i.e. the indicator of the cell times the
 central square root. -/

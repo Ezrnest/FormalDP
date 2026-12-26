@@ -67,7 +67,7 @@ private def maximalGraph (K : Set Mat) :=
 
 private theorem maximalGraph_closed {K : Set Mat} (hk : IsCompact K) :
     IsClosed (maximalGraph K) := by
-  simp only [maximalGraph, Set.setOf_and, Set.setOf_forall]
+  simp only [maximalGraph, Set.ofPred_and, Set.ofPred_forall]
   refine (hk.isClosed.preimage continuous_snd).inter
     (isClosed_iInter fun B => isClosed_iInter fun _ => ?_)
   exact isClosed_le (continuous_const.mul continuous_fst).matrix_trace
@@ -114,8 +114,8 @@ private theorem selectedGraph_measurable [MeasurableSpace Mat] [BorelSpace Mat]
     (w.1.1, w.2.val) ∈ maximalGraph K ∧ energy w.2.val + 1 / (n + 1 : ℝ) ≤ energy w.1.2}
   have hc (n : ℕ) : IsClosed (bad n) :=
     ((maximalGraph_closed hk).preimage
-      ((continuous_fst.comp continuous_fst).prodMk (continuous_subtype_val.comp continuous_snd))).inter
-      (isClosed_le ((energy_continuous.comp (continuous_subtype_val.comp continuous_snd)).add
+      ((continuous_fst.comp continuous_fst).prodMk (continuous_subtypeVal.comp continuous_snd))).inter
+      (isClosed_le ((energy_continuous.comp (continuous_subtypeVal.comp continuous_snd)).add
         continuous_const) (energy_continuous.comp (continuous_snd.comp continuous_fst)))
   have he : selectedGraph K = maximalGraph K \ ⋃ n : ℕ, Prod.fst '' bad n := by
     ext z
@@ -154,7 +154,7 @@ theorem exists_measurable_trace_maximizer (hm : StronglyMeasurable C)
   have he := ContinuousOn.measurableEmbedding (selectedGraph_measurable hk)
     continuous_fst.continuousOn (selectedGraph_injOn hv)
   have hg : Measurable g := he.measurable_comp_iff.mp hm.measurable
-  exact ⟨B, (measurable_snd.comp (measurable_subtype_coe.comp hg)).stronglyMeasurable,
+  exact ⟨B, (measurable_snd.comp (measurable_subtypeVal.comp hg)).stronglyMeasurable,
     fun θ => (hB θ).1⟩
 
 /-- A measurable maximizer with varying projection and fixed budget. -/

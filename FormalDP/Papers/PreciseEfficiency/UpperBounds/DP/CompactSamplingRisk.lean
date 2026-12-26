@@ -225,8 +225,8 @@ theorem dpCompactModelSamplingEstimator_risk_le
     _ = ENNReal.ofReal u * (∫⁻ t, ENNReal.ofReal (C (t, θK)) ∂(μ : Measure K)) +
         ENNReal.ofReal (v * V) +
         ENNReal.ofReal D * ∫⁻ t, ENNReal.ofReal (dist t θK ^ 4) ∂(μ : Measure K) := by
-      rw [lintegral_add_left ((measurable_const.mul hcm).add measurable_const),
-        lintegral_add_left (measurable_const.mul hcm), lintegral_const_mul _ hcm,
+      rw [lintegral_add_left ((measurable_const.fun_mul hcm).fun_add measurable_const),
+        lintegral_add_left (measurable_const.fun_mul hcm), lintegral_const_mul _ hcm,
         lintegral_const, measure_univ, mul_one, lintegral_const_mul _ hdm]
     _ ≤ ENNReal.ofReal u * (ENNReal.ofReal (C (θK, θK) + e) + ENNReal.ofReal A *
         ∫⁻ t, ENNReal.ofReal (dist t θK ^ 4) ∂(μ : Measure K)) +

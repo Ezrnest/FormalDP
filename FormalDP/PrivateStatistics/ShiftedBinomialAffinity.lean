@@ -28,7 +28,7 @@ private theorem binomialEventMass_eq_countLaw (n : ℕ) (p : Icc (0:ℝ) 1)
       (Set.to_countable _).measurableSet]
     congr 1
     ext S
-    simp only [Set.mem_preimage, Set.mem_setOf_eq, hproj]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, hproj]
   rw [measureReal_def, he, hset, ← sum_measure_singleton]
   simp_rw [bernoulliSampleLaw_map_positiveCount_singleton]
   rw [← ENNReal.ofReal_sum_of_nonneg
@@ -64,7 +64,7 @@ private theorem binomialEventMass_hoeffding (n : ℕ) (p : Icc (0:ℝ) 1)
   · refine (measureReal_mono (μ := iidCountLaw P n) (s₁ := {j | E (j.val true)}) (s₂ := {j : DatasetCountProfile Bool n |
       t ≤ (j.val true:ℝ) - (n:ℝ)*p}) ?_).trans (h.measure_ge_le ht)
     intro j hj
-    simpa only [Set.mem_setOf_eq, if_true] using hE (j.val true) hj
+    simpa only [Set.mem_ofPred_eq, if_true] using hE (j.val true) hj
 
 private theorem exists_visible_threshold_near (v : Fin L) {x : ℝ} (hx : 0 ≤ x) :
     ∃ k : ℕ, x ≤ (k : ℝ) ∧ (k : ℝ) ≤ x + L ∧ (k + v.val) % L = 0 := by

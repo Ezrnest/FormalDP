@@ -144,7 +144,7 @@ theorem exists_mergeNullCells_categoricalCountVectorMeanTruncatedLaplace_minimax
         (approxDPBudgetFin d (ε n) (δ n)).2 := by
     intro n
     by_cases hn : 0 < n
-    · simp only [M, dif_pos hn]
+    · simp only [M, dite_eq_left hn]
       have hbase :=
         isApproxDP_categoricalCountVectorTruncatedLaplaceRelease_of_delta_le_half
           (d := d) (n := n) (ε n) (δ n) (hε n) (hδ n) (hδhalf n)
@@ -163,7 +163,7 @@ theorem exists_mergeNullCells_categoricalCountVectorMeanTruncatedLaplace_minimax
         (approxDPBudgetFin_nonneg_delta d (ε n) (δ n)
           (fun j => (hδ n j).le))
       exact hmean
-    · simp only [M, dif_neg hn]
+    · simp only [M, dite_eq_right hn]
       exact isApproxDP_constant q.val _ _
         (by
           rw [approxDPBudgetFin_fst]
@@ -186,7 +186,7 @@ theorem exists_mergeNullCells_categoricalCountVectorMeanTruncatedLaplace_minimax
             (ε n) (δ n) (hε n) (hδ n))
           (iidLaw (categoricalLaw q) n)
           (fun z : E d => ENNReal.ofReal (‖z - q.val‖ ^ 2)) := by
-        simp only [M, dif_pos hn]
+        simp only [M, dite_eq_left hn]
         have hout : iidOutputLaw
               ((categoricalCountVectorMeanTruncatedLaplaceRelease (d := d) (n := n)
                 (ε n) (δ n) (hε n) (hδ n)).mapRecords f₀ hf₀) P =
@@ -259,7 +259,7 @@ theorem exists_mergeNullCells_categoricalCountVectorMeanTruncatedLaplace_minimax
           real_inner_self_eq_norm_sq] using htotal)
     · have hzero : mechanismRisk (M n) (iidLaw P n)
           (fun z : E d => ENNReal.ofReal (‖z - q.val‖ ^ 2)) = 0 := by
-        simp only [M, dif_neg hn]
+        simp only [M, dite_eq_right hn]
         rw [mechanismRisk_deterministic _ measurable_const _ _ (by fun_prop)]
         simp
       have hn0 : n = 0 := Nat.eq_zero_of_not_pos hn

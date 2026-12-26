@@ -54,7 +54,7 @@ theorem gaussianCoordinateIdentifier_norm_le (x : E p) :
         (fun _ => EuclideanSpace.basisFun (Fin p) ℝ j) x‖ ≤ ∑ j : Fin p, (1 : ℝ) := by
       apply Finset.sum_le_sum
       intro j hj
-      simp only [Set.indicator_apply, Set.mem_setOf_eq]
+      simp only [Set.indicator_apply, Set.mem_ofPred_eq]
       split_ifs <;> simp
     _ = p := by simp
 
@@ -187,7 +187,7 @@ theorem gaussianCoordinateMoment_compact_embedding (B : E p ≃L[ℝ] E p)
     {K : Set (E p)} (hK : IsCompact K) :
     Topology.IsEmbedding (fun θ : K => gaussianCoordinateMoment B θ.val) := by
   letI : CompactSpace K := isCompact_iff_compactSpace.mp hK
-  exact ((gaussianCoordinateMoment_contDiff B).continuous.comp continuous_subtype_val).isClosedEmbedding
+  exact ((gaussianCoordinateMoment_contDiff B).continuous.comp continuous_subtypeVal).isClosedEmbedding
     (fun θ t he => Subtype.ext (gaussianCoordinateMoment_injective B he)) |>.isEmbedding
 
 /-- The moment map has the everywhere nonzero diagonal Jacobian from the Gaussian CDF. -/

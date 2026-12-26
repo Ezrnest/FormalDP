@@ -4,7 +4,7 @@ import FormalDP.Papers.FiniteSample.VectorScoreComparison
 import FormalDP.Probability.GaussianTanhMean
 import FormalDP.PrivateStatistics.ReplicatedRelease
 import FormalDP.Statistics.Models.GaussianSignRelease
-import Mathlib.Probability.Distributions.Uniform
+import FormalDP.Probability.UniformPMF
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 
 /-! Gaussian type populations, their risks, and the independent type-score factor. -/
@@ -64,7 +64,7 @@ def vectorGaussianTypeMean (θ z : E d) : E d :=
 private theorem vectorGaussianTypeMean_measurable (θ : E d) :
     Measurable (vectorGaussianTypeMean θ) := by
   apply (euclideanCoordinateEquiv d).measurable.comp
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   have htanh : Continuous Real.tanh := by
     rw [show Real.tanh = fun x => Real.sinh x / Real.cosh x from funext Real.tanh_eq_sinh_div_cosh]
@@ -159,7 +159,7 @@ theorem vectorGaussianTypeRecordLaw_mean (θ z : E d) :
 def vectorGaussianTypePopulation [NeZero m] (θ : E d) (H : Dataset (E d) m) :
     Measure (VectorSignRecord d) :=
   cellKernel (fun j : Fin m => vectorGaussianTypeRecordLaw θ (H j)) ∘ₘ
-    (PMF.uniformOfFintype (Fin m)).toMeasure
+    (uniformOfFintype (Fin m)).toMeasure
 
 instance [NeZero m] (θ : E d) (H : Dataset (E d) m) :
     IsProbabilityMeasure (vectorGaussianTypePopulation θ H) := by
@@ -172,7 +172,7 @@ theorem vectorGaussianTypePopulation_mean [NeZero m] (θ : E d) (H : Dataset (E 
     (∫ x, vectorSignRecordValue x ∂vectorGaussianTypePopulation θ H) =
       boundedVectorMean (vectorGaussianTypeMean θ) m H := by
   let Q (j : Fin m) := vectorGaussianTypeRecordLaw θ (H j)
-  let ν := (PMF.uniformOfFintype (Fin m)).toMeasure
+  let ν := (uniformOfFintype (Fin m)).toMeasure
   let f : Fin m × VectorSignRecord d → E d := fun x => vectorSignRecordValue x.2
   have hf : Integrable f (ν ⊗ₘ cellKernel Q) := Integrable.of_finite
   change (∫ x, vectorSignRecordValue x ∂(cellKernel Q ∘ₘ ν)) = _
@@ -187,8 +187,8 @@ theorem vectorGaussianTypePopulation_mean [NeZero m] (θ : E d) (H : Dataset (E 
   apply Finset.sum_congr rfl
   intro i _
   rw [show ν.real {i} = (m : ℝ)⁻¹ by
-    rw [measureReal_def, show ν = (PMF.uniformOfFintype (Fin m)).toMeasure from rfl,
-      PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _), PMF.uniformOfFintype_apply,
+    rw [measureReal_def, show ν = (uniformOfFintype (Fin m)).toMeasure from rfl,
+      PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _), uniformOfFintype_apply,
       Fintype.card_fin, ENNReal.toReal_inv, ENNReal.toReal_natCast]]
 
 /-- Gaussian fluctuations of the actual mixture mean contribute at most
@@ -247,7 +247,7 @@ theorem vectorGaussianTypePopulation_releaseRisk_le [NeZero m] (θ : E d)
     rw [mechanismRisk_iidOutputLaw M P _ (hL b)]
     rw [mechanismRisk_iidOutputLaw M P _ (hL (a H))] at hP
     refine (lintegral_mono hpoint).trans ?_
-    rw [lintegral_add_left (measurable_const.mul (hL (a H))),
+    rw [lintegral_add_left (measurable_const.fun_mul (hL (a H))),
       lintegral_const_mul _ (hL (a H)), lintegral_const, measure_univ, mul_one]
     exact add_le_add (mul_le_mul_right hP _) le_rfl
   refine (lintegral_mono hLin).trans ?_
@@ -306,14 +306,14 @@ def gaussianTypeLabel (b : GaussianTypeContext d m n) (i : Fin n × Fin d) : Fin
 
 theorem gaussianTypeLabel_measurable :
     Measurable (@gaussianTypeLabel d m n) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact (measurable_pi_apply i.1).comp measurable_snd
 
 theorem vectorTypeParameter_measurable :
     Measurable (fun q : GaussianTypeContext d m n × Dataset (E d) m =>
       gaussianTypeSignParameter (gaussianTypeCenter q.1) Prod.snd (gaussianTypeLabel q.1) q.2) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   have hθ : Measurable (fun q : GaussianTypeContext d m n × Dataset (E d) m => gaussianTypeCenter q.1 i) :=
     (EuclideanSpace.proj i.2).continuous.measurable.comp (measurable_fst.comp measurable_fst)
@@ -384,7 +384,7 @@ def vectorGaussianSignExperimentLaw [NeZero m] {Y : Type*} [MeasurableSpace Y]
 instance [NeZero m] {Y : Type*} [MeasurableSpace Y] (M : Mechanism (VectorSignRecord d) Y n) :
     IsProbabilityMeasure (vectorGaussianSignExperimentLaw (m := m) M) := by
   haveI : IsProbabilityMeasure ((vectorScoreParameterLaw d).map (euclideanCoordinateEquiv d)) :=
-    Measure.isProbabilityMeasure_map (euclideanCoordinateEquiv d).measurable.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (euclideanCoordinateEquiv d).measurable.aemeasurable).mpr inferInstance
   unfold vectorGaussianSignExperimentLaw
   infer_instance
 
@@ -405,7 +405,7 @@ theorem vectorGaussianSignExperiment_tailTransfer [NeZero m] {Y : Type*} [Measur
   let ν := ((vectorScoreParameterLaw d).map (euclideanCoordinateEquiv d)).prod (replicatedLabelLaw m n)
   let K := M.kernel.comap vectorGaussianTypeGroupSigns (measurable_of_finite _)
   haveI : IsProbabilityMeasure ((vectorScoreParameterLaw d).map (euclideanCoordinateEquiv d)) :=
-    Measure.isProbabilityMeasure_map (euclideanCoordinateEquiv d).measurable.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (euclideanCoordinateEquiv d).measurable.aemeasurable).mpr inferInstance
   haveI : IsProbabilityMeasure ν := by unfold ν; infer_instance
   let U' : GaussianTypeContext d m n × Y → E d := fun q => U (q.1.1, q.2)
   have hU' : Measurable U' := hU.comp
@@ -417,7 +417,7 @@ private theorem vectorGaussianTypeCenteredRow_measurable {Y : Type*} [Measurable
     (i : Fin n) : Measurable (fun q : VectorGaussianSignOutcome d m n Y =>
       vectorGaussianTypeCenteredRow q i) := by
   apply (euclideanCoordinateEquiv d).measurable.comp
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro k
   let x : VectorGaussianSignOutcome d m n Y → ℝ := fun q =>
     gaussianTypeSignParameter (gaussianTypeCenter q.1) Prod.snd (gaussianTypeLabel q.1) q.2.1.1 (i,k)
@@ -440,7 +440,7 @@ theorem vectorGaussianSignExperiment_type_marginal [NeZero m] {Y : Type*} [Measu
     vectorTypeParameter_measurable K
   let μ := iidLaw (stdGaussian (E d)) m
   haveI : IsProbabilityMeasure ((vectorScoreParameterLaw d).map (euclideanCoordinateEquiv d)) :=
-    Measure.isProbabilityMeasure_map (euclideanCoordinateEquiv d).measurable.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (euclideanCoordinateEquiv d).measurable.aemeasurable).mpr inferInstance
   haveI : IsProbabilityMeasure ν := by unfold ν; infer_instance
   have hH : Measurable (fun q : VectorGaussianSignOutcome d m n Y => q.2.1.1) :=
     measurable_fst.comp (measurable_fst.comp measurable_snd)
@@ -528,7 +528,7 @@ theorem vectorGaussianSignExperiment_typeScores_le [NeZero m] {Y : Type*} [Measu
       obtain ⟨h₀,h₁⟩ : 0 ≤ vectorGaussianTypeHingeWeight T U j q ∧
           vectorGaussianTypeHingeWeight T U j q ≤ 1 :=
         standardNormalHingeStein_bounds T (vectorGaussianTypeProjection U j q)
-      rw [show F i j q = _ from if_pos h, norm_mul,
+      rw [show F i j q = _ from ite_eq_left h, norm_mul,
         Real.norm_of_nonneg h₀, Real.norm_eq_abs]
       calc
         _ ≤ 1 * |vectorGaussianTypeRowScore U i q| := mul_le_mul_of_nonneg_right h₁ (abs_nonneg _)
@@ -626,7 +626,7 @@ theorem vectorGaussianTypeCenterMean_measurable :
     exact vectorGaussianTypeCenterMean_apply θ
   rw [he]
   apply (euclideanCoordinateEquiv d).measurable.comp
-  exact measurable_pi_lambda _ fun j =>
+  exact Measurable.of_eval fun j =>
     continuous_standardNormalTanhMean.measurable.comp (EuclideanSpace.proj j).continuous.measurable
 
 set_option maxHeartbeats 700000 in
@@ -654,7 +654,7 @@ theorem vectorGaussianSignExperiment_risk_le [NeZero m]
     ((((measurable_snd.comp measurable_snd).sub
       (vectorGaussianTypeCenterMean_measurable.comp (measurable_fst.comp measurable_fst))).norm).pow_const _).ennreal_ofReal
   haveI : IsProbabilityMeasure ν :=
-    Measure.isProbabilityMeasure_map (euclideanCoordinateEquiv d).measurable.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (euclideanCoordinateEquiv d).measurable.aemeasurable).mpr inferInstance
   change (∫⁻ q, x q ∂(ν.prod Q ⊗ₘ A)) ≤ _
   rw [Measure.lintegral_compProd hx, lintegral_prod _ (hx.lintegral_kernel_prod_right' (κ := A)).aemeasurable]
   refine (lintegral_mono (g := fun _ => 2 * R + 2 * ENNReal.ofReal ((d : ℝ) / m)) fun θ => ?_).trans_eq (by simp)
@@ -702,7 +702,7 @@ theorem vectorGaussianSignExperiment_risk_le [NeZero m]
     rw [← Measure.lintegral_bind (Kernel.aemeasurable _) hf.aemeasurable]
     change (∫⁻ S, f S ∂(cellDatasetKernel W ∘ₘ Q)) = _
     rw [show cellDatasetKernel W ∘ₘ Q = iidLaw (vectorGaussianTypePopulation θ H) n from
-      cellDatasetKernel_iidLaw W ((PMF.uniformOfFintype (Fin m)).toMeasure)]
+      cellDatasetKernel_iidLaw W ((uniformOfFintype (Fin m)).toMeasure)]
     rfl
   simp_rw [hIavg]
   exact vectorGaussianTypePopulation_releaseRisk_le (m := m) θ M R hR

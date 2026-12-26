@@ -720,7 +720,7 @@ theorem measurable_histogramCellProfile_comp_fst
     rw [Finset.sum_eq_single (f q.2)]
     · simp
     · intro b _ hb
-      rw [if_neg (fun hh => hb hh.symm), mul_zero]
+      rw [ite_eq_right (fun hh => hb hh.symm), mul_zero]
     · intro hmem
       exact absurd (Finset.mem_univ (f q.2)) hmem
   rw [hrew]
@@ -757,7 +757,7 @@ theorem measurable_ambientNorm_histogramInput_sub
     ambientNorm P (fun x => histogramInput id p₀ γ T (f x) - g x)
   have hF : Measurable F := measurable_of_finite F
   have hm : Measurable (fun S : Dataset X n => fun i : Fin n => f (S i)) :=
-    measurable_pi_lambda _ fun i => hf.comp (measurable_pi_apply i)
+    Measurable.of_eval fun i => hf.comp (measurable_pi_apply i)
   exact hF.comp hm
 
 
@@ -773,7 +773,7 @@ theorem integrable_histogramDeviation_transform
     Φ (ambientNorm P (fun x => histogramInput id p₀ γ T (f x) - g x))
   have hF : Measurable F := measurable_of_finite F
   have hm : Measurable (fun S : Dataset X n => fun i : Fin n => f (S i)) :=
-    measurable_pi_lambda _ fun i => hf.comp (measurable_pi_apply i)
+    Measurable.of_eval fun i => hf.comp (measurable_pi_apply i)
   refine Integrable.of_bound (hF.comp hm).aestronglyMeasurable
     (∑ T : Dataset (Option (Fin d)) n, |F T|) ?_
   filter_upwards with S

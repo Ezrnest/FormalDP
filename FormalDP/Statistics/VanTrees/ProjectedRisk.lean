@@ -32,7 +32,7 @@ theorem exists_measurable_observedScore [MeasurableSpace.CountableOrCountablyGen
   have hl (θ : Θ) : MemLp (fun w => U (θ, w)) 2 (Q θ) := by
     rw [← hQ]
     exact (memLp_map_measure_iff (hm θ).aestronglyMeasurable hG.aemeasurable).mpr
-      ((s θ).memLp.condExp.ae_eq (he θ).symm)
+      (((s θ).memLp.condExp (by norm_num)).ae_eq (he θ).symm)
   have hc (θ : Θ) : (∫ w, U (θ, w) ∂Q θ) = 0 := by
     rw [← hQ, integral_map hG.aemeasurable (hm θ).aestronglyMeasurable,
       integral_congr_ae (he θ), integral_condExp hG.comap_le]
@@ -140,7 +140,7 @@ theorem c1Prior_vanTrees_observation_matrix (hJ : (Jπ).PosDef)
   filter_upwards [(Measure.integrable_compProd_iff hae.integrable_sq.aestronglyMeasurable).mp
     hae.integrable_sq |>.1] with θ hθ
   have hem : Measurable (fun w => ⟪T w - ψ θ, a⟫) :=
-    (hT.sub measurable_const).inner measurable_const
+    (hT.fun_sub measurable_const).inner measurable_const
   exact score_pairing_of_observation hG (s θ) (u θ) (hcond θ)
     ((c1PriorScore ρ hc hI).toFun θ) b _ hem
     ((memLp_two_iff_integrable_sq (hem.comp hG).aestronglyMeasurable).mpr hθ)
@@ -153,7 +153,7 @@ theorem c1Prior_vanTrees_observation_trace
       ∫⁻ θ, ∫⁻ y, ENNReal.ofReal (‖T y - ψ θ‖^2) ∂Q θ ∂πρ := by
   have hr (θ) : (∫⁻ w, ENNReal.ofReal (‖T w - ψ θ‖^2) ∂Q θ) =
       ∫⁻ y, ENNReal.ofReal (‖T (G y) - ψ θ‖^2) ∂K θ := by
-    rw [← hQ, lintegral_map (((hT.sub measurable_const).norm.pow_const _).ennreal_ofReal) hG]
+    rw [← hQ, lintegral_map (((hT.fun_sub measurable_const).norm.pow_const _).ennreal_ofReal) hG]
   simp_rw [hr]
   let e : E p × Y → E q := fun z => T (G z.2) - ψ z.1
   have he : Measurable e := ((hT.comp hG).comp measurable_snd).sub (hψm.comp measurable_fst)

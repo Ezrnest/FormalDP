@@ -340,7 +340,9 @@ theorem euclideanRandomOpNorm_secondMoment_le_of_entries
     hInd.comp (fun ij t => b ij * t) (fun _ => by fun_prop)
   have hBs (ij : Fin m × Fin d) :
       HasSubgaussianMGF (fun ω => b ij * A ij ω) (c ij) μ := by
-    simpa only [c, mul_one] using (hSub ij).const_mul (b ij)
+    have hb := (hSub ij).const_mul (b ij)
+    change HasSubgaussianMGF _ (c ij * 1) μ at hb
+    rwa [mul_one] at hb
   have hsum := HasSubgaussianMGF.sum_of_iIndepFun hBi (s := Finset.univ) (fun ij _ => hBs ij)
   have hc : (∑ ij, c ij) = 1 := by
     apply NNReal.eq

@@ -135,7 +135,7 @@ theorem gaussian_normSecondMoment_ne_top
     {μ : Measure E} [IsGaussian μ] :
     probabilityMeasureNormSecondMoment
         (⟨μ, inferInstance⟩ : ProbabilityMeasure E) ≠ ∞ := by
-  rw [probabilityMeasureNormSecondMoment]
+  unfold probabilityMeasureNormSecondMoment
   apply (lintegral_ofReal_ne_top_iff_integrable (by fun_prop)
     (Filter.Eventually.of_forall (fun x : E => by positivity))).2
   exact (IsGaussian.memLp_two_id (μ := μ)).integrable_norm_pow'

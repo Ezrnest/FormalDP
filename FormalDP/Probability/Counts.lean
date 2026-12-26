@@ -245,8 +245,9 @@ def iidCountLaw (P : Measure X) (n : ℕ) : Measure (DatasetCountProfile X n) :=
   (iidLaw P n).map datasetCountProfile
 
 instance iidCountLaw_isProbability (P : Measure X) [IsProbabilityMeasure P] (n : ℕ) :
-    IsProbabilityMeasure (iidCountLaw P n) :=
-  Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable
+    IsProbabilityMeasure (iidCountLaw P n) := by
+  unfold iidCountLaw
+  infer_instance
 
 /-- Number of ordered datasets with a specified attainable count profile. -/
 def countMultiplicity (c : DatasetCountProfile X n) : ℕ :=
@@ -434,7 +435,7 @@ theorem iidCountLaw_subgaussian (P : Measure X) [IsProbabilityMeasure P] (n : �
       (fun S : Dataset X n => f (S i) - P.real {a}) (1 / 4) (iidLaw P n) := by
     have hh : HasSubgaussianMGF (fun x => f x - P.real {a}) (1 / 4)
         ((iidLaw P n).map (fun S => S i)) := by rw [iidLaw_coordinate]; exact hb'
-    exact HasSubgaussianMGF.of_map (μ := iidLaw P n)
+    exact HasSubgaussianMGF.of_map (μ := iidLaw P n) (Y := fun S => S i) (X := fun x => f x - P.real {a})
       (measurable_pi_apply i).aemeasurable hh
   have hs := HasSubgaussianMGF.sum_of_iIndepFun hi
     (s := Finset.univ) (c := fun _ => 1 / 4) (fun i _ => hlocal i)
@@ -470,7 +471,7 @@ theorem iidCountLaw_abs_tail (P : Measure X) [IsProbabilityMeasure P] (n : ℕ) 
   have hm := h.neg.measure_ge_le ht
   have he : {c | t ≤ |f c|} = {c | t ≤ f c} ∪ {c | t ≤ -f c} := by
     ext c
-    simp only [Set.mem_setOf_eq, Set.mem_union, le_abs]
+    simp only [Set.mem_ofPred_eq, Set.mem_union, le_abs]
   change (iidCountLaw P n).real {c | t ≤ |f c|} ≤ _
   rw [he]
   calc

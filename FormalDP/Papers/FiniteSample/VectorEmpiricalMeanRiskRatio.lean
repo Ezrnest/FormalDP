@@ -414,7 +414,7 @@ theorem vectorEmpiricalMeanMinimaxRisk_transitionSequence :
       rw [Real.sqrt_eq_rpow, Real.log_rpow (by linarith : 0 < l)]
       linarith [Real.log_le_sub_one_of_pos (show 0 < l by linarith)]
     unfold J vectorMeanPrivacyLog relativeGaussianLog
-    rw [if_neg hδ₀.ne', hlog, max_eq_right (by linarith)]
+    rw [ite_eq_right hδ₀.ne', hlog, max_eq_right (by linarith)]
     change l/3 ≤ min x (1+(l/3+Real.log (Real.sqrt l))) ∧
       min x (1+(l/3+Real.log (Real.sqrt l))) ≤ l
     exact ⟨le_min (by linarith [hlu.trans hux]) (by linarith),

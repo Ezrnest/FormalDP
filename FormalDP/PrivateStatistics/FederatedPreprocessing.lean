@@ -30,7 +30,7 @@ def datasetMap (i : ι) (x : Dataset (Z i) (n i)) : Dataset (X i) (n i) :=
 include hf in
 omit [Fintype ι] in
 theorem datasetMap_measurable (n : ι → ℕ) (i : ι) : Measurable (datasetMap (n := n) f i) :=
-  measurable_pi_lambda _ fun j => (hf i).comp (measurable_pi_apply j)
+  Measurable.of_eval fun j => (hf i).comp (measurable_pi_apply j)
 
 def preprocess : RoundProtocol G (fun i => Dataset (Z i) (n i)) H M A where
   publicLaw := P.publicLaw
@@ -116,7 +116,7 @@ theorem preprocess_risk [NormedAddCommGroup Y] (μ : (i : ι) → Measure (Datas
     (P.preprocess f hf hρ).risk μ y = P.risk
       (fun i => (μ i).map (datasetMap f i)) y := by
   let F : Data → Family (fun i => Dataset (X i) (n i)) := fun x i => datasetMap f i (x i)
-  have hm : Measurable F := measurable_pi_lambda _ fun i =>
+  have hm : Measurable F := Measurable.of_eval fun i =>
     (datasetMap_measurable f hf n i).comp (measurable_pi_apply i)
   have he : (Measure.pi μ).map F = Measure.pi (fun i => (μ i).map (datasetMap f i)) :=
     Measure.pi_map_pi (μ := μ) (f := datasetMap f)

@@ -37,7 +37,7 @@ variable [MeasurableSpace Z] [PseudoMetricSpace Z] [BorelSpace Z]
 private def movingCategoricalGaussianLaw (A : E d →L[ℝ] E d) :
     ProbabilityMeasure (E d) :=
   ⟨(stdGaussian (E d)).map A,
-    Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩
 
 /-! ## Output-law limit -/
 

@@ -222,7 +222,7 @@ theorem unified_directional_upperBounds_eq (s : Score μ p) {β : ℝ}
     upperBounds (unifiedDirectionalValues s hβ h) =
       upperBounds (Set.range (fun φ : UnitDiameterStatistic X ℝ => scalarInformationRatio s φ β h)) := by
   ext C
-  simpa only [upperBounds, Set.mem_setOf_eq, unifiedDirectionalValues,
+  simpa only [upperBounds, Set.mem_ofPred_eq, unifiedDirectionalValues,
     Set.forall_mem_image, Set.forall_mem_range] using unified_directional_upperBounds_iff s hβ h C
 
 theorem scalarInformationRatio_isLUB (s : Score μ p) {β : ℝ}

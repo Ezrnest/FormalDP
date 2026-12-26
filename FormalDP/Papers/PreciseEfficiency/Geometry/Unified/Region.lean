@@ -147,7 +147,8 @@ theorem zero_mem_unifiedInformationGenerators (s : Score μ p)
     {β : ℝ} (hβ : β ∈ Set.Icc (0 : ℝ) 1) : 0 ∈ unifiedInformationGenerators s hβ := by
   refine ⟨0, UnitDiameterStatistic.const 0, ?_⟩
   simp [unifiedStatisticInformation, statisticScoreMatrix, UnitDiameterStatistic.const,
-    scoreOperator_const, unifiedMatrixInformation_zero_map]
+    scoreOperator_const]
+  exact (unifiedMatrixInformation_zero_map _ hβ).symm
 
 theorem unifiedInformationGenerators_posSemidef (s : Score μ p)
     {β : ℝ} (hβ : β ∈ Set.Icc (0 : ℝ) 1)
@@ -197,7 +198,7 @@ theorem unifiedInformationRegion_zero_isCompact (s : Score μ p) :
     IsCompact (unifiedInformationRegion s
       (by constructor <;> norm_num : (0 : ℝ) ∈ Set.Icc 0 1)) := by
   rw [unifiedInformationRegion_zero]
-  exact (diameterMatrixInformationRegion_isCompact s).image (continuous_const.smul continuous_id)
+  exact (diameterMatrixInformationRegion_isCompact s).image ((continuous_const (y := (2 : ℝ))).fun_smul continuous_id)
 
 theorem unifiedInformationRegion_zero_convex (s : Score μ p) :
     Convex ℝ (unifiedInformationRegion s

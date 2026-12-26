@@ -84,11 +84,11 @@ theorem isClosed_hilbertSchmidt_matching (K : Set (E p →L[ℝ] E p))
   have hc : IsClosed {z : (E p →L[ℝ] E p) × K |
       hilbertSchmidtNorm (z.1 - z.2.val) ≤ c} :=
     isClosed_le (continuous_hilbertSchmidtNorm.comp
-      (continuous_fst.sub (continuous_subtype_val.comp continuous_snd))) continuous_const
+      (continuous_fst.sub (continuous_subtypeVal.comp continuous_snd))) continuous_const
   have hi := isClosedMap_fst_of_compactSpace _ hc
   convert hi using 1
   ext J
-  simp only [Set.mem_setOf_eq, Set.mem_image, Prod.exists, Subtype.exists]
+  simp only [Set.mem_ofPred_eq, Set.mem_image, Prod.exists, Subtype.exists]
   aesop
 
 variable {X : Type*} [MeasurableSpace X] {μ ν : Measure X}
@@ -148,12 +148,12 @@ theorem isClosed_hilbertSchmidt_matching_graph (S : Set (E p →L[ℝ] E p)) (hS
   have hc : IsClosed {z : ((E p →L[ℝ] E p) × ℝ) × S |
       hilbertSchmidtNorm (z.1.1 - z.2.val) ≤ z.1.2} :=
     isClosed_le (continuous_hilbertSchmidtNorm.comp
-      ((continuous_fst.comp continuous_fst).sub (continuous_subtype_val.comp continuous_snd)))
+      ((continuous_fst.comp continuous_fst).sub (continuous_subtypeVal.comp continuous_snd)))
       (continuous_snd.comp continuous_fst)
   have hi := isClosedMap_fst_of_compactSpace _ hc
   convert! hi using 1
   ext z
-  simp only [Set.mem_setOf_eq, Set.mem_image, Prod.exists, Subtype.exists]
+  simp only [Set.mem_ofPred_eq, Set.mem_image, Prod.exists, Subtype.exists]
   aesop
 
 /-- HS error neighborhoods of a compact target are compact in the existing operator topology. -/

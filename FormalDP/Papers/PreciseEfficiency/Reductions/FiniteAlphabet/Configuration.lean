@@ -368,9 +368,11 @@ theorem categoricalStatistic_gram (q : CategoricalParameter d)
       statisticScoreMatrix (categoricalProbabilityScore q) Φ =
       Matrix.gram ℝ (fun i => Φ.toFun (some i) - Φ.toFun none) := by
   rw [categoricalStatistic_scoreMatrix]
-  rw [categoricalConfigurationMap_matrix]
   ext i j
-  simp [Matrix.mul_apply, Matrix.gram, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, mul_comm]
+  rw [Matrix.mul_apply]
+  simp only [Matrix.transpose_apply]
+  rw [categoricalConfigurationMap_matrix]
+  simp [Matrix.gram, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, mul_comm]
 
 /-- Every finite-dimensional statistic satisfies the exact categorical Gram constraints. -/
 theorem categoricalStatistic_gram_mem (q : CategoricalParameter d)

@@ -126,13 +126,13 @@ theorem exists_joint_score_representative :
     have h : Measurable (fun θ : U => fderiv ℝ M.sqrtDensityMap θ.val
         (EuclideanSpace.basisFun (Fin p) ℝ i)) :=
       (measurable_fderiv_apply_const ℝ M.sqrtDensityMap
-      (EuclideanSpace.basisFun (Fin p) ℝ i)).comp measurable_subtype_coe
+      (EuclideanSpace.basisFun (Fin p) ℝ i)).comp measurable_subtypeVal
     simpa only [M.fderiv_eq] using h.stronglyMeasurable
   choose d hdmeas hdeq using fun i : Fin p => l2Family_exists_joint_representative _ (hd i)
   let r : U → X → E p := fun θ x => WithLp.toLp 2 (fun i => 2 * d i θ x / q θ x)
   refine ⟨r, ?_, ?_⟩
   · apply (PiLp.continuous_toLp 2 (fun _ : Fin p => ℝ)).measurable.comp
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     exact (measurable_const.mul (hdmeas i)).div hq
   · intro θ
@@ -209,7 +209,8 @@ def observedDensity {T : X → Y} (hT : Measurable T) (f : Lp ℝ 2 μ) (y : Y) 
 omit [IsProbabilityMeasure μ] in
 theorem observedDensity_measurable {T : X → Y} (hT : Measurable T) (f : Lp ℝ 2 μ) :
     Measurable (observedDensity hT f) :=
-  ((Lp.stronglyMeasurable (observedRoot hT f)).measurable.pow_const 2).subtype_mk
+  measurable_coe_nnreal_real_iff.mp
+    ((Lp.stronglyMeasurable (observedRoot hT f)).measurable.pow_const 2)
 
 omit [IsProbabilityMeasure μ] in
 theorem observedDensity_coe {T : X → Y} (hT : Measurable T) (f : Lp ℝ 2 μ) (y : Y) :
@@ -238,7 +239,7 @@ def observed {T : X → Y} (hT : Measurable T) : DQMDensityModel (μ.map T) U wh
   measurable_density θ := (observedDensity_measurable hT _).aemeasurable
   probability θ := by
     rw [M.observedDensity_law hT θ]
-    exact Measure.isProbabilityMeasure_map hT.aemeasurable
+    exact (Measure.isProbabilityMeasure_map_iff hT.aemeasurable).mpr inferInstance
   score θ := {
     toFun := (M.observedVectorScore hT θ).toFun
     memLp := by
@@ -367,7 +368,7 @@ theorem DQMDensityModel.observedDirectionalScore_condExp {p : ℕ} {U : Set (E p
         (fun x => ⟪(M.score θ).toFun x, h⟫) := by
   letI : IsProbabilityMeasure
       ((μ.withDensity (fun x => (M.density θ.val x : ENNReal))).map T) :=
-    Measure.isProbabilityMeasure_map hT.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hT.aemeasurable).mpr inferInstance
   apply observation_eq_condExp_of_setIntegral hT
     (((M.score θ).memLp.inner_const h).integrable (by norm_num))
     (observedDirectionalScore_measurable hT _ _)

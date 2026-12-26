@@ -101,7 +101,7 @@ sets” in the proof of `lem:score-approximating-partitions`; the “discard nul
 their null union into one positive-mass atom” step of the paper is not needed for the abstract
 kernel treated here. -/
 @[implicit_reducible]
-def refiningMeasurableSpace (α : Type*) [MeasurableSpace α] [CountablyGenerated α]
+noncomputable def refiningMeasurableSpace (α : Type*) [MeasurableSpace α] [CountablyGenerated α]
     (j : ℕ) : MeasurableSpace α :=
   generateFrom (Set.range fun i : Fin j => natGeneratingSequence α i)
 
@@ -168,7 +168,7 @@ theorem refiningPartitionMap_comap (j : ℕ) :
     intro i
     apply measurable_to_bool
     simp only [Set.preimage, Set.mem_singleton_iff, refiningPartitionMap, mapNatBool,
-      Bool.decide_iff, Set.setOf_mem_eq]
+      Bool.decide_iff, Set.ofPred_mem_eq]
     exact measurableSet_generateFrom (Set.mem_range_self i)
   · apply MeasurableSpace.generateFrom_le
     rintro _ ⟨i, rfl⟩
@@ -178,7 +178,7 @@ theorem refiningPartitionMap_comap (j : ℕ) :
         (fun x => refiningPartitionMap α j x i) :=
       (measurable_pi_apply i).comp hmap
     simpa only [Set.preimage, Set.mem_singleton_iff, refiningPartitionMap, mapNatBool,
-      Bool.decide_iff, Set.setOf_mem_eq] using h (measurableSet_singleton true)
+      Bool.decide_iff, Set.ofPred_mem_eq] using h (measurableSet_singleton true)
 
 theorem refiningPartitionMap_measurable (j : ℕ) : Measurable (refiningPartitionMap α j) := by
   rw [measurable_iff_comap_le, refiningPartitionMap_comap]
@@ -329,7 +329,7 @@ private theorem refineProj_tendsto_self (f : Lp ℝ 2 μ) :
     have hmem : ∀ B : Set α, B ∈ S → ∃ j, MeasurableSet[refiningMeasurableSpace α j] B := by
       intro B hB
       rw [hS] at hB
-      simpa only [Set.mem_iUnion, Set.mem_setOf_eq] using hB
+      simpa only [Set.mem_iUnion, Set.mem_ofPred_eq] using hB
     have hgen_self : ∀ m : MeasurableSpace α,
         generateFrom {B : Set α | MeasurableSet[m] B} = m := fun m =>
       le_antisymm (generateFrom_le fun _ hs => hs) fun B hB => measurableSet_generateFrom hB
@@ -372,7 +372,7 @@ private theorem refineProj_tendsto_self (f : Lp ℝ 2 μ) :
         (hlim.congr' hev)).symm
     have huniv : Set.univ ∈ S := by
       rw [hS]
-      simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+      simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
       exact ⟨0, MeasurableSet.univ⟩
     have hcompl : ∀ B, MeasurableSet B →
         (∫ x in B, (g : α → ℝ) x ∂μ = ∫ x in B, (f : α → ℝ) x ∂μ) →
@@ -612,8 +612,8 @@ theorem tendsto_condExp_L1 {f : α → ℝ} (hf : Integrable f μ) :
       ENNReal.ofReal (∫ x, ‖μ[f | ℱ j] x - f x‖ ∂μ) := by
     intro j
     rw [← eLpNorm_congr_ae ((condExp_congr_ae hfg).sub hfg)]
-    rw [eLpNorm_one_eq_lintegral_enorm,
-      ← ofReal_integral_norm_eq_lintegral_enorm (integrable_condExp.sub hf)]
+    rw [eLpNorm_one_eq_lintegral_eNorm (integrable_condExp.sub hf).aestronglyMeasurable,
+      ← ofReal_integral_norm_eq_lintegral_eNorm (integrable_condExp.sub hf)]
     rfl
   have hreal := (ENNReal.tendsto_toReal (by simp : (0 : ℝ≥0∞) ≠ ∞)).comp ht
   simpa only [Function.comp_def, he, ENNReal.toReal_ofReal (integral_nonneg fun x => norm_nonneg _),

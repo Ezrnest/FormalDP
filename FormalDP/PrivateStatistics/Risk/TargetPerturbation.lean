@@ -49,7 +49,7 @@ theorem quadraticRisk_target_perturbation (K : EstimatorKernel X n m)
     _ = _ := by
       simp_rw [lintegral_add_left hm, lintegral_const_mul _ (measurable_quadraticLoss W s)]
       simp only [lintegral_const, measure_univ, mul_one]
-      rw [lintegral_add_left (measurable_const.mul (measurable_conditionalRisk K _ (measurable_quadraticLoss W s))),
+      rw [lintegral_add_left (measurable_const.fun_mul (measurable_conditionalRisk K _ (measurable_quadraticLoss W s))),
         lintegral_const_mul _ (measurable_conditionalRisk K _ (measurable_quadraticLoss W s))]
       simp
 

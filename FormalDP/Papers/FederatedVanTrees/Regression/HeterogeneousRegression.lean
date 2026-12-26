@@ -95,7 +95,7 @@ theorem regressionLaw_null_at (σ : ι → ℝ) (θ v : E p) (i : ι)
     (hv : S i *ᵥ WithLp.ofLp v = 0) :
     regressionLaw P σ (θ + v) i = regressionLaw P σ θ i := by
   unfold regressionLaw
-  congr 1
+  apply congrArg Measure.pi
   funext j
   apply withDensity_congr_ae
   have he := design_null (P i j) (hP i j) v (by rw [hcov]; exact hv)

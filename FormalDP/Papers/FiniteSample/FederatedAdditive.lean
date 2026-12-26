@@ -45,7 +45,7 @@ private theorem map_pi_subtype_selection {X : ι → Type*} [∀ i, MeasurableSp
   apply (Measure.pi_eq (μ := fun i : Subtype S => P i.val) ?_).symm
   intro A hA
   have hm : Measurable (fun (x : ∀ i, X i) (i : Subtype S) => x i.val) :=
-    measurable_pi_lambda _ (fun i => measurable_pi_apply i.val)
+    Measurable.of_eval (fun i => measurable_pi_apply i.val)
   rw [Measure.map_apply hm (MeasurableSet.univ_pi hA)]
   let B (i : ι) : Set (X i) := if hi : S i then A ⟨i,hi⟩ else univ
   have he : (fun (x : ∀ i, X i) (i : Subtype S) => x i.val) ⁻¹' Set.univ.pi A =
@@ -59,9 +59,9 @@ private theorem map_pi_subtype_selection {X : ι → Type*} [∀ i, MeasurableSp
       · exact h ⟨i,hi⟩
       · exact mem_univ _
     · intro h i
-      simpa only [B, dif_pos i.property] using h i.val
+      simpa only [B, dite_eq_left i.property] using h i.val
   rw [he, Measure.pi_pi]
-  have hid (i : Subtype S) : P i.val (B i.val) = P i.val (A i) := by simp only [B, dif_pos i.property]
+  have hid (i : Subtype S) : P i.val (B i.val) = P i.val (A i) := by simp only [B, dite_eq_left i.property]
   have ho (i : {i // ¬ S i}) : P i.val (B i.val) = 1 := by simp [B, i.property]
   rw [← Fintype.prod_subtype_mul_prod_subtype S (fun i => P i (B i))]
   simp [hid, ho]
@@ -75,7 +75,7 @@ def federatedActiveAdditiveReport (n : ι → ℕ) (δ : ι → ℝ) (p : ι →
   (federatedShiftedBinomialReport
     (ι := FederatedAdditiveSite δ p) (fun i => n i.val) (fun i => min (1/2) (δ i.val))
     (fun i => lt_min (by norm_num) i.property.1) (fun i => r i.val) (fun i => hr i.val)).comap
-      (fun x i => x i.val) (measurable_pi_lambda _ (fun i => measurable_pi_apply i.val))
+      (fun x i => x i.val) (Measurable.of_eval (fun i => measurable_pi_apply i.val))
 
 instance (n : ι → ℕ) (δ : ι → ℝ) (p : ι → ℝ →ᵃ[ℝ] ℝ)
     (r : ∀ i, X i → Icc (0:ℝ) 1) (hr : ∀ i, Measurable (r i)) :
@@ -115,7 +115,7 @@ private theorem activeReport_bind_eq (n : ι → ℕ) (δ : ι → ℝ) (p : ι 
     (fun i => min (1/2) (δ i.val)) (fun i => lt_min (by norm_num) i.property.1)
     (fun i => r i.val) (fun i => hr i.val)
   let g (x : (i : ι) → Dataset (X i) (n i)) (i : FederatedAdditiveSite δ p) := x i.val
-  have hg : Measurable g := measurable_pi_lambda _ (fun i => measurable_pi_apply i.val)
+  have hg : Measurable g := Measurable.of_eval (fun i => measurable_pi_apply i.val)
   rw [Measure.bind_apply hA (Kernel.aemeasurable _), Measure.bind_apply hA (Kernel.aemeasurable _)]
   change (∫⁻ x, K (g x) A ∂Measure.pi (fun i => Measure.pi (P i))) =
     ∫⁻ x, K x A ∂Measure.pi (fun i : FederatedAdditiveSite δ p => Measure.pi (P i.val))

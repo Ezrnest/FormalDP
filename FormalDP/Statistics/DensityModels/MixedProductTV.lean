@@ -239,7 +239,7 @@ theorem probabilityTV_mixedKernelChain_affine_bound_varying
                 ((∏ i ∈ Finset.range n, c i) * probabilityTV P Q +
                   affineTailError c d n) + d n := by
             exact add_le_add
-              (mul_le_mul_left' (ih (Nat.le_of_succ_le hn)) (c n)) le_rfl
+              (mul_le_mul_right (ih (Nat.le_of_succ_le hn)) (c n)) le_rfl
           _ = (∏ i ∈ Finset.range (n + 1), c i) * probabilityTV P Q +
                 affineTailError c d (n + 1) := by
             rw [Finset.prod_range_succ, htail n]

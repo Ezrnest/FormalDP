@@ -125,7 +125,7 @@ theorem fixedPartition_modelRisk_lower
     dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q M.center))
         lam (Real.sqrt (1 + lam)) (M₀.partitionDerivative f hf h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) {h : E p | ‖h‖ ≤ R} ≤
     liminf (fun n => ENNReal.ofReal ((dpSigmaSq n (ε n) (δ n))⁻¹) *
       ⨆ h : {h : E p // ‖h‖ ≤ R}, quadraticRisk (N n)
@@ -213,7 +213,7 @@ theorem fixedPartition_modelRisk_lower
     dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀.val))
         lam (Real.sqrt (1 + lam)) (M₀.partitionDerivative f hf h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) {h : E p | ‖h‖ ≤ R} ≤
     liminf (fun n => ENNReal.ofReal ((dpSigmaSq n (ε n) (δ n))⁻¹) *
       ⨆ h : {h : E p // ‖h‖ ≤ R}, quadraticRisk (N n)

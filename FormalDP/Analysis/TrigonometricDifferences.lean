@@ -139,7 +139,7 @@ theorem energy_series_le {h A : ℝ} (hh : 0 ≤ h) (m : ℕ)
   have he : energy i (series j 0 a) m h =
       ∫⁻ x in domain i m h, ENNReal.ofReal (series j φ b x ^ 2) ∂uniform d :=
     setLIntegral_congr_fun (domain_measurable i m h) (fun x hx => by rw [hφ x hx])
-  have hi := ((series_continuous j φ b).pow 2).integrable_of_hasCompactSupport
+  have hi := ((series_continuous j φ b).fun_pow 2).integrable_of_hasCompactSupport
     (μ := uniform d) (HasCompactSupport.of_compactSpace _)
   rw [he]
   refine (setLIntegral_le_lintegral _ _).trans ?_

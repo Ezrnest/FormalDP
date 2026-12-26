@@ -93,8 +93,8 @@ theorem boundedLipschitz_integral_sub_le
 theorem boundedLipschitzDist_map_le
     {Y : Type*} [PseudoMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y]
     (P Q : ProbabilityMeasure E) (g : E → Y) {C : ℝ≥0} (hg : LipschitzWith C g) :
-    boundedLipschitzDist (P.map hg.continuous.measurable.aemeasurable)
-      (Q.map hg.continuous.measurable.aemeasurable) ≤
+    boundedLipschitzDist (P.map g)
+      (Q.map g) ≤
         (max 1 C : ℝ≥0) * boundedLipschitzDist P Q := by
   apply ciSup_le
   intro f
@@ -123,8 +123,8 @@ theorem boundedLipschitzDist_map_tendstoUniformlyOn
     (h : TendstoUniformlyOn (fun n x => boundedLipschitzDist (P n x) (Q n x))
       (fun _ => 0) atTop S) :
     TendstoUniformlyOn (fun n x => boundedLipschitzDist
-      ((P n x).map hg.continuous.measurable.aemeasurable)
-      ((Q n x).map hg.continuous.measurable.aemeasurable)) (fun _ => 0) atTop S := by
+      ((P n x).map g)
+      ((Q n x).map g)) (fun _ => 0) atTop S := by
   rw [Metric.tendstoUniformlyOn_iff] at h ⊢
   have hC : 0 < ((max 1 C : ℝ≥0) : ℝ) := by positivity
   intro e he
@@ -388,7 +388,7 @@ theorem kernelOutputProbabilityMeasure_tendsto_of_embedded_lattice
     (K : ∀ n, Kernel (A n) Z) [∀ n, IsMarkovKernel (K n)]
     (P : ∀ n, ProbabilityMeasure (A n))
     (Q : ProbabilityMeasure X)
-    (hP : Tendsto (fun n => (P n).map (he n).measurable.aemeasurable) atTop (𝓝 Q))
+    (hP : Tendsto (fun n => (P n).map (e n)) atTop (𝓝 Q))
     (L : Kernel X Z) [IsMarkovKernel L]
     (a : ∀ n, X → A n)
     (ha : ∀ x, Tendsto (fun n => e n (a n x)) atTop (𝓝 x))
@@ -403,7 +403,7 @@ theorem kernelOutputProbabilityMeasure_tendsto_of_embedded_lattice
   choose N hN hNe hmix using fun n =>
     exists_kernel_extension_of_measurableEmbedding (e n) (he n) (K n)
   letI (n : ℕ) : IsMarkovKernel (N n) := hN n
-  have hsupport : ∀ n, ∀ᵐ x ∂((P n).map (he n).measurable.aemeasurable : Measure X),
+  have hsupport : ∀ n, ∀ᵐ x ∂((P n).map (e n) : Measure X),
       x ∈ Set.range (e n) := by
     intro n
     apply (ae_map_iff (he n).measurable.aemeasurable ?_).2
@@ -419,11 +419,11 @@ theorem kernelOutputProbabilityMeasure_tendsto_of_embedded_lattice
     intro x
     simpa only [hNe] using hfiber x
   have h := kernelOutputProbabilityMeasure_tendsto_of_lattice N L
-    (fun n => (P n).map (he n).measurable.aemeasurable) Q hP
+    (fun n => (P n).map (e n)) Q hP
     (fun n => Set.range (e n)) hsupport (fun n x => e n (a n x))
     (fun n x => ⟨a n x, rfl⟩) ha D htv hf
   have hout (n : ℕ) : kernelOutputProbabilityMeasure (N n)
-      ((P n).map (he n).measurable.aemeasurable) =
+      ((P n).map (e n)) =
       kernelOutputProbabilityMeasure (K n) (P n) := by
     apply Subtype.ext
     exact hmix n (P n)

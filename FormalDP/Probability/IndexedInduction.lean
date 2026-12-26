@@ -36,7 +36,7 @@ def assemble (x : Data) (s : Stage t) : Hist t × Loc t :=
 omit [Fintype ι] in
 @[fun_prop] theorem measurable_assemble (t : ℕ) :
     Measurable (Function.uncurry (assemble (G := G) (H := H) (M := M) (A := A) (D := D) (t := t))) :=
-  measurable_snd.fst.prodMk (measurable_pi_lambda _ fun i =>
+  measurable_snd.fst.prodMk (Measurable.of_eval fun i =>
     ((measurable_pi_apply i).comp measurable_fst).prodMk
       ((measurable_pi_apply i).comp measurable_snd.snd))
 
@@ -60,7 +60,7 @@ theorem measurable_nextTest {f : Hist (t+1) × Loc (t+1) → ℝ≥0∞} (hf : M
   refine Measurable.lintegral_kernel_prod_right' (κ := K) (f := fun z =>
     f (extend z.1.1.1 ((fun i => (z.1.2 i).1),z.2),fun i => ((z.1.1.2 i).1,(z.1.2 i).2))) ?_
   exact hf.comp ((measurable_extend.comp (measurable_fst.fst.fst.prodMk
-    ((measurable_pi_lambda _ fun i => ((measurable_pi_apply i).comp
+    ((Measurable.of_eval fun i => ((measurable_pi_apply i).comp
       measurable_fst.snd).fst).prodMk measurable_snd))).prodMk (by fun_prop))
 
 theorem step_integral (x : Data) (s : Stage t) {f : Hist (t+1) × Loc (t+1) → ℝ≥0∞}
@@ -98,9 +98,10 @@ theorem jointTest_zero {f : Hist 0 × Loc 0 → ℝ≥0∞} (hf : Measurable f) 
       ∂(P.publicLaw : Measure G) := by
   let k := fun (x : Data) (g : G) => ∫⁻ s, f (assemble x s) ∂P.startLaw x g
   let L : Kernel (Data × G) (Stage 0) := ⟨_,P.measurable_startLaw⟩
-  letI : IsMarkovKernel L := ⟨fun z => Measure.isProbabilityMeasure_map
-    (μ := Measure.pi (fun i => P.initial i (z.2,z.1 i)))
-    (measurable_start z.2).aemeasurable⟩
+  letI : IsMarkovKernel L := ⟨fun z => by
+    change IsProbabilityMeasure (P.startLaw z.1 z.2)
+    unfold startLaw
+    infer_instance⟩
   have hk : Measurable (Function.uncurry k) :=
     Measurable.lintegral_kernel_prod_right' (κ := L) (f := fun z => f (assemble z.1.1 z.2))
       (hf.comp ((measurable_assemble 0).comp (measurable_fst.fst.prodMk measurable_snd)))

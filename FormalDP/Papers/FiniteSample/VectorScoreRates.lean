@@ -182,7 +182,7 @@ theorem vectorHighDimLog_privacy_lower {n d : ℕ} {ε δ c : ℝ}
   have hΛ : 0 < Λ := hA.trans_le hAΛ
   have hJ : 0 ≤ J := by
     dsimp [J,vectorMeanPrivacyLog]
-    rw [if_neg hδ.ne']
+    rw [ite_eq_right hδ.ne']
     exact le_min hd'.le (by
       unfold relativeGaussianLog
       linarith only [le_max_left 0 (Real.log ((Real.exp ε-1)/δ))])

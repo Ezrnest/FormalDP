@@ -241,7 +241,7 @@ theorem Mechanism.countReadoutChannel_probabilityTV_le_sharp
   have hfac : approxDPFactor ε ^ (countSurplus c c') =
       ENNReal.ofReal (Real.exp ((countSurplus c c' : ℝ) * ε)) := by
     rw [approxDPFactor, ← ENNReal.ofReal_pow (Real.exp_pos ε).le,
-      ← Real.exp_nat_mul ε (countSurplus c c')]
+      ← Real.exp_natCast_mul (countSurplus c c') ε]
   have hdef : approxDPDefect δ * approxDPGeom (approxDPFactor ε) (countSurplus c c') =
       ENNReal.ofReal (δ * ∑ j ∈ Finset.range (countSurplus c c'),
         Real.exp ((j : ℝ) * ε)) := by
@@ -253,7 +253,7 @@ theorem Mechanism.countReadoutChannel_probabilityTV_le_sharp
       ← ENNReal.ofReal_mul hδ]
     rw [Finset.mul_sum, Finset.mul_sum]
     congr 1
-    exact Finset.sum_congr rfl (fun j _ => by rw [← Real.exp_nat_mul ε j])
+    exact Finset.sum_congr rfl (fun j _ => by rw [← Real.exp_natCast_mul j ε])
   refine probabilityTV_le_of_chain_bounds_sharp
     (M.countReadoutChannel f hf c) (M.countReadoutChannel f hf c') hε hδ ?_ ?_
   · intro A hA
@@ -287,7 +287,7 @@ theorem tendsto_approxDPFactor_pow {ε γ : ℕ → ℝ} {r : ℕ → ℕ} {κ d
       fun n => ENNReal.ofReal (Real.exp ((r n : ℝ) * ε n)) := by
     funext n
     rw [approxDPFactor, ← ENNReal.ofReal_pow (Real.exp_pos (ε n)).le,
-      ← Real.exp_nat_mul (ε n) (r n)]
+      ← Real.exp_natCast_mul (r n) (ε n)]
   rw [hfun, profileFactor]
   exact hof
 
@@ -321,7 +321,7 @@ theorem tendsto_approxDPDefect_geom {ε δ γ : ℕ → ℝ} {r : ℕ → ℕ} {
       ← ENNReal.ofReal_mul (hδ n)]
     rw [Finset.mul_sum, Finset.mul_sum]
     congr 1
-    exact Finset.sum_congr rfl (fun j _ => by rw [← Real.exp_nat_mul (ε n) j])
+    exact Finset.sum_congr rfl (fun j _ => by rw [← Real.exp_natCast_mul j (ε n)])
   rw [hfun, profileDefect]
   exact hof
 
@@ -690,7 +690,7 @@ theorem exp_sub_one_mul_sum_exp (ε : ℝ) (r : ℕ) :
     (Real.exp ε - 1) * ∑ j ∈ Finset.range r, Real.exp ((j : ℝ) * ε) =
       Real.exp ((r : ℝ) * ε) - 1 := by
   have hpow : ∀ j : ℕ, Real.exp ((j : ℝ) * ε) = (Real.exp ε) ^ j := fun j =>
-    Real.exp_nat_mul ε j
+    Real.exp_natCast_mul j ε
   rw [Finset.sum_congr rfl (fun j _ => hpow j), mul_geom_sum, hpow r]
 
 /-- **The `κ = 0` squeeze.**  Under `γ_n r_n → d` and `r_n ε_n → 0` the scaled
@@ -826,7 +826,7 @@ theorem tendsto_approxDPDefect_geom_kappa_zero {ε δ γ : ℕ → ℝ} {r : ℕ
       ← ENNReal.ofReal_mul (hδ n)]
     rw [Finset.mul_sum, Finset.mul_sum]
     congr 1
-    exact Finset.sum_congr rfl (fun j _ => by rw [← Real.exp_nat_mul (ε n) j])
+    exact Finset.sum_congr rfl (fun j _ => by rw [← Real.exp_natCast_mul j (ε n)])
   rw [hfun, profileDefect]
   exact hof
 

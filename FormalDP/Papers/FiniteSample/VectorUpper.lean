@@ -1,7 +1,7 @@
 import FormalDP.Papers.FiniteSample.VectorMean
 import FormalDP.Statistics.Decision.Risk
 import FormalDP.Privacy.ApproximateDP
-import Mathlib.Probability.Distributions.Uniform
+import FormalDP.Probability.UniformPMF
 import Mathlib.Data.Finset.Sort
 import Mathlib.Probability.Moments.Variance
 
@@ -22,7 +22,7 @@ def boundedVectorMean (f : X → E d) (n : ℕ) (S : Dataset X n) : E d :=
 theorem boundedVectorMean_measurable (f : X → E d) (hf : Measurable f) (n : ℕ) :
     Measurable (boundedVectorMean f n) := by
   unfold boundedVectorMean
-  exact measurable_const.smul (Finset.measurable_fun_sum _ fun i _ => hf.comp (measurable_pi_apply i))
+  exact measurable_const.fun_smul (Finset.measurable_fun_sum _ fun i _ => hf.comp (measurable_pi_apply i))
 
 /-- The complete output law is a Markov kernel of the arithmetic empirical
 mean, on every database, including inputs of zero statistical probability. -/
@@ -171,7 +171,7 @@ theorem boundedVectorMean_sampling (f : X → E d) (hf : Measurable f) {B : ℝ}
   have hz (j : Fin d) : Integrable (fun S : Dataset X n =>
       (boundedVectorMean f n S j - m j) ^ 2) (iidLaw P n) := by
     apply (integrable_const (4 * B ^ 2 : ℝ)).mono'
-      (((hmeasj j).sub measurable_const).pow_const 2).aestronglyMeasurable
+      (((hmeasj j).fun_sub measurable_const).pow_const 2).aestronglyMeasurable
     filter_upwards [] with S
     rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
     have ht : |boundedVectorMean f n S j - m j| ≤ 2 * B := by
@@ -231,11 +231,11 @@ private theorem vectorCyclicIndices_event {k n : ℕ} [NeZero n] (hk : k ≤ n) 
 
 private theorem vectorUniformStart_measure_selected {k n : ℕ} [NeZero n] [Nonempty (Fin n)]
     (hk : k ≤ n) (i : Fin n) :
-    (PMF.uniformOfFintype (Fin n)).toMeasure
+    (uniformOfFintype (Fin n)).toMeasure
         {s : Fin n | i ∈ Set.range (vectorCyclicIndices hk s)} =
       (k : ℝ≥0∞) / n := by
   classical
-  rw [vectorCyclicIndices_event hk i, PMF.toMeasure_uniformOfFintype_apply _ (Set.toFinite _).measurableSet]
+  rw [vectorCyclicIndices_event hk i, toMeasure_uniformOfFintype_apply _ (Set.toFinite _).measurableSet]
   let e : Fin k ↪ Fin n := ⟨fun j => i - Fin.castLE hk j, fun a b h =>
     Fin.castLE_injective hk (by simpa using congrArg (fun x : Fin n => i - x) h)⟩
   rw [show Fintype.card (Set.range fun j : Fin k => i - Fin.castLE hk j) = k by
@@ -262,7 +262,7 @@ private theorem vectorUniformSubsetIndices_range (k n : ℕ) (s : Fin (n.choose 
 /-- Uniform choice of one of all the fixed-cardinality subsets. -/
 def vectorUniformSubsetLaw {k n : ℕ} (hk : k ≤ n) : Measure (Fin (n.choose k)) :=
   letI : Nonempty (Fin (n.choose k)) := ⟨⟨0, Nat.choose_pos hk⟩⟩
-  (PMF.uniformOfFintype (Fin (n.choose k))).toMeasure
+  (uniformOfFintype (Fin (n.choose k))).toMeasure
 
 instance vectorUniformSubsetLaw_isProbability {k n : ℕ} (hk : k ≤ n) :
     IsProbabilityMeasure (vectorUniformSubsetLaw hk) := by
@@ -305,7 +305,7 @@ theorem vectorUniformSubsetLaw_measure_selected {k n : ℕ} (hk : k ≤ n) (i : 
   by_cases hk0 : 0 < k
   · letI : Nonempty (Fin (n.choose k)) := ⟨⟨0, Nat.choose_pos hk⟩⟩
     unfold vectorUniformSubsetLaw
-    rw [PMF.toMeasure_uniformOfFintype_apply _ (Set.toFinite _).measurableSet,
+    rw [toMeasure_uniformOfFintype_apply _ (Set.toFinite _).measurableSet,
       vectorUniformSubset_selected_card i hk0, Fintype.card_fin]
     apply (ENNReal.div_eq_div_iff
       (by exact_mod_cast hn.ne') (ENNReal.natCast_ne_top n)
@@ -328,7 +328,7 @@ private theorem vectorIndexedStatistic_measurable {k n d : ℕ} {J : Type*} [Mea
   apply measurable_from_prod_countable_left
   intro s
   exact (boundedVectorMean_measurable f hf k).comp
-    (measurable_pi_lambda _ fun j => measurable_pi_apply (indices s j))
+    (Measurable.of_eval fun j => measurable_pi_apply (indices s j))
 
 private def vectorIndexedSubsampleRelease {k n d : ℕ} {J : Type*} [MeasurableSpace J]
     [Countable J] [MeasurableSingletonClass J]
@@ -428,7 +428,7 @@ private theorem vectorIndexedSubsampleRelease_risk_le {k n d : ℕ} {J : Type*}
   by_cases hk0 : k = 0
   · subst k
     simp only [boundedVectorMean, Nat.cast_zero, inv_zero, zero_smul, zero_sub, norm_neg,
-      lintegral_const, measure_univ, mul_one, if_pos]
+      lintegral_const, measure_univ, mul_one, ite_eq_left]
     apply ENNReal.ofReal_le_ofReal
     have hmem : MemLp f 2 P := MemLp.of_bound hf.aestronglyMeasurable B
       (Filter.Eventually.of_forall hfB)
@@ -443,7 +443,7 @@ cyclic block, or zero when its length is zero. -/
 def vectorCyclicSubsampleRelease {k n d : ℕ} [NeZero n] [Nonempty (Fin n)]
     (hk : k ≤ n) (f : X → E d) (hf : Measurable f) : Mechanism X (E d) n :=
   vectorIndexedSubsampleRelease (vectorCyclicIndices hk)
-    (PMF.uniformOfFintype (Fin n)).toMeasure f hf
+    (uniformOfFintype (Fin n)).toMeasure f hf
 
 /-- Replacement privacy follows from the exact inclusion probability of a
 cyclic block sampled at a uniform starting index. -/
@@ -515,7 +515,7 @@ theorem exists_vectorSubsampleRelease {n d : ℕ} (hn : 0 < n) (f : X → E d)
   have hlt : x < (k : ℝ) + 1 := Nat.lt_floor_add_one x
   by_cases hk0 : k = 0
   · have hx1 : x < 1 := by simpa [hk0] using hlt
-    simp only [hk0, if_pos]
+    simp only [hk0, ite_eq_left]
     rw [min_eq_left (by change 1 ≤ x⁻¹; exact (one_le_inv₀ hx).2 hx1.le)]
     nlinarith [sq_nonneg B]
   · have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hk0
@@ -554,10 +554,10 @@ theorem vectorMinimaxRisk_subsampling_upper (d n : ℕ) (hn : 0 < n)
       (Real.sqrt d) (Real.sqrt_nonneg d) (fun x => (vectorSignRecordValue_norm x).le)
     rwa [Real.sq_sqrt hd] at h
   · have h := vectorMeanMinimaxRisk_subsample n hn hε hδ hδ1 (fun x : VectorCubeRecord d => x.val)
-      measurable_subtype_coe (Real.sqrt d) (Real.sqrt_nonneg d) vectorCubeRecord_norm_le
+      measurable_subtypeVal (Real.sqrt d) (Real.sqrt_nonneg d) vectorCubeRecord_norm_le
     rwa [Real.sq_sqrt hd] at h
   · have h := vectorMeanMinimaxRisk_subsample n hn hε hδ hδ1 (fun x : VectorBallRecord d => x.val)
-      measurable_subtype_coe 1 zero_le_one (fun x => x.property)
+      measurable_subtypeVal 1 zero_le_one (fun x => x.property)
     simpa only [vectorBallMinimaxRisk, one_pow, mul_one] using h
 
 end FormalDP

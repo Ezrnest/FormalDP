@@ -94,7 +94,7 @@ theorem dpFiniteBudgetMeanMechanism_isApproxDP
     (hε : 0 ≤ ε) (hδ : 0 ≤ δ) :
     IsApproxDP (dpFiniteBudgetMeanMechanism Φ n ε δ hε hδ) ε δ := by
   by_cases hz : n = 0 ∨ dpGamma ε δ = 0
-  · simp only [dpFiniteBudgetMeanMechanism, if_pos hz]
+  · simp only [dpFiniteBudgetMeanMechanism, ite_eq_left hz]
     exact isApproxDP_constant 0 ε δ hε hδ
   have hn : 0 < n := Nat.pos_of_ne_zero (fun h => hz (Or.inl h))
   have hγ : dpGamma ε δ ≠ 0 := fun h => hz (Or.inr h)

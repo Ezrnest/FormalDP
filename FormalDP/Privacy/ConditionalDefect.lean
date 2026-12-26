@@ -77,8 +77,8 @@ theorem kernelDefectWeight_lintegral_le (K L : Kernel B Y) [IsFiniteKernel K] [I
   let p := K.rnDeriv (K + L) x
   let q := L.rnDeriv (K + L) x
   let A := {y | a x * q y < p y}
-  have hp : Measurable p := (Kernel.measurable_rnDeriv K (K + L)).comp measurable_prodMk_left
-  have hq : Measurable q := (Kernel.measurable_rnDeriv L (K + L)).comp measurable_prodMk_left
+  have hp : Measurable p := Kernel.measurable_rnDeriv_right K (K + L) x
+  have hq : Measurable q := Kernel.measurable_rnDeriv_right L (K + L) x
   have hA : MeasurableSet A := measurableSet_lt (measurable_const.mul hq) hp
   have hs : Function.support (fun y => p y - a x * q y) ⊆ A := by
     intro y hy
@@ -98,11 +98,11 @@ theorem kernelDefectWeight_lintegral_le (K L : Kernel B Y) [IsFiniteKernel K] [I
     exact ENNReal.mul_ne_top hax (measure_ne_top _ _)
   rw [← lintegral_kernel_rnDeriv_mul K (K + L) x (left_absolutelyContinuous_sum K L x)
     (fun y => kernelDefectWeight K L a (x, y))
-    ((kernelDefectWeight_measurable K L a ha).comp measurable_prodMk_left)]
+    ((kernelDefectWeight_measurable K L a ha).comp (measurable_prodMk_left (x := x)))]
   rw [lintegral_congr_ae (kernelDefectWeight_density K L a x)]
   change (∫⁻ y, p y - a x * q y ∂R) ≤ b x
   rw [← setLIntegral_eq_of_support_subset hs,
-    lintegral_sub (measurable_const.mul hq) hfinite ?_, hi₁, hi₂]
+    lintegral_sub (g := fun y => a x * q y) (measurable_const.mul hq) hfinite ?_, hi₁, hi₂]
   · exact tsub_le_iff_right.mpr (by simpa [add_comm] using hDP A hA)
   · filter_upwards [ae_restrict_mem hA] with y hy
     exact le_of_lt hy
@@ -118,17 +118,16 @@ theorem lintegral_le_mul_add_kernelDefectWeight (K L : Kernel B Y)
   let p := K.rnDeriv (K + L) x
   let q := L.rnDeriv (K + L) x
   let W := fun y => kernelDefectWeight K L a (x, y)
-  have hp : Measurable p := (Kernel.measurable_rnDeriv K (K + L)).comp measurable_prodMk_left
-  have hq : Measurable q := (Kernel.measurable_rnDeriv L (K + L)).comp measurable_prodMk_left
-  have hW : Measurable W := (kernelDefectWeight_measurable K L a ha).comp measurable_prodMk_left
+  have hq : Measurable q := Kernel.measurable_rnDeriv_right L (K + L) x
+  have hW : Measurable W := (kernelDefectWeight_measurable K L a ha).comp (measurable_prodMk_left (x := x))
   rw [← lintegral_kernel_rnDeriv_mul L (K + L) x
     (right_absolutelyContinuous_sum K L x) f hf,
     ← lintegral_kernel_rnDeriv_mul K (K + L) x
       (left_absolutelyContinuous_sum K L x) (fun y => W y * f y) (hW.mul hf),
     ← lintegral_kernel_rnDeriv_mul K (K + L) x (left_absolutelyContinuous_sum K L x) f hf]
   change (∫⁻ y, p y * f y ∂R) ≤ a x * (∫⁻ y, q y * f y ∂R) + ∫⁻ y, p y * (W y * f y) ∂R
-  rw [← lintegral_const_mul _ (hq.mul hf),
-    ← lintegral_add_left ((measurable_const.mul (hq.mul hf)))]
+  rw [← lintegral_const_mul _ (f := fun y => q y * f y) (hq.mul hf),
+    ← lintegral_add_left (f := fun y => a x * (q y * f y)) (measurable_const.mul (hq.mul hf))]
   apply lintegral_mono_ae
   filter_upwards [kernelDefectWeight_density K L a x] with y hy
   change p y * W y = p y - a x * q y at hy
@@ -150,7 +149,7 @@ theorem kernelDefectWeight_compProd_lintegral_le (K L : Kernel B Y)
   intro x
   change (∫⁻ y, g x * kernelDefectWeight K L a (x, y) ∂K x) ≤ g x * b x
   have hm' : Measurable (fun y => kernelDefectWeight K L a (x, y)) :=
-    (kernelDefectWeight_measurable K L a ha).comp measurable_prodMk_left
+    (kernelDefectWeight_measurable K L a ha).comp (measurable_prodMk_left (x := x))
   rw [lintegral_const_mul _ hm']
   exact mul_le_mul_right (kernelDefectWeight_lintegral_le K L a b ha x (hax x) (hDP x)) _
 
@@ -306,7 +305,7 @@ theorem lintegral_compProd_weighted_le_of_conditionalDefect (K L : Kernel B Y)
   have hC : (∫⁻ z, F z ∂(μ ⊗ₘ K)) ≤
       (∫⁻ z, a z.1 * F z ∂(μ ⊗ₘ L)) + (∫⁻ z, W z * F z ∂(μ ⊗ₘ K)) := by
     rw [Measure.lintegral_compProd hF,
-      Measure.lintegral_compProd hAF, Measure.lintegral_compProd (hW.mul hF),
+      Measure.lintegral_compProd hAF, Measure.lintegral_compProd (f := fun z => W z * F z) (hW.mul hF),
       ← lintegral_add_left (hAF.lintegral_kernel_prod_right' (κ := L))]
     apply lintegral_mono
     intro x

@@ -67,7 +67,7 @@ theorem exists_compact_sampling_readouts
   obtain ⟨s, hs⟩ := hK.elim_finite_subcover V hV (fun t ht =>
     mem_iUnion.mpr ⟨⟨t, ht⟩, haV ⟨t, ht⟩⟩)
   let Vs : s → Set K := fun i => Subtype.val ⁻¹' V i.val
-  have hVs (i : s) : MeasurableSet (Vs i) := (hV i.val).measurableSet.preimage measurable_subtype_coe
+  have hVs (i : s) : MeasurableSet (Vs i) := (hV i.val).measurableSet.preimage measurable_subtypeVal
   have hcover (t : K) : ∃ i : s, t ∈ Vs i := by
     obtain ⟨a, ha, ht⟩ := (show ∃ a ∈ s, t.val ∈ V a by
       simpa only [mem_iUnion, exists_prop] using hs t.property)
@@ -75,7 +75,7 @@ theorem exists_compact_sampling_readouts
   obtain ⟨j, hj, hjV⟩ := dpCompact_exists_measurable_chart_selection Vs hVs hcover
   let Ds : s → Set K := fun i => Subtype.val ⁻¹' D i.val
   have hDs (i : s) : MeasurableSet (Ds i) :=
-    (hDc i.val).measurableSet.preimage measurable_subtype_coe
+    (hDc i.val).measurableSet.preimage measurable_subtypeVal
   have htD (t : K) : t ∈ Ds (j t) := ⟨t.property, Metric.ball_subset_closedBall (hjV t)⟩
   have hTc (a : K) : ContinuousOn (dpCompactModelReadout (q a) ψ) (O a) :=
     dpCompactModelReadout_continuousOn (q a) ψ (hO a) ((hq a).of_le (by norm_num))
@@ -94,10 +94,10 @@ theorem exists_compact_sampling_readouts
   have hqs (i : s) : Measurable (qs i) := by
     apply ContinuousOn.measurable_piecewise _ continuousOn_const (hDs i)
     rw [continuousOn_iff_continuous_restrict]
-    exact ((((hq i.val).continuousOn.mono (hDO i.val)).comp continuous_subtype_val.continuousOn
+    exact ((((hq i.val).continuousOn.mono (hDO i.val)).comp continuous_subtypeVal.continuousOn
       (fun t ht => ht)).restrict).subtype_mk (fun t => (q i.val t.val.val).property)
   have hTs (i : s) : Measurable (Ts i) :=
-    (((hTc i.val).mono (hDO i.val)).comp continuous_subtype_val.continuousOn
+    (((hTc i.val).mono (hDO i.val)).comp continuous_subtypeVal.continuousOn
       (fun t ht => ht)).measurable_piecewise continuousOn_const (hDs i)
   have hTval (t : K) : Ts (j t) t = dpCompactModelReadout (q (j t).val) ψ t.val :=
     piecewise_eq_of_mem _ _ _ (htD t)

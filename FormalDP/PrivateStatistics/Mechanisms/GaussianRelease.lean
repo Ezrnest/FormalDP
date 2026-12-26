@@ -76,7 +76,7 @@ theorem Mechanism.mapRecords_isGDP (M : Mechanism X Z n) (f : Y → X) (hf : Mea
 /-- The actual iid dataset distribution commutes with recordwise pushforward. -/
 theorem iidLaw_mapRecords (P : Measure Y) [IsProbabilityMeasure P] (f : Y → X) (hf : Measurable f) (n : ℕ) :
     (iidLaw P n).map (fun S i => f (S i)) = iidLaw (P.map f) n := by
-  haveI : IsProbabilityMeasure (P.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  haveI : IsProbabilityMeasure (P.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   exact Measure.pi_map_pi (fun _ => hf.aemeasurable)
 
 /-- Exact output law for the embedded experiment, before taking any risk. -/
@@ -134,7 +134,7 @@ theorem gaussianEmpiricalMean_apply (Φ : UnitDiameterStatistic X (E d)) (n : �
 theorem empiricalGaussian_variance_gdp (n : ℕ) (μ : ℝ) (hμ : 0 < μ) :
     Real.toNNReal (1 / (2 * ((n : ℝ) * Real.sqrt (μ ^ 2 / 2)) ^ 2)) =
       (⟨((n : ℝ)⁻¹ / μ) ^ 2, sq_nonneg _⟩ : ℝ≥0) := by
-  apply Subtype.ext
+  apply NNReal.eq
   rw [Real.toNNReal_of_nonneg (by positivity)]
   change 1 / (2 * ((n : ℝ) * Real.sqrt (μ ^ 2 / 2)) ^ 2) = ((n : ℝ)⁻¹ / μ) ^ 2
   rw [← empiricalGaussian_variance_eq n (μ ^ 2 / 2) (by positivity)]
@@ -212,7 +212,7 @@ def centeredReleaseLaw (Φ : UnitDiameterStatistic X (E p)) (P : Measure X) (n :
 instance centeredReleaseLaw_isProbability (Φ : UnitDiameterStatistic X (E p)) (n : ℕ) (v : ℝ≥0) :
     IsProbabilityMeasure (centeredReleaseLaw Φ P n v) := by
   unfold centeredReleaseLaw
-  apply Measure.isProbabilityMeasure_map
+  refine (Measure.isProbabilityMeasure_map_iff ?_).mpr inferInstance
   have hm := empiricalMean_measurable Φ n
   fun_prop
 
@@ -331,7 +331,7 @@ theorem subgaussian_abs_tail {ξ : X → ℝ} {c : ℝ≥0}
     (h : HasSubgaussianMGF ξ c P) {t : ℝ} (ht : 0 ≤ t) :
     P.real {x | t ≤ |ξ x|} ≤ 2 * Real.exp (-t^2 / (2 * (c : ℝ))) := by
   have he : {x | t ≤ |ξ x|} = {x | t ≤ ξ x} ∪ {x | t ≤ -ξ x} := by
-    ext x; simp only [Set.mem_setOf_eq, Set.mem_union, le_abs]
+    ext x; simp only [Set.mem_ofPred_eq, Set.mem_union, le_abs]
   rw [he]
   exact (measureReal_union_le _ _).trans (by
     have hh := add_le_add (h.measure_ge_le ht) (h.neg.measure_ge_le ht)
@@ -623,7 +623,7 @@ theorem charFun_scaled_centeredReleaseLaw {X : Type*} [MeasurableSpace X]
   have hf : Measurable (fun S => c • (empiricalMean Φ n S - ∫ x, Φ.toFun x ∂P)) := by fun_prop
   letI : IsProbabilityMeasure ((iidLaw P n).map
       (fun S => c • (empiricalMean Φ n S - ∫ x, Φ.toFun x ∂P))) :=
-    Measure.isProbabilityMeasure_map hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   rw [scaled_centeredReleaseLaw_eq, charFun_map_add_prod_eq_mul, Pi.mul_apply,
     charFun_coordinateGaussian_zero]
   rfl

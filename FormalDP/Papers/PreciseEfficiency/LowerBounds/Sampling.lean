@@ -26,7 +26,7 @@ open scoped Topology Matrix.Norms.Elementwise NNReal ENNReal RealInnerProductSpa
 namespace FormalDP
 variable {p : ℕ}
 local instance samplingBayesContinuousENorm : ContinuousENorm (Matrix (Fin p) (Fin p) ℝ) :=
-  SeminormedAddGroup.toContinuousENorm
+  SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm
 
 /-- A measurable PSD field below a fixed matrix is integrable, and the same
 matrix bounds its probability average. -/
@@ -74,7 +74,7 @@ theorem exists_rootN_priors (π : SmoothPrior p)
       ‖θ - θ₀.val‖ ≤ (R : ℝ) / Real.sqrt (n : ℝ) := by
     intro n hn θ hθ
     have hh := affinePriorDensity_support_radius π.density 1 hs θ₀.val (c n) (hc n) θ hθ
-    simpa only [c, if_neg hn.ne', NNReal.coe_div, Real.coe_sqrt, NNReal.coe_natCast, mul_one] using hh
+    simpa only [c, ite_eq_right hn.ne', NNReal.coe_div, Real.coe_sqrt, NNReal.coe_natCast, mul_one] using hh
   refine ⟨πn, ?_, ?_⟩
   · intro n hn
     have hn0 : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
@@ -82,7 +82,7 @@ theorem exists_rootN_priors (π : SmoothPrior p)
     dsimp only [πn]
     rw [π.affine_fisher, smul_smul]
     congr 1
-    simp only [c, if_neg hn.ne', NNReal.coe_div, Real.coe_sqrt, NNReal.coe_natCast,
+    simp only [c, ite_eq_right hn.ne', NNReal.coe_div, Real.coe_sqrt, NNReal.coe_natCast,
       inv_div, div_pow, Real.sq_sqrt (Nat.cast_nonneg n), inv_pow]
     field_simp
   · obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds θ₀.property)
@@ -209,7 +209,7 @@ theorem sampling_bayesRisk_lower (M : DQMDensityModel μ U) (θ₀ : U)
   obtain ⟨hpos, hbound⟩ := N.sampling_bayesRisk_lower_sigmaFinite
     θ₀ hn K π hsupport L hNL T hT W hW
   refine ⟨hpos, hbound.trans_eq ?_⟩
-  congr 1
+  apply congrArg (ENNReal.ofReal (n : ℝ) * ·)
   apply lintegral_congr_ae
   filter_upwards [prior_ae_mem_of_tsupport_subset π.density π.measurable
     (Set.Subset.refl _)] with θ hθ

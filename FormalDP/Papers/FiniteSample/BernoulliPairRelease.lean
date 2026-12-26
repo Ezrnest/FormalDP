@@ -50,7 +50,7 @@ theorem bernoulliPairSample_eq_map (n : ℕ) (p : Icc (0:ℝ) 1) :
 private def pairClip (x : CentralScalarRecord) : ℝ := max 0 x.val
 
 private theorem pairClip_measurable : Measurable pairClip :=
-  measurable_const.max measurable_subtype_coe
+  measurable_const.max measurable_subtypeVal
 
 private theorem pairClip_mem (x : CentralScalarRecord) : pairClip x ∈ Icc (0:ℝ) 1 :=
   ⟨le_max_left _ _, max_le (by norm_num) x.property.2⟩
@@ -336,7 +336,7 @@ private theorem pairAddKernel_decode {δ : ℝ} (hδ : 0 < δ) :
     funext a
     change (if h : a.1.val < shiftedBinomialCeilWidth (min (1/2) δ) then
       (⟨a.1.val,h⟩,a.2) else _) = a
-    rw [dif_pos a.1.isLt]
+    rw [dite_eq_left a.1.isLt]
   change ((pairAdditiveActive (n := n) hδ).kernel S).map
     (pairDecode hδ ∘ (fun y => (true,y.1.val,y.2))) = _
   rw [hid, Measure.map_id]
@@ -410,7 +410,7 @@ private theorem bernoulliPairRelease_seedMap (n : ℕ) (ε δ : ℝ) (S : Datase
   change (fairTaggedMeasure standardLaplaceLaw
     (federatedOptionalAdditiveSeedLaw n δ 1 : Measure _)).map f = _
   unfold fairTaggedMeasure
-  rw [Measure.map_smul, Measure.map_add _ _ hf, Measure.map_map hf measurable_inl,
+  rw [Measure.map_smul _ hf.aemeasurable, Measure.map_add _ _ hf, Measure.map_map hf measurable_inl,
     Measure.map_map hf measurable_inr]
   have hL : f ∘ Sum.inl = Sum.inl ∘
       (fun z => federatedMultiplicativeSeedMap pairClip 1 ε 1 (S,z)) := rfl

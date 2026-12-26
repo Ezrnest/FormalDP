@@ -72,7 +72,7 @@ private theorem vectorMean_addNoise_risk (M : Mechanism X (E d) n) (ν : Measure
     calc
       _ ≤ ∫⁻ z, 2 * (L (boundedVectorMean f n S) + Q z) ∂ν := lintegral_mono (hp S)
       _ = 2 * (L (boundedVectorMean f n S) + ∫⁻ z, Q z ∂ν) := by
-        rw [lintegral_const_mul _ (measurable_const.add hQ),
+        rw [lintegral_const_mul _ (measurable_const.fun_add hQ),
           lintegral_add_left (measurable_const (a := L (boundedVectorMean f n S))) Q]
         simp
       _ ≤ _ := by gcongr
@@ -81,7 +81,7 @@ private theorem vectorMean_addNoise_risk (M : Mechanism X (E d) n) (ν : Measure
     _ ≤ ∫⁻ S, 2 * (L (boundedVectorMean f n S) + ENNReal.ofReal V) ∂iidLaw P n :=
       lintegral_mono hcond
     _ = 2 * ((∫⁻ S, L (boundedVectorMean f n S) ∂iidLaw P n) + ENNReal.ofReal V) := by
-      rw [lintegral_const_mul _ (hb.add measurable_const), lintegral_add_left hb (fun _ => ENNReal.ofReal V)]
+      rw [lintegral_const_mul _ (hb.fun_add measurable_const), lintegral_add_left hb (fun _ => ENNReal.ofReal V)]
       simp
     _ ≤ 2 * (ENNReal.ofReal (B ^ 2 / n) + ENNReal.ofReal V) :=
       mul_le_mul_right (add_le_add_left (boundedVectorMean_sampling f hf hB hfB P hn) _) _
@@ -519,11 +519,11 @@ theorem vectorMinimaxRisk_logRate_upper (d n : ℕ) (hd : 0 < d) (hn : 0 < n)
       (Real.sqrt_pos.2 hd') (fun x => (vectorSignRecordValue_norm x).le) hn hd hε hε1 hδ hδ1 hL
     rwa [Real.sq_sqrt hd'.le] at h
   · have h := vectorMeanMinimaxRisk_le_logRate (fun x : VectorCubeRecord d => x.val)
-      measurable_subtype_coe (Real.sqrt_pos.2 hd') vectorCubeRecord_norm_le hn hd hε hε1 hδ hδ1 hL
+      measurable_subtypeVal (Real.sqrt_pos.2 hd') vectorCubeRecord_norm_le hn hd hε hε1 hδ hδ1 hL
     rwa [Real.sq_sqrt hd'.le] at h
   · simpa only [vectorBallMinimaxRisk, one_pow, mul_one] using
       vectorMeanMinimaxRisk_le_logRate (fun x : VectorBallRecord d => x.val)
-        measurable_subtype_coe zero_lt_one (fun x => x.property) hn hd hε hε1 hδ hδ1 hL
+        measurable_subtypeVal zero_lt_one (fun x => x.property) hn hd hε hε1 hδ hδ1 hL
 
 /-- The empirical-mean-only upper bounds on all three record domains. -/
 theorem vectorEmpiricalMeanMinimaxRisk_logRate_upper (d n : ℕ) (hd : 0 < d) (hn : 0 < n)
@@ -541,11 +541,11 @@ theorem vectorEmpiricalMeanMinimaxRisk_logRate_upper (d n : ℕ) (hd : 0 < d) (h
       (Real.sqrt_pos.2 hd') (fun x => (vectorSignRecordValue_norm x).le) hn hd hε hε1 hδ hδ1 hL
     rwa [Real.sq_sqrt hd'.le] at h
   · have h := vectorEmpiricalMeanMinimaxRisk_le_logRate (fun x : VectorCubeRecord d => x.val)
-      measurable_subtype_coe (Real.sqrt_pos.2 hd') vectorCubeRecord_norm_le hn hd hε hε1 hδ hδ1 hL
+      measurable_subtypeVal (Real.sqrt_pos.2 hd') vectorCubeRecord_norm_le hn hd hε hε1 hδ hδ1 hL
     rwa [Real.sq_sqrt hd'.le] at h
   · simpa only [one_pow, mul_one] using
       vectorEmpiricalMeanMinimaxRisk_le_logRate (fun x : VectorBallRecord d => x.val)
-        measurable_subtype_coe zero_lt_one (fun x => x.property) hn hd hε hε1 hδ hδ1 hL
+        measurable_subtypeVal zero_lt_one (fun x => x.property) hn hd hε hε1 hδ hδ1 hL
 
 /-- The additive-dominated upper bounds on all three full record domains. -/
 theorem vectorMinimaxRisk_additiveRate_upper (d n : ℕ) (hn : 0 < n)
@@ -562,11 +562,11 @@ theorem vectorMinimaxRisk_additiveRate_upper (d n : ℕ) (hn : 0 < n)
       (Real.sqrt_nonneg d) (fun x => (vectorSignRecordValue_norm x).le) hn hε hδ hδ1 hδw
     rwa [Real.sq_sqrt hd] at h
   · have h := vectorMeanMinimaxRisk_le_additiveRate (fun x : VectorCubeRecord d => x.val)
-      measurable_subtype_coe (Real.sqrt_nonneg d) vectorCubeRecord_norm_le hn hε hδ hδ1 hδw
+      measurable_subtypeVal (Real.sqrt_nonneg d) vectorCubeRecord_norm_le hn hε hδ hδ1 hδw
     rwa [Real.sq_sqrt hd] at h
   · simpa only [vectorBallMinimaxRisk, one_pow, mul_one] using
       vectorMeanMinimaxRisk_le_additiveRate (fun x : VectorBallRecord d => x.val)
-        measurable_subtype_coe zero_le_one (fun x => x.property) hn hε hδ hδ1 hδw
+        measurable_subtypeVal zero_le_one (fun x => x.property) hn hε hδ hδ1 hδw
 
 
 /-- A binary mixture with a coin independent of the input. -/
@@ -770,11 +770,11 @@ theorem vectorEmpiricalMeanMinimaxRisk_largeDefect_upper (d n : ℕ) (hd : 0 < d
       (fun x : VectorSignRecord d => (vectorSignRecordValue_norm x).le) hn hε hδ hδ1
     simpa only [Real.sq_sqrt hd'] using h
   · have h := vectorEmpiricalMeanMinimaxRisk_largeDefect_le (B := Real.sqrt (d : ℝ))
-      (fun x : VectorCubeRecord d => x.val) measurable_subtype_coe
+      (fun x : VectorCubeRecord d => x.val) measurable_subtypeVal
       (Real.sqrt_nonneg _) vectorCubeRecord_norm_le hn hε hδ hδ1
     simpa only [Real.sq_sqrt hd'] using h
   · have h := vectorEmpiricalMeanMinimaxRisk_largeDefect_le (B := 1)
-      (fun x : VectorBallRecord d => x.val) measurable_subtype_coe
+      (fun x : VectorBallRecord d => x.val) measurable_subtypeVal
       zero_le_one (fun x => x.property) hn hε hδ hδ1
     simpa only [one_pow, mul_one] using h
 

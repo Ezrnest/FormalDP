@@ -46,7 +46,11 @@ private theorem false_fill_law_product {d : ℕ} (i : Fin d) (P : ProbabilityMea
   refine h.trans ?_
   congr 1
   funext j
-  by_cases hj : j = i <;> simp [hj]
+  by_cases hj : j = i
+  · subst j
+    erw [Function.update_self, Function.update_self]
+    rfl
+  · erw [Function.update_of_ne hj, Function.update_of_ne hj]
 
 /-- The transport lower bound for bounded dimensions can be witnessed by
 one Bernoulli coordinate; the other coordinates are deterministic. -/
@@ -95,7 +99,7 @@ theorem exists_vectorSign_productRisk_ge_transport {d n : ℕ} (hd : 0 < d)
   rw [worstCaseQuadraticRisk] at h
   obtain ⟨P, hP⟩ := lt_iSup_iff.mp h
   let Q : Measure (VectorSignRecord d) := (P.val : Measure Bool).map u
-  letI : IsProbabilityMeasure Q := Measure.isProbabilityMeasure_map (measurable_of_finite u).aemeasurable
+  letI : IsProbabilityMeasure Q := (Measure.isProbabilityMeasure_map_iff (measurable_of_finite u).aemeasurable).mpr inferInstance
   let W := ContinuousLinearMap.id ℝ (E d)
   have htarget : (∫ x, vectorSignRecordValue x ∂Q) =
       (∫ b, f b ∂(P.val : Measure Bool)) + c := by

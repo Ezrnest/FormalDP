@@ -43,7 +43,7 @@ noncomputable instance onePointRealMetrizable :
 noncomputable def onePointMap
     {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
     (μ : ProbabilityMeasure X) : ProbabilityMeasure (OnePoint X) :=
-  μ.map OnePoint.continuous_coe.measurable.aemeasurable
+  μ.map ((↑) : X → OnePoint X)
 
 @[simp] theorem onePointMap_apply
     {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]

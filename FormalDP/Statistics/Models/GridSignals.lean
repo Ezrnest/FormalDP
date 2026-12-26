@@ -24,7 +24,7 @@ theorem coord_continuous : Continuous coord := by unfold coord; fun_prop
 theorem coord_preserving :
     MeasurePreserving coord (uniform 1) (volume.restrict unitInterval) :=
   (show MeasurePreserving (fun t : unitInterval => t.val) interval
-      (volume.restrict unitInterval) from ⟨measurable_subtype_coe,
+      (volume.restrict unitInterval) from ⟨measurable_subtypeVal,
         map_comap_subtype_coe measurableSet_Icc _⟩).comp
     (measurePreserving_eval (fun _ : Fin 1 => interval) 0)
 
@@ -65,7 +65,7 @@ theorem base_grid (j : Fin k) : base t (coord (t j)) = 1 := by
   rw [base,Finset.prod_eq_zero (Finset.mem_univ j) (by simp),sub_zero]
 
 theorem base_bounds (x : Box 1) : base t (coord x) ∈ Set.Icc (0 : ℝ) 1 := by
-  refine ⟨sub_nonneg.mpr (Finset.prod_le_one (fun _ _ => sq_nonneg _) ?_),
+  refine ⟨sub_nonneg.mpr (Finset.prod_le_one₀ (fun _ _ => sq_nonneg _) ?_),
     sub_le_self _ (Finset.prod_nonneg fun _ _ => sq_nonneg _)⟩
   intro j _
   have hx : coord x ∈ Set.Icc (0 : ℝ) 1 := (x 0).property
@@ -143,7 +143,7 @@ theorem exists_mask (f : Signal) {B C : ℝ} (hB : 0 ≤ B) :
   · let S := coord ⁻¹' Set.range (coord ∘ t)
     have hS : MeasurableSet S :=
       coord_continuous.measurable (Set.finite_range _).measurableSet
-    let b : Signal := ⟨S.indicator f.eval,f.measurable.indicator hS,f.memLp.indicator hS⟩
+    let b : Signal := ⟨S.indicator f.eval,f.measurable.indicator hS,f.memLp.indicator hS.nullMeasurableSet⟩
     have hz : b.toLp = 0 := by
       apply Lp.ext
       filter_upwards [b.memLp.coeFn_toLp,off_grid t,Lp.coeFn_zero ℝ 2 (uniform 1)] with x he hx hz

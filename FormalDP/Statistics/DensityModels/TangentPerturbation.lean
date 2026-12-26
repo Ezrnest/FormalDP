@@ -22,7 +22,7 @@ private lemma one_add_div_nonneg_of_abs_le {B a x : ℝ}
     have hx0 : x = 0 := by
       apply abs_eq_zero.mp
       exact le_antisymm (hB0 ▸ hx) (abs_nonneg x)
-    simp [ha0, hB0, hx0]
+    simp [ha0, hx0]
   · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
     have hxlower : -B ≤ x := (abs_le.mp hx).1
     have hdiv : -B / a ≤ x / a :=
@@ -50,18 +50,21 @@ def tangentLaw (P₀ : Measure X) (B : ℝ) (g : X → ℝ) (τ : ℕ → ℝ) (
 theorem tangentDensity_coe_of_valid {B : ℝ} {g : X → ℝ} {τ : ℕ → ℝ} {n : ℕ}
   (hB : 0 ≤ B) (hbound : ∀ x, |g x| ≤ B) (hτ : B ≤ τ n) (x : X) :
     (tangentDensity B g τ n x : ℝ) = 1 + g x / τ n := by
-  simp only [tangentDensity, if_pos hτ, NNReal.coe_mk]
-  change max 0 (1 + g x / τ n) = 1 + g x / τ n
-  exact max_eq_right (one_add_div_nonneg_of_abs_le hB (hbound x) hτ)
+  have hd : tangentDensity B g τ n =
+      fun y => (⟨max 0 (1 + g y / τ n), le_max_left _ _⟩ : ℝ≥0) := by
+    simp [tangentDensity, hτ]
+    rfl
+  exact (congrArg (fun y : ℝ≥0 => (y : ℝ)) (congrFun hd x)).trans
+    (max_eq_right (one_add_div_nonneg_of_abs_le hB (hbound x) hτ))
 
 theorem tangentDensity_aemeasurable {P₀ : Measure X} {B : ℝ} {g : X → ℝ}
     {τ : ℕ → ℝ} {n : ℕ} (hg : Measurable g) :
     AEMeasurable (tangentDensity B g τ n) P₀ := by
   by_cases hτ : B ≤ τ n
-  · simp only [tangentDensity, if_pos hτ]
-    apply (Measurable.subtype_mk ?_).aemeasurable
-    exact measurable_const.max (measurable_const.add (hg.div measurable_const))
-  · simp only [tangentDensity, if_neg hτ]
+  · simp only [tangentDensity, hτ]
+    apply (measurable_coe_nnreal_real_iff.mp ?_).aemeasurable
+    exact measurable_const.max (measurable_const.fun_add (hg.fun_div measurable_const))
+  · simp only [tangentDensity, hτ]
     exact (measurable_const : Measurable (fun _ : X => (1 : ℝ≥0))).aemeasurable
 
 theorem tangentLaw_isProbability {P₀ : Measure X} {B : ℝ} {g : X → ℝ}
@@ -95,8 +98,7 @@ theorem tangentLaw_isProbability {P₀ : Measure X} {B : ℝ} {g : X → ℝ}
             rw [tangentDensity_coe_of_valid hB hbound hτ]
       _ = ENNReal.ofReal (∫ x, 1 + g x / τ n ∂P₀) := hlin.symm
       _ = 1 := by rw [hmass]; simp
-  · simpa [tangentLaw, tangentDensity, hτ] using
-      (inferInstance : IsProbabilityMeasure P₀)
+  · simp [tangentLaw, tangentDensity, hτ]
 
 /-! The probability-valued version is useful when this family is passed to
 compactness and iid constructions.  The proof arguments are explicit so that
@@ -227,10 +229,10 @@ this is a pointwise fact, so no measurability of the base density is needed. -/
 theorem tangentDensity_measurable {B : ℝ} {g : X → ℝ} {τ : ℕ → ℝ} {n : ℕ}
     (hg : Measurable g) : Measurable (tangentDensity B g τ n) := by
   by_cases hτ : B ≤ τ n
-  · simp only [tangentDensity, if_pos hτ]
-    apply Measurable.subtype_mk
-    exact measurable_const.max (measurable_const.add (hg.div measurable_const))
-  · simp only [tangentDensity, if_neg hτ]
+  · simp only [tangentDensity, hτ]
+    apply measurable_coe_nnreal_real_iff.mp
+    exact measurable_const.max (measurable_const.fun_add (hg.fun_div measurable_const))
+  · simp only [tangentDensity, hτ]
     exact measurable_const
 
 /-- Composition of two dominated densities, in the a.e.-measurable form used

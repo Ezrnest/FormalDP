@@ -104,7 +104,7 @@ theorem exists_of_smooth (hΘ : MeasurableSet Θ) (hne : Θ.Nonempty)
     filter_upwards [hz, hb'] with x hx hxb
     by_cases hxs : x ∈ S
     · have hxu : x ∈ U := ⟨hxs,hxb⟩
-      simp only [Set.indicator_of_mem hxu, g, r, dif_pos ht]
+      simp only [Set.indicator_of_mem hxu, g, r, dite_eq_left ht]
     · have hxu : x ∉ U := fun h => hxs h.1
       rw [Set.indicator_of_notMem hxu, show f t x = 0 from NNReal.coe_eq_zero.mp
         (hx hxs ⟨t,ht⟩), ENNReal.coe_zero]
@@ -153,7 +153,7 @@ include A in
 /-- The parameter-to-measure map, including the boundary. -/
 theorem measurable_law : Measurable (fun θ : Θ => P θ) := by
   apply measurable_of_density (ν := A.ref) _ (fun θ : Θ => A.density θ)
-  · exact A.measurable.comp ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd)
+  · exact A.measurable.comp ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd)
   · exact fun θ => A.law θ θ.property
 
 /-- The raw score is the actual logarithmic gradient almost surely. -/

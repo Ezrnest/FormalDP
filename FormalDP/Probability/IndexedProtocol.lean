@@ -100,7 +100,11 @@ def finishKernel (t : ℕ) : Kernel (Stage t × Pick t) (Stage (t+1)) :=
       (show Measurable (fun z : (Stage t × Pick t) × A t =>
         (z.1.1.1, (fun i => (z.1.2 i).1), z.2)) by fun_prop)).prodMk (by fun_prop))
 
-instance (t : ℕ) : IsMarkovKernel (P.finishKernel t) := by unfold finishKernel; infer_instance
+instance (t : ℕ) : IsMarkovKernel (P.finishKernel t) := by
+  refine ⟨fun z => ?_⟩
+  change IsProbabilityMeasure ((P.response z.1 z.2).map (finish z.1 z.2))
+  unfold response
+  infer_instance
 
 omit [Fintype ι] in
 theorem finishKernel_apply {t : ℕ} (s : Stage t) (r : Pick t) :
@@ -133,8 +137,9 @@ theorem step_measurable (x : Data) (t : ℕ) : Measurable (P.stepLaw x t) := by
 instance (x : Data) (t : ℕ) : IsProbabilityMeasure (P.stateLaw x t) := by
   induction t with
   | zero =>
-    haveI prob (g : G) : IsProbabilityMeasure (P.startLaw x g) :=
-      Measure.isProbabilityMeasure_map (measurable_start g).aemeasurable
+    haveI prob (g : G) : IsProbabilityMeasure (P.startLaw x g) := by
+      unfold startLaw
+      infer_instance
     constructor
     rw [stateLaw, Measure.bind_apply MeasurableSet.univ (P.start_measurable x).aemeasurable]
     simp
@@ -142,8 +147,9 @@ instance (x : Data) (t : ℕ) : IsProbabilityMeasure (P.stateLaw x t) := by
     rw [stateLaw, ← funext (P.stepKernel_apply x t)]
     infer_instance
 
-instance (x : Data) (t : ℕ) : IsProbabilityMeasure (P.publicAt x t) :=
-  Measure.isProbabilityMeasure_map measurable_fst.aemeasurable
+instance (x : Data) (t : ℕ) : IsProbabilityMeasure (P.publicAt x t) := by
+  unfold publicAt
+  infer_instance
 
 /-- Recover exactly the new messages, updated private states and
 public response from a completed round. -/

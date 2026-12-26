@@ -277,7 +277,7 @@ theorem finitePartition_profileRisk_quadratic_of_source_query_residual
         ENNReal.ofReal (N.weightedSecondMoment W) := by
   have hlabel : Measurable (fun S : Dataset X n =>
       fun i => f (S i)) := by
-    exact measurable_pi_lambda _ (fun i => hf.comp (measurable_pi_apply i))
+    exact Measurable.of_eval (fun i => hf.comp (measurable_pi_apply i))
   have hquery : Measurable (fun S : Dataset X n =>
       CategoricalHistogram.Weighted.centeredCount q w (fun i => f (S i)) + residual S) := by
     exact (CategoricalHistogram.Weighted.measurable q w).comp hlabel |>.add hresidual
@@ -323,10 +323,10 @@ theorem finitePartition_profileRisk_quadratic_le_of_source_factorized_residual
           ENNReal.ofReal (N.weightedSecondMoment W) := by
   let F : Dataset X n → Dataset (Option (Fin d)) n := fun S j => f (S j)
   have hF : Measurable F := by
-    exact measurable_pi_lambda _ (fun j => hf.comp (measurable_pi_apply j))
+    exact Measurable.of_eval (fun j => hf.comp (measurable_pi_apply j))
   let P' : ι → Measure (Dataset (Option (Fin d)) n) := fun i => (P i).map F
   letI (i : ι) : IsProbabilityMeasure (P' i) :=
-    Measure.isProbabilityMeasure_map hF.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hF.aemeasurable).mpr inferInstance
   have h := finiteHistogram_profileRisk_quadratic_le_of_query_residual
     N κ hprofile H P' q w a (fun _ S => residual S)
       (fun _ => hresidual) R hR (fun _ S => hresidual_bound S) W hW

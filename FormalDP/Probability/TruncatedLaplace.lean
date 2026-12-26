@@ -449,7 +449,7 @@ theorem truncatedLaplaceLaw_integral_id (κ L : ℝ) (hκ : 0 < κ) (hL : 0 < L)
 theorem truncatedLaplaceLaw_integral_sq_pos (κ L : ℝ) (hκ : 0 < κ) (hL : 0 < L) :
     0 < ∫ x : ℝ, x ^ 2 ∂truncatedLaplaceLaw κ L := by
   letI := truncatedLaplaceLaw_isProbability κ L hκ hL
-  haveI : NoAtoms (truncatedLaplaceLaw κ L) := by
+  haveI : NullSingletonClass (truncatedLaplaceLaw κ L) := by
     unfold truncatedLaplaceLaw
     infer_instance
   rw [integral_pos_iff_support_of_nonneg (fun x => sq_nonneg x)

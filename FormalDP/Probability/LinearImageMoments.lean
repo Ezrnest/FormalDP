@@ -12,7 +12,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Actual pushforward of a probability law under a continuous linear map. -/
 def linearImageProbabilityMeasure (B : E →L[ℝ] F) (P : ProbabilityMeasure E) :
-    ProbabilityMeasure F := P.map B.continuous.measurable.aemeasurable
+    ProbabilityMeasure F := P.map B
 
 @[simp] theorem linearImageProbabilityMeasure_coe (B : E →L[ℝ] F) (P : ProbabilityMeasure E) :
     (linearImageProbabilityMeasure B P : Measure F) = (P : Measure E).map B := rfl
@@ -109,9 +109,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- The actual law obtained by subtracting the Bochner mean of a source law. -/
 def normMeanCenteredProbabilityMeasure (P : ProbabilityMeasure E) :
     ProbabilityMeasure E :=
-  P.map (show AEMeasurable
-      (fun x : E => x - ∫ z : E, z ∂(P : Measure E))
-      (P : Measure E) by fun_prop)
+  P.map (fun x : E => x - ∫ z : E, z ∂(P : Measure E))
 
 @[simp] theorem normMeanCenteredProbabilityMeasure_coe (P : ProbabilityMeasure E) :
     (normMeanCenteredProbabilityMeasure P : Measure E) =

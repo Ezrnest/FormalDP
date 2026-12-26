@@ -21,7 +21,7 @@ private def offset (k : ℤ) := if 0 < k then (0 : ℝ) else Real.pi / 2
 
 private theorem basis_phase {k : ℤ} (hk : k ≠ 0) (x : unitInterval) :
     basis 1 k x = √2 * phaseWave k (offset k) x := by
-  simp only [basis,if_neg hk,Nat.cast_one,div_one,phaseWave,offset]
+  simp only [basis,ite_eq_right hk,Nat.cast_one,div_one,phaseWave,offset]
   rw [show (k : ℝ) * (2 * Real.pi) * x.val = 2 * k * Real.pi * x.val by ring]
   split_ifs
   · rw [add_zero]
@@ -29,7 +29,7 @@ private theorem basis_phase {k : ℤ} (hk : k ≠ 0) (x : unitInterval) :
 
 private theorem integral_basis {k : ℤ} (hk : k ≠ 0) : (∫ x, basis 1 k x ∂interval) = 0 := by
   simp_rw [basis_phase hk]
-  rw [integral_const_mul, integral_phaseWave, if_neg hk, mul_zero]
+  rw [integral_const_mul, integral_phaseWave, ite_eq_right hk, mul_zero]
 
 private theorem basis_product {k l : ℤ} (hk : k ≠ 0) (hl : l ≠ 0) (x : unitInterval) :
     basis 1 k x * basis 1 l x =
@@ -83,7 +83,7 @@ theorem fullMode_orthogonal (j k : Fin d → ℤ) :
   split_ifs with h
   · simp [basis_orthogonal,h]
   obtain ⟨i,hi⟩ : ∃ i, j i ≠ k i := Function.ne_iff.mp h
-  exact Finset.prod_eq_zero (Finset.mem_univ i) (by rw [basis_orthogonal,if_neg hi])
+  exact Finset.prod_eq_zero (Finset.mem_univ i) (by rw [basis_orthogonal,ite_eq_right hi])
 
 def fullFeatures (j : Fin m ↪ (Fin d → ℤ)) : OrthonormalFeatures (uniform d) m :=
   let v (x : Box d) : E m := WithLp.toLp 2 fun r => fullMode (j r) x
@@ -131,8 +131,8 @@ private theorem contract_interval (hq : 0 < q) (s : Set unitInterval) :
         change x / q = y.val
         exact (div_eq_iff hq'.ne').mpr hh.symm)
       exact ⟨z,Set.mem_preimage.mpr (hz.symm ▸ hy),rfl⟩
-  rw [interval, comap_subtype_coe_apply (s := unitInterval) measurableSet_Icc,
-    comap_subtype_coe_apply (s := unitInterval) measurableSet_Icc, he,
+  rw [interval, comap_subtypeVal_apply (s := unitInterval) measurableSet_Icc,
+    comap_subtypeVal_apply (s := unitInterval) measurableSet_Icc, he,
     Real.volume_preimage_mul_left (inv_ne_zero hq'.ne'), inv_inv, abs_of_pos hq']
 
 def rescale (hq : 0 < q) (x : Box d) : Box d := fun i => contract hq (x i)
@@ -145,7 +145,7 @@ theorem rescale_density (hq : 0 < q) :
   let S : Fin d → Set unitInterval := fun _ => {x | x.val ≤ (q : ℝ)⁻¹}
   have hm := (contract_continuous hq).measurable
   haveI : IsProbabilityMeasure (interval.map (contract hq)) :=
-    Measure.isProbabilityMeasure_map hm.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
   have he : (uniform d).map (rescale hq) =
       ENNReal.ofReal ((q : ℝ)^d) • (uniform d).restrict (Set.univ.pi S) := by
     unfold uniform rescale
@@ -262,7 +262,7 @@ private theorem firstSine_pos (hq : 2 ≤ q) :
   have hl : MeasurePreserving (fun x : Box 1 => (x 0).val) (uniform 1)
       (volume.restrict unitInterval) :=
     (show MeasurePreserving (fun t : unitInterval => t.val) interval
-      (volume.restrict unitInterval) from ⟨measurable_subtype_coe,
+      (volume.restrict unitInterval) from ⟨measurable_subtypeVal,
         map_comap_subtype_coe measurableSet_Icc _⟩).comp
       (measurePreserving_eval (fun _ : Fin 1 => interval) 0)
   refine lt_of_lt_of_le ?_ (measure_mono
@@ -308,7 +308,9 @@ theorem exists_above_radius (hq : 2 ≤ q) (α : ℝ) {R : ℝ} (hR : R ≠ 0) :
       fin_cases i <;> fin_cases l <;> first | rfl | norm_num at hh⟩
     let θ : E 2 := WithLp.toLp 2 ![c,c*a]
     refine ⟨2,j,θ,f,?_,fun x => ?_,rfl⟩
-    · have h₀ : weight q α (j 0) = 1 := by simp [weight,j]
+    · have h₀ : weight q α (j 0) = 1 := by
+        rw [show j 0 = fun _ => 0 from rfl]
+        simp [weight]
       have h₁ : weight q α (j 1) = W := rfl
       rw [Fin.sum_univ_two,h₀,h₁]
       change 1 * c^2 + W * (c * a)^2 ≤ R^2

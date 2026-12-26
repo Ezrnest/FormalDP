@@ -38,7 +38,7 @@ theorem message_private (N : ℕ) (i : Unit) : IsZCDP (message N i) (budget i) :
 theorem message_moments (hN : 0 < N) {θ : E 2} (hθ : θ ∈ region) (i : Unit) :
     MeanVariance (((sample N).law θ i).bind (message N i).kernel)
       (fun z => z 0) (θ 0) (1 / (N:ℝ) + 2^2 / (2 * (N:ℝ)^2 * 1)) := by
-  rw [sample_law, message, release, privateAverage, if_pos zero_lt_one]
+  rw [sample_law, message, release, privateAverage, ite_eq_left zero_lt_one]
   exact boundedGaussianMean_moments (f := scalar SignExperiment.value)
     (measurable_of_countable _) hN zero_lt_one 0 (RankOne.moments (bounds hθ).1)
 

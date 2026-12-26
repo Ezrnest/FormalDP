@@ -330,7 +330,7 @@ theorem diameterInformationGenerators_directional_bound (s : Score μ p) (h : E 
 theorem diameterInformationRegion_directional_bound (s : Score μ p) (h : E p)
     {J : E p →L[ℝ] E p} (hJ : J ∈ diameterInformationRegion s) :
     ⟪h, J h⟫ ≤ (directionalMoment s h / 2) ^ 2 := by
-  apply closure_minimal (fun J hJ => diameterInformationGenerators_directional_bound s h hJ) ?_ hJ
+  refine closure_minimal (t := {J : E p →L[ℝ] E p | ⟪h, J h⟫ ≤ (directionalMoment s h / 2) ^ 2}) (fun J hJ => diameterInformationGenerators_directional_bound s h hJ) ?_ hJ
   exact isClosed_le (show Continuous (fun J : E p →L[ℝ] E p => ⟪h, J h⟫) from
     continuous_const.inner (by fun_prop)) continuous_const
 
@@ -609,7 +609,7 @@ theorem diameterInformationRegion_downward_closed (s : Score μ p)
       change _ = gram (scoreOperator s (fun x => T (Φ.toFun x)) _)
       rw [scoreOperator_map s (Φ.memLp μ 2)]
     · exact (diameterInformationRegion_closed s).preimage hc
-  simpa only [Set.mem_setOf_eq, hcomp] using hall hA
+  simpa only [Set.mem_ofPred_eq, hcomp] using hall hA
 
 /-- Matrix formulation of `prop:dc-info-prop` (iii). -/
 theorem diameterMatrixInformationRegion_downward_closed (s : Score μ p)

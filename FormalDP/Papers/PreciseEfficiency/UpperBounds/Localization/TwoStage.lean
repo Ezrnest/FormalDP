@@ -44,7 +44,7 @@ theorem preliminaryBudget_eventually_eq (ρ : ℕ → ℝ) (hρ : ∀ n, 0 < ρ 
     ∀ᶠ n in atTop, preliminaryBudget ρ n = preliminaryFraction ρ n * ρ n := by
   filter_upwards [(common_information_resource_bounds ρ hρ hb).1.eventually_gt_atTop 0] with n hn
   have hp : 0 < preliminaryFraction ρ n := Real.rpow_pos_of_pos hn _
-  exact if_pos (mul_pos hp (hρ n))
+  exact ite_eq_left (mul_pos hp (hρ n))
 
 /-- The positive-budget version has the same two super-logarithmic resources
 as the original allocation. -/
@@ -122,10 +122,10 @@ theorem subtype_preliminary_error_eq {X Y : Type*} [MeasurableSpace X] [Measurab
     {p n : ℕ} {K : Set (E p)} (Q : Mechanism X Y n) (P : Measure X)
     (F : Y → K) (hF : Measurable F) (θ : E p) (r : ℝ) :
     iidOutputLaw (Q.postprocess F hF) P {t : K | r < dist θ t.val} =
-      iidOutputLaw (Q.postprocess (fun y => (F y).val) (measurable_subtype_coe.comp hF)) P
+      iidOutputLaw (Q.postprocess (fun y => (F y).val) (measurable_subtypeVal.comp hF)) P
         {z | r < dist z θ} := by
   have hA : MeasurableSet {t : K | r < dist θ t.val} :=
-    (isOpen_lt continuous_const (continuous_const.dist continuous_subtype_val)).measurableSet
+    (isOpen_lt continuous_const (continuous_const.dist continuous_subtypeVal)).measurableSet
   have hB : MeasurableSet {z : E p | r < dist z θ} :=
     (isOpen_lt continuous_const (continuous_id.dist continuous_const)).measurableSet
   rw [iidOutputLaw_event _ _ _ hA, iidOutputLaw_event _ _ _ hB]
@@ -134,7 +134,7 @@ theorem subtype_preliminary_error_eq {X Y : Type*} [MeasurableSpace X] [Measurab
   rw [Mechanism.postprocess_event _ _ _ _ hA, Mechanism.postprocess_event _ _ _ _ hB]
   congr 1
   ext y
-  simp only [mem_preimage, mem_setOf_eq, dist_comm]
+  simp only [mem_preimage, mem_ofPred_eq, dist_comm]
 
 /-- The original model and original total budget yield one K-valued Gaussian
 preliminary readout with uniform o(total variance) failure probabilities. -/
@@ -422,7 +422,7 @@ theorem twoStageChartEstimator_risk_le {n₁ n₂ : ℕ} (M₀ : Mechanism X K n
           {t : K | r < dist θ.val t.val} := by
   rw [twoStageChartEstimator_iid_lintegral _ _ _ _ _ _ _ (measurable_quadraticLoss L θ.val)]
   have hA : MeasurableSet {t : K | dist θ.val t.val ≤ r} :=
-    (isClosed_le (continuous_const.dist continuous_subtype_val) continuous_const).measurableSet
+    (isClosed_le (continuous_const.dist continuous_subtypeVal) continuous_const).measurableSet
   simpa only [compl_setOf, not_le] using lintegral_le_good_add_bad
     (iidOutputLaw M₀ (μ.withDensity (fun x => M.density θ.val x)))
     (fun t => ∫⁻ y, quadraticLoss L θ.val y ∂iidOutputLaw ((c (j t)).estimator n₂ ρ₂)

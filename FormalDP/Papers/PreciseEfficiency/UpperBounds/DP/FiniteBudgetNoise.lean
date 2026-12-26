@@ -352,7 +352,7 @@ theorem dpTruncatedLaplaceLimitNoise_secondMoment_eq_scalarProfileMoment
     norm_num [scalarProfileMoment]
   have hκpos : 0 < κ := lt_of_le_of_ne hκ (Ne.symm h0)
   have hκlt : κ < 1 := lt_of_le_of_ne hκ1 h1
-  simp only [dpTruncatedLaplaceLimitNoise, dif_neg h0, dif_neg h1]
+  simp only [dpTruncatedLaplaceLimitNoise, dite_eq_right h0, dite_eq_right h1]
   rw [truncatedLaplaceProfileNoise_secondMoment hκpos]
   rw [scalarProfileMoment_eq_truncatedLaplaceLaw_integral_sq hκpos hκlt]
   simp [scalarProfileInteriorThreshold]

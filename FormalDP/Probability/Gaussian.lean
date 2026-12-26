@@ -28,7 +28,7 @@ def coordinateGaussian (μ : E d) (v : ℝ≥0) : Measure (E d) :=
 instance coordinateGaussian_isProbability (μ : E d) (v : ℝ≥0) :
     IsProbabilityMeasure (coordinateGaussian μ v) := by
   unfold coordinateGaussian
-  exact Measure.isProbabilityMeasure_map (euclideanCoordinateEquiv d).measurable.aemeasurable
+  exact inferInstance
 
 /-- Dimension zero contains just one output, at every variance including zero. -/
 theorem coordinateGaussian_zero_dim (μ : E 0) (v : ℝ≥0) :
@@ -338,10 +338,10 @@ theorem standardNormal_abs_tail_excess {b : ℝ} (hb : 0 < b) :
         apply integral_congr_ae
         exact ae_of_all _ fun x => by
           by_cases hx : b < x
-          · simp only [Set.indicator, Set.mem_Ioi, if_pos hx]
+          · simp only [Set.indicator, Set.mem_Ioi, ite_eq_left hx]
             rw [max_eq_left (by apply sub_nonneg.mpr; exact (one_le_div hb).mpr hx.le)]
             field_simp
-          · simp only [Set.indicator, Set.mem_Ioi, if_neg hx]
+          · simp only [Set.indicator, Set.mem_Ioi, ite_eq_right hx]
             rw [max_eq_right (by apply sub_nonpos.mpr; exact (div_le_one hb).mpr (le_of_not_gt hx))]
       _ = ∫ x in Ioi b, (x-b)/b ∂gaussianReal 0 1 := by
         rw [integral_indicator measurableSet_Ioi, Measure.restrict_restrict measurableSet_Ioi,

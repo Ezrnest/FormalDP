@@ -120,7 +120,7 @@ theorem compactScalarVanTrees_row (ψ : E p → E 1) (hψ : ContDiffOn ℝ 1 ψ 
   let D := F.problem π hi hρ
   let g := fun x => WithLp.toLp 2 (fun _ : Fin 1 => f x)
   have hg : Measurable g := (PiLp.continuous_toLp 2 _).measurable.comp
-    (measurable_pi_lambda _ fun _ => hf)
+    (Measurable.of_eval fun _ => hf)
   have he (θ : E p) (x : V) : ‖g x - ψ θ‖^2 = (f x - ψ θ 0)^2 := by
     simp [g, EuclideanSpace.norm_sq_eq]
   have hJ : J = D.scalarInformation := by

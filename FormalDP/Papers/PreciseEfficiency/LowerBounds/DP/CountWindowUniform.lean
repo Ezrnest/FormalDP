@@ -59,10 +59,10 @@ theorem categorical_private_output_integral_sub_le {Z : Type*}
     M hM hε hδ
   have hp : mixedIIDLaw (categoricalLaw q) (categoricalLaw q') n n =
       iidLaw (categoricalLaw q) n :=
-    congrArg Measure.pi (funext fun j => by rw [if_pos j.isLt])
+    congrArg Measure.pi (funext fun j => by rw [ite_eq_left j.isLt])
   have hq : mixedIIDLaw (categoricalLaw q) (categoricalLaw q') 0 n =
       iidLaw (categoricalLaw q') n :=
-    congrArg Measure.pi (funext fun j => by rw [if_neg (Nat.not_lt_zero j.val)])
+    congrArg Measure.pi (funext fun j => by rw [ite_eq_right (Nat.not_lt_zero j.val)])
   have ht' : probabilityTV (M.kernel ∘ₘ iidLaw (categoricalLaw q) n)
       (M.kernel ∘ₘ iidLaw (categoricalLaw q') n) ≤
       ENNReal.ofReal (dpTau n ε δ * ((2 * d : ℝ) * ‖q.val - q'.val‖)) := by
@@ -121,7 +121,7 @@ theorem exists_countChannel_model_iid_output_uniform_profile_subseq
             (fun h => ∫ z, F z ∂(kernelOutputProbabilityMeasure K.kernel
               ((countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
                 lam (Real.sqrt (1 + lam)) (B h)).map
-                  countStateCenteredEmbedding_measurable.aemeasurable) : Measure Z)) atTop H := by
+                  countStateCenteredEmbedding) : Measure Z)) atTop H := by
   obtain ⟨u, hu, K, hK⟩ := exists_countChannel_model_iid_output_profile_subseq
     q θ₀ B hq ε δ hε hδ hτ hlam hk M hM f hf v hv
   refine ⟨u, hu, K, ?_⟩
@@ -131,7 +131,7 @@ theorem exists_countChannel_model_iid_output_uniform_profile_subseq
   let σ := fun n => Real.sqrt (dpSigmaSq n (ε n) (δ n))
   let V := fun n h => (σ n)⁻¹ • ((q (θ₀ + σ n • h)).val - (q θ₀).val)
   let Q := fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
-    lam (Real.sqrt (1 + lam)) (B h)).map countStateCenteredEmbedding_measurable.aemeasurable
+    lam (Real.sqrt (1 + lam)) (B h)).map countStateCenteredEmbedding
   let out := fun n h => ∫ z, F z ∂(((M (w n)).postprocess (f (w n)) (hf (w n))).kernel ∘ₘ
     iidLaw (categoricalLaw (q (θ₀ + σ (w n) • h))) (w n))
   let target := fun h => ∫ z, F z ∂(kernelOutputProbabilityMeasure K.kernel (Q h) : Measure Z)
@@ -230,7 +230,7 @@ theorem exists_countChannel_model_iid_output_onePoint_uniform_profile_subseq
             (fun h => ∫ z, F z ∂(kernelOutputProbabilityMeasure K.kernel
               ((countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
                 lam (Real.sqrt (1 + lam)) (B h)).map
-                  countStateCenteredEmbedding_measurable.aemeasurable) : Measure (OnePoint (E a)))) atTop H := by
+                  countStateCenteredEmbedding) : Measure (OnePoint (E a)))) atTop H := by
   let metric : MetricSpace (OnePoint (E a)) := TopologicalSpace.metrizableSpaceMetric _
   let htop : (inferInstance : TopologicalSpace (OnePoint (E a))) =
       @UniformSpace.toTopologicalSpace (OnePoint (E a))

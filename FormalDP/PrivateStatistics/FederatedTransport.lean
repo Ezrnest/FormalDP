@@ -382,7 +382,7 @@ private theorem monotoneBernoulliRecord_map_bit {p q : Icc (0 : ℝ) 1} (hpq : p
     (hw : (∑ i : Fin 3, if b i then monotoneBernoulliWeight p q i else 0) = r.val) :
     (monotoneBernoulliRecord p q).map b = bernoulliMeasure true false r := by
   letI := monotoneBernoulliRecord_probability hpq
-  letI := Measure.isProbabilityMeasure_map (μ := monotoneBernoulliRecord p q) (measurable_of_finite b).aemeasurable
+  letI := (Measure.isProbabilityMeasure_map_iff (μ := monotoneBernoulliRecord p q) (measurable_of_finite b).aemeasurable).mpr inferInstance
   have ht : ((monotoneBernoulliRecord p q).map b) {true} = ENNReal.ofReal r.val := by
     rw [Measure.map_apply (measurable_of_finite b) (measurableSet_singleton _),
       monotoneBernoulliRecord, Measure.finsetSum_apply, ← hw,
@@ -511,7 +511,7 @@ private theorem hellingerSq_le_bernoulli_transport_of_le
     let L := (bernoulliSampleLaw n t).map bernoulliPositiveCount
     have hL : ν.map (bernoulliPositiveCount ∘ D) = L := by
       rw [← Measure.map_map (measurable_of_finite _) (measurable_of_finite _), hDL]
-    letI : IsProbabilityMeasure L := Measure.isProbabilityMeasure_map (measurable_of_finite _).aemeasurable
+    letI : IsProbabilityMeasure L := (Measure.isProbabilityMeasure_map_iff (measurable_of_finite _).aemeasurable).mpr inferInstance
     have hmass (k : Fin (n + 1)) : L.real {k} = bernoulliCountMass n t.val k := by
       rw [measureReal_def, show L {k} = _ from bernoulliSampleLaw_map_positiveCount_singleton t k,
         ENNReal.toReal_ofReal (bernoulliCountMass_nonneg n t.property.1 t.property.2 k)]

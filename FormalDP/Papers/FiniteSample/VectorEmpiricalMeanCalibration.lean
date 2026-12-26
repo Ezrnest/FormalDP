@@ -87,7 +87,7 @@ private theorem approxDPGroup_defect_toReal {ε δ : ℝ} (hδ : 0 ≤ δ) (r : 
   rw [ENNReal.toReal_mul, approxDPGeom_toReal, approxDPDefect, ENNReal.toReal_ofReal hδ]
   by_cases hε : ε = 0
   · simp [hε, nsmul_eq_mul, mul_comm]
-  · rw [if_neg hε, geom_sum_eq (by simpa using hε), ← Real.exp_nat_mul]
+  · rw [ite_eq_right hε, geom_sum_eq (by simpa using hε), ← Real.exp_nat_mul]
 
 private theorem approxDPGroup_factor_toReal (ε : ℝ) (r : ℕ) :
     (approxDPFactor ε ^ r).toReal = Real.exp ((r : ℝ) * ε) := by
@@ -184,7 +184,7 @@ private theorem empiricalMeanPacking_recovery
     rw [approxDPGroup_defect_toReal hδ]
     rcases hε.eq_or_lt with hzero | hpos
     · have hzero : ε = 0 := hzero.symm
-      rw [if_pos hzero]
+      rw [ite_eq_left hzero]
       have ha0 : a = 0 := by simp [a, hzero]
       have hpδ : 0 < δ := by linarith
       have hJ1 : J = 1 := by
@@ -196,7 +196,7 @@ private theorem empiricalMeanPacking_recovery
       rw [ha0, zero_add, hJ1, mul_one, div_mul_cancel₀ _ hpδ.ne'] at h₂
       dsimp [η] at h₂
       nlinarith only [h₁, h₂, hδbar, hgap]
-    rw [if_neg hpos.ne']
+    rw [ite_eq_right hpos.ne']
     rcases hδ.eq_or_lt with hzero | hδp
     · simp only [← hzero, zero_mul]
       linarith

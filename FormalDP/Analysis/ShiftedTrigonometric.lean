@@ -77,10 +77,10 @@ theorem phaseMode_correlation (φ ψ : ℕ → ℝ) (n m : ℕ) :
     (phaseWave_continuous k t).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   simp_rw [phaseMode_product_phases]
   rw [integral_add (hi _ _) (hi _ _), integral_phaseWave, integral_phaseWave,
-    if_neg (by omega), zero_add]
+    ite_eq_right (by omega), zero_add]
   by_cases hn : n = m
   · simp [hn]
-  · rw [if_neg (by omega), if_neg hn]
+  · rw [ite_eq_right (by omega), ite_eq_right hn]
 
 theorem phaseMode_orthogonal (φ : ℕ → ℝ) (n m : ℕ) :
     (∫ x, phaseMode φ n x * phaseMode φ m x ∂interval) = if n = m then 1 else 0 := by
@@ -107,7 +107,7 @@ theorem phaseTensor_correlation (φ ψ : Fin d → ℕ → ℝ) (j k : Fin d →
   split_ifs with h
   · simp [phaseMode_correlation, h]
   obtain ⟨i,hi⟩ : ∃ i, j i ≠ k i := Function.ne_iff.mp h
-  exact Finset.prod_eq_zero (Finset.mem_univ i) (by rw [phaseMode_correlation, if_neg hi])
+  exact Finset.prod_eq_zero (Finset.mem_univ i) (by rw [phaseMode_correlation, ite_eq_right hi])
 
 theorem phaseTensor_orthogonal (φ : Fin d → ℕ → ℝ) (j k : Fin d → ℕ) :
     (∫ x, phaseTensor φ j x * phaseTensor φ k x ∂uniform d) = if j = k then 1 else 0 := by
@@ -157,7 +157,7 @@ theorem series_distance_sq (j : Fin p ↪ (Fin d → ℕ)) (φ ψ : Fin d → �
     (a : Fin p → ℝ) :
     (∫ x, (series j φ a x - series j ψ a x)^2 ∂uniform d) =
       ∑ r, (a r)^2 * (2 * (1 - ∏ i, Real.cos (φ i (j r i) - ψ i (j r i)))) := by
-  have hi (χ : Fin d → ℕ → ℝ) := ((series_continuous j χ a).pow 2).integrable_of_hasCompactSupport
+  have hi (χ : Fin d → ℕ → ℝ) := ((series_continuous j χ a).fun_pow 2).integrable_of_hasCompactSupport
     (μ := uniform d) (HasCompactSupport.of_compactSpace _)
   have hc := ((series_continuous j φ a).mul
     (series_continuous j ψ a)).integrable_of_hasCompactSupport

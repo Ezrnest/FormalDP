@@ -307,10 +307,10 @@ theorem poissonRegressionFiberDerivative_apply_continuous (x h : E p) :
   have ht := poissonSqrtMeanTangentMap_continuousOn.comp_continuous hc
     (fun θ => Real.exp_pos (⟪x,θ⟫/2))
   have he (θ : E p) : Real.toNNReal (Real.exp (⟪x,θ⟫/2)) = poissonRegressionRootRate θ x := by
-    apply Subtype.ext
+    apply NNReal.eq
     exact Real.coe_toNNReal _ (Real.exp_pos _).le
   simp only [Function.comp_def, he] at ht
-  exact ((hc.div_const 2).mul continuous_const).smul ht
+  exact ((hc.div_const 2).fun_mul continuous_const).fun_smul ht
 
 theorem poissonRegressionFiberDerivative_sub_sq (θ t h x : E p) :
     ‖poissonRegressionFiberDerivative t x h-poissonRegressionFiberDerivative θ x h‖^2 =
@@ -395,14 +395,14 @@ def poissonRegressionDensity (θ : E p) (z : E p × ℕ) : ℝ≥0 :=
 theorem poissonRegressionDensity_measurable (θ : E p) : Measurable (poissonRegressionDensity θ) := by
   apply measurable_from_prod_countable_left
   intro n
-  apply Measurable.subtype_mk
-  unfold poissonMeanDensity poissonRegressionRootRate
-  simp only [NNReal.coe_pow]
+  apply measurable_coe_nnreal_real_iff.mp
+  change Measurable (fun x : E p => poissonMeanDensity (Real.exp (⟪x,θ⟫/2)^2) n)
+  unfold poissonMeanDensity
   fun_prop
 
 theorem poissonRegressionRootRate_sq (θ x : E p) :
     (poissonRegressionRootRate θ x)^2 = poissonLogRate ⟪x,θ⟫ := by
-  apply Subtype.ext
+  apply NNReal.eq
   change Real.exp (⟪x,θ⟫/2)^2 = Real.exp ⟪x,θ⟫
   rw [← Real.exp_nat_mul]
   congr 1

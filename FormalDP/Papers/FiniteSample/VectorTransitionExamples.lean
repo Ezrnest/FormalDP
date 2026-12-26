@@ -42,7 +42,7 @@ private theorem transitionExample_profile
         ((d : ℝ)^2*vectorMeanPrivacyLog d ε δ / vectorMeanPrivacyScale n ε δ ^ 2)
         ((d : ℝ)/((n : ℝ)*δ))) := by
     rw [vectorTransitionRate]
-    simp only [if_neg hδ.ne']
+    simp only [ite_eq_right hδ.ne']
     rw [mul_min_of_nonneg _ _ (Nat.cast_nonneg d), mul_one, mul_add,
       mul_min_of_nonneg _ _ (Nat.cast_nonneg d)]
     congr 2 <;> ring_nf
@@ -181,7 +181,7 @@ private theorem transitionExample_logBudget_data {β : ℝ} (hβ : 0 ≤ β) :
     ring
   have hℓl := Real.log_nonneg hl
   have hJ : vectorMeanPrivacyLog n ε δ = min x (1 + (l/3+β*Real.log l)) := by
-    simp only [vectorMeanPrivacyLog, if_neg hδ.ne', relativeGaussianLog, hlogeq]
+    simp only [vectorMeanPrivacyLog, ite_eq_right hδ.ne', relativeGaussianLog, hlogeq]
     rw [max_eq_right (show 0 ≤ l/3 + β*Real.log l by positivity)]
   have hlx : l ≤ x := by
     exact (Real.log_le_sub_one_of_pos hx₀).trans (by linarith)
@@ -194,7 +194,7 @@ private theorem transitionExample_logBudget_data {β : ℝ} (hβ : 0 ≤ β) :
     have hh : Real.log l ≤ l := (Real.log_le_sub_one_of_pos hl₀).trans (by linarith)
     nlinarith [mul_le_mul_of_nonneg_left hh hβ]
   have hJhi : vectorMeanPrivacyLog n ε δ ≤ (2+β)*l := by
-    rw [vectorMeanPrivacyLog, if_neg hδ.ne']
+    rw [vectorMeanPrivacyLog, ite_eq_right hδ.ne']
     exact (min_le_right _ _).trans hJraw
   have hsub : δ⁻¹ = x^(2/3 : ℝ)*l^β := by
     rw [hδeq, Real.rpow_neg hx₀.le, Real.rpow_neg hl₀.le, mul_inv, inv_inv, inv_inv]
@@ -312,7 +312,7 @@ private theorem transitionExample_polynomialBudget_data {γ : ℝ} (hγ : 2/3 < 
     change _ * l - _ * l = _
     ring
   have hJ : vectorMeanPrivacyLog n ε δ = min x (1+(γ-1/3)*l) := by
-    simp only [vectorMeanPrivacyLog, if_neg hδ.ne', relativeGaussianLog, hlogeq,
+    simp only [vectorMeanPrivacyLog, ite_eq_right hδ.ne', relativeGaussianLog, hlogeq,
       max_eq_right (mul_nonneg hcoef.le hl₀.le)]
     rfl
   have hlx : l ≤ x := (Real.log_le_sub_one_of_pos hx₀).trans (by linarith)
@@ -441,7 +441,7 @@ theorem vectorMinimaxRisk_transition_smallerDimension :
     ring
   have hJ : 2 ≤ vectorMeanPrivacyLog d ε δ := by
     unfold vectorMeanPrivacyLog relativeGaussianLog
-    rw [if_neg hδ.ne']
+    rw [ite_eq_right hδ.ne']
     change 2 ≤ min (d : ℝ) (1 + max 0 (Real.log (a/δ)))
     rw [hlogeq, max_eq_right (by linarith : 0 ≤ l/4)]
     exact le_min (by linarith) (by linarith)

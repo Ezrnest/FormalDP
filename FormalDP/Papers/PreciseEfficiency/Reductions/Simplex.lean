@@ -97,7 +97,7 @@ theorem simplexFrameVertex_dist_sq (H : Matrix (Fin k) (Fin p) ℝ)
       ring
     change ‖(Real.sqrt 2)⁻¹ • u i - (Real.sqrt 2)⁻¹ • u j‖^2 = _
     rw [← smul_sub, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, inv_pow,
-      Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), hn, if_neg he]
+      Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), hn, ite_eq_right he]
     norm_num
 
 theorem simplexFrameVertex_diameter (H : Matrix (Fin k) (Fin p) ℝ)

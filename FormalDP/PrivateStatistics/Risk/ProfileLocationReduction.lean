@@ -88,7 +88,7 @@ private theorem cubeTranslationAverage_folner
         (cubeLocationLawMap ((n + 1 : ℕ) : ℝ) e : Measure E)
         (((cubeLocationLawMap ((n + 1 : ℕ) : ℝ) e : Measure E).map
           (fun a : E => a + h))) inferInstance
-        (Measure.isProbabilityMeasure_map (by fun_prop)))
+        ((Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance))
       atTop (𝓝 0) := by
   intro h
   have hT : Tendsto (fun n : ℕ => ((n + 1 : ℕ) : ℝ)) atTop atTop :=
@@ -140,7 +140,7 @@ theorem exists_additiveProfile_of_uniform_normSecondMoment_locationRisk
   have hπshift : ∀ h : E, Tendsto
       (fun n => @probabilityTV E _ (π (u n) : Measure E)
         ((π (u n) : Measure E).map (fun a : E => a + h)) inferInstance
-        (Measure.isProbabilityMeasure_map (by fun_prop)))
+        ((Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance))
       atTop (𝓝 0) := by
     intro h
     have hbase := cubeTranslationAverage_folner K e hκ hκ1 h
@@ -150,7 +150,7 @@ theorem exists_additiveProfile_of_uniform_normSecondMoment_locationRisk
         (cubeLocationLawMap ((u n + 1 : ℕ) : ℝ) e : Measure E)
         ((cubeLocationLawMap ((u n + 1 : ℕ) : ℝ) e : Measure E).map
           (fun a : E => a + h)) inferInstance
-        (Measure.isProbabilityMeasure_map (by fun_prop))) atTop (𝓝 0) at hsub
+        ((Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance)) atTop (𝓝 0) at hsub
     simpa only [π] using hsub
   have hμ' : Tendsto (β := ProbabilityMeasure E)
       (fun n =>
@@ -250,7 +250,7 @@ theorem exists_additiveProfile_of_uniform_normSecondMoment_and_loss_locationRisk
         (cubeLocationLawMap ((u n + 1 : ℕ) : ℝ) e : Measure E)
         ((cubeLocationLawMap ((u n + 1 : ℕ) : ℝ) e : Measure E).map
           (fun a : E => a + h)) inferInstance
-        (Measure.isProbabilityMeasure_map (by fun_prop)))
+        ((Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance))
       atTop (𝓝 0) := by
     intro h
     have hbase := cubeTranslationAverage_folner K e hκ hκ1 h
@@ -259,7 +259,7 @@ theorem exists_additiveProfile_of_uniform_normSecondMoment_and_loss_locationRisk
         (cubeLocationLawMap ((u n + 1 : ℕ) : ℝ) e : Measure E)
         ((cubeLocationLawMap ((u n + 1 : ℕ) : ℝ) e : Measure E).map
           (fun a : E => a + h)) inferInstance
-        (Measure.isProbabilityMeasure_map (by fun_prop))) atTop (𝓝 0) at hsub
+        ((Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance)) atTop (𝓝 0) at hsub
     exact hsub
   have hμ' : Tendsto (β := ProbabilityMeasure E)
       (fun n =>

@@ -87,7 +87,8 @@ theorem twoPoint_coupled_limit {Θ : Type*} [MeasurableEq X]
   have hu : (⋃ m, A m) =ᵐ[Q] Set.univ := by
     filter_upwards [he] with ω hω
     obtain ⟨m,h⟩ := Filter.eventually_atTop.mp hω
-    exact propext ⟨fun _ => Set.mem_univ ω, fun _ => Set.mem_iUnion.mpr ⟨m,Set.mem_iInter₂.mpr h⟩⟩
+    have hw : ω ∈ A m := Set.mem_iInter₂.mpr fun k hk => h k hk
+    exact ⟨fun _ => Set.mem_univ ω, fun _ => Set.mem_iUnion.mpr ⟨m, hw⟩⟩
   have ht := tendsto_measure_iUnion_atTop (μ := Q) hA
   rw [measure_congr hu,measure_univ] at ht
   have hl := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal r) ht (Or.inr ENNReal.ofReal_ne_top)

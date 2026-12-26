@@ -93,23 +93,23 @@ private theorem smooth_cuts (hm : 0 < m) (t : ℕ → ℝ)
     else 1 - Real.smoothTransition ((y - t j) * (t (j+1) - t j)⁻¹)
   refine ⟨G,fun j => ?_,fun y => by simp [G],fun y => by simp [G,hm.ne'],?_⟩
   · by_cases hj : j = 0
-    · simp only [G,if_pos hj]; exact contDiff_const
+    · simp only [G,ite_eq_left hj]; exact contDiff_const
     by_cases hk : m ≤ j
-    · simp only [G,if_neg hj,if_pos hk]; exact contDiff_const
-    simp only [G,if_neg hj,if_neg hk]
+    · simp only [G,ite_eq_right hj,ite_eq_left hk]; exact contDiff_const
+    simp only [G,ite_eq_right hj,ite_eq_right hk]
     exact contDiff_const.sub (Real.smoothTransition.contDiff.comp
       ((contDiff_id.sub contDiff_const).mul contDiff_const))
   · intro j y ha hb
     by_cases hj : j = 0
     · subst j
-      simp only [G,if_pos,if_neg ha.not_ge,le_refl,true_and]
+      simp only [G,ite_eq_left,ite_eq_right ha.not_ge,le_refl,true_and]
       split <;> norm_num
     by_cases hk : m ≤ j
-    · simp only [G,if_neg hj,if_pos hk]
-      rw [hmax (j+1) (by omega),if_pos hb]
+    · simp only [G,ite_eq_right hj,ite_eq_left hk]
+      rw [hmax (j+1) (by omega),ite_eq_left hb]
       split <;> norm_num
     have hu := sub_pos.mpr (ht j (by omega))
-    simp only [G,if_neg hj,if_neg hk]
+    simp only [G,ite_eq_right hj,ite_eq_right hk]
     constructor
     · split
       · next h =>
@@ -148,8 +148,8 @@ theorem smooth_partition (hf : Integrable f μ) (hn : ∀ x, 0 ≤ f x)
         (H (j.val+2) x + H (j.val+1) x) - (H (j.val+1) x + H j.val x) := by
       obtain ⟨hn',hu'⟩ := hb j x
       by_cases h : W j (w x) = 0
-      · rw [if_pos h]; linarith
-      rw [if_neg h]
+      · rw [ite_eq_left h]; linarith
+      rw [ite_eq_right h]
       have hp := hn'.lt_of_ne (Ne.symm h)
       have hd : 1 ≤ H (j.val+2) x - H j.val x := by
         unfold H at hu' ⊢

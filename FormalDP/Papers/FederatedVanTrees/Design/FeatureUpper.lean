@@ -41,7 +41,7 @@ def estimate (q : ℕ) (z : ι → E p) : E p := WithLp.toLp 2 fun j =>
 omit [Nonempty ι] [DecidableEq ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] in
 theorem measurable_estimate (q : ℕ) : Measurable (estimate S q) := by
   apply (PiLp.continuous_toLp 2 _).measurable.comp
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   apply Measurable.const_mul
   apply Finset.measurable_sum
@@ -71,7 +71,7 @@ theorem coordinate_bound (hn : 0 < N) (hb : 0 < β)
         (2 * Real.sqrt (S i).card)^2 / (2 * (n i : ℝ)^2 * ρ i) := by
       rw [error, hw, he, hc, mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
       field_simp
-    simp only [coordinate, hj, ↓reduceIte, release, privateAverage, if_pos (show 0 < ρ i by rwa [hc]),
+    simp only [coordinate, hj, ↓reduceIte, release, privateAverage, ite_eq_left (show 0 < ρ i by rwa [hc]),
       heq]
     rw [hμ θ hθ i ⟨j,hj⟩]
     exact hu
@@ -104,8 +104,8 @@ private theorem exists_supported_readout :
     linarith [norm_sq_le p (1/2) hθ, Nat.cast_nonneg (α := ℝ) p]
   have hpos : 0 < q ∧ 0 < N ∧ 0 < β := by
     by_contra ht
-    exact h (if_neg ht)
-  rw [rate, if_pos hpos] at h ⊢
+    exact h (ite_eq_right ht)
+  rw [rate, ite_eq_left hpos] at h ⊢
   obtain ⟨hc,hn,hb⟩ := hpos
   refine ⟨estimate S q, measurable_estimate S q, ?_, fun θ hθ => ?_⟩
   · intro z z' hz
@@ -148,28 +148,28 @@ def unpack (V : Finset (Fin p)) (s : ℕ) (x : E s) : E p :=
 private theorem pack_measurable (V : Finset (Fin p)) (s : ℕ) : Measurable (pack V s) := by
   unfold pack
   by_cases h : V.card = s
-  · simp only [dif_pos h]
+  · simp only [dite_eq_left h]
     exact (PiLp.continuous_toLp 2 _).measurable.comp
-      (measurable_pi_lambda _ fun _ => (PiLp.continuous_apply 2 _ _).measurable)
-  simp only [dif_neg h]
+      (Measurable.of_eval fun _ => (PiLp.continuous_apply 2 _ _).measurable)
+  simp only [dite_eq_right h]
   exact measurable_const
 
 private theorem unpack_measurable (V : Finset (Fin p)) (s : ℕ) : Measurable (unpack V s) := by
   unfold unpack
   by_cases h : V.card = s
-  · simp only [dif_pos h]
-    refine (PiLp.continuous_toLp 2 _).measurable.comp (measurable_pi_lambda _ fun j => ?_)
+  · simp only [dite_eq_left h]
+    refine (PiLp.continuous_toLp 2 _).measurable.comp (Measurable.of_eval fun j => ?_)
     by_cases hj : j ∈ V
-    · simp only [dif_pos hj]
+    · simp only [dite_eq_left hj]
       exact (PiLp.continuous_apply 2 _ _).measurable
-    simp only [dif_neg hj]
+    simp only [dite_eq_right hj]
     exact measurable_const
-  simp only [dif_neg h]
+  simp only [dite_eq_right h]
   exact measurable_const
 
 theorem unpack_pack (V : Finset (Fin p)) (s : ℕ) (h : V.card = s)
     (x : E p) (j : Fin p) (hj : j ∈ V) : unpack V s (pack V s x) j = x j := by
-  simp only [pack, unpack, dif_pos h, WithLp.ofLp_toLp, dif_pos hj]
+  simp only [pack, unpack, dite_eq_left h, WithLp.ofLp_toLp, dite_eq_left hj]
   rw [OrderIso.apply_symm_apply]
 
 include hρ hsite hq hμ in
@@ -181,9 +181,9 @@ theorem vector_achieves :
   let K := fun i => (release S M n ρ i).postprocess (pack (S i) s) (pack_measurable _ _)
   let f (z : ι → E p) (i : ι) := pack (S i) s (z i)
   let g (z : ι → E s) (i : ι) := unpack (S i) s (z i)
-  have hf : Measurable f := measurable_pi_lambda _ fun i =>
+  have hf : Measurable f := Measurable.of_eval fun i =>
     (pack_measurable _ _).comp (measurable_pi_apply i)
-  have hg : Measurable g := measurable_pi_lambda _ fun i =>
+  have hg : Measurable g := Measurable.of_eval fun i =>
     (unpack_measurable _ _).comp (measurable_pi_apply i)
   have he (z : ι → E p) : T (g (f z)) = T z :=
     hl _ _ fun i j hj => unpack_pack (S i) s (hsite i ⟨j,hj⟩).1 (z i) j hj

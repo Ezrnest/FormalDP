@@ -188,8 +188,8 @@ theorem compact_posDef_inverse_stability
     exact hh (Metric.mem_thickening_iff.mpr
       ⟨A, hA, by simpa only [dist_eq_norm] using lt_of_lt_of_le hB (min_le_right δ η)⟩)
   have h := hd (show (A, B) ∈ {z | dist z.1 z.2 < δ} by
-    simpa only [Set.mem_setOf_eq, dist_eq_norm, norm_sub_rev] using lt_of_lt_of_le hB (min_le_left δ η)) hA
-  simpa only [Set.mem_setOf_eq, dist_eq_norm, norm_sub_rev] using h
+    simpa only [Set.mem_ofPred_eq, dist_eq_norm, norm_sub_rev] using lt_of_lt_of_le hB (min_le_left δ η)) hA
+  simpa only [Set.mem_ofPred_eq, dist_eq_norm, norm_sub_rev] using h
 
 end FormalDP
 end

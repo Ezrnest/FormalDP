@@ -53,7 +53,7 @@ theorem gammaPDFReal_mul_ae {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
       fun x => (a/r) * gammaPDFReal (a+1) r x := by
   filter_upwards [volume.ae_ne (0 : ℝ)] with x hx
   by_cases hp : 0 < x
-  · simp only [gammaPDFReal, if_pos hp.le, Real.Gamma_add_one ha.ne',
+  · simp only [gammaPDFReal, ite_eq_left hp.le, Real.Gamma_add_one ha.ne',
       Real.rpow_add hr, Real.rpow_one, add_sub_cancel_right]
     rw [Real.rpow_sub_one hx]
     field_simp
@@ -126,7 +126,7 @@ theorem gamma_centeredTail_hasDerivAt {a r x : ℝ} (ha : 0 < a) (hr : 0 < r)
   have hd := (hp.mul he).const_mul (-(r^a/(r*Real.Gamma a)))
   have hxpow : x^a = x^(a-1)*x := by rw [Real.rpow_sub_one hx.ne']; field_simp
   convert! hd using 1
-  simp only [gammaPDFReal, if_pos hx.le, id_eq, Pi.neg_apply]
+  simp only [gammaPDFReal, ite_eq_left hx.le, id_eq, Pi.neg_apply]
   rw [hxpow]
   field_simp
   ring

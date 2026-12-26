@@ -334,7 +334,7 @@ def reindex : DQMDensityModel ν U where
       dsimp only [Function.comp_def] at hmap
       rw [hmap]
       infer_instance
-    exact Measure.isProbabilityMeasure_of_map e
+    exact Measure.isProbabilityMeasure_of_map e.measurable.aemeasurable
   score := fun θ => {
     toFun := (M.score θ).toFun ∘ e
     memLp := (M.score θ).memLp.comp_measurePreserving
@@ -345,12 +345,12 @@ def reindex : DQMDensityModel ν U where
   sqrtDensityMap := fun θ => reindexL2 e he (M.sqrtDensityMap θ)
   sqrtDensityMap_eq := fun θ => by
     exact (Lp.coeFn_compMeasurePreserving (M.sqrtDensityMap θ.val) he).trans
-      (he.quasiMeasurePreserving.ae_eq (M.sqrtDensityMap_eq θ))
+      (he.quasiMeasurePreserving.ae_eq_comp (M.sqrtDensityMap_eq θ))
   derivative := fun θ => (reindexL2 e he).comp (M.derivative θ)
   dqm := fun θ => (reindexL2 e he).hasFDerivAt.comp θ.val (M.dqm θ)
   derivative_eq := fun θ h => by
     exact (Lp.coeFn_compMeasurePreserving (M.derivative θ h) he).trans
-      (he.quasiMeasurePreserving.ae_eq (M.derivative_eq θ h))
+      (he.quasiMeasurePreserving.ae_eq_comp (M.derivative_eq θ h))
 
 /-- The new density law maps exactly to the original model law. -/
 theorem reindex_law (θ : U) :
@@ -612,6 +612,7 @@ open MeasureTheory Filter
 open scoped Topology RealInnerProductSpace
 namespace FormalDP
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ] {p : ℕ}
+set_option maxHeartbeats 600000 in
 /-- DQM identifies pointwise directional density derivatives on a full parameter domain. -/
 theorem DQMDensityModel.densityDerivative_pointwise
     (M : DQMDensityModel μ (Set.univ : Set (E p))) (θ : E p) (g : X → E p)
@@ -662,7 +663,9 @@ theorem fisher_eq_four_gram_derivative (θ : U) :
 L¹ density through the continuous bilinear square map. -/
 theorem densityL1Map_contDiffOn_of_sqrtDensity {k : WithTop ℕ∞}
     (hF : ContDiffOn ℝ k M.sqrtDensityMap U) : ContDiffOn ℝ k M.densityL1Map U := by
-  exact l2MultiplyL1.isBoundedBilinearMap.contDiff.comp_contDiffOn (hF.prodMk hF)
+  have h := (l2MultiplyL1 (μ := μ)).isBoundedBilinearMap.contDiff.comp_contDiffOn (hF.prodMk hF)
+  unfold densityL1Map
+  simpa only [Function.comp_def] using h
 end DQMDensityModel
 
 end FormalDP

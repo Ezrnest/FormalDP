@@ -61,19 +61,19 @@ theorem countProfile_chart_neighborhood
           (dpCompactCountInput q (fderiv ℝ (fun t => (q t).val)) lam)) (t₀.val, h) :=
         dpCompactCountInput_continuousAt q (fderiv ℝ (fun t => (q t).val)) hqc hBc hlam h
       have hc : ContinuousAt (fun z : S => (z.val.1.val, z.val.2)) z :=
-        (((continuous_subtype_val.comp continuous_fst).comp continuous_subtype_val).continuousAt.prodMk
-          (continuous_snd.comp continuous_subtype_val).continuousAt)
+        (((continuous_subtypeVal.comp continuous_fst).comp continuous_subtypeVal).continuousAt.prodMk
+          (continuous_snd.comp continuous_subtypeVal).continuousAt)
       have hh := hi.comp_of_eq hc rfl
       apply hh.congr
       exact Eventually.of_forall (fun _ => rfl)
     have hθc : ContinuousAt (fun z : S => θ z.val) z :=
-      (hθ.comp continuous_subtype_val).continuousAt
+      (hθ.comp continuous_subtypeVal).continuousAt
     have hb (a : S) : weightedNorm W (θ a.val - 0) ≤ ρ :=
       hball a.val.1.val a.val.1.property a.val.2 a.property
     have hrc := dpCompactProjectedRisk_continuousAt L hκ hκ1 W hW hρ
       (fun z : S => P z.val) (fun z : S => θ z.val) z hPc hθc hb
     apply (continuousWithinAt_iff_continuousAt_restrict r (show (t₀, h) ∈ S from hh)).mpr
-    exact (hrc.sub (hCc.comp continuous_subtype_val).continuousAt).sub_const ξ
+    exact (hrc.sub (hCc.comp continuous_subtypeVal).continuousAt).sub_const ξ
   have he := M.scoreTangentNorm_eventually_lt hK hKU hI R r t₀ hr (by
     intro h hh
     change dpCompactProjectedRisk L W ρ _ _ - C t₀.val - ξ < 0

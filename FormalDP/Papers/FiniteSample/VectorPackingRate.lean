@@ -282,8 +282,8 @@ theorem vectorSignMinimaxRisk_logPrivacy_of_near_dimension
         simpa only [max_eq_right hL1] using hdL
       have hK : J ≤ C*K := by
         by_cases hδ0 : δ = 0
-        · simpa only [J, K, vectorMeanPrivacyLog, if_pos hδ0] using hD
-        · simp only [J, K, vectorMeanPrivacyLog, if_neg hδ0]
+        · simpa only [J, K, vectorMeanPrivacyLog, ite_eq_left hδ0] using hD
+        · simp only [J, K, vectorMeanPrivacyLog, ite_eq_right hδ0]
           rw [mul_min_of_nonneg _ _ hCpos.le]
           exact min_le_min hD (le_mul_of_one_le_left
             (by unfold relativeGaussianLog; positivity) hC)

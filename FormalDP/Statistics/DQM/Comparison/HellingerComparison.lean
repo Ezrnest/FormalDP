@@ -187,7 +187,7 @@ theorem boundedRootDirection_memLp (f : Lp ℝ 2 μ) (t : X → E p) (ht : Measu
     (B : ℝ) (hB : ∀ x, ‖t x‖ ≤ B) (h : E p) :
     MemLp (fun x => (1 / 2 : ℝ) * ⟪t x, h⟫ * f x) 2 μ := by
   apply (Lp.memLp f).of_le_mul
-    ((measurable_const.mul (ht.inner measurable_const)).mul (Lp.stronglyMeasurable f).measurable).aestronglyMeasurable
+    ((measurable_const.fun_mul (ht.inner (𝕜 := ℝ) measurable_const)).fun_mul (Lp.stronglyMeasurable f).measurable).aestronglyMeasurable
   filter_upwards [] with x
   rw [norm_mul, norm_mul, Real.norm_of_nonneg (by norm_num : 0 ≤ (1 / 2 : ℝ))]
   have hi := (abs_real_inner_le_norm (t x) h).trans (mul_le_mul_of_nonneg_right (hB x) (norm_nonneg h))
@@ -658,7 +658,8 @@ information is continuous by construction, without an extra original assumption.
 theorem affineRootInformation_continuous (θ₀ : U) (n : ℕ) :
     Continuous (fun h : E p => (4 : ℝ) • gram
       (affineRootDerivative (M.sqrtDensityMap θ₀.val) (M.truncatedRootTangent θ₀ n) h)) :=
-  (gram_continuous.comp (affineRootDerivative_continuous _ _)).const_smul 4
+  continuous_const.fun_smul (gram_continuous.comp (affineRootDerivative_continuous
+    (M.sqrtDensityMap θ₀.val) (M.truncatedRootTangent θ₀ n)))
 
 /-- For every prescribed tangent accuracy there is an actual dominated probability
 family with the same central law and root, genuine nonnegative square roots on

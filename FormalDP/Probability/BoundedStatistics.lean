@@ -241,9 +241,9 @@ theorem abs_integral_mul_le_half_diameter {f g : X → ℝ} {D : ℝ}
   haveI : Nonempty X := nonempty_of_isProbabilityMeasure μ
   obtain ⟨c, hc⟩ := exists_scalar_center hd
   have hi : Integrable (fun x => g x * (f x - c)) μ :=
-    memLp_one_iff_integrable.mp ((hf.sub (memLp_const c)).mul hg)
+    memLp_one_iff_integrable.mp (hg.mul (hf.sub (memLp_const c)))
   have hgf : Integrable (fun x => g x * f x) μ :=
-    memLp_one_iff_integrable.mp (hf.mul hg)
+    memLp_one_iff_integrable.mp (hg.mul hf)
   have heq : (∫ x, g x * (f x - c) ∂μ) = ∫ x, g x * f x ∂μ := by
     simp only [mul_sub]
     rw [integral_sub hgf
@@ -667,7 +667,7 @@ theorem regularSimplexVertex_dist_sq {k : ℕ} (i j : Fin k) :
   by_cases he : i = j
   · subst j; simp
   · have hs : (Real.sqrt 2)^2 = 2 := Real.sq_sqrt (by norm_num)
-    rw [if_neg he]
+    rw [ite_eq_right he]
     simp only [regularSimplexVertex, ← smul_sub, centerConfiguration_sub,
       norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, inv_pow]
     have hb : ‖EuclideanSpace.basisFun (Fin k) ℝ i - EuclideanSpace.basisFun (Fin k) ℝ j‖^2 = 2 := by

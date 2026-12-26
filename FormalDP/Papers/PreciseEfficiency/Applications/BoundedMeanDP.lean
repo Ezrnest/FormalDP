@@ -198,7 +198,7 @@ theorem boundedMeanDP_global_efficiency
     · have hell : Tendsto (fun n => dpLambda n (ε n) (δ n)) atTop (𝓝 lam.toReal) := by
         simpa only [Function.comp_def, ENNReal.toReal_ofReal (dpLambda_nonneg _ _ _)] using
           (ENNReal.tendsto_toReal ht).comp hlam
-      simp only [boundedMeanDPEfficiencyConstant, if_neg ht]
+      simp only [boundedMeanDPEfficiencyConstant, ite_eq_right ht]
       exact ⟨boundedMeanDP_finite_minimax_lower l r hlr ε δ hε hδ hτ hk hell,
         dpFiniteBudgetBoundedMeanIntervalProjected_normalized_limsup_le
           l r hlr ε δ hε hδ hγ he0 hk hk0 hk1 hell⟩
@@ -263,7 +263,7 @@ theorem boundedMeanDP_benchmark_tendsto
           1/(1+lam.toReal)*scalarProfileMoment κ) =
           (r-l)^2 * ((lam.toReal/4 + scalarProfileMoment κ)/(1+lam.toReal)) := by ring
       rw [he] at h
-      simpa only [boundedMeanDPEfficiencyConstant, if_neg ht, Function.comp_def] using
+      simpa only [boundedMeanDPEfficiencyConstant, ite_eq_right ht, Function.comp_def] using
         ENNReal.continuous_ofReal.continuousAt.tendsto.comp h
   apply hlim.congr'
   filter_upwards [hγ, eventually_gt_atTop (0 : ℕ)] with n hgn hn
@@ -352,13 +352,13 @@ theorem boundedFunctionDPMechanism_isApproxDP
 private def boundedFunctionLaw {X : Type*} [MeasurableSpace X] {l r : ℝ}
     (g : X → MeanBox 1 l r) (hg : Measurable g) (P : ProbabilityMeasure X) :
     BoundedMeanLaw 1 l r :=
-  ⟨(P : Measure X).map g, Measure.isProbabilityMeasure_map hg.aemeasurable⟩
+  ⟨(P : Measure X).map g, (Measure.isProbabilityMeasure_map_iff hg.aemeasurable).mpr inferInstance⟩
 
 private theorem boundedFunctionLaw_mean
     {X : Type*} [MeasurableSpace X] {l r : ℝ}
     (g : X → MeanBox 1 l r) (hg : Measurable g) (P : ProbabilityMeasure X) :
     boundedMean (boundedFunctionLaw g hg P) = boundedFunctionMean g P := by
-  exact integral_map hg.aemeasurable measurable_subtype_coe.stronglyMeasurable.aestronglyMeasurable
+  exact integral_map hg.aemeasurable measurable_subtypeVal.stronglyMeasurable.aestronglyMeasurable
 
 /-- Input preprocessing preserves privacy and transfers the complete risk
 upper bound without a restriction on the population law on X. -/
@@ -408,7 +408,7 @@ theorem boundedFunctionDP_bernoulli_minimax_le
   let f : Option (Fin 1) → X := fun a => a.elim xl (fun _ => xr)
   have hf : Measurable f := measurable_of_finite _
   let e : ClosedCategoricalParameter 1 → ProbabilityMeasure X := fun q =>
-    ⟨(closedCategoricalLaw q).map f, Measure.isProbabilityMeasure_map hf.aemeasurable⟩
+    ⟨(closedCategoricalLaw q).map f, (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance⟩
   have hmap (q : ClosedCategoricalParameter 1) :
       boundedFunctionLaw g hg (e q) = boundedMeanEndpointLaw 1 l r hlr.le q := by
     apply Subtype.ext
@@ -461,7 +461,7 @@ theorem boundedFunctionDP_global_efficiency
           hε hδ (hγ.mono fun n hn => dpGamma_pos_of_ne_zero (hε n) (hδ n) hn)
           (ENNReal.tendsto_ofReal_nhds_top.mp hlam))
       norm_num only [show (1/2 : ℝ)*(1-1/2) = 1/4 by norm_num] at h
-      simpa only [boundedMeanDPEfficiencyConstant, if_pos rfl, ite_true,
+      simpa only [boundedMeanDPEfficiencyConstant, ite_eq_left rfl, ite_true,
         ← ENNReal.ofReal_mul (sq_nonneg (r-l)), mul_one_div] using h
     · have hell : Tendsto (fun n => dpLambda n (ε n) (δ n)) atTop (𝓝 lam.toReal) := by
         simpa only [Function.comp_def, ENNReal.toReal_ofReal (dpLambda_nonneg _ _ _)] using
@@ -471,7 +471,7 @@ theorem boundedFunctionDP_global_efficiency
           (fun n => (n : ℝ)) ε δ (fun n => Nat.cast_nonneg n) tendsto_natCast_atTop_atTop
           hε hδ hτ hk hell)
       norm_num only [show (1/2 : ℝ)*(1-1/2) = 1/4 by norm_num] at h
-      simpa only [boundedMeanDPEfficiencyConstant, if_neg ht,
+      simpa only [boundedMeanDPEfficiencyConstant, ite_eq_right ht,
         ← ENNReal.ofReal_mul (sq_nonneg (r-l)), mul_one_div] using h
   have he := boundedMeanDP_global_efficiency l r hlr ε δ hε hδ hγ0 hτ hk lam hlam
   have hmono := fun n => boundedFunctionDP_risk_sandwich hlr g hg n (hε n) (hδ n)

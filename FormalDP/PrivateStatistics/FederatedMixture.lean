@@ -112,9 +112,9 @@ theorem federatedMinimaxRisk_lower_of_ancillary (hU : ∀ᵐ θ ∂π₀, θ ∈
   refine federatedMinimaxRisk_lower_of_mixture π₀ hU (Measure.pi (μ θ₀)) Q ?_ hψ ?_ h
   · intro i
     by_cases h : relevant i
-    · simp only [Q, if_pos h]
+    · simp only [Q, ite_eq_left h]
       exact (hm i).comp measurable_fst
-    simp only [Q, if_neg h]
+    simp only [Q, ite_eq_right h]
     exact Measure.measurable_dirac.comp ((measurable_pi_apply i).comp measurable_snd)
   intro θ hθ
   let K (i : ι) : Kernel (D i) (D i) := if relevant i then Kernel.const _ (μ θ i) else Kernel.id

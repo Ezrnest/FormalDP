@@ -126,7 +126,7 @@ theorem exists_sampling_influence_attaining_sequence_with_construction
     else Mechanism.deterministic (fun _ => ψ M.center) measurable_const
   have heq : R =ᶠ[atTop] r := by
     filter_upwards [eventually_ge_atTop n₀] with n hn
-    simp only [R, if_pos hn]
+    simp only [R, ite_eq_left hn]
   refine ⟨R, N, ?_, hr.congr' heq.symm, ?_, ?_, ?_, ?_, ?_⟩
   · intro n
     dsimp [R, r]
@@ -142,17 +142,17 @@ theorem exists_sampling_influence_attaining_sequence_with_construction
     · exact isApproxDP_constant _ _ _ (hε n) (hδ n)
   · intro n
     by_cases hn : n₀ ≤ n
-    · simpa only [R, if_pos hn, r, window, σ] using hn₀ n hn
+    · simpa only [R, ite_eq_left hn, r, window, σ] using hn₀ n hn
     · rintro θ ⟨h, hh, rfl⟩
       change ‖A h‖ ≤ R n at hh
-      simp only [R, if_neg hn] at hh
+      simp only [R, ite_eq_right hn] at hh
       have hz : A h = 0 := norm_eq_zero.mp (le_antisymm hh (norm_nonneg _))
       have hh0 : h = 0 := (dpAmbientScoreMap_injective_of_fisher_pos _ s hI)
         (hz.trans A.map_zero.symm)
       simpa only [hh0, smul_zero, add_zero] using M.center_mem
   · apply le_trans (le_of_eq (limsup_congr ?_)) hup
     filter_upwards [eventually_ge_atTop n₀] with n hn
-    simp only [R, N, if_pos hn, risk, r, window, σ]
+    simp only [R, N, ite_eq_left hn, risk, r, window, σ]
   · exact ⟨d, f, hf, hp, hpart, hrefine, hL2, hinfo, k, hk, n₀,
       (fun _ => rfl), (fun _ => rfl)⟩
 

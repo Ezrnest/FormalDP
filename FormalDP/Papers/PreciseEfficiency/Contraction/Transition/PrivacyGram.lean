@@ -136,7 +136,7 @@ theorem countPriorGram_tendstoUniformlyOn {d : ℕ}
     (K : Set (CategoricalParameter d)) (hK : IsCompact K) :
     TendstoUniformlyOn (fun n : ℕ => fun q : CategoricalParameter d =>
       (n : ℝ) • countPriorGram q n) (fun q => categoricalPrecision q.val) atTop K := by
-  rw [Metric.tendstoUniformlyOn_iff]
+  apply Metric.tendstoUniformlyOn_iff.mpr
   intro ε hε
   obtain ⟨N, hN⟩ := countPriorGram_uniform_on_compact K hK ε hε
   filter_upwards [eventually_ge_atTop N] with n hn
@@ -313,7 +313,7 @@ theorem Mechanism.countPrivacyDifference_extension (M : Mechanism (Option (Fin d
     M.countPrivacyDifference q i (countExtend c none, y) =
       (countExtensionWeight q c (some i) / countExtensionWeight q c none) *
         (likelihoodRatio (M.countStar c (some i)) (M.countStar c none) y - 1) := by
-  rw [Mechanism.countPrivacyDifference, dif_pos (countExtend_pos c none), countExtend_shift]
+  rw [Mechanism.countPrivacyDifference, dite_eq_left (countExtend_pos c none), countExtend_shift]
   simp only [countExtend_coordinate, reduceCtorEq, ↓reduceIte,
     Nat.add_zero, Nat.cast_add, Nat.cast_one, countExtensionWeight, Mechanism.countStar,
     Kernel.comap_apply, likelihoodRatio]

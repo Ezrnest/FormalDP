@@ -246,7 +246,7 @@ def gaussianLocationScaleDensity (θ : E 2) (x : ℝ) : ℝ≥0 :=
 
 theorem gaussianLocationScaleDensity_measurable (θ : E 2) :
     Measurable (gaussianLocationScaleDensity θ) := by
-  exact (gaussianLocationScalePDF_measurable θ).subtype_mk
+  exact measurable_coe_nnreal_real_iff.mp (gaussianLocationScalePDF_measurable θ)
 
 theorem gaussianLocationScaleDensity_law {θ : E 2}
     (hθ : θ ∈ gaussianLocationScaleParameterDomain) :
@@ -333,7 +333,7 @@ theorem gaussianLocationScale_standardized_sq_memLp_two (hσ : 0 < σ) :
     MemLp (fun x => gaussianLocationScaleStandardize μ σ x ^ 2) 2
       (gaussianLocationScaleLaw μ σ) := by
   have hz := gaussianLocationScale_standardized_memLp_four (μ := μ) (σ := σ) hσ
-  have h := hz.norm_rpow_div (2 : ENNReal)
+  have h := hz.norm_rpow_div (q := 2) (by norm_num) (by norm_num)
   convert h using 1
   · funext x
     norm_num [Real.norm_eq_abs, sq_abs]
@@ -443,15 +443,15 @@ theorem gaussianLocationScalePDF_hasFDerivAt {θ : E 2}
     change ⟪∑ i : Fin 2, gaussianLocationScaleCoordinate (θ 0) (θ 1) i x •
       EuclideanSpace.basisFun (Fin 2) ℝ i, h⟫ = _
     simp only [Fin.sum_univ_two, inner_add_left, real_inner_smul_left,
-      gaussianLocationScaleCoordinate, if_pos rfl,
-      if_neg (by norm_num : (1 : Fin 2) ≠ 0), EuclideanSpace.basisFun_apply,
+      gaussianLocationScaleCoordinate, ite_eq_left rfl,
+      ite_eq_right (by norm_num : (1 : Fin 2) ≠ 0), EuclideanSpace.basisFun_apply,
       EuclideanSpace.inner_single_left, Pi.single_apply, if_true, if_false]
     dsimp [gaussianLocationScaleStandardize]
     field_simp [hσ.ne']
     simp only [starRingEnd_apply, star_trivial]
     ring
   rw [gaussianLocationScalePDF_eq_radial]
-  simp only [ContinuousLinearMap.smul_apply, innerSL_apply_apply]
+  simp only [smul_apply, innerSL_apply_apply]
   rw [hscores]
   simp [Function.comp_def, EuclideanSpace.proj, PiLp.proj_apply,
     ContinuousLinearMap.toSpanSingleton_apply]
@@ -499,7 +499,7 @@ theorem gaussianLocationScale_sqrt_mul_memLp {θ : E 2}
     MemLp (fun x => Real.sqrt (gaussianLocationScalePDF θ x) * f x) 2
       gaussianLocationScaleReference := by
   apply (memLp_two_iff_integrable_sq
-    (((gaussianLocationScalePDF_measurable θ).sqrt).mul hf).aestronglyMeasurable).mpr
+    (((gaussianLocationScalePDF_measurable θ).sqrt).fun_mul hf).aestronglyMeasurable).mpr
   have hi : Integrable (fun x => f x ^ 2)
       (gaussianLocationScaleReference.withDensity
         (fun x => (gaussianLocationScaleDensity θ x : ℝ≥0∞))) := by
@@ -534,7 +534,7 @@ theorem gaussianLocationScaleSqrtMap_coe {θ : E 2}
     (hθ : θ ∈ gaussianLocationScaleParameterDomain) :
     gaussianLocationScaleSqrtMap θ =ᵐ[gaussianLocationScaleReference]
       fun x => Real.sqrt (gaussianLocationScalePDF θ x) := by
-  rw [gaussianLocationScaleSqrtMap, dif_pos hθ]
+  rw [gaussianLocationScaleSqrtMap, dite_eq_left hθ]
   exact (gaussianLocationScaleSqrtPDF_memLp hθ).coeFn_toLp
 
 theorem gaussianLocationScaleScore_inner {θ : E 2}
@@ -546,8 +546,8 @@ theorem gaussianLocationScaleScore_inner {θ : E 2}
   change ⟪∑ i : Fin 2, gaussianLocationScaleCoordinate (θ 0) (θ 1) i x •
       EuclideanSpace.basisFun (Fin 2) ℝ i, h⟫ = _
   simp only [Fin.sum_univ_two, inner_add_left, real_inner_smul_left,
-    gaussianLocationScaleCoordinate, if_pos rfl,
-    if_neg (by norm_num : (1 : Fin 2) ≠ 0), EuclideanSpace.basisFun_apply,
+    gaussianLocationScaleCoordinate, ite_eq_left rfl,
+    ite_eq_right (by norm_num : (1 : Fin 2) ≠ 0), EuclideanSpace.basisFun_apply,
     EuclideanSpace.inner_single_left, Pi.single_apply, if_true, if_false]
   dsimp [gaussianLocationScaleStandardize]
   field_simp [hσ.ne']
@@ -840,8 +840,8 @@ theorem gaussianLocationScaleScore_fisher_quadratic (μ σ : ℝ) (hσ : 0 < σ)
     change ⟪∑ i : Fin 2, gaussianLocationScaleCoordinate μ σ i x •
         EuclideanSpace.basisFun (Fin 2) ℝ i, h⟫ = _
     simp only [Fin.sum_univ_two, inner_add_left, real_inner_smul_left,
-      gaussianLocationScaleCoordinate, if_pos rfl,
-      if_neg (by norm_num : (1 : Fin 2) ≠ 0), EuclideanSpace.basisFun_apply,
+      gaussianLocationScaleCoordinate, ite_eq_left rfl,
+      ite_eq_right (by norm_num : (1 : Fin 2) ≠ 0), EuclideanSpace.basisFun_apply,
       EuclideanSpace.inner_single_left, Pi.single_apply, if_true, if_false]
     simp only [starRingEnd_apply, star_trivial]
     ring
@@ -1147,7 +1147,7 @@ theorem gaussianLocationScaleSqrtTangent_integral_sq {θ : E 2}
   simp only [gaussianLocationScaleSqrtTangent, mul_pow,
     Real.sq_sqrt (gaussianLocationScalePDF_nonneg θ _)]
   simp_rw [mul_assoc]
-  rw [integral_const_mul, ← he, ← fisherInformation_quadratic,
+  erw [integral_const_mul, ← he, ← fisherInformation_quadratic,
     gaussianLocationScaleScore_fisher_quadratic]
   ring
 
@@ -2087,7 +2087,7 @@ private theorem gaussianLocationScaleSqrtDerivative'_cross_continuousOn
       gaussianLocationScaleSqrtMap_inner_kernel θ y h) η h
   rw [gaussianLocationScaleSqrtDerivative'_eq hη,
     gaussianLocationScaleSqrtDerivative'_eq hθ]
-  simpa only [fderiv_const, ContinuousLinearMap.zero_apply, inner_zero_left,
+  simpa only [fderiv_const, zero_apply, inner_zero_left,
     zero_add, (gaussianLocationScaleSqrtMap_hasFDerivAt hη).fderiv] using hinner.symm
 
 private theorem gaussianLocationScaleSqrtDerivative'_apply_continuousOn
@@ -2285,7 +2285,7 @@ def gaussianTailIndicator (c z : ℝ) : ℝ := if c ≤ |z| then 1 else 0
 
 theorem gaussianTailIndicator_measurable (c : ℝ) : Measurable (gaussianTailIndicator c) := by
   unfold gaussianTailIndicator
-  exact measurable_const.ite (measurableSet_le measurable_const measurable_abs) measurable_const
+  exact measurable_const.ite (measurableSet_le measurable_const (by simpa only [Real.norm_eq_abs] using (continuous_norm (E := ℝ)).measurable)) measurable_const
 
 theorem gaussianTailIndicator_firstMoment (c : ℝ) :
     (∫ z, gaussianTailIndicator c z*z ∂gaussianReal 0 1) = 0 := by
@@ -2341,10 +2341,10 @@ theorem gaussianTailIndicator_secondMoment {c : ℝ} (hc : 0 < c) :
       rw [← not_lt, abs_lt]
       rfl
     by_cases ht : c ≤ |z|
-    · rw [if_pos ht, Set.indicator_of_notMem (h.mp ht)]
+    · rw [ite_eq_left ht, Set.indicator_of_notMem (h.mp ht)]
       ring
     · have hm : z ∈ Ioo (-c) c := by simpa only [h, not_not] using ht
-      rw [if_neg ht, Set.indicator_of_mem hm]
+      rw [ite_eq_right ht, Set.indicator_of_mem hm]
       ring
   simp_rw [he]
   rw [integral_sub hzi (hzi.indicator measurableSet_Ioo),

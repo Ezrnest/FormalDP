@@ -590,9 +590,9 @@ theorem fixedPartition_continuous_weightedRadialClip {d : ℕ} (W : E d →L[ℝ
     funext t
     unfold radialClipFactor
     by_cases h : t ≤ ρ
-    · rw [if_pos h, max_eq_right h]
+    · rw [ite_eq_left h, max_eq_right h]
       exact (div_self hρ.ne').symm
-    · rw [if_neg h, max_eq_left (le_of_not_ge h)]
+    · rw [ite_eq_right h, max_eq_left (le_of_not_ge h)]
   have hq : Continuous (fun z : E d => weightedNorm W (z - θ₀)) :=
     (weightedNorm_continuous W).comp (continuous_id.sub continuous_const)
   have hfac_cont : Continuous (radialClipFactor ρ) := by
@@ -696,11 +696,7 @@ theorem fixedPartition_toReal_liminf_le_liminf_toReal {u : ℕ → ℝ≥0∞} {
     (hB : ∀ᶠ n in atTop, u n ≤ B) :
     (liminf u atTop).toReal ≤ liminf (fun n => (u n).toReal) atTop := by
   have hlimB : liminf u atTop ≤ (B : ℝ≥0∞) := by
-    have h := Filter.liminf_le_liminf (f := atTop) (u := u) (v := fun _ : ℕ => (B : ℝ≥0∞)) hB
-      ⟨0, by filter_upwards with n; exact zero_le⟩
-      ⟨B, fun a ha => by
-        obtain ⟨N, hN⟩ := eventually_atTop.1 ha
-        exact hN N le_rfl⟩
+    have h := Filter.liminf_le_liminf hB (by isBoundedDefault) (by isBoundedDefault)
     rwa [Filter.liminf_const] at h
   have hbdd : ∀ᶠ n in atTop, |(u n).toReal| ≤ (B : ℝ) := by
     filter_upwards [hB] with n hn
@@ -1052,7 +1048,7 @@ theorem fixedPartition_fixedTarget_extended_lower_of_model
     dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) {h : E p | ‖h‖ ≤ R} ≤
     liminf (fun n => fixedPartitionProjectedWindowRisk
       (categoricalMechanism (fixedPartitionCenteredMechanism (M n) (ψ θ₀) (σ n)) Q)
@@ -1073,13 +1069,13 @@ theorem fixedPartition_fixedTarget_extended_lower_of_model
   have hlow : dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) {h : E p | ‖h‖ ≤ R} ≤
       liminf risk atTop := by
     have hh := countChannelModel_fixedTarget_value_le_sequence_liminf
       q θ₀ B hq J W hW ε δ hε hδ hτ hlam hk N hN {h : E p | ‖h‖ ≤ R}
     simpa only [risk, fixedPartitionProjectedWindowRisk, fixedPartitionWindowRisk,
-      iSup_subtype, N, quadraticRisk_postprocess, Set.mem_setOf_eq] using hh
+      iSup_subtype, N, quadraticRisk_postprocess, Set.mem_ofPred_eq] using hh
   exact hlow
 
 /-- The bounded fixed-target risk also yields the real-valued lower bound. -/
@@ -1100,7 +1096,7 @@ theorem fixedPartition_fixedTarget_lower_of_model
     (dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) {h : E p | ‖h‖ ≤ R}).toReal ≤
     liminf (fixedPartitionFixedTargetCategoricalRisk M Q
       (fun n h => categoricalLaw (q (θ₀ + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h)))
@@ -1151,7 +1147,7 @@ theorem fixedPartition_categorical_lower_of_model
     (dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) {h : E p | ‖h‖ ≤ R}).toReal ≤
     liminf (fixedPartitionCategoricalRisk M Q
       (fun n h => categoricalLaw (q (θ₀ + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h)))
@@ -1322,7 +1318,7 @@ theorem fixedPartition_categorical_extended_lower_of_model
     dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) {h : E p | ‖h‖ ≤ R} ≤
     liminf (fun n => fixedPartitionProjectedWindowRisk
       (categoricalMechanism (fixedPartitionCenteredMechanism (M n) (ψ θ₀)
@@ -1430,7 +1426,7 @@ theorem fixedPartition_modelRisk_lower_of_tv
     dpExpandingWindowValue κ
       (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
         lam (Real.sqrt (1 + lam)) (B h)).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
       (fun h z => quadraticLoss W (J h) z) {h : E p | ‖h‖ ≤ R} ≤
     liminf (fun n => ENNReal.ofReal ((dpSigmaSq n (ε n) (δ n))⁻¹) *
       ⨆ h : {h : E p // ‖h‖ ≤ R}, quadraticRisk (M n) (iidLaw (P n h.val) n)

@@ -93,7 +93,7 @@ instance logisticLocationLaw_probability (θ s : ℝ) [Fact (0 < s)] :
       logisticLocationPDF_integral θ hs]
     norm_num
 
-instance logisticLocationLaw_noAtoms (θ s : ℝ) : NoAtoms (logisticLocationLaw θ s) := by
+instance logisticLocationLaw_noAtoms (θ s : ℝ) : NullSingletonClass (logisticLocationLaw θ s) := by
   unfold logisticLocationLaw
   infer_instance
 
@@ -158,7 +158,7 @@ theorem logisticLocationCDF_map (θ : ℝ) {s : ℝ} (hs : 0 < s) :
     unfold logisticLocationCDF
     fun_prop
   letI : IsProbabilityMeasure ((logisticLocationLaw θ s).map (logisticLocationCDF θ s)) :=
-    Measure.isProbabilityMeasure_map hm.aemeasurable
+    inferInstance
   apply Measure.ext_of_Iic
   intro y
   rw [Measure.map_apply hm measurableSet_Iic, Measure.restrict_apply measurableSet_Iic]

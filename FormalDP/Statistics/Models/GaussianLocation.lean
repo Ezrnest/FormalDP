@@ -63,7 +63,7 @@ def gaussianLocationLaw (θ : E p) (σ : ℝ) : Measure (E p) :=
 
 instance gaussianLocationLaw_isProbability (θ : E p) (σ : ℝ) :
     IsProbabilityMeasure (gaussianLocationLaw θ σ) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+  (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
 
 theorem gaussianLocationLaw_eq_coordinateGaussian (θ : E p) (σ : ℝ) :
     gaussianLocationLaw θ σ = coordinateGaussian θ (NNReal.mk (σ^2) (sq_nonneg σ)) := by
@@ -123,10 +123,10 @@ theorem gaussianLocationScore_radius_integral (θ : E p) {σ : ℝ} (hσ : 0 < �
 theorem gaussianLocationScore_isSpherical (θ : E p) {σ : ℝ} (hσ : 0 < σ) :
     (gaussianLocationScore θ σ hσ).IsSpherical := by
   have hh := ((gaussianLocation_standardized_law θ hσ).identDistrib HasLaw.id).comp
-    (measurable_const.smul measurable_id : Measurable (fun z : E p => σ⁻¹ • z))
+    (measurable_const.fun_smul measurable_id : Measurable (fun z : E p => σ⁻¹ • z))
   intro G
   have hi := (standardGaussianScore_isSpherical (p := p) G).comp
-    (measurable_const.smul measurable_id : Measurable (fun z : E p => σ⁻¹ • z))
+    (measurable_const.fun_smul measurable_id : Measurable (fun z : E p => σ⁻¹ • z))
   have hi' : IdentDistrib (fun z : E p => σ⁻¹ • z) (fun z => G (σ⁻¹ • z))
       (stdGaussian (E p)) (stdGaussian (E p)) := by
     simpa [Function.comp_def, standardGaussianScore] using hi
@@ -308,7 +308,7 @@ def gaussianLocationDensity (θ : E p) (σ : ℝ) (x : E p) : ℝ≥0 :=
 
 theorem gaussianLocationDensity_measurable (θ : E p) (σ : ℝ) :
     Measurable (gaussianLocationDensity θ σ) :=
-  (gaussianLocationPDF_measurable θ σ).subtype_mk
+  measurable_coe_nnreal_real_iff.mp (gaussianLocationPDF_measurable θ σ)
 
 theorem gaussianLocationDensity_law (θ : E p) {σ : ℝ} (hσ : 0 < σ) :
     (gaussianLocationReference p).withDensity (fun x => (gaussianLocationDensity θ σ x : ENNReal)) =
@@ -341,7 +341,7 @@ theorem gaussianLocation_sqrt_mul_memLp (θ : E p) {σ : ℝ} (hσ : 0 < σ)
     MemLp (fun x => Real.sqrt (gaussianLocationPDF θ σ x) * f x) 2
       (gaussianLocationReference p) := by
   apply (memLp_two_iff_integrable_sq
-    (((gaussianLocationPDF_measurable θ σ).sqrt).mul hf).aestronglyMeasurable).mpr
+    (((gaussianLocationPDF_measurable θ σ).sqrt).fun_mul hf).aestronglyMeasurable).mpr
   have hi : Integrable (fun x => f x ^ 2) ((gaussianLocationReference p).withDensity
       (fun x => (gaussianLocationDensity θ σ x : ENNReal))) := by
     rw [gaussianLocationDensity_law θ hσ]
@@ -521,7 +521,9 @@ theorem gaussianLocationPDF_score_integral (θ η : E p) {σ : ℝ} (hσ : 0 < �
       ∂gaussianLocationReference p at he
   rw [← he]
   simp_rw [gaussianLocationScore_shift_inner θ η hσ]
-  rw [integral_add (((gaussianLocationScore η σ hσ).memLp.inner_const h).integrable (by norm_num))
+  have hi : Integrable (fun x => ⟪(gaussianLocationScore η σ hσ).toFun x, h⟫) (gaussianLocationLaw η σ) :=
+    ((gaussianLocationScore η σ hσ).memLp.inner_const h).integrable (by norm_num)
+  rw [integral_add hi
     (integrable_const _), score_mean_inner]
   simp
 
@@ -670,10 +672,8 @@ theorem gaussianLocationSqrtMap_hasFDerivAt (θ : E p) {σ : ℝ} (hσ : 0 < σ)
   apply Asymptotics.IsLittleO.of_bound
   intro c hc
   have he : ∀ᶠ h : E p in 𝓝 0, ‖h‖ < c*(4*σ^2) := by
-    have hb : ∀ᶠ h : E p in 𝓝 0, h ∈ Metric.ball 0 (c*(4*σ^2)) :=
-      Metric.ball_mem_nhds (0 : E p) (by positivity)
-    filter_upwards [hb] with h hh
-    simpa only [Metric.mem_ball, dist_zero_right] using hh
+    exact (continuous_norm.tendsto (0 : E p)).eventually
+      (gt_mem_nhds (by rw [norm_zero]; positivity))
   filter_upwards [he] with h hh
   apply (gaussianLocationSqrtMap_remainder_le θ h hσ).trans
   apply (div_le_iff₀ (by positivity : 0 < 4*σ^2)).mpr
@@ -814,7 +814,8 @@ theorem standardGaussian_radialExcess_pos (hp : 0 < p) (t : ℝ) :
   letI : NeZero p := ⟨hp.ne'⟩
   letI := standardGaussian_isOpenPosMeasure p
   obtain ⟨z, hz⟩ := NormedSpace.exists_lt_norm ℝ (E p) t
-  apply integral_pos_of_integrable_nonneg_nonzero (x := z) (by fun_prop)
+  apply integral_pos_of_integrable_nonneg_nonzero (x := z)
+    (show Continuous (fun z : E p => max (‖z‖ - t) 0) by fun_prop)
     (radialExcess_integrable ((standardGaussianScore p).memLp.norm.integrable (by norm_num)) t)
     (fun _ => le_max_right _ _)
   exact ne_of_gt (lt_max_of_lt_left (sub_pos.mpr hz))
@@ -833,7 +834,7 @@ theorem standardGaussian_one_radius_integral (f : ℝ → ℝ) (hf : Measurable 
     simp [EuclideanSpace.norm_eq, Real.norm_eq_abs, Real.sqrt_sq_eq_abs]
   simp_rw [hn]
   rw [← hm]
-  have hfm : Measurable (fun x : ℝ => f |x|) := hf.comp measurable_abs
+  have hfm : Measurable (fun x : ℝ => f |x|) := hf.comp continuous_abs.measurable
   exact (integral_map (by fun_prop) hfm.aestronglyMeasurable).symm
 
 

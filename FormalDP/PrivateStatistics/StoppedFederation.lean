@@ -122,7 +122,6 @@ theorem stoppedKernel_slice (h : P.Stops S) (x : Data) (t : ℕ)
   have he : S.time g = t ↔ S.time g ≤ t ∧ ∀ j : Fin t, ¬S.time g ≤ j.val := by
     refine ⟨fun he => ⟨he.le, fun j => he.symm ▸ j.isLt.not_ge⟩, ?_⟩
     exact fun ⟨hle,hn⟩ => hle.antisymm (le_of_not_gt fun hlt => hn ⟨_,hlt⟩ le_rfl)
-  apply propext
   change S.record g ∈ {r | r.1 = t} ∩ B ↔
     PublicPath.take t g ∈ (S.byTime t ∩
       ⋂ j : Fin t, (PublicPath.cut j.isLt.le ⁻¹' S.byTime j.val)ᶜ) ∩ Sigma.mk t ⁻¹' B

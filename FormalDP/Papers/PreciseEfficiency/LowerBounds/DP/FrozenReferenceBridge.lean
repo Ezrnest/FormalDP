@@ -246,8 +246,8 @@ theorem frozenSqrtDensity_memLp_of (M : CentralDQMDensityModel μ U) (f : X → 
   have hae : (fun x => M.frozenCellWeight f θ₀ θ (f x) * Real.sqrt (M.density θ₀.val x : ℝ))
       =ᵐ[μ] fun x => Real.sqrt (M.frozenDensity f θ₀ θ x : ℝ) :=
     Filter.Eventually.of_forall fun x => (M.frozenSqrtDensity_eq_cellWeight f θ₀ θ x).symm
-  exact (MemLp.mul ((Lp.memLp (M.sqrtDensityMap θ₀.val)).ae_eq (M.sqrtDensityMap_eq θ₀))
-      (M.frozenCellWeight_memLp_top f hf θ₀ θ)).ae_eq hae
+  exact (MemLp.mul (M.frozenCellWeight_memLp_top f hf θ₀ θ)
+      ((Lp.memLp (M.sqrtDensityMap θ₀.val)).ae_eq (M.sqrtDensityMap_eq θ₀))).ae_eq hae
 
 /-- The frozen family's square-root density at an arbitrary `θ`, as an element of the
 original `L²(μ)`. -/

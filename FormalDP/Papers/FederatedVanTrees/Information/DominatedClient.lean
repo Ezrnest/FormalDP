@@ -131,10 +131,10 @@ theorem singleClient_affine_trace
   letI (i : ι) : IsProbabilityMeasure (ν i) := (F i).probability θ (hr i).mem
   refine ⟨(singleClient_matrix_zcdp_information ν u K hρ hK).2.2,?_,?_⟩
   · intro r L
-    rw [← Score.pullback_independent]
+    rw [← Score.pullback_independent L ν u]
     exact S.pullback_trace_le L K
   · intro r T
-    rw [← Score.pullback_independent]
+    rw [← Score.pullback_independent T.toContinuousLinearMap ν u]
     exact S.pullback_trace_equiv K T
 
 end FormalDP

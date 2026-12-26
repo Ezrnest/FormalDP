@@ -21,6 +21,7 @@ import FormalDP.Probability.Poisson
 import FormalDP.Probability.Gamma
 import FormalDP.Probability.Laplace
 import FormalDP.Probability.UniformInterval
+import FormalDP.Probability.UniformPMF
 import FormalDP.Probability.ProfileNoise
 import FormalDP.Probability.TruncatedLaplace
 import FormalDP.Probability.TruncatedLaplaceMoments

@@ -31,7 +31,7 @@ theorem integral_prod_add_sq_of_centered_right {A D : Type*}
   have hF := hf.comp_fst ν
   have hG := hg.comp_snd μ
   have hprod : Integrable (fun z : A × D => f z.1 * g z.2) (μ.prod ν) :=
-    by convert! (memLp_one_iff_integrable.mp (hG.mul (r := 1) hF)) using 1
+    memLp_one_iff_integrable.mp (hF.mul (r := 1) hG)
   have hsum : Integrable (fun z : A × D => f z.1 ^ 2 + 2 * (f z.1 * g z.2)) (μ.prod ν) :=
     hF.integrable_sq.add (hprod.const_mul 2)
   have he : (fun z : A × D => (f z.1 + g z.2) ^ 2) =
@@ -222,20 +222,20 @@ variable {X : Type*} [MeasurableSpace X] {p : ℕ}
 def scaledEmpiricalLaw (Φ : UnitDiameterStatistic X (E p)) (P : Measure X) [IsProbabilityMeasure P]
     (n : ℕ) (c : ℝ) : ProbabilityMeasure (E p) :=
   ⟨(iidLaw P n).map (fun S => c • (empiricalMean Φ n S - ∫ x, Φ.toFun x ∂P)),
-    Measure.isProbabilityMeasure_map (by
+    (Measure.isProbabilityMeasure_map_iff (by
       have hm := empiricalMean_measurable Φ n
-      exact (show Measurable (fun S => c • (empiricalMean Φ n S - ∫ x, Φ.toFun x ∂P)) by fun_prop).aemeasurable)⟩
+      exact (show Measurable (fun S => c • (empiricalMean Φ n S - ∫ x, Φ.toFun x ∂P)) by fun_prop).aemeasurable)).mpr inferInstance⟩
 
 /-- Normalized actual centered release, as a probability measure. -/
 def scaledReleaseLaw (Φ : UnitDiameterStatistic X (E p)) (P : Measure X) [IsProbabilityMeasure P]
     (n : ℕ) (v : ℝ≥0) (c : ℝ) : ProbabilityMeasure (E p) :=
   ⟨(centeredReleaseLaw Φ P n v).map (fun z => c • z),
-    Measure.isProbabilityMeasure_map (by fun_prop)⟩
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩
 
 /-- Sum of an arbitrary probability law and independent actual coordinate Gaussian noise. -/
 def addCoordinateGaussianLaw (ν : ProbabilityMeasure (E p)) (v : ℝ≥0) : ProbabilityMeasure (E p) :=
   ⟨((ν : Measure (E p)).prod (coordinateGaussian (0 : E p) v)).map (fun z => z.1 + z.2),
-    Measure.isProbabilityMeasure_map (by fun_prop)⟩
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩
 
 /-- The sampling-law limit passes to the actual Gaussian release whenever the
 normalized privacy variance converges. Both endpoint variances may be zero. -/
@@ -283,7 +283,7 @@ theorem scaledEmpiricalLaw_tendsto_gaussian
       atTop (𝓝 (‖A.adjoint t‖^2))) :
     Tendsto (fun n => scaledEmpiricalLaw Φ (P n) n (c n)) atTop
       (𝓝 (⟨(stdGaussian (E p)).map (fun z => Real.sqrt a • A z),
-        Measure.isProbabilityMeasure_map (by fun_prop)⟩ : ProbabilityMeasure (E p))) := by
+        (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩ : ProbabilityMeasure (E p))) := by
   have hm (n : ℕ) : Measurable (centeredStatistic Φ (P n)) := Φ.measurable_toFun.sub measurable_const
   have ht := vectorIIDSumLaw_tendsto_scaled_gaussian P (fun n => centeredStatistic Φ (P n)) hm
     zero_le_one (fun n => Eventually.of_forall (statistic_sub_mean_norm_le (P := P n) Φ))
@@ -311,7 +311,7 @@ theorem scaledReleaseLaw_tendsto_gaussian
     Tendsto (fun n => scaledReleaseLaw Φ (P n) n (v n) (c n)) atTop
       (𝓝 (addCoordinateGaussianLaw
         ⟨(stdGaussian (E p)).map (fun z => Real.sqrt a • A z),
-          Measure.isProbabilityMeasure_map (by fun_prop)⟩ v₀)) :=
+          (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩ v₀)) :=
   scaledReleaseLaw_tendsto Φ P v c _ v₀
     (scaledEmpiricalLaw_tendsto_gaussian Φ P c ha0 hc ha A hV) hv
 /-- The normalized release law is exactly the centered output of the actual

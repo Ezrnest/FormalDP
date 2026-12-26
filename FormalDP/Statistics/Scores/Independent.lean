@@ -63,7 +63,7 @@ private theorem integrable_pair {Ω : Type*} [MeasurableSpace Ω] {μ : Measure 
     {f g : Ω → E p} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     Integrable (fun x => ⟪f x, g x⟫) μ := by
   apply (integrable_product_of_memLp_two hf.norm hg.norm).mono'
-    (hf.aestronglyMeasurable.inner hg.aestronglyMeasurable)
+    (hf.aestronglyMeasurable.inner (𝕜 := ℝ) hg.aestronglyMeasurable)
   exact ae_of_all _ fun x => norm_inner_le_norm (𝕜 := ℝ) (f x) (g x)
 
 include hV
@@ -94,20 +94,21 @@ theorem independentScore_pairing_sum [DecidableEq ι] :
   calc
     _ = ∑ j, ∫ y, ⟪U.toFun y, e j⟫ * ⟪e j, V y⟫ ∂K ∘ₘ Measure.pi ν := by
       rw [← integral_finsetSum _ (fun j _ => integrable_product_of_memLp_two
-        (U.memLp.inner_const (e j)) (hV.const_inner (e j)))]
+        (U.memLp.inner_const (𝕜 := ℝ) (e j)) (hV.const_inner (𝕜 := ℝ) (e j)))]
       exact integral_congr_ae (ae_of_all _ fun y => (e.sum_inner_mul_inner _ _).symm)
     _ = ∫ z, ⟪S.toFun z.1, V z.2⟫ ∂(Measure.pi ν ⊗ₘ K) := by
       have hint (j : Fin p) : Integrable (fun z : ((i : ι) → D i) × Y =>
           ⟪S.toFun z.1, e j⟫ * ⟪e j, V z.2⟫) (Measure.pi ν ⊗ₘ K) :=
         integrable_product_of_memLp_two
-          ((S.memLp.inner_const (e j)).comp_measurePreserving hfst)
-          ((hV.const_inner (e j)).comp_measurePreserving hsnd)
-      calc
-        _ = ∑ j, ∫ z, ⟪S.toFun z.1, e j⟫ * ⟪e j, V z.2⟫ ∂(Measure.pi ν ⊗ₘ K) :=
-          Finset.sum_congr rfl fun j _ => kernelScore_pairing S K (e j) (hV.const_inner (e j))
-        _ = _ := by
-          rw [← integral_finsetSum _ (fun j _ => hint j)]
-          exact integral_congr_ae (ae_of_all _ fun z => e.sum_inner_mul_inner _ _)
+          ((S.memLp.inner_const (𝕜 := ℝ) (e j)).comp_measurePreserving hfst)
+          ((hV.const_inner (𝕜 := ℝ) (e j)).comp_measurePreserving hsnd)
+      have heq (j : Fin p) :
+          (∫ y, ⟪U.toFun y, e j⟫ * ⟪e j, V y⟫ ∂K ∘ₘ Measure.pi ν) =
+          ∫ z, ⟪S.toFun z.1, e j⟫ * ⟪e j, V z.2⟫ ∂(Measure.pi ν ⊗ₘ K) := by
+        exact kernelScore_pairing S K (e j) (g := fun y => ⟪e j, V y⟫)
+          (hV.const_inner (𝕜 := ℝ) (e j))
+      rw [Finset.sum_congr rfl (fun j _ => heq j), ← integral_finsetSum _ (fun j _ => hint j)]
+      exact integral_congr_ae (ae_of_all _ fun z => e.sum_inner_mul_inner _ _)
     _ = _ := by
       simp only [S, independentScore, sum_inner]
       rw [integral_finsetSum _ (fun i _ => score_pairing_integrable ν s K hV i)]

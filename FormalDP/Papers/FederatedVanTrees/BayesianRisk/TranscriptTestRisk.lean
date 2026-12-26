@@ -90,7 +90,7 @@ theorem testScalarVanTrees (ψ : E p → E 1)
   intro D L
   let g := fun x => WithLp.toLp 2 (fun _ : Fin 1 => f x)
   have hg : Measurable g := (PiLp.continuous_toLp 2 _).measurable.comp
-    (measurable_pi_lambda _ fun _ => hf)
+    (Measurable.of_eval fun _ => hf)
   have he (θ : E p) (x : V) : ‖g x - ψ θ‖^2 = (f x - ψ θ 0)^2 := by
     simp [g, EuclideanSpace.norm_sq_eq]
   rw [← D.scalar_closed (c1Prior_fisher_posDef q hc hI) L]

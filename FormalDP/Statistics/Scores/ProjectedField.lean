@@ -43,7 +43,7 @@ theorem exists_measurable_condExp_field (hi : ∀ θ, Integrable (f θ) (R θ)) 
       Measure.map_map hm measurable_prodMk_left]
     rfl
   have hmarg : L.fst θ = (R θ).map G := by
-    rw [Kernel.fst_apply, he, ← Measure.fst, Measure.fst_map_prodMk]
+    rw [Kernel.fst_apply, he, ← Measure.fst, Measure.fst_map_prodMk hG]
     exact hf.comp measurable_prodMk_left
   have hc := Kernel.condKernel_apply_eq_condKernel L θ
   simp only [hmarg, he] at hc
@@ -56,7 +56,7 @@ theorem exists_measurable_condExp_field (hi : ∀ θ, Integrable (f θ) (R θ)) 
 if the chosen versions of the individual projections are unrelated. -/
 theorem secondMoment_condExp_stronglyMeasurable (h2 : ∀ θ, MemLp (f θ) 2 (R θ)) :
     StronglyMeasurable (fun θ => operatorMatrix p
-      (secondMoment ((R θ)[f θ | MeasurableSpace.comap G inferInstance]) (h2 θ).condExp)) := by
+      (secondMoment ((R θ)[f θ | MeasurableSpace.comap G inferInstance]) ((h2 θ).condExp (by norm_num)))) := by
   obtain ⟨U, hu, he⟩ := exists_measurable_condExp_field R hR hG f hf
     (fun θ => (h2 θ).integrable (by norm_num))
   let K : Kernel Θ Ω := ⟨R, hR⟩
@@ -70,16 +70,16 @@ theorem secondMoment_condExp_stronglyMeasurable (h2 : ∀ θ, MemLp (f θ) 2 (R 
   letI : TopologicalSpace.PseudoMetrizableSpace (Matrix (Fin p) (Fin p) ℝ) :=
     inferInstanceAs (TopologicalSpace.PseudoMetrizableSpace (Fin p → Fin p → ℝ))
   apply Measurable.stronglyMeasurable
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   simp_rw [secondMoment_matrix_apply]
   have hc (k : Fin p) : Measurable (fun z : Θ × Ω => U (z.1, G z.2) k) :=
     (PiLp.proj (𝕜 := ℝ) (p := 2) (β := fun _ : Fin p => ℝ) k).continuous.measurable.comp
       (hu.comp (measurable_fst.prodMk (hG.comp measurable_snd)))
   have hm : Measurable (fun θ => ∫ z, U (θ, G z) i * U (θ, G z) j ∂K θ) :=
-    ((hc i).mul (hc j)).stronglyMeasurable.integral_kernel_prod_right.measurable
+    ((hc i).fun_mul (hc j)).stronglyMeasurable.integral_kernel_prod_right.measurable
   convert! hm using 1
   funext θ
   symm

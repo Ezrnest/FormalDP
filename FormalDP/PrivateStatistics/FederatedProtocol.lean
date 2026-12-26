@@ -172,7 +172,7 @@ theorem independentStates (A : (i : ι) → Measure (Dataset (X i) (n i)))
   let U := (P.publicSeedLaw : Measure PublicSeed)
   have hseed : Measurable seed := by unfold seed; fun_prop
   have hsites : Measurable sites := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     exact ((measurable_pi_apply i).comp measurable_fst).prodMk
       ((measurable_pi_apply i).comp (measurable_snd.comp measurable_snd))
@@ -265,9 +265,9 @@ theorem readoutRisk_pair_lower
     ENNReal.ofReal (dist θ θ' ^ 2 / 4) * (1 - u) ≤
       P.readoutRisk ν readout θ + P.readoutRisk ν' readout θ' := by
   letI : IsProbabilityMeasure ((P.outputLaw ν).map readout) :=
-    Measure.isProbabilityMeasure_map hm.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure ((P.outputLaw ν').map readout) :=
-    Measure.isProbabilityMeasure_map hm.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
   have hv := (probabilityTV_map_le (P.outputLaw ν) (P.outputLaw ν') readout hm).trans h
   have hr := metricSquaredLoss_pair_lower_of_probabilityTV_le _ _ θ θ' hv
   rw [lintegral_map (measurable_metricSquaredLoss θ) hm,

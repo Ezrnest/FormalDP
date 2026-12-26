@@ -51,7 +51,7 @@ theorem exponential_sum (ha : 0 < a) (x : E p) :
     rfl
   simp_rw [he]
   rw [← Fintype.prod_sum f]
-  refine (Finset.prod_le_prod (fun i _ => Finset.sum_nonneg fun _ _ => (Real.exp_pos _).le)
+  refine (Finset.prod_le_prod₀ (fun i _ => Finset.sum_nonneg fun _ _ => (Real.exp_pos _).le)
     (fun i _ => coordinate ha (x i))).trans_eq ?_
   rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin,mul_pow,← Real.exp_nat_mul]
   congr 2

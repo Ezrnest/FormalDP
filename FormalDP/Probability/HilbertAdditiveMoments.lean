@@ -7,7 +7,7 @@ noncomputable section
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal Topology RealInnerProductSpace
 namespace FormalDP
-local instance : ContinuousENorm ℝ := SeminormedAddGroup.toContinuousENorm
+local instance : ContinuousENorm ℝ := SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [CompleteSpace H] [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H]
 
@@ -104,8 +104,7 @@ theorem additiveOutputProbabilityMeasure_integral_norm_sq
 
 /-- Center a probability law by its Bochner mean. -/
 def meanCenteredProbabilityMeasure (P : ProbabilityMeasure H) : ProbabilityMeasure H :=
-  P.map (show AEMeasurable (fun x : H => x - ∫ z : H, z ∂(P : Measure H))
-    (P : Measure H) by fun_prop)
+  P.map (fun x : H => x - ∫ z : H, z ∂(P : Measure H))
 
 omit [CompleteSpace H] [SecondCountableTopology H] in
 @[simp] theorem meanCenteredProbabilityMeasure_coe (P : ProbabilityMeasure H) :

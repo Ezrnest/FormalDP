@@ -397,7 +397,8 @@ theorem halfTangentCoordinate_dist_const_mul {X : Type*} [MeasurableSpace X] {μ
     (hgm : ∫ x, g x ∂μ = 0) (hkm : ∫ x, k x ∂μ = 0) {c : ℝ} (hc : 0 ≤ c) :
     dist (c • halfTangentCoordinate g hg hgm) (c • halfTangentCoordinate k hk hkm)
       = c * ambientNorm μ (fun x => g x - k x) := by
-  rw [dist_eq_norm, ← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_nonneg hc]
+  rw [dist_eq_norm]
+  erw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_nonneg hc]
   congr 1
   exact (dist_eq_norm (halfTangentCoordinate g hg hgm)
     (halfTangentCoordinate k hk hkm)).symm.trans

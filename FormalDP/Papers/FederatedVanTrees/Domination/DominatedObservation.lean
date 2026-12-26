@@ -42,7 +42,8 @@ theorem site_information_at (i : ι) :
       (fun j => (F i j).pointScore (hr i j))) = F.siteInformation θ i := by
   letI (j : Fin (n i)) : IsProbabilityMeasure ((F i j).law θ) :=
     (F i j).probability θ (hr i j).mem
-  rw [independentScore_fisher, siteInformation]
+  refine (independentScore_fisher (fun j => (F i j).law θ) (fun j => (F i j).pointScore (hr i j))).trans ?_
+  unfold siteInformation
   exact Finset.sum_congr rfl fun j _ => (F i j).pointScore_fisher (hr i j)
 
 include hr

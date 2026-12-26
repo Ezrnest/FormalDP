@@ -70,7 +70,7 @@ theorem maskedState_active {t : ℕ} (s : Stage t) (h : s.1 ∉ S.byTime t) :
   cases t with
   | zero => rfl
   | succ t =>
-      rw [reset, if_neg (fun h₀ => h ((S.byTime_iff _).mpr (Or.inl h₀)))]
+      rw [reset, ite_eq_right (fun h₀ => h ((S.byTime_iff _).mpr (Or.inl h₀)))]
 
 theorem maskedState_finish {t : ℕ} (s : Stage t) (r : Pick) (a : A) :
     P.maskedState S c (t+1) (finish s r a) =
@@ -79,8 +79,8 @@ theorem maskedState_finish {t : ℕ} (s : Stage t) (r : Pick) (a : A) :
       else finish s r a := by
   simp only [maskedState, finish, S.mask_extend, reset, previous_extend]
   by_cases h : s.1 ∈ S.byTime t
-  · rw [if_pos h, if_pos h, if_pos h]
-  · rw [if_neg h, if_neg h, if_neg h, S.mask_active _ h]
+  · rw [ite_eq_left h, ite_eq_left h, ite_eq_left h]
+  · rw [ite_eq_right h, ite_eq_right h, ite_eq_right h, S.mask_active _ h]
 
 variable [Fintype ι]
 
@@ -91,14 +91,14 @@ theorem stopped_draw (x : Data) (t : ℕ) (s : Stage t) :
   change Measure.pi (fun i => (P.stopped S c).localStep t i (s.1,x i,s.2 i)) = _
   simp only [stopped, Kernel.piecewise_apply, Kernel.const_apply, Set.mem_preimage]
   by_cases h : s.1 ∈ S.byTime t
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     let f := fun (i : ι) (_ : Unit) => (P.null,c i)
     have he := Measure.pi_map_pi (μ := fun _ : ι => Measure.dirac ()) (f := f)
       (fun _ => measurable_const.aemeasurable)
     change (Measure.pi (fun _ : ι => Measure.dirac ())).map (fun _ => fun i => (P.null,c i)) =
       Measure.pi (fun i => (Measure.dirac ()).map (fun _ => (P.null,c i))) at he
     simpa only [Measure.map_const, measure_univ, one_smul] using he.symm
-  · simp only [if_neg h]; rfl
+  · simp only [ite_eq_right h]; rfl
 
 omit [Fintype ι] in
 theorem stopped_response {t : ℕ} (s : Stage t) (r : Pick) :
@@ -115,12 +115,12 @@ theorem stopped_step (x : Data) (t : ℕ) (s : Stage t) :
   · have hm (r : Pick) : Measurable (finish s r) :=
       measurable_finish.comp (measurable_const (a := (s,r)) |>.prodMk measurable_id)
     have he (r : Pick) := Measure.map_dirac' (hm r) P.blank
-    simp only [stopped_response, if_pos h, he]
+    simp only [stopped_response, ite_eq_left h, he]
     rw [Measure.dirac_bind]
     · rfl
     · exact Measure.measurable_dirac.comp (measurable_finish.comp
         (((measurable_const (a := s)).prodMk measurable_id).prodMk (measurable_const (a := P.blank))))
-  · simp only [if_neg h, stopped_response, step_apply]
+  · simp only [ite_eq_right h, stopped_response, step_apply]
 
 theorem step_maskedState (x : Data) (t : ℕ) (s : Stage t) :
     (P.stopped S c).step x t (P.maskedState S c t s) =
@@ -135,21 +135,21 @@ theorem step_maskedState (x : Data) (t : ℕ) (s : Stage t) :
   have he : (P.maskedState S c t s).1 ∈ S.byTime t ↔ s.1 ∈ S.byTime t :=
     S.mask_byTime _ t _
   by_cases h : s.1 ∈ S.byTime t
-  · rw [if_pos (he.mpr h)]
+  · rw [ite_eq_left (he.mpr h)]
     have hr (r : Pick) : ((P.response s r).map (finish s r)).map
         (P.maskedState S c (t+1)) =
         Measure.dirac (HiddenProtocol.extend (S.mask P.emptyRound t s.1) P.emptyRound,c) := by
       rw [Measure.map_map (P.measurable_maskedState S c _) (hm r)]
-      simp only [Function.comp_def, maskedState_finish, if_pos h, Measure.map_const,
+      simp only [Function.comp_def, maskedState_finish, ite_eq_left h, Measure.map_const,
         measure_univ, one_smul]
     simp_rw [hr]
     rw [Measure.bind_const, measure_univ, one_smul]
     rfl
-  · rw [if_neg (mt he.mp h), P.maskedState_active S c s h, step_apply]
+  · rw [ite_eq_right (mt he.mp h), P.maskedState_active S c s h, step_apply]
     apply congrArg (Measure.bind _)
     funext r
     rw [Measure.map_map (P.measurable_maskedState S c _) (hm r)]
-    simp only [Function.comp_def, maskedState_finish, if_neg h]
+    simp only [Function.comp_def, maskedState_finish, ite_eq_right h]
 
 theorem stopped_stateLaw (x : Data) (t : ℕ) :
     (P.stopped S c).stateLaw x t = (P.stateLaw x t).map (P.maskedState S c t) := by

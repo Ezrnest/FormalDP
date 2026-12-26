@@ -63,7 +63,7 @@ theorem vectorReplicatedRisk_iid_le (M : Mechanism (VectorSignRecord d) (E d) n)
         ← ENNReal.ofReal_add (by positivity) (by positivity)]
       exact ENNReal.ofReal_le_ofReal (replicatedNormSq_le y (a C) t')
     refine (lintegral_mono h).trans ?_
-    rw [lintegral_add_left (measurable_const.mul (hL _)), lintegral_const_mul _ (hL _),
+    rw [lintegral_add_left (measurable_const.fun_mul (hL _)), lintegral_const_mul _ (hL _),
       lintegral_const, measure_univ, mul_one]
     exact add_le_add (mul_le_mul_right (hconst C) _) le_rfl
   have hs : (∫⁻ C, L t' (a C) ∂iidLaw μ m) ≤ ENNReal.ofReal ((d : ℝ) / m) := by

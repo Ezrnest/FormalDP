@@ -26,7 +26,7 @@ def index (p : ℕ) [NeZero p] (x : Box 1) := clamp p ⌊(x 0).val * p⌋₊
 
 theorem measurable_index (p : ℕ) [NeZero p] : Measurable (index p) :=
   (measurable_of_countable (clamp p)).comp
-    ((measurable_subtype_coe.comp (measurable_pi_apply (0 : Fin 1))).mul measurable_const).nat_floor
+    ((measurable_subtypeVal.comp (measurable_pi_apply (0 : Fin 1))).mul measurable_const).nat_floor
 
 def cell (j : Fin p) := {x : Box 1 | index p x = j}
 
@@ -66,7 +66,7 @@ theorem mass (j : Fin p) : (uniform 1).real (cell j) = (p:ℝ)⁻¹ := by
   let w (x : Box 1) := (x 0).val
   have hw : MeasurePreserving w (uniform 1) (volume.restrict unitInterval) :=
     (show MeasurePreserving (fun t : unitInterval => t.val) interval
-      (volume.restrict unitInterval) from ⟨measurable_subtype_coe,
+      (volume.restrict unitInterval) from ⟨measurable_subtypeVal,
         map_comap_subtype_coe measurableSet_Icc _⟩).comp
       (measurePreserving_eval (fun _ : Fin 1 => interval) 0)
   have hp := NeZero.pos p
@@ -83,7 +83,6 @@ theorem mass (j : Fin p) : (uniform 1).real (cell j) = (p:ℝ)⁻¹ := by
     have hn := mul_nonneg hu.1 hp'.le
     have ht : ⌊w x * p⌋₊ < p := (Nat.floor_lt hn).mpr (by
       simpa using mul_lt_mul_of_pos_right (hu.2.lt_of_ne hx) hp')
-    apply propext
     change clamp p ⌊w x * p⌋₊ = j ↔ w x ∈ I
     rw [Fin.ext_iff,show (clamp p ⌊w x * p⌋₊).val = ⌊w x * p⌋₊ from
       min_eq_left (by omega),Nat.floor_eq_iff hn,mem_Ico,div_le_iff₀ hp',lt_div_iff₀ hp']

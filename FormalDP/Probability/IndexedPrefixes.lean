@@ -21,7 +21,7 @@ def cut {s t : ℕ} (h : s ≤ t) (g : IndexedHistory G Y t) : IndexedHistory G 
   (g.1,fun j => g.2 (Fin.castLE h j))
 
 theorem measurable_cut {s t : ℕ} (h : s ≤ t) : Measurable (cut (G := G) (Y := Y) h) :=
-  measurable_fst.prodMk (measurable_pi_lambda _ fun j =>
+  measurable_fst.prodMk (Measurable.of_eval fun j =>
     (measurable_pi_apply (Fin.castLE h j)).comp measurable_snd)
 
 omit [MeasurableSpace G] [∀ i, MeasurableSpace (Y i)] in
@@ -43,7 +43,7 @@ theorem take_generate :
   refine le_antisymm (iSup_le fun t => (measurable_take t).comap_le) ?_
   have hs : Measurable[⨆ n, F n] (Prod.snd : IndexedPath G Y → ∀ i, Y i) := by
     letI : MeasurableSpace (IndexedPath G Y) := ⨆ n, F n
-    exact measurable_pi_lambda _ fun n => measurable_latest.comp (hm (n+1))
+    exact Measurable.of_eval fun n => measurable_latest.comp (hm (n+1))
   have hi : Measurable[⨆ n, F n] (id : IndexedPath G Y → IndexedPath G Y) :=
     (hm 0).fst.prodMk hs
   simpa only [MeasurableSpace.comap_id] using hi.comap_le

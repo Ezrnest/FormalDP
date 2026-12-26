@@ -729,7 +729,7 @@ theorem approxDPBudgetInfiniteTerm_nonneg
     (ε δ : ℕ → ℝ) (n j : ℕ) (hδ : ∀ i, 0 ≤ δ i) :
     0 ≤ approxDPBudgetInfiniteTerm ε δ n j := by
   by_cases hjn : j < n
-  · simp only [approxDPBudgetInfiniteTerm, if_pos hjn]
+  · simp only [approxDPBudgetInfiniteTerm, ite_eq_left hjn]
     exact mul_nonneg (hδ j) (Real.exp_pos _).le
   · simp [approxDPBudgetInfiniteTerm, hjn]
 
@@ -754,9 +754,9 @@ theorem approxDPBudgetInfiniteTerm_norm_le
     have hterm : 0 ≤ approxDPBudgetInfiniteTerm ε δ n j :=
       approxDPBudgetInfiniteTerm_nonneg ε δ n j hδ
     rw [Real.norm_eq_abs, abs_of_nonneg hterm]
-    simp only [approxDPBudgetInfiniteTerm, if_pos hjn]
+    simp only [approxDPBudgetInfiniteTerm, ite_eq_left hjn]
     exact mul_le_mul_of_nonneg_left hexp (hδ j)
-  · simp only [approxDPBudgetInfiniteTerm, if_neg hjn, norm_zero]
+  · simp only [approxDPBudgetInfiniteTerm, ite_eq_right hjn, norm_zero]
     exact mul_nonneg (hδ j) (Real.exp_pos _).le
 
 /-! ### Closed-form convergence of the finite budget -/

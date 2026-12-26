@@ -57,9 +57,9 @@ private theorem stronglyMeasurable_of_graph (hm : StronglyMeasurable J)
   letI : PolishSpace Mat := inferInstanceAs (PolishSpace (Fin p → Fin p → ℝ))
   letI : PolishSpace s := hc.polishSpace
   let g : Θ → s := fun θ => ⟨(J θ, A θ), hg θ⟩
-  have hf : Continuous (fun z : s => z.val.1) := continuous_fst.comp continuous_subtype_val
+  have hf : Continuous (fun z : s => z.val.1) := continuous_fst.comp continuous_subtypeVal
   have h : Measurable g := (hf.measurableEmbedding hinj).measurable_comp_iff.mp hm.measurable
-  exact (measurable_snd.comp (measurable_subtype_coe.comp h)).stronglyMeasurable
+  exact (measurable_snd.comp (measurable_subtypeVal.comp h)).stronglyMeasurable
 
 /-- Measurability of Moore–Penrose inversion on arbitrary measurable PSD
 fields. Changing rank does not require a fixed support subspace. -/
@@ -72,9 +72,9 @@ theorem rangeInverse_stronglyMeasurable (hJ : ∀ θ, (J θ).PosSemidef)
     rangeInverse_commute _⟩
 
 private theorem closed_psd : IsClosed {A : Mat | A.PosSemidef} := by
-  simp only [Matrix.posSemidef_iff_dotProduct_mulVec, Matrix.IsHermitian, Set.setOf_and]
+  simp only [Matrix.posSemidef_iff_dotProduct_mulVec, Matrix.IsHermitian, Set.ofPred_and]
   apply IsClosed.inter (isClosed_eq continuous_id.matrix_conjTranspose continuous_id)
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   exact isClosed_iInter fun v => isClosed_le continuous_const
     (continuous_const.dotProduct (continuous_id.matrix_mulVec continuous_const))
 

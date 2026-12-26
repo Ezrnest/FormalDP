@@ -57,7 +57,7 @@ theorem integral_observation_mul_zero_of_bounded
       apply tendsto_const_nhds.congr'
       filter_upwards [eventually_ge_atTop N] with n hn
       have hle : ‖φ (Y z)‖ ≤ (n : ℝ) := hN.le.trans (by exact_mod_cast hn)
-      simp only [Pi.mul_apply, Function.comp_apply, ψ, if_pos hle]
+      simp only [Pi.mul_apply, Function.comp_apply, ψ, ite_eq_left hle]
   have hz' (n : ℕ) : (∫ z, ψ n (Y z) * g z ∂P) = 0 := hz (ψ n) (hm n) n (hb n)
   exact tendsto_nhds_unique hlim (by simpa only [hz'] using
     (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0)))
@@ -141,8 +141,9 @@ theorem boundedExpectation_weakIntegrationByParts
   · intro θ _
     exact ((hq.differentiable (by norm_num)) θ).hasFDerivAt.hasLineDerivAt b
   · intro θ hθ
-    rw [M.boundedScoreMoment_eq φ b ⟨θ, hs hθ⟩]
-    exact M.boundedExpectation_hasLineDerivAt φ hφ C hC ⟨θ, hs hθ⟩ b
+    have h := M.boundedExpectation_hasLineDerivAt φ hφ C hC ⟨θ, hs hθ⟩ b
+    rw [← M.boundedScoreMoment_eq] at h
+    exact h
 end DQMDensityModel
 end FormalDP
 end

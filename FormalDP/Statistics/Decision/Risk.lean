@@ -283,7 +283,7 @@ theorem mechanismRisk_iid_realization {Ω : Type*} [MeasurableSpace Ω]
   unfold mechanismRisk
   rw [← iidLaw_of_independent Q P V hV hind hlaw]
   exact lintegral_map' (measurable_conditionalRisk M loss hloss).aemeasurable
-    (aemeasurable_pi_lambda _ hV)
+    (aemeasurable_pi_lambda hV)
 end FormalDP
 end
 
@@ -302,7 +302,7 @@ by the reciprocal square root of the stated variance scale. -/
 def normalizedEstimatorLaw (K : EstimatorKernel X n p) (P : Measure X)
     [IsProbabilityMeasure P] (θ : E p) (s : ℝ) : ProbabilityMeasure (E p) :=
   ⟨(iidOutputLaw K P).map (fun z => (Real.sqrt s)⁻¹ • (z - θ)),
-    Measure.isProbabilityMeasure_map (by fun_prop)⟩
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩
 end FormalDP
 end
 
@@ -497,7 +497,7 @@ theorem lintegral_continuous_diagonal_difference_le_fourthMoment
   refine ⟨A, hA, ?_⟩
   intro μ θ
   have hmap : Measurable (fun t : T => (t, θ)) := measurable_id.prodMk measurable_const
-  have hi := hb (μ.map hmap.aemeasurable) (θ, θ)
+  have hi := hb (μ.map (fun t => (t, θ))) (θ, θ)
   change (∫⁻ x, ENNReal.ofReal |C x - C (θ, θ)| ∂(μ : Measure T).map (fun t => (t, θ))) ≤
     ENNReal.ofReal e + ENNReal.ofReal A *
       ∫⁻ x, ENNReal.ofReal (dist x (θ, θ) ^ 4) ∂(μ : Measure T).map (fun t => (t, θ)) at hi
@@ -868,10 +868,10 @@ theorem quadraticRisk_pair_lower_of_testing (P Q : Measure (E p))
     dsimp [qa, qb] at hz
     linarith
   have ha' : d * P sᶜ ≤ ∫⁻ z, quadraticLoss W a z ∂P :=
-    (mul_le_mul_right (measure_mono ha) d).trans
+    (mul_le_mul_right (measure_mono (show sᶜ ⊆ {z | d ≤ quadraticLoss W a z} from fun z hz => ha z hz)) d).trans
       (mul_meas_ge_le_lintegral (measurable_quadraticLoss W a) d)
   have hb' : d * Q s ≤ ∫⁻ z, quadraticLoss W b z ∂Q :=
-    (mul_le_mul_right (measure_mono hb) d).trans
+    (mul_le_mul_right (measure_mono (show s ⊆ {z | d ≤ quadraticLoss W b z} from fun z hz => hb z hz)) d).trans
       (mul_meas_ge_le_lintegral (measurable_quadraticLoss W b) d)
   have hh := mul_le_mul_right (hc s hs) d
   rw [mul_add, add_comm] at hh

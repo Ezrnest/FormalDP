@@ -44,7 +44,7 @@ theorem weight_comparison {b ρ C : ℝ} (hb : 0 ≤ b) (n : ℕ) (hρ : 0 ≤ �
   · simp [weight]
   rcases hρ.eq_or_lt with he | hp
   · simp [← he, weight]
-  rw [weight, if_pos ⟨hn,hp⟩, ← div_eq_mul_inv, le_div_iff₀ (by positivity), mul_add]
+  rw [weight, ite_eq_left ⟨hn,hp⟩, ← div_eq_mul_inv, le_div_iff₀ (by positivity), mul_add]
   apply add_le_add
   · calc
       _ ≤ n * (1 / (n : ℝ)) := mul_le_mul_of_nonneg_right (min_le_left _ _) (by positivity)

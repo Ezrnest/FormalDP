@@ -54,11 +54,11 @@ theorem finite_record_evaluations (hd : 0 < d)
   let A (f : RegressionFunction (uniform d)) (i : ι) (x : Dataset (Z i) (n i)) :
       Dataset (Y i) (n i) := fun j => V f i j (x j)
   have hA (f : RegressionFunction (uniform d)) (i : ι) : Measurable (A f i) :=
-    measurable_pi_lambda _ fun j => (hv f i j).comp (measurable_pi_apply j)
+    Measurable.of_eval fun j => (hv f i j).comp (measurable_pi_apply j)
   let F (f : RegressionFunction (uniform d)) (x : Ω) : (i : ι) → Dataset (Y i) (n i) :=
     fun i => A f i (x i)
   have hm (f : RegressionFunction (uniform d)) : Measurable (F f) :=
-    measurable_pi_lambda _ fun i => (hA f i).comp (measurable_pi_apply i)
+    Measurable.of_eval fun i => (hA f i).comp (measurable_pi_apply i)
   have hQ (f : RegressionFunction (uniform d)) :
       Q.map (F f) = Measure.pi fun i => Measure.pi (ν (e f) i) := by
     refine (Measure.pi_map_pi (μ := fun i => Measure.pi (P i)) (f := A f)
@@ -67,10 +67,12 @@ theorem finite_record_evaluations (hd : 0 < d)
     funext i
     exact (Measure.pi_map_pi (μ := P i) (f := V f i) (fun j => (hv f i j).aemeasurable)).trans
       (congrArg Measure.pi (funext (hl f i)))
-  refine federatedMinimaxRisk_coupled_limit (fun x => (target x).toLp)
+  refine federatedMinimaxRisk_coupled_limit (X := Y) (n := n) (μ := fun ξ i => Measure.pi (ν ξ i))
+    (f := fun m => F (signal i₀ R m)) (g := fun m => F (signal i₀ (-R) m)) (fun x => (target x).toLp)
     (θ := fun m => e (signal i₀ R m)) (ξ := fun m => e (signal i₀ (-R) m))
     (fun m => he (signal_mem i₀ R m).1) (fun m => he (signal_mem i₀ R m).2)
-    Q (fun m => hm (signal i₀ R m)) (fun m => hm (signal i₀ (-R) m)) (fun _ => hQ _) (fun _ => hQ _) ?_ ?_
+    Q (fun m => hm (signal i₀ R m)) (fun m => hm (signal i₀ (-R) m))
+    (fun m => hQ (signal i₀ R m)) (fun m => hQ (signal i₀ (-R) m)) ?_ ?_
   · refine Eventually.of_forall fun x => ?_
     have hpt : ∀ᶠ m in atTop, ∀ i j l, (signal i₀ R m).eval (u i j (x i j) l) =
         (signal i₀ (-R) m).eval (u i j (x i j) l) := by
@@ -78,7 +80,8 @@ theorem finite_record_evaluations (hd : 0 < d)
       filter_upwards [signal_eventually i₀ R (u i j (x i j) l),
         signal_eventually i₀ (-R) (u i j (x i j) l)] with m h₁ h₂
       exact h₁.trans h₂.symm
-    exact hpt.mono fun m hu => funext fun i => funext fun j => h i j _ _ _ (hu i j)
+    exact hpt.mono fun m hu => funext fun i => funext fun j =>
+      h i j (x i j) (signal i₀ R m) (signal i₀ (-R) m) (hu i j)
   · intro m
     rw [ht _,ht _,signal_distance]
 
@@ -180,7 +183,7 @@ theorem regression_no_information (α R σ : ℝ) (Q : ι → Measure (Box d))
   refine le_antisymm (regression_upper α R σ Q n hρ) ?_
   haveI prob (f : RegressionFunction (uniform d)) (i : ι) :
       IsProbabilityMeasure (FeatureRegression.law (Q i) σ f.eval) :=
-    Measure.isProbabilityMeasure_map (FeatureRegression.observe_measurable f.measurable).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (FeatureRegression.observe_measurable f.measurable).aemeasurable).mpr inferInstance
   unfold minimax
   exact flat_lower n hρ id (Set.mapsTo_id _) (fun _ => rfl) fun i hi h =>
     ((hz i).elim hi.ne' h.ne').elim

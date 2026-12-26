@@ -35,7 +35,7 @@ theorem dpPartitionInfluenceQuery_measurable (P : Measure X) (f : X → C)
     (hf : Measurable f) (n : ℕ) (η : ℝ) :
     Measurable (dpPartitionInfluenceQuery P f n η) := by
   exact (measurable_countChannelQuery η _).comp
-    (measurable_pi_lambda _ (fun i => hf.comp (measurable_pi_apply i)))
+    (Measurable.of_eval (fun i => hf.comp (measurable_pi_apply i)))
 
 omit [MeasurableSpace C] [MeasurableSingletonClass C] in
 /-- Exact original-norm sensitivity, including replacements collapsed by
@@ -145,7 +145,7 @@ theorem dpPartitionInfluenceNormalized_eq_release [IsProbabilityMeasure P]
   have hn : (n : ℝ) ≠ 0 := (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hscale).1).1
   have hη : dpCalibratedEta κ ε δ ≠ 0 := (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hscale).1).2
   have hσ : σ ≠ 0 := (mul_ne_zero_iff.mp hscale).2
-  rw [dpPartitionInfluenceNormalized, if_neg hscale, dpPartitionInfluenceRaw,
+  rw [dpPartitionInfluenceNormalized, ite_eq_right hscale, dpPartitionInfluenceRaw,
     ← FiniteDimensionalCenteredNoise.scaledNoise_mechanism_eq_postprocess]
   have he : (fun S : Dataset X n => ((n : ℝ) * dpCalibratedEta κ ε δ * σ)⁻¹ •
       CountChannelVector.readout (finitePartitionReadout s f J)

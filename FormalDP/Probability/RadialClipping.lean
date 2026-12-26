@@ -643,7 +643,7 @@ theorem boundedRadialVersion_spec {h : ℝ → ℝ} (hh : StronglyMeasurable h)
     · exact hr
     · simpa using hM
   · filter_upwards [ha] with r hr
-    exact if_pos hr
+    exact ite_eq_left hr
   · intro r hr
     simp [boundedRadialVersion, hr]
 /-- The essential amplitude inherits the scalar ellipsoid bound. -/
@@ -686,7 +686,7 @@ theorem boundedRadialVersion_comp_ae {X : Type*} [MeasurableSpace X]
     {μ : Measure X} [IsProbabilityMeasure μ] (R : X → ℝ) (hR : Measurable R)
     {h : ℝ → ℝ} (hh : StronglyMeasurable h) {C : ℝ} (hb : ∀ᵐ x ∂μ, |h (R x)| ≤ C) :
     (fun x => boundedRadialVersion (μ.map R) h (R x)) =ᵐ[μ] fun x => h (R x) := by
-  haveI : IsProbabilityMeasure (μ.map R) := Measure.isProbabilityMeasure_map hR.aemeasurable
+  haveI : IsProbabilityMeasure (μ.map R) := inferInstance
   have hb' : ∀ᵐ r ∂μ.map R, |h r| ≤ C :=
     (ae_map_iff hR.aemeasurable (measurableSet_le (continuous_abs.measurable.comp hh.measurable) measurable_const)).mpr hb
   exact ae_of_ae_map hR.aemeasurable (boundedRadialVersion_spec hh hb').2.2.1

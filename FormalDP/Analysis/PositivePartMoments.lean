@@ -107,7 +107,7 @@ theorem lintegral_rpow_eq_positivePart_mixture {X : Type*} [MeasurableSpace X]
       congr 1
       apply lintegral_congr
       intro t
-      rw [lintegral_const_mul _ (hf.sub measurable_const)]
+      rw [lintegral_const_mul _ (hf.fun_sub measurable_const)]
 
 /-- Positive-part integral order implies every real power-moment order a>1. -/
 theorem lintegral_rpow_le_of_positivePart_le {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]

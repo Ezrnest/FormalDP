@@ -113,7 +113,7 @@ theorem exists_partitionParameter_chart {r : WithTop ℕ∞}
       ((openCategoricalSimplex_isOpen d).mem_nhds q₀.property)
   obtain ⟨V, hVsub, hV, hθ⟩ := mem_nhds_iff.mp (hpos.and (M.open_domain.mem_nhds θ₀.property))
   have hv (t : E p) (ht : t ∈ V) : (q t).val = M.partitionCoordinates f hf t := by
-    simp only [q, dif_pos (hVsub ht).1]
+    simp only [q, dite_eq_left (hVsub ht).1]
   refine ⟨V, q, hV, hθ, (fun _ ht => (hVsub ht).2), ?_, hv, ?_⟩
   · exact ((M.partitionCoordinates_contDiff_of_density hr f hf).mono
       (fun _ ht => (hVsub ht).2)).congr hv
@@ -278,7 +278,7 @@ theorem exists_sampling_partition_chart [MeasurableSpace.CountablyGenerated X]
   have hc := M.partitionTargetRisk_continuousAt (f j) (hf j) θ₀ hq0 hi0 ψ hψ W
   have hnear : ∀ᶠ t in 𝓝[K] θ₀.val,
       M.partitionTargetRisk (f j) (hf j) ψ W t - C t < ξ :=
-    (hc.continuousWithinAt.sub hC) (eventually_lt_nhds (by linarith))
+    (hc.continuousWithinAt.fun_sub hC) (eventually_lt_nhds (by linarith))
   have hbound : ∀ᶠ t in 𝓝 θ₀.val, t ∈ K →
       M.partitionTargetRisk (f j) (hf j) ψ W t ≤ C t + ξ := by
     filter_upwards [eventually_nhdsWithin_iff.mp hnear] with t ht htk

@@ -32,7 +32,10 @@ def protocol : RoundProtocol Unit (fun i => Dataset (X i) (n i)) (fun _ => Unit)
 omit [Fintype ι] [StandardBorelSpace M] in
 theorem message (t : ℕ) (i : ι) (g : Hist t) (x : Dataset (X i) (n i)) :
     ((protocol K).message t i g).kernel x = (K i).kernel x := by
-  rw [protocol, RoundProtocol.withoutHistory_message, Kernel.comap_apply]
+  exact RoundProtocol.withoutHistory_message (X := X) (n := n)
+    ⟨Measure.dirac (), inferInstance⟩ default ()
+    (fun _ i => (K i).kernel.comap Prod.snd measurable_snd)
+    (fun _ => Kernel.const _ (Measure.dirac ())) t i g x
 
 omit [StandardBorelSpace M] in
 include hk in
@@ -68,9 +71,10 @@ theorem message_law (x : Data) :
     map_bind_output _ _ (Kernel.measurable _) _ hf]
   refine Eq.trans ?_ (bind_constant (P.stateLaw x 0) _)
   refine congrArg (Measure.bind _) (funext fun s => ?_)
-  rw [P.step_apply x 0 s, map_bind_output _ _
-    (show Measurable (fun r => (P.response s r).map (RoundProtocol.finish s r)) from
-      (P.finishKernel 0).measurable.comp measurable_prodMk_left) _ hf]
+  have hr := (P.finishKernel 0).measurable.comp (measurable_prodMk_left (x := s))
+  change Measurable (fun r => P.finishKernel 0 (s,r)) at hr
+  simp only [P.finishKernel_apply] at hr
+  rw [P.step_apply x 0 s, map_bind_output (P.drawKernel x 0 s) _ hr _ hf]
   let pick : Draws M (fun _ : ι => Unit) → ι → M := fun r i => (r i).1
   have hp : Measurable pick := by unfold pick; fun_prop
   have he (r : Draws M (fun _ : ι => Unit)) :
@@ -187,7 +191,7 @@ theorem Achieves.mapRecords [BorelSpace Y] [SecondCountableTopology Y]
   intro θ hθ
   have hb (i : ι) : (ν θ i).bind (L i).kernel = (μ θ i).bind (K i).kernel := by
     have hm : Measurable (fun x : Dataset (Z i) (n i) => fun j => f i (x j)) :=
-      measurable_pi_lambda _ fun j => (hf i).comp (measurable_pi_apply j)
+      Measurable.of_eval fun j => (hf i).comp (measurable_pi_apply j)
     rw [← he θ hθ i, bind_map_input _ _ hm _ (Kernel.measurable _)]
     rfl
   have hu := hr θ hθ

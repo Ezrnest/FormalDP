@@ -81,7 +81,7 @@ is introduced. -/
 theorem dpPartitionEmbeddingAe_scoreSheet_memLp (P₀ : Measure X) {s₀ : X → E p}
     (hs₀ : MemLp s₀ 2 P₀) {d : ℕ} (f : X → Option (Fin d)) :
     MemLp (dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f) 2 P₀ :=
-  hs₀.condExp
+  hs₀.condExp (by norm_num)
 
 /-- The score form of `dpPartitionEmbeddingAe_scoreSheet_memLp`: for the
 manuscript's `s₀ : Score P₀ p` the `L²(P₀)` hypothesis is `s₀.memLp`. -/
@@ -192,7 +192,8 @@ theorem dpPartitionEmbeddingAe_scoreResidualDirection_apply (P₀ : Measure X) (
     (hs₀ : MemLp s₀ 2 P₀) {d : ℕ} (f : X → Option (Fin d)) (h : E p) :
     dpPartitionEmbeddingAe_scoreResidualDirection P₀ s₀ hs₀ f h =ᵐ[P₀]
       fun x => ⟪s₀ x - dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f x, h⟫ :=
-  ((hs₀.sub (dpPartitionEmbeddingAe_scoreSheet_memLp P₀ hs₀ f)).inner_const h).coeFn_toLp
+  MemLp.coeFn_toLp (f := fun x => ⟪s₀ x - dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f x, h⟫)
+    ((hs₀.sub (dpPartitionEmbeddingAe_scoreSheet_memLp P₀ hs₀ f)).inner_const h)
 
 /-- The `L²(P₀)` norm of the residual equals the `eLpNorm` of `s₀ − s_𝒫`
 (`Lp.norm_toLp`). -/
@@ -227,7 +228,10 @@ theorem dpPartitionEmbeddingAe_norm_scoreResidualDirection_le (P₀ : Measure X)
   have hle : eLpNorm (fun x => ⟪s₀ x - dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f x, h⟫) 2 P₀ ≤
       ENNReal.ofReal ‖h‖ *
         eLpNorm (fun x => s₀ x - dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f x) 2 P₀ := by
-    refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul (p := 2) (c := ‖h‖) ?_
+    refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul (p := 2) (c := ‖h‖)
+      (μ := P₀) (f := fun x => ⟪s₀ x - dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f x, h⟫)
+      (g := fun x => s₀ x - dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f x)
+      (hgmem.inner_const h).aestronglyMeasurable ?_
     refine Eventually.of_forall fun x => ?_
     rw [Real.norm_eq_abs, mul_comm]
     exact abs_real_inner_le_norm _ _
@@ -248,7 +252,7 @@ of the scalar residual is at most its `L²(P₀)` norm:
 Given by `eLpNorm_le_eLpNorm_of_exponent_le` for `1 ≤ 2` (here `P₀` is a probability
 measure, so `μ univ = 1` and the `μ(univ)^(1/p−1/q)` factor is `1`), with
 `Ennreal.ofReal (∫|·|) = eLpNorm · 1 P₀` supplied by
-`ofReal_integral_norm_eq_lintegral_enorm` and `eLpNorm_one_eq_lintegral_enorm`, and
+`ofReal_integral_norm_eq_lintegral_eNorm` and `eLpNorm_one_eq_lintegral_eNorm`, and
 the right-hand `eLpNorm` returned to a genuine `L²` norm by
 `Lp.norm_toLp`.  (On `ℝ` the norm is `abs`, so `∫ |·|` and `∫ ‖·‖` agree
 definitionally; that is the `congr 1` below.) -/
@@ -267,14 +271,14 @@ theorem dpPartitionEmbeddingAe_integral_abs_le_norm_scoreResidualDirection (P₀
   have hof : ENNReal.ofReal
         (∫ x, ‖⟪s₀ x - dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f x, h⟫‖ ∂P₀) =
       ∫⁻ x, ‖⟪s₀ x - dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f x, h⟫‖ₑ ∂P₀ :=
-    ofReal_integral_norm_eq_lintegral_enorm hint
+    ofReal_integral_norm_eq_lintegral_eNorm hint
   have hpy : ENNReal.ofReal (∫ x, |⟪s₀ x - dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f x, h⟫| ∂P₀) =
       eLpNorm (fun x => ⟪s₀ x - dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f x, h⟫) 1 P₀ := by
-    rw [eLpNorm_one_eq_lintegral_enorm, ← hof]
+    rw [eLpNorm_one_eq_lintegral_eNorm hint.aestronglyMeasurable, ← hof]
     congr 1
   have hmono : eLpNorm (fun x => ⟪s₀ x - dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f x, h⟫) 1 P₀ ≤
       eLpNorm (fun x => ⟪s₀ x - dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f x, h⟫) 2 P₀ :=
-    eLpNorm_le_eLpNorm_of_exponent_le (p := 1) (q := 2) (by norm_num) hdirmem.1
+    eLpNorm_le_eLpNorm_of_exponent_le (p := 1) (q := 2) (by norm_num)
   have hdir : eLpNorm (fun x => ⟪s₀ x - dpPartitionEmbeddingAe_scoreSheet P₀ s₀ f x, h⟫) 2 P₀ =
       ENNReal.ofReal ‖dpPartitionEmbeddingAe_scoreResidualDirection P₀ s₀ hs₀ f h‖ := by
     rw [dpPartitionEmbeddingAe_scoreResidualDirection_norm,
@@ -441,7 +445,7 @@ theorem dpPartitionEmbeddingAe_scoreWindowRadius_nonneg (P₀ : Measure X) (s₀
       '' {h : E p | ‖dpAmbientScoreMap P₀ s₀ hs₀ hcenter h‖ ≤ 1})) :
     0 ≤ dpPartitionEmbeddingAe_scoreWindowRadius P₀ s₀ hs₀ hcenter := by
   have hmem : (0 : E p) ∈ {h : E p | ‖dpAmbientScoreMap P₀ s₀ hs₀ hcenter h‖ ≤ 1} := by
-    rw [Set.mem_setOf_eq, map_zero, norm_zero]
+    rw [Set.mem_ofPred_eq, map_zero, norm_zero]
     norm_num
   have h := le_csSup hBdd ⟨(0 : E p), hmem, rfl⟩
   simpa only [dpPartitionEmbeddingAe_scoreWindowRadius, norm_zero] using h
@@ -463,13 +467,13 @@ theorem dpPartitionEmbeddingAe_eq_zero_of_norm_apply_eq_zero (P₀ : Measure X) 
   obtain ⟨C, hC⟩ := hBdd
   have hC0 : 0 ≤ C := by
     have h := hC ⟨(0 : E p), by
-      rw [Set.mem_setOf_eq, map_zero, norm_zero]
+      rw [Set.mem_ofPred_eq, map_zero, norm_zero]
       norm_num, rfl⟩
     simpa using h
   have hbound : ∀ c : ℝ, |c| * ‖u‖ ≤ C := by
     intro c
     have hmem : c • u ∈ {v : E p | ‖dpAmbientScoreMap P₀ s₀ hs₀ hcenter v‖ ≤ 1} := by
-      rw [Set.mem_setOf_eq, map_smul, norm_smul, Real.norm_eq_abs, hu, mul_zero]
+      rw [Set.mem_ofPred_eq, map_smul, norm_smul, Real.norm_eq_abs, hu, mul_zero]
       norm_num
     have h := hC ⟨c • u, hmem, rfl⟩
     change ‖c • u‖ ≤ C at h

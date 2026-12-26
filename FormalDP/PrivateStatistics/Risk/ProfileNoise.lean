@@ -783,7 +783,7 @@ theorem empiricalMean_noise_fourthRisk_le
         ENNReal.ofReal (c ^ 4) * N.fourthMoment) := by
   rw [mechanismRisk_eq_lintegral_bind _ _ _ _ _ (by fun_prop)]
   let Q : ProbabilityMeasure (E d) := ⟨(iidLaw P n).map (empiricalMean Φ n),
-    Measure.isProbabilityMeasure_map (empiricalMean_measurable Φ n).aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff (empiricalMean_measurable Φ n).aemeasurable).mpr inferInstance⟩
   have hsample : (∫⁻ z, ENNReal.ofReal (‖z - ∫ x, Φ.toFun x ∂P‖ ^ 4)
       ∂(Q : Measure (E d))) ≤
       ENNReal.ofReal (3 * (d : ℝ) ^ 2 * (n : ℝ)⁻¹ ^ 2) := by

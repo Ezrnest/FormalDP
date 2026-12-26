@@ -41,7 +41,7 @@ theorem measurable_withinBudget (hm : ∀ t i, Measurable (cost t i)) (i : ι) (
     exact MeasurableSpace.measurableSet_iInf.mpr fun t =>
       measurableSet_le (measurable_spent cost hm i t) measurable_const
   · change MeasurableSet {g | ∀ t, spent cost i t (take t g) ≤ b}
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact MeasurableSet.iInter fun t =>
       measurableSet_le ((measurable_spent cost hm i t).comp (measurable_take t)) measurable_const
 
@@ -52,7 +52,7 @@ theorem spent_mask (w : ∀ t, Y t) (i : ι) (t : ℕ) (g : Path) :
   refine Finset.sum_congr rfl fun r _ => ?_
   rw [charged, charged, S.take_maskPath]
   by_cases h : take r g ∈ S.byTime r
-  · rw [if_pos ((S.mask_byTime _ _ _).mpr h), if_pos h]
+  · rw [ite_eq_left ((S.mask_byTime _ _ _).mpr h), ite_eq_left h]
   · rw [S.mask_active _ h]
 
 theorem spent_stop (w : ∀ t, Y t) (i : ι) (t : ℕ) {g : Path} (hg : S.terminates g) :
@@ -72,7 +72,7 @@ theorem spent_never (w : ∀ t, Y t) (i : ι) (t : ℕ) {g : Path} (hg : ¬S.ter
       spent cost i t (take t g) := by
   rw [S.spent_mask,spent_take]
   exact Finset.sum_congr rfl fun r _ =>
-    if_neg (fun h => hg ((S.byTime_take g r).mp h).1)
+    ite_eq_right (fun h => hg ((S.byTime_take g r).mp h).1)
 
 theorem prefix_budget (w : ∀ t, Y t) (i : ι) (t : ℕ) {b : ℝ}
     (hn : ∀ t i g, g ∉ S.byTime t → 0 ≤ cost t i g) {g : Path}
@@ -131,7 +131,7 @@ theorem stopped_local_budget (t : ℕ) (i : ι) (x : Data)
   rw [P.stopped_message, P.stopped_message, charged]
   by_cases h' : g ∈ S.byTime t
   · simp [h', renyiDivergence_self]
-  · simp only [if_neg h']
+  · simp only [ite_eq_right h']
     exact hg h' d e hd a
 
 variable [StandardBorelSpace G] [∀ t i, StandardBorelSpace (M t i)]

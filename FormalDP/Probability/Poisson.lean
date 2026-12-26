@@ -128,9 +128,9 @@ theorem poisson_integral_centered_posPart (r : ℝ≥0) :
   have he (n : ℕ) : max ((n : ℝ)-(r : ℝ)) 0 = ((n : ℝ)-(r : ℝ))*f n := by
     dsimp [f]
     by_cases h : m < n
-    · rw [if_pos h, mul_one, max_eq_left]
+    · rw [ite_eq_left h, mul_one, max_eq_left]
       exact sub_nonneg.mpr ((Nat.floor_lt r.coe_nonneg).mp h).le
-    · rw [if_neg h, mul_zero, max_eq_right]
+    · rw [ite_eq_right h, mul_zero, max_eq_right]
       have hn : n ≤ m := Nat.le_of_not_gt h
       have hh : (n : ℝ) ≤ (m : ℝ) := by exact_mod_cast hn
       exact sub_nonpos.mpr (hh.trans (Nat.floor_le r.coe_nonneg))

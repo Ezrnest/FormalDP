@@ -462,7 +462,7 @@ def logisticRegressionDensity (θ : E p) (z : E p × Bool) : ℝ≥0 :=
   ⟨canonicalGaussianWeight binaryResponse logisticCumulant 1 θ z, (Real.exp_pos _).le⟩
 
 theorem logisticRegressionDensity_measurable (θ : E p) : Measurable (logisticRegressionDensity θ) := by
-  apply Measurable.subtype_mk
+  apply measurable_coe_nnreal_real_iff.mp
   exact canonicalGaussianWeight_measurable (measurable_of_finite binaryResponse)
     (continuous_iff_continuousAt.mpr fun η => (logisticCumulant_hasDerivAt η).continuousAt).measurable 1 θ
 

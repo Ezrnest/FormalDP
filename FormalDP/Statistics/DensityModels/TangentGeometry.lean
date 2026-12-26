@@ -58,7 +58,8 @@ theorem density_derivative_injective (t : U)
 theorem scoreTangentNorm_continuousOn :
     ContinuousOn (fun z : E p × E p => M.scoreTangentNorm z.1 z.2) (U ×ˢ univ) := by
   have hD := M.smooth.continuousOn_fderiv_of_isOpen M.open_domain le_rfl
-  exact (((hD.comp continuousOn_fst (fun _ hz => hz.1)).clm_apply continuousOn_snd).norm).div_const 2
+  have hfst : MapsTo Prod.fst (U ×ˢ (univ : Set (E p))) U := fun _ hz => hz.1
+  exact (((hD.comp continuousOn_fst hfst).clm_apply continuousOn_snd).norm).div_const 2
 
 theorem scoreTangentNorm_nonneg (t h : E p) : 0 ≤ M.scoreTangentNorm t h := by
   unfold scoreTangentNorm
@@ -203,7 +204,7 @@ theorem scoreTangentNorm_eventually_lt {K : Set (E p)} (hK : IsCompact K) (hKU :
   have hs : IsCompact S := M.scoreTangentNorm_isCompact_windows hK hKU hI R
   letI : CompactSpace S := isCompact_iff_compactSpace.mp hs
   let π : S → K := fun z => z.val.1
-  have hp : Continuous π := continuous_fst.comp continuous_subtype_val
+  have hp : Continuous π := continuous_fst.comp continuous_subtypeVal
   have he : ∀ᶠ t : K in 𝓝 t₀, ∀ z : S, π z = t → r z.val < 0 := by
     have hx := hp.isClosedMap.eventually_nhds_fiber (p := fun z : S => r z.val < 0) t₀
     apply hx

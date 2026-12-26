@@ -135,12 +135,12 @@ variable {X : Type*} [MeasurableSpace X] (P : Measure X) [IsProbabilityMeasure P
 /-- Canonical closed-simplex coordinates of any finite measurable partition. -/
 def dpPartitionClosedParameter (f : X → Option (Fin d)) (hf : Measurable f) :
     ClosedCategoricalParameter d := by
-  letI : IsProbabilityMeasure (P.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  letI : IsProbabilityMeasure (P.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   exact closedCategoricalParameterOfLaw (P.map f)
 
 theorem dpPartitionClosedParameter_law (f : X → Option (Fin d)) (hf : Measurable f) :
     closedCategoricalLaw (dpPartitionClosedParameter P f hf) = P.map f := by
-  letI : IsProbabilityMeasure (P.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  letI : IsProbabilityMeasure (P.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   exact closedCategoricalLaw_parameterOfLaw (P.map f)
 
 theorem dpPartitionClosedParameter_ae_eq (f g : X → Option (Fin d))
@@ -168,7 +168,7 @@ def dpPartitionGaussianLaw (f : X → Option (Fin d)) (hf : Measurable f) :
 
 instance dpPartitionGaussianLaw_isProbability (f : X → Option (Fin d)) (hf : Measurable f) :
     IsProbabilityMeasure (dpPartitionGaussianLaw P f hf) :=
-  Measure.isProbabilityMeasure_map (dpPartitionGaussianEmbedding d).measurable.aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (dpPartitionGaussianEmbedding d).measurable.aemeasurable).mpr inferInstance
 
 theorem dpPartitionGaussianLaw_of_law (f : X → Option (Fin d)) (hf : Measurable f)
     (q : CategoricalParameter d) (hq : P.map f = categoricalLaw q) :
@@ -313,7 +313,7 @@ theorem dpPartitionCellScoreFunction_ae_eq (s : X → E p)
   funext a
   have hae : f ⁻¹' {a} =ᵐ[P] g ⁻¹' {a} := by
     filter_upwards [hfg] with x hx
-    show (f x ∈ ({a} : Set (Option (Fin d)))) = (g x ∈ ({a} : Set (Option (Fin d))))
+    show (f x ∈ ({a} : Set (Option (Fin d)))) ↔ (g x ∈ ({a} : Set (Option (Fin d))))
     simp only [Set.mem_singleton_iff, hx]
   simp only [dpPartitionCellScoreFunction]
   rw [Measure.restrict_congr_set hae]
@@ -351,7 +351,7 @@ theorem dpPartition_exists_positive_equivalent (f : X → Option (Fin d)) (hf : 
   have hr : ∀ x, r (F x) = g x := by
     intro x
     change (if h : F x ∈ Set.range F then eqv.symm ⟨F x, h⟩ else none) = g x
-    rw [dif_pos (Set.mem_range_self x)]
+    rw [dite_eq_left (Set.mem_range_self x)]
     apply eqv.injective
     rw [Equiv.apply_symm_apply]
     exact Subtype.ext (hFg x)

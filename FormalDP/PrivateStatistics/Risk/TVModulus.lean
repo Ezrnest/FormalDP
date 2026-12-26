@@ -55,9 +55,9 @@ theorem metricSquaredLoss_pair_lower_of_probabilityTV_le [MeasurableSpace T] [Bo
       1 = P A + P Aᶜ := by rw [measure_add_measure_compl hA, measure_univ]
       _ ≤ P Aᶜ + Q A + u := by
         simpa only [add_comm, add_left_comm, add_assoc] using add_le_add_right hle (P Aᶜ)
-  have ha' := (mul_le_mul_right (measure_mono ha) c).trans
+  have ha' := (mul_le_mul_right (measure_mono (show Aᶜ ⊆ {z | c ≤ metricSquaredLoss a z} from fun z hz => ha z hz)) c).trans
     (mul_meas_ge_le_lintegral (μ := P) (measurable_metricSquaredLoss a) c)
-  have hb' := (mul_le_mul_right (measure_mono hb) c).trans
+  have hb' := (mul_le_mul_right (measure_mono (show A ⊆ {z | c ≤ metricSquaredLoss b z} from fun z hz => hb z hz)) c).trans
     (mul_meas_ge_le_lintegral (μ := Q) (measurable_metricSquaredLoss b) c)
   calc
     c * (1 - u) ≤ c * (P Aᶜ + Q A) := mul_le_mul_right htest c

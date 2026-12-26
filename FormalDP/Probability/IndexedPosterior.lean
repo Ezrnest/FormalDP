@@ -69,7 +69,7 @@ theorem conditional_privatePart (t : ℕ) :
   letI : ∀ i, Nonempty (D i × H t i) := P.local_nonempty ν t
   rw [← P.stateJoint_public ν t]
   apply condDistrib_ae_eq_of_measure_eq_compProd (κ := independentKernel (P.beliefs ν t).localLaw)
-    publicPart (measurable_privatePart t).aemeasurable
+    (X := publicPart) measurable_snd.fst.aemeasurable (measurable_privatePart t).aemeasurable
   rw [P.stateJoint_public ν t]
   exact P.state_disintegration ν t
 
@@ -82,7 +82,8 @@ theorem private_posterior (t : ℕ) :
         Measure.pi (fun i =>
           condDistrib (fun z => privatePart z i) publicPart (P.stateJoint ν t) g) := by
   letI : ∀ i, Nonempty (D i × H t i) := P.local_nonempty ν t
-  have he (i : ι) := condDistrib_comp (μ := P.stateJoint ν t) (mβ := inferInstanceAs (MeasurableSpace (Hist t))) publicPart
+  have he (i : ι) := condDistrib_comp (μ := P.stateJoint ν t) (X := publicPart)
+    measurable_snd.fst.aemeasurable
     (measurable_privatePart t).aemeasurable
     (show Measurable (fun x : Loc t => x i) from measurable_pi_apply i)
   have he' := ae_all_iff.mpr he
@@ -112,7 +113,7 @@ theorem data_disintegration (t : ℕ) :
     rw [Kernel.map_apply _ hr, independentKernel_apply, independentKernel_apply]
     haveI prob (i : ι) : IsProbabilityMeasure
         (((P.beliefs ν t).localLaw i g).map Prod.fst) :=
-      Measure.isProbabilityMeasure_map measurable_fst.aemeasurable
+      inferInstance
     rw [show r = (fun z : Loc t => fun i => (z i).1) from rfl, Measure.pi_map_pi
       (f := fun i => (Prod.fst : D i × H t i → D i)) (fun _ => measurable_fst.aemeasurable)]
     exact congrArg Measure.pi (funext fun i => Kernel.map_apply _ measurable_fst _)

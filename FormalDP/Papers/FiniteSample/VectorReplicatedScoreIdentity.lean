@@ -43,7 +43,7 @@ private theorem vectorScoreAveraged_bounded {d m n : ℕ} [NeZero m]
     (S : Dataset (VectorSignRecord d) m) (j : Fin d) :
     ∀ᵐ y ∂(replicatedAveragedMechanism M).kernel S, |y j| ≤ 1 := by
   have hm : MeasurableSet {y : E d | ¬ |y j| ≤ 1} :=
-    (measurableSet_le (EuclideanSpace.proj j).continuous.measurable.abs measurable_const).compl
+    (measurableSet_le (continuous_abs.measurable.comp (EuclideanSpace.proj j).continuous.measurable) measurable_const).compl
   have hn (Z : Dataset (VectorSignRecord d) n) :
       M.kernel Z {y : E d | ¬ |y j| ≤ 1} = 0 := ae_iff.mp (hY Z j)
   rw [ae_iff, replicatedAveragedMechanism_apply, Measure.bind_apply hm M.kernel.aemeasurable]

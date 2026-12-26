@@ -1,7 +1,7 @@
 import FormalDP.Probability.IID
 import FormalDP.Privacy.Composition
 import FormalDP.Probability.Counts
-import Mathlib.Probability.Distributions.Uniform
+import FormalDP.Probability.UniformPMF
 import FormalDP.Statistics.Experiments.Counts
 
 /-!
@@ -84,7 +84,7 @@ theorem Mechanism.exists_frozenPartition
       N.kernel ∘ₘ iidLaw (P.map f) n = M.kernel ∘ₘ iidLaw P n ∧
       ∀ c, N.kernel c = M.kernel ∘ₘ Measure.pi (fun i => P[|f ⁻¹' {c i}]) := by
   letI (c : C) : IsProbabilityMeasure P[|f ⁻¹' {c}] := cond_isProbabilityMeasure (hpos c)
-  letI : IsProbabilityMeasure (P.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  letI : IsProbabilityMeasure (P.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   refine ⟨M.frozenCell (fun c => P[|f ⁻¹' {c}]), M.frozenCell_isZCDP _ hρ hM, ?_, ?_⟩
   · exact M.frozenCell_iidLaw _ _ P (cellKernel_conditional_mix P f hf)
   · intro c
@@ -121,7 +121,7 @@ instance permutationKernel_isMarkov (M : Mechanism X Y n) :
 
 /-- Average the actual mechanism over all n! permutations, including n=0. -/
 def Mechanism.symmetrize (M : Mechanism X Y n) : Mechanism X Y n where
-  kernel := averagedKernel (permutationKernel M) (PMF.uniformOfFintype _).toMeasure
+  kernel := averagedKernel (permutationKernel M) (uniformOfFintype _).toMeasure
   markov := inferInstance
 
 /-- The construction is exactly the equally weighted finite mixture in the manuscript. -/
@@ -132,7 +132,7 @@ theorem Mechanism.symmetrize_event (M : Mechanism X Y n) (S : Dataset X n)
         (Fintype.card (Equiv.Perm (Fin n)) : ℝ≥0∞)⁻¹ := by
   rw [Mechanism.symmetrize, averagedKernel_apply,
     Measure.bind_apply hB (Kernel.aemeasurable _), lintegral_fintype]
-  simp [permutationKernel, Kernel.comap_apply, PMF.uniformOfFintype_apply]
+  simp [permutationKernel, Kernel.comap_apply, uniformOfFintype_apply]
 
 /-- Common permutation mixing preserves zCDP without increasing its budget. -/
 theorem Mechanism.symmetrize_isZCDP (M : Mechanism X Y n) {ρ : ℝ} (hM : IsZCDP M ρ) :

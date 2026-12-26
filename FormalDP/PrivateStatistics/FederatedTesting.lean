@@ -102,17 +102,17 @@ theorem equal_release_of_product (hρ : ∀ i, 0 ≤ ρ i)
   let g := fun i (z : Dataset (X i) (n i)) => if 0 < n i ∧ 0 < ρ i then z else x i
   have hg (i) : Measurable (g i) := by
     by_cases h : 0 < n i ∧ 0 < ρ i
-    · simp only [g, if_pos h, measurable_id']
-    · simp only [g, if_neg h, measurable_const]
+    · simp only [g, ite_eq_left h, measurable_id']
+    · simp only [g, ite_eq_right h, measurable_const]
   refine P.equal_release_of_map hρ _ _ (fun y i => g i (y i))
-    (measurable_pi_lambda _ fun i => (hg i).comp (measurable_pi_apply i))
-    (fun y i hn hr => if_pos ⟨hn,hr⟩) ?_
+    (Measurable.of_eval fun i => (hg i).comp (measurable_pi_apply i))
+    (fun y i hn hr => ite_eq_left ⟨hn,hr⟩) ?_
   rw [Measure.pi_map_pi (f := g) (fun i => (hg i).aemeasurable),
       Measure.pi_map_pi (f := g) (fun i => (hg i).aemeasurable)]
   refine congrArg Measure.pi (funext fun i => ?_)
   by_cases h : 0 < n i ∧ 0 < ρ i
   · rw [ha i h.1 h.2]
-  · simp only [g, if_neg h, Measure.map_const, measure_univ]
+  · simp only [g, ite_eq_right h, Measure.map_const, measure_univ]
 
 omit [NormedAddCommGroup Y] [BorelSpace Y] in
 /-- Each site either has no records or is required to reveal no

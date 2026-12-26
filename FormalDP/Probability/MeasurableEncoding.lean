@@ -58,15 +58,15 @@ def pi (e : ∀ i, MeasurableEncoding (A i) (B i)) :
     MeasurableEncoding ((i : ι) → A i) ((i : ι) → B i) where
   encode x i := (e i).encode (x i)
   decode y i := (e i).decode (y i)
-  measurable_encode := measurable_pi_lambda _ fun i => (e i).measurable_encode.comp (measurable_pi_apply i)
-  measurable_decode := measurable_pi_lambda _ fun i => (e i).measurable_decode.comp (measurable_pi_apply i)
+  measurable_encode := Measurable.of_eval fun i => (e i).measurable_encode.comp (measurable_pi_apply i)
+  measurable_decode := Measurable.of_eval fun i => (e i).measurable_decode.comp (measurable_pi_apply i)
   leftInverse x := funext fun i => (e i).leftInverse (x i)
 
 theorem pi_map [Fintype ι] (e : ∀ i, MeasurableEncoding (A i) (B i))
     (μ : ∀ i, Measure (A i)) [∀ i, IsProbabilityMeasure (μ i)] :
     (Measure.pi μ).map (pi e).encode = Measure.pi fun i => (μ i).map (e i).encode := by
   haveI prob (i : ι) : IsProbabilityMeasure ((μ i).map (e i).encode) :=
-    Measure.isProbabilityMeasure_map (e i).measurable_encode.aemeasurable
+    inferInstance
   exact Measure.pi_map_pi (μ := μ) (f := fun i => (e i).encode)
     (fun i => (e i).measurable_encode.aemeasurable)
 

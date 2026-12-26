@@ -127,9 +127,9 @@ theorem localOuterInformationRegion_domainRetraction {U : Set (E p)}
     · rintro ⟨θ, hθ, hJ⟩
       by_cases ht : θ ∈ U
       · refine ⟨⟨θ, ht⟩, hθ, ?_⟩
-        simpa only [domainRetraction, dif_pos ht] using hJ
+        simpa only [domainRetraction, dite_eq_left ht] using hJ
       · refine ⟨θ₀, by simpa using η.property.le, ?_⟩
-        simpa only [domainRetraction, dif_neg ht] using hJ
+        simpa only [domainRetraction, dite_eq_right ht] using hJ
     · rintro ⟨θ, hθ, hJ⟩
       exact ⟨θ.val, hθ, by simpa only [domainRetraction_coe] using hJ⟩
   unfold localOuterInformationRegion
@@ -171,8 +171,8 @@ theorem privateLocal_outer_bayesRisk_lower (θ₀ : U)
     apply (diameterInformationRegion_trace_le_envelope _ hJ).trans
     apply hΓ
     by_cases ht : θ ∈ U
-    · simpa only [domainRetraction, dif_pos ht, Subtype.dist_eq] using hθ
-    · simp only [domainRetraction, dif_neg ht, dist_self]
+    · simpa only [domainRetraction, dite_eq_left ht, Subtype.dist_eq] using hθ
+    · simp only [domainRetraction, dite_eq_right ht, dist_self]
       exact hr.le
   rw [← localOuterInformationRegion_domainRetraction _ θ₀]
   let ν := fun n => (((iidLaw μ n).toFinite ⊗ₘ (A n).kernel).map Prod.snd)

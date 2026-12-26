@@ -66,7 +66,7 @@ private theorem clipped_gaussian_secondMoment_lower :
   let f (i : Fin d) (W : E d) := ENNReal.ofReal ((clipVectorScoreOutput (m + σ • W) i)^2)
   have hf (i : Fin d) : Measurable (f i) :=
     (((EuclideanSpace.proj i).continuous.measurable.comp
-      ((clipVectorScoreOutput_measurable d).comp (by fun_prop))).pow_const _).ennreal_ofReal
+      ((clipVectorScoreOutput_measurable d).comp (f := fun W : E d => m + σ • W) (by fun_prop))).pow_const _).ennreal_ofReal
   have hcoord (i : Fin d) : ENNReal.ofReal (c*σ^2) ≤ ∫⁻ W, f i W ∂stdGaussian (E d) := by
     let B : Set ℝ := if 0 ≤ m i then Ioi (1/2 : ℝ) else Iio (-1/2 : ℝ)
     let S := (fun W : E d => W i) ⁻¹' B
@@ -375,7 +375,7 @@ theorem vectorRelativeGaussianSeparation_calibration {C : ℝ} (hC : 0 < C) :
   have h4l : 4*l ≤ b := (mul_le_mul_of_nonneg_right (le_max_left _ _) hl₀.le).trans hsmall
   have hJ : J = ell := by
     dsimp only [J, vectorMeanPrivacyLog]
-    rw [if_neg hδ₀.ne']
+    rw [ite_eq_right hδ₀.ne']
     exact min_eq_right (by linarith only [hell_l, h4l, hdlo])
   have hdΛ₀ : 0 < (d : ℝ) / Λ := div_pos hd₀ hΛ₀
   have hdΛ : (d : ℝ) / Λ ≤ 1 := (div_le_one₀ hΛ₀).mpr (hdhi.trans hΛlo)
@@ -507,7 +507,7 @@ theorem vectorMinimaxRisk_relativeGaussianSeparation {C : ℝ} (hC : 0 < C) :
         let Mₛ := gaussianMechanism (boundedVectorMean fₛ n)
           (boundedVectorMean_measurable fₛ (measurable_of_finite _) n) v
         let M_c := gaussianMechanism (boundedVectorMean f_c n)
-          (boundedVectorMean_measurable f_c measurable_subtype_coe n) v
+          (boundedVectorMean_measurable f_c measurable_subtypeVal n) v
         let Wₛ (g : E d → E d) := mechanismWorstCaseRisk
           (fun P : ProbabilityMeasure (VectorSignRecord d) => (P : Measure (VectorSignRecord d)))
           (fun P => ∫ x, fₛ x ∂(P : Measure (VectorSignRecord d))) Mₛ g
@@ -545,7 +545,7 @@ theorem vectorMinimaxRisk_relativeGaussianSeparation {C : ℝ} (hC : 0 < C) :
   let fₛ : VectorSignRecord d → E d := vectorSignRecordValue
   let f_c : VectorCubeRecord d → E d := Subtype.val
   have hfₛ : Measurable fₛ := measurable_of_finite _
-  have hf_c : Measurable f_c := measurable_subtype_coe
+  have hf_c : Measurable f_c := measurable_subtypeVal
   have hsB : ∀ x : VectorSignRecord d, ‖fₛ x‖ ≤ Real.sqrt d :=
     fun x => (vectorSignRecordValue_norm x).le
   have hcB : ∀ x : VectorCubeRecord d, ‖f_c x‖ ≤ Real.sqrt d := vectorCubeRecord_norm_le

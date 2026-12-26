@@ -17,7 +17,7 @@ open ClippedLocation
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {p r : ℕ} {K C R B σ : ℝ}
 
-def errorLaw (σ : ℝ) := gaussianReal 0 ⟨σ^2,sq_nonneg σ⟩
+def errorLaw (σ : ℝ) := gaussianReal 0 (NNReal.mk (σ^2) (sq_nonneg σ))
 
 instance error_probability (σ : ℝ) : IsProbabilityMeasure (errorLaw σ) := by
   unfold errorLaw

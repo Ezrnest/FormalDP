@@ -117,14 +117,12 @@ private theorem translationAverage_commonMixture_lintegral_apply
     (g : Z → ℝ≥0∞) (hg : Measurable g) :
     ∫⁻ z, g z ∂commonMixtureKernel π L x =
       ∫⁻ i, (∫⁻ z, g z ∂L (i, x)) ∂π := by
-  rw [commonMixtureKernel, Kernel.lintegral_comp]
-  rw [Kernel.lintegral_prod]
-  simp_rw [Kernel.const_apply, Kernel.id_apply]
-  · apply lintegral_congr
-    intro i
-    rw [lintegral_dirac' x]
-    fun_prop
-  all_goals fun_prop
+  have hm := hg.lintegral_kernel (κ := L)
+  rw [commonMixtureKernel, Kernel.lintegral_comp _ _ _ hg, Kernel.lintegral_prod _ _ _ hm,
+    Kernel.const_apply, Kernel.id_apply]
+  apply lintegral_congr
+  intro i
+  exact lintegral_dirac' x (hm.comp (measurable_prodMk_left (x := i)))
 
 /- A reusable extended-integral identity for the vector average. -/
 theorem translationAverage_lintegral
@@ -240,7 +238,7 @@ theorem locationRisk_translationAverage
     locationRisk (translationAverage K π hκ hκ1) P t loss =
       ∫⁻ a : E, locationRisk K P (t + a) loss ∂π := by
   letI : IsProbabilityMeasure (P.map (fun x : E => t + x)) :=
-    Measure.isProbabilityMeasure_map (by fun_prop)
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   rw [locationRisk_eq_profileRisk (translationAverage K π hκ hκ1) P t loss hloss,
     translationAverage_profileRisk K π hκ hκ1
       (P.map (fun x : E => t + x))

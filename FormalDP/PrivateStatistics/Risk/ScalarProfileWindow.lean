@@ -358,13 +358,13 @@ theorem scalarScaledLocationRisk_le_liminf_of_compactified_output
     (μ : ℕ → ProbabilityMeasure (Fin 1 → ℝ))
     (hμ : Tendsto (fun n => onePointMap (μ n)) atTop
       (𝓝 (kernelOutputProbabilityMeasure K.kernel
-        (P.map (by fun_prop : AEMeasurable (fun x : ℝ => a * h + x) P))))) :
+        (P.map (fun x : ℝ => a * h + x))))) :
     (K.postprocess onePointScalarReadout measurable_onePointScalarReadout).scalarScaledLocationRisk
       (P : Measure ℝ) a h ≤
       liminf (fun n => ∫⁻ z, ENNReal.ofReal (‖z - (fun _ : Fin 1 => h)‖ ^ 2)
         ∂(μ n : Measure (Fin 1 → ℝ))) atTop := by
   let Q := kernelOutputProbabilityMeasure K.kernel
-    (P.map (by fun_prop : AEMeasurable (fun x : ℝ => a * h + x) P))
+    (P.map (fun x : ℝ => a * h + x))
   have hpoint (z : OnePoint (Fin 1 → ℝ)) :
       ENNReal.ofReal ((onePointScalarReadout z - h)^2) ≤
         onePointSquaredLoss (fun _ : Fin 1 => h) z := by
@@ -382,7 +382,8 @@ theorem scalarScaledLocationRisk_le_liminf_of_compactified_output
       (K.postprocess onePointScalarReadout measurable_onePointScalarReadout).scalarScaledLocationRisk
         (P : Measure ℝ) a h =
         ∫⁻ z, ENNReal.ofReal ((onePointScalarReadout z - h)^2) ∂(Q : Measure _) := by
-    dsimp [Q, kernelOutputProbabilityMeasure]
+    change _ = ∫⁻ z, ENNReal.ofReal ((onePointScalarReadout z - h)^2)
+      ∂((P : Measure ℝ).map (fun x : ℝ => a * h + x)).bind K.kernel
     rw [Measure.lintegral_bind K.kernel.aemeasurable hmeas.aemeasurable]
     rw [lintegral_map (Measurable.lintegral_kernel hmeas) (by fun_prop)]
     simp only [ProfileKernel.scalarScaledLocationRisk, ProfileKernel.postprocess_kernel]
@@ -399,7 +400,7 @@ theorem scalarScaledLocationWindowMinimaxRisk_le_of_compactified_output
     (hμ : ∀ h ∈ Set.Icc (-(R : ℝ)) R,
       Tendsto (fun n => onePointMap (μ h n)) atTop
         (𝓝 (kernelOutputProbabilityMeasure K.kernel
-          (P.map (by fun_prop : AEMeasurable (fun x : ℝ => a * h + x) P)))))
+          (P.map (fun x : ℝ => a * h + x)))))
     (hbound : ∀ h ∈ Set.Icc (-(R : ℝ)) R,
       liminf (fun n => ∫⁻ z, ENNReal.ofReal (‖z - (fun _ : Fin 1 => h)‖ ^ 2)
         ∂(μ h n : Measure (Fin 1 → ℝ))) atTop ≤ C) :
@@ -433,8 +434,7 @@ theorem gaussianScaledConstant_le_of_compactified_output
       (1 + (lam : ℝ))) ≤ C := by
   have hshift (h : ℝ) :
       (gaussianLocationProbabilityMeasure lam v).map
-        (by fun_prop : AEMeasurable (fun x : ℝ => Real.sqrt (1 + (lam : ℝ)) * h + x)
-          (gaussianLocationProbabilityMeasure lam v)) =
+        (fun x : ℝ => Real.sqrt (1 + (lam : ℝ)) * h + x) =
         (⟨gaussianReal (Real.sqrt (1 + (lam : ℝ)) * h) (lam * v), inferInstance⟩ :
           ProbabilityMeasure ℝ) := by
     apply Subtype.ext

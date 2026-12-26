@@ -348,7 +348,7 @@ theorem approxDP_finiteHistogram_profile_attainment_bridge_of_uniform_target_res
             (ENNReal.ofReal (queryRisk n) + ENNReal.ofReal (noiseRisk n)) +
           ENNReal.ofReal (residualRisk n) := by
         exact add_le_add
-          (mul_le_mul_left' (hRisk n θ hθ) (ENNReal.ofReal (1 + η)))
+          (mul_le_mul_right (hRisk n θ hθ) (ENNReal.ofReal (1 + η)))
           (ENNReal.ofReal_le_ofReal (hresidual_cost n))
       _ = ENNReal.ofReal ((1 + η) * queryRisk n) +
           ENNReal.ofReal ((1 + η) * noiseRisk n + residualRisk n) := by
@@ -449,7 +449,7 @@ theorem approxDP_finiteHistogram_profile_attainment_bridge_of_uniform_target_res
             (ENNReal.ofReal (queryRisk n) + ENNReal.ofReal (noiseRisk n)) +
           ENNReal.ofReal (residualRisk n) := by
         exact add_le_add
-          (mul_le_mul_left' (hRiskn θ hθ) (ENNReal.ofReal (1 + η)))
+          (mul_le_mul_right (hRiskn θ hθ) (ENNReal.ofReal (1 + η)))
           (ENNReal.ofReal_le_ofReal (hresidual_cost n))
       _ = ENNReal.ofReal ((1 + η) * queryRisk n) +
           ENNReal.ofReal ((1 + η) * noiseRisk n + residualRisk n) := by
@@ -552,7 +552,7 @@ theorem approxDP_finiteHistogram_profile_attainment_bridge_of_uniform_target_res
             (ENNReal.ofReal (queryRisk n) + ENNReal.ofReal (noiseRisk n)) +
           ENNReal.ofReal (residualRisk n) := by
         exact add_le_add
-          (mul_le_mul_left' (hRisk_n θ hθ) (ENNReal.ofReal (1 + η)))
+          (mul_le_mul_right (hRisk_n θ hθ) (ENNReal.ofReal (1 + η)))
           (ENNReal.ofReal_le_ofReal hresidual_cost_n)
       _ = ENNReal.ofReal ((1 + η) * queryRisk n) +
           ENNReal.ofReal ((1 + η) * noiseRisk n + residualRisk n) := by

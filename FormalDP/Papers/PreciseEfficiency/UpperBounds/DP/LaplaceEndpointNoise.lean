@@ -167,7 +167,7 @@ def dpPureLaplaceNormalizedNoise (ε : ℝ) (hε : 0 < ε) :
     (ε : ℝ) (hε : 0 < ε) :
     (dpPureLaplaceNormalizedNoise ε hε).law =
       ((dpPureLaplaceNormalizedLaw ε hε).map
-        scalarE1_measurable.aemeasurable : Measure (E 1)) := by
+        scalarE1 : Measure (E 1)) := by
   rw [dpPureLaplaceNormalizedNoise, FiniteDimensionalCenteredNoise.scaledNoise_law,
     FiniteDimensionalCenteredNoise.scaledLaw, laplaceRateProfileNoise]
   change Measure.map (fun z : E 1 => dpGamma ε 0 • z)
@@ -206,7 +206,7 @@ theorem dpPureLaplaceNormalizedNoise_tendsto
   have hmap := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous
     P P₀ hP (by unfold scalarE1; fun_prop : Continuous scalarE1)
   have htarget : centeredNoiseProbabilityMeasure N₀ =
-      P₀.map scalarE1_measurable.aemeasurable := by
+      P₀.map scalarE1 := by
     apply Subtype.ext
     simpa [N₀, P₀] using
       (laplaceRateProfileNoise_law_eq_scalarE1 1 (by norm_num))

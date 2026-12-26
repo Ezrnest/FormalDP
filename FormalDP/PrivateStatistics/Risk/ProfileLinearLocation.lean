@@ -168,7 +168,7 @@ private theorem linearTranslationAverage_tv
   have he := linearTranslationAverage_translated K D π hκ hκ1 x 0
   simp only [linearTranslated_apply, zero_add] at he
   letI : IsProbabilityMeasure ((L.kernel x).map (fun z : H => z - D x)) :=
-    Measure.isProbabilityMeasure_map (by fun_prop)
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   have hv' : probabilityTV (L.kernel 0) ((L.kernel x).map (fun z : H => z - D x)) ≤
       probabilityTV π ρ := by simpa only [L, ρ, he] using hv
   have hm := probabilityTV_map_le (L.kernel 0) ((L.kernel x).map (fun z : H => z - D x))
@@ -278,7 +278,7 @@ theorem exists_linearAdditive_of_finite_locationRisk
       ((cubeLocationLawMap_probabilityTV_shift_tendsto_zero e x).comp hT) (fun _ => bot_le)
     intro n
     letI : IsProbabilityMeasure ((π (u n) : Measure E).map (fun a : E => a + x)) :=
-      Measure.isProbabilityMeasure_map (by fun_prop)
+      (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
     change probabilityTV (translatedProbabilityMeasure (D x) (zeros (u n)) : Measure H)
       ((L (u n)).kernel x) ≤
       probabilityTV (π (u n) : Measure E)

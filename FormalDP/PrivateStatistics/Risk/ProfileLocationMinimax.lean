@@ -53,7 +53,7 @@ theorem CenteredAdditiveProfile.normSecondMoment_lower_bound
     (A.kernel.pullback (fun t : ℝ => t • v) (by fun_prop) hκ hκ1 hlip).postprocess
       L L.continuous.measurable
   let μ : Measure ℝ := (A.noise : Measure G).map L
-  letI : IsProbabilityMeasure μ := Measure.isProbabilityMeasure_map L.continuous.measurable.aemeasurable
+  letI : IsProbabilityMeasure μ := (Measure.isProbabilityMeasure_map_iff L.continuous.measurable.aemeasurable).mpr inferInstance
   have hK (t : ℝ) : K.kernel t = μ.map (fun z => t + z) := by
     simp only [K, ProfileKernel.postprocess_kernel, ProfileKernel.pullback_kernel_apply,
       A.additive]
@@ -241,7 +241,8 @@ theorem profileLocationRisk_quadratic_lower_bound
       (fun z => ENNReal.ofReal (‖z‖ ^ 2))) ≤ c * C := by
     refine iSup_le fun t => ?_
     exact (profileLocationRisk_norm_le_quadratic K P B t).trans
-      (mul_le_mul_right (le_iSup _ t) c)
+      (mul_le_mul_right (le_iSup (fun u : E => K.locationRisk (P : Measure E) u
+        (fun z => ENNReal.ofReal (‖B z‖ ^ 2))) t) c)
   let e := (Module.finBasis ℝ E).equivFunL.symm
   obtain ⟨u, μ, A, hu, hμ, hA, hnormlim, hlosslim⟩ :=
     K.exists_additiveProfile_of_uniform_normSecondMoment_and_loss_locationRisk
@@ -574,7 +575,7 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 def CenteredAdditiveProfile.linearNoise (A : CenteredAdditiveProfile κ G)
     (F : G →L[ℝ] E d) : FiniteDimensionalCenteredNoise d where
   law := (A.noise : Measure G).map F
-  probability := Measure.isProbabilityMeasure_map F.continuous.measurable.aemeasurable
+  probability := (Measure.isProbabilityMeasure_map_iff F.continuous.measurable.aemeasurable).mpr inferInstance
   memLp_two := by
     apply (memLp_map_measure_iff (by fun_prop) F.continuous.measurable.aemeasurable).mpr
     have hL : MemLp (fun x : G => x) 2 (A.noise : Measure G) :=

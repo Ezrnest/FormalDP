@@ -115,8 +115,8 @@ theorem boundedScoreMap_norm_le (z : E p) : ‖boundedScoreMap z‖ ≤ 1 / 2 :=
 
 theorem boundedScoreMap_continuous : Continuous (boundedScoreMap (p := p)) := by
   unfold boundedScoreMap scoreWeight
-  apply Continuous.smul
-  · exact continuous_const.div (continuous_const.mul (continuous_const.add continuous_norm))
+  apply Continuous.fun_smul
+  · exact continuous_const.div₀ (continuous_const.fun_mul (continuous_const.fun_add continuous_norm))
       (fun z => ne_of_gt (by positivity))
   · exact continuous_id
 
@@ -259,7 +259,7 @@ theorem informationCoefficient_eq_iSup_hilbertSchmidt (s : Score μ p) :
       (isClosed_le (ENNReal.continuous_ofReal.comp continuous_trace_operatorMatrix)
         continuous_const) J.property
     rintro _ ⟨d, Φ, rfl⟩
-    rw [Set.mem_setOf_eq, trace_operatorMatrix_gram]
+    rw [Set.mem_ofPred_eq, trace_operatorMatrix_gram]
     exact le_iSup_of_le d (le_iSup_of_le Φ le_rfl)
   · apply iSup_le
     intro d

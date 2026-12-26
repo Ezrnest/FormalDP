@@ -97,7 +97,7 @@ theorem vectorEmpiricalMeanSharpRate_compare (d n : ℕ) (hn : 0 < n)
   have ht : 0 ≤ t := by
     dsimp [t]
     apply div_nonneg (mul_nonneg (by positivity) _) (sq_nonneg _)
-    rw [vectorMeanPrivacyLog, if_neg hδ.ne']
+    rw [vectorMeanPrivacyLog, ite_eq_right hδ.ne']
     exact le_min (by positivity) (by unfold relativeGaussianLog; positivity)
   have he : (1 - δ) * min 1 t / s = (1 - δ) *
       min ((n : ℝ) * δ) ((d : ℝ) * ((n : ℝ) * δ) *
@@ -115,7 +115,7 @@ theorem vectorEmpiricalMeanSharpRate_compare (d n : ℕ) (hn : 0 < n)
     (by linarith)
   dsimp only at h ⊢
   rw [he] at h
-  simpa only [vectorTransitionRate, if_neg hδ.ne', vectorEmpiricalMeanSharpRate,
+  simpa only [vectorTransitionRate, ite_eq_right hδ.ne', vectorEmpiricalMeanSharpRate,
     vectorEmpiricalMeanLossFactor] using h
 
 /-- The bounded-away-from-one calculation suffices on the lower half
@@ -183,13 +183,13 @@ theorem vectorEmpiricalMeanSharpRate_compare_large (d n : ℕ) (hd : 0 < d) (hn 
   have hL0 : 0 < L := (by positivity : 0 < (n : ℝ) / 2).trans_le hL1
   have hJ1 : 1 ≤ J := by
     unfold J vectorMeanPrivacyLog
-    rw [if_neg hδ0.ne']
+    rw [ite_eq_right hδ0.ne']
     apply le_min hd1
     unfold relativeGaussianLog
     exact le_add_of_nonneg_right (le_max_left _ _)
   have hJ4 : J ≤ 4 := by
     unfold J vectorMeanPrivacyLog
-    rw [if_neg hδ0.ne']
+    rw [ite_eq_right hδ0.ne']
     refine (min_le_right _ _).trans ?_
     have h := (div_le_iff₀ hδ0).mpr (show Real.exp ε - 1 ≤ 4 * δ by linarith)
     have hlog : Real.log ((Real.exp ε - 1) / δ) ≤ 3 := by

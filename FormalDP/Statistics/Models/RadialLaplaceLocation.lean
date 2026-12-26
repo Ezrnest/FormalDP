@@ -155,7 +155,7 @@ theorem radialLaplaceLocationPDF_integrable (hp : 0 < p) {b : ℝ} (hb : 0 < b) 
 
 theorem radialLaplaceSqrtPDF_memLp (hp : 0 < p) {b : ℝ} (hb : 0 < b) (θ : E p) :
     MemLp (fun x => Real.sqrt (radialLaplacePDF p b (x-θ))) 2 volume := by
-  apply (memLp_two_iff_integrable_sq (((radialLaplacePDF_continuous p b).comp (continuous_id.sub continuous_const)).sqrt.measurable.aestronglyMeasurable)).mpr
+  apply (memLp_two_iff_integrable_sq (((radialLaplacePDF_continuous p b).comp (continuous_id.fun_sub continuous_const)).sqrt.measurable.aestronglyMeasurable)).mpr
   simpa only [Function.comp_def, id_eq, Real.sq_sqrt (radialLaplacePDF_pos hp hb _).le] using
     radialLaplaceLocationPDF_integrable hp hb θ
 
@@ -374,7 +374,7 @@ def radialLaplaceDQM (hp : 0 < p) {b : ℝ} (hb : 0 < b) :
   density := radialLaplaceDensity hp hb
   measurable_density θ := by
     apply Measurable.aemeasurable
-    apply Measurable.subtype_mk
+    apply measurable_coe_nnreal_real_iff.mp
     exact (radialLaplacePDF_continuous p b).measurable.comp (measurable_id.sub measurable_const)
   probability θ := by rw [radialLaplaceDensity_law hp hb θ.val]; exact radialLaplaceLocationLaw_probability hp hb θ.val
   score θ := radialLaplaceDensityScore hp hb θ.val
@@ -529,7 +529,7 @@ theorem radialLaplaceLocationLaw_injective (hp : 0 < p) {b : ℝ} (hb : 0 < b) :
     Function.Injective (radialLaplaceLocationLaw (p := p) b) := by
   intro θ η he
   have hc (t : E p) : Continuous (fun x : E p => radialLaplacePDF p b (x-t)) :=
-    (radialLaplacePDF_continuous p b).comp (continuous_id.sub continuous_const)
+    (radialLaplacePDF_continuous p b).comp (continuous_id.fun_sub continuous_const)
   rw [radialLaplaceLocationLaw_density, radialLaplaceLocationLaw_density] at he
   have hae := (withDensity_eq_iff_of_sigmaFinite
     (hc θ).measurable.ennreal_ofReal.aemeasurable (hc η).measurable.ennreal_ofReal.aemeasurable).mp he

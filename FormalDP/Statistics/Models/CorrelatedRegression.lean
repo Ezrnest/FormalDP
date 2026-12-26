@@ -62,7 +62,7 @@ theorem measurable_row (τ δ : ℝ) (θ : E 1) : Measurable (row τ δ θ) := b
 def law (τ δ : ℝ) (θ : E 1) := seed.map (row τ δ θ)
 
 instance (τ δ : ℝ) (θ : E 1) : IsProbabilityMeasure (law τ δ θ) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+  (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
 
 theorem design_law (τ δ : ℝ) (θ : E 1) :
     (law τ δ θ).map Prod.fst = stdGaussian (E 1) := by
@@ -145,7 +145,7 @@ theorem measurable_disturbance (δ : ℝ) : Measurable (disturbance δ) := by
 def ratioNoise (δ : ℝ) := seed.map (disturbance δ)
 
 instance (δ : ℝ) : IsProbabilityMeasure (ratioNoise δ) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+  (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
 
 theorem ratio_law (τ δ : ℝ) (θ : E 1) :
     (law τ δ θ).map (ratio τ) = (ratioNoise δ).map (fun w => θ 0 + w) := by

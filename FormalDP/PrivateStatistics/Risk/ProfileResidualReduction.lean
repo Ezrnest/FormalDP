@@ -64,14 +64,13 @@ theorem residualAverage_lintegral (K : ProfileKernel κ V Z) (A : U →L[ℝ] V)
       ∫⁻ r, ∫⁻ z, loss z ∂K.kernel (A u + b • r) ∂R := by
   change (∫⁻ z, loss z ∂commonMixtureKernel R
     (K.kernel.comap (fun p : V × U => A p.2 + b • p.1) (by fun_prop)) u) = _
-  rw [commonMixtureKernel, Kernel.lintegral_comp, Kernel.lintegral_prod]
-  simp_rw [Kernel.const_apply, Kernel.id_apply]
-  · apply lintegral_congr
-    intro r
-    rw [lintegral_dirac' u]
-    · rfl
-    · fun_prop
-  all_goals fun_prop
+  let L := K.kernel.comap (fun p : V × U => A p.2 + b • p.1) (by fun_prop)
+  have hm := hloss.lintegral_kernel (κ := L)
+  rw [commonMixtureKernel, Kernel.lintegral_comp _ _ _ hloss, Kernel.lintegral_prod _ _ _ hm,
+    Kernel.const_apply, Kernel.id_apply]
+  apply lintegral_congr
+  intro r
+  exact lintegral_dirac' u (hm.comp (measurable_prodMk_left (x := r)))
 
 /-- Independent-residual averaging preserves the full extended risk. -/
 theorem residualAverage_risk (K : ProfileKernel κ V Z) (A : U →L[ℝ] V)
@@ -84,7 +83,10 @@ theorem residualAverage_risk (K : ProfileKernel κ V Z) (A : U →L[ℝ] V)
   unfold profileRisk
   simp_rw [K.residualAverage_lintegral A hA R b hκ hκ1 _ loss hloss]
   rw [lintegral_map (Measurable.lintegral_kernel hloss) (by fun_prop)]
-  rw [lintegral_prod _ (by fun_prop)]
+  have hm : Measurable (fun p : U × V => ∫⁻ z, loss z ∂K.kernel (A p.1 + b • p.2)) :=
+    (hloss.lintegral_kernel (κ := K.kernel)).comp
+      (show Measurable (fun p : U × V => A p.1 + b • p.2) by fun_prop)
+  rw [lintegral_prod _ hm.aemeasurable]
 
 /-- Reading out a contractive left inverse gives the reverse risk-preserving
 extension whenever the residual is killed almost surely. -/
@@ -101,7 +103,10 @@ theorem pullback_residual_risk (L : ProfileKernel κ U Z)
   unfold profileRisk
   rw [lintegral_map (Measurable.lintegral_kernel hloss) (by fun_prop)]
   simp only [pullback_kernel_apply]
-  rw [lintegral_prod _ (by fun_prop)]
+  have hm : Measurable (fun p : U × V => ∫⁻ z, loss z ∂L.kernel (T (A p.1 + b • p.2))) :=
+    (hloss.lintegral_kernel (κ := L.kernel)).comp
+      (show Measurable (fun p : U × V => T (A p.1 + b • p.2)) by fun_prop)
+  rw [lintegral_prod _ hm.aemeasurable]
   apply lintegral_congr
   intro u
   calc
@@ -140,7 +145,7 @@ theorem residualProfileMinimaxRisk_eq {Θ : Type*}
     apply iSup_le
     intro θ
     rw [K.residualAverage_risk A hA R b hκ hκ1 _ _ (hloss θ)]
-    exact le_iSup (fun θ => profileRisk K
-      (((P θ : Measure U).prod R).map (fun p => A p.1 + b • p.2)) (loss θ)) θ
+    apply le_iSup_of_le θ
+    exact le_rfl
 
 end FormalDP

@@ -113,7 +113,7 @@ theorem dpCompactRelativeMinimax_lower_at_interior
       positivity
     have h := scaled_localMinimax_le_dpCompactRelativeMinimax
       (fun θ : U => μ.withDensity (fun x => M.density θ.val x)) (fun θ : U => ψ θ.val)
-      (fun θ hθ => hn hθ) C W hs (add_pos hC0 hξ) (fun θ hθ =>
+      (Set.preimage_mono (f := fun θ : U => θ.val) hn) C W hs (add_pos hC0 hξ) (fun θ hθ =>
         ⟨hCpos θ (hn hθ), by
           have hh := hball (hn hθ) (show dist θ θ₀ < a from hna hθ)
           rw [Real.dist_eq] at hh

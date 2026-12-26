@@ -323,14 +323,14 @@ theorem federatedMultiplicativeReport_risk (n : ι → ℕ) (ε d s m : ι → �
     haveI (i : ι) : IsProbabilityMeasure (μ i) := by dsimp [μ]; infer_instance
     have hlaw (i : ι) (hi : ¬active i) : μ i = Measure.dirac (0:ℝ) := by
       unfold μ federatedMultiplicativeSiteRelease
-      rw [if_neg hi]
+      rw [ite_eq_right hi]
       exact constantZero_law (Measure.pi (P i))
     have hmom (i : ι) (hi : active i) :
         MemLp (id : ℝ → ℝ) 2 (μ i) ∧
         (∫ x, x ∂μ i) = m i+s i*(θ-θ₀) ∧
         variance (id : ℝ → ℝ) (μ i) ≤ 1/(n i:ℝ)+2*(d i/((n i:ℝ)*(ε i)))^2 := by
       unfold μ federatedMultiplicativeSiteRelease
-      rw [if_pos hi]
+      rw [ite_eq_left hi]
       exact federatedSiteLaplaceRelease_moments (f i) (hf i) (hb i) (hn i) (d i) (ε i) (P i)
         (m i+s i*(θ-θ₀)) (hm i)
     have hμ (i : ι) : MemLp (id : ℝ → ℝ) 2 (μ i) := by
@@ -387,7 +387,7 @@ at each site in the entire one-round report. -/
 theorem federatedCommonMean_multiplicative_isApproxDP (n : ι → ℕ) (ε : ι → ℝ)
     (hn : ∀ i, 0 < n i) (hε : ∀ i, 0 ≤ ε i) (i : ι) :
     IsApproxDPKernel (federatedMultiplicativeReport (D := fun _ => Icc (-1:ℝ) 1) n ε
-      (fun _ => 2) (fun _ => 1) (fun _ x => x.val) (fun _ => measurable_subtype_coe))
+      (fun _ => 2) (fun _ => 1) (fun _ x => x.val) (fun _ => measurable_subtypeVal))
       (fun S T => Adjacent (S i) (T i) ∧ ∀ j, j ≠ i → S j = T j) (ε i) 0 := by
   apply federatedMultiplicativeReport_isApproxDP _ _ _ _ _ _ hn hε (fun _ => by norm_num) _ i
   intro _ x y
@@ -405,13 +405,13 @@ theorem federatedCommonMean_multiplicative_upper (n : ι → ℕ) (ε : ι → �
         (∀ i j, ∫ x, x.val ∂(P i j) = θ) →
         Integrable (fun y => (g y-θ)^2) ((Measure.pi (fun i => Measure.pi (P i))).bind
           (federatedMultiplicativeReport n ε (fun _ => 2) (fun _ => 1) (fun _ x => x.val)
-            (fun _ => measurable_subtype_coe))) ∧
+            (fun _ => measurable_subtypeVal))) ∧
         (∫ y, (g y-θ)^2 ∂((Measure.pi (fun i => Measure.pi (P i))).bind
           (federatedMultiplicativeReport n ε (fun _ => 2) (fun _ => 1) (fun _ x => x.val)
-            (fun _ => measurable_subtype_coe)))) ≤
+            (fun _ => measurable_subtypeVal)))) ≤
           33 * min (h^2) (1/∑ i, federatedMultiplicativeWeight (n i) (ε i)) := by
   obtain ⟨g,hgm,hg⟩ := federatedMultiplicativeReport_risk (D := fun _ => Icc (-1:ℝ) 1)
-    n ε (fun _ => 2) (fun _ => 1) (fun _ => 0) (fun _ x => x.val) (fun _ => measurable_subtype_coe)
+    n ε (fun _ => 2) (fun _ => 1) (fun _ => 0) (fun _ x => x.val) (fun _ => measurable_subtypeVal)
     hn hε (fun _ => by norm_num) (fun _ x => abs_le.mpr x.property) 0 h hh (by simpa using hB)
   refine ⟨g,hgm,?_⟩
   intro θ hθ P _ hmean

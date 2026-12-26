@@ -216,10 +216,10 @@ theorem projection_bounds (hp : P.IsHermitian) (he : P * P = P) :
   exact ⟨ha, hb⟩
 
 theorem projection_trace (he : P * P = P) : P.trace = (P.rank : ℝ) := by
-  have h : IsIdempotentElem P.toLin' := by
-    change P.toLin' ∘ₗ P.toLin' = P.toLin'
-    rw [← Matrix.toLin'_mul, he]
-  rw [← Matrix.trace_toLin'_eq, ((LinearMap.isProj_range_iff_isIdempotentElem _).mpr h).trace, Matrix.rank, Matrix.toLin'_apply']
+  have h : IsIdempotentElem P.mulVecLin := by
+    change P.mulVecLin ∘ₗ P.mulVecLin = P.mulVecLin
+    rw [← Matrix.mulVecLin_mul, he]
+  rw [← Matrix.trace_mulVecLin_eq, ((LinearMap.isProj_range_iff_isIdempotentElem _).mpr h).trace, Matrix.finrank_range_mulVecLin]
 
 theorem informationProjection_trace (hC : C.PosSemidef) :
     (informationProjection hC).trace = (C.rank : ℝ) := by
@@ -457,7 +457,7 @@ theorem paddedEigenvalue_pos_iff (hC : C.PosSemidef) (j : ℕ) :
   have ha := hC.isHermitian.eigenvalues₀_antitone
   by_cases hj : j < Fintype.card (Fin p)
   · let r : Fin (Fintype.card (Fin p)) := ⟨j,hj⟩
-    rw [paddedEigenvalue,dif_pos hj,rank]
+    rw [paddedEigenvalue,dite_eq_left hj,rank]
     constructor
     · intro h
       let g (i : Fin (j+1)) : Fin (Fintype.card (Fin p)) := ⟨i.val,by omega⟩
@@ -485,7 +485,7 @@ theorem paddedEigenvalue_pos_iff (hC : C.PosSemidef) (j : ℕ) :
         exact Subtype.ext ((orderIndex p).injective (Fin.ext hx))
       exact h.not_ge (by simpa only [Fintype.card_fin] using Fintype.card_le_of_injective f hf)
   · have hl : C.rank ≤ j := (Matrix.rank_le_card_width C).trans (not_lt.mp hj)
-    rw [paddedEigenvalue,dif_neg hj]
+    rw [paddedEigenvalue,dite_eq_right hj]
     simp [not_lt.mpr hl]
 
 theorem paddedEigenvalue_eq_zero_iff (hC : C.PosSemidef) (j : ℕ) :
@@ -514,11 +514,11 @@ theorem fractionalKyFan_floor (ht : 0 ≤ t) (hC : C.PosSemidef) :
   calc
     _ = ∑ i ∈ Finset.range n, f i := by
       rw [← Fin.sum_univ_eq_sum_range f n]
-      exact Finset.sum_congr rfl fun i _ => by simp only [f,paddedEigenvalue,dif_pos i.isLt]
+      exact Finset.sum_congr rfl fun i _ => by simp only [f,paddedEigenvalue,dite_eq_left i.isLt]
     _ = ∑ i ∈ Finset.range (max n (r+1)), f i := by
       refine Finset.sum_subset (Finset.range_mono (le_max_left _ _)) fun i _ hi => ?_
       dsimp only [f]
-      rw [paddedEigenvalue,dif_neg (mt Finset.mem_range.mpr hi),mul_zero]
+      rw [paddedEigenvalue,dite_eq_right (mt Finset.mem_range.mpr hi),mul_zero]
     _ = ∑ i ∈ Finset.range (r+1), f i := by
       refine (Finset.sum_subset (Finset.range_mono (le_max_right _ _)) fun i _ hi => ?_).symm
       have hh : r + 1 ≤ i := le_of_not_gt (mt Finset.mem_range.mpr hi)

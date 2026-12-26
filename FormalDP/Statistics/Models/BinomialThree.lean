@@ -103,7 +103,7 @@ theorem binomialThreeScoreValue_symmetric :
   unfold binomialThreeCenterLaw
   rw [binomial_eq_sum_dirac, Measure.map_finset_sum Measurable.of_discrete.aemeasurable,
     Measure.map_finset_sum Measurable.of_discrete.aemeasurable]
-  norm_num [← Nat.range_succ_eq_Iic, Finset.sum_range_succ, Measure.map_smul, Measure.map_dirac, binomialThreeScoreValue]
+  norm_num [← Nat.range_succ_eq_Iic, Finset.sum_range_succ, Measure.map_smul _ Measurable.of_discrete.aemeasurable, Measure.map_dirac, binomialThreeScoreValue]
   ac_rfl
 
 /-- Central symmetry is spherical for this one-dimensional actual score. -/
@@ -276,9 +276,9 @@ theorem binomialThreeParametricScore_fisher_posDef (q : BinomialThreeParameter) 
 theorem binomialThreeParametricScore_fisher_continuous :
     Continuous (fun q : BinomialThreeParameter => fisherInformation (binomialThreeParametricScore q)) := by
   simp_rw [binomialThreeParametricScore_fisher]
-  apply Continuous.smul _ continuous_const
+  apply Continuous.fun_smul _ continuous_const
   apply Continuous.div continuous_const
-    (continuous_subtype_val.mul (continuous_const.sub continuous_subtype_val))
+    (continuous_subtypeVal.fun_mul (continuous_const.fun_sub continuous_subtypeVal))
   intro q
   exact mul_ne_zero q.property.1.ne' (sub_pos.mpr q.property.2).ne'
 
@@ -476,7 +476,7 @@ theorem binomialThreeDQM_fisher_continuous :
   simp_rw [binomialThreeDQM_fisher]
   apply (operatorMatrix 1).continuous.comp
   apply binomialThreeParametricScore_fisher_continuous.comp
-  exact ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 1)).continuous.comp continuous_subtype_val).subtype_mk _
+  exact ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 1)).continuous.comp continuous_subtypeVal).subtype_mk _
 
 theorem binomialThreeDQM_injOn :
     Set.InjOn (fun θ : E 1 => (Measure.count : Measure ℕ).withDensity
@@ -553,12 +553,11 @@ theorem binomialThreeCell_centerLaw :
   intro a
   rw [categoricalLaw_singleton, binomialThreeCenterLaw, binomial_eq_sum_dirac,
     Measure.map_finset_sum binomialThreeCell_measurable.aemeasurable]
-  simp only [Measure.map_smul, Measure.map_dirac]
+  simp only [Measure.map_smul _ Measurable.of_discrete.aemeasurable, Measure.map_dirac]
   cases a with
   | none =>
       norm_num [binomialThreeCell, binomialThreeCategoricalCenter, categoricalWeight,
         ← Nat.range_succ_eq_Iic, Finset.sum_range_succ, Fin.sum_univ_succ, Pi.single_apply]
-      simp
   | some i => fin_cases i <;>
       norm_num [binomialThreeCell, binomialThreeCategoricalCenter, categoricalWeight,
         ← Nat.range_succ_eq_Iic, Finset.sum_range_succ, Fin.sum_univ_succ, Pi.single_apply] <;>

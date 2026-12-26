@@ -616,8 +616,6 @@ theorem finitePartitionInfluence_targetBias_tendstoUniformlyOn
     simp only [Pi.sub_apply, hz]
     congr 1
     abel
-  · ext h
-    simp
 
 end CentralL1DensityModel
 end FormalDP

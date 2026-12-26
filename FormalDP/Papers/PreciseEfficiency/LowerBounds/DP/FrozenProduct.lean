@@ -159,7 +159,7 @@ theorem frozenLaw_isProbability {P P₀ : Measure X} [IsProbabilityMeasure P]
     IsProbabilityMeasure (frozenLaw P P₀ f Q) := by
   rw [frozenLaw_eq_comp P P₀ f Q]
   haveI : IsMarkovKernel (cellKernel Q) := cellKernel_isMarkov Q
-  haveI : IsProbabilityMeasure (P.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  haveI : IsProbabilityMeasure (P.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   infer_instance
 
 /-! ## The frozen model is a DQM model

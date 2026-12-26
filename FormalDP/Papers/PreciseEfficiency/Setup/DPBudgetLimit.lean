@@ -195,7 +195,7 @@ theorem exists_finite_transition_budget_sequence {κ lam : ℝ}
   have hγ : (fun n => dpGamma (ε n) (δ n)) =ᶠ[atTop] g := by
     filter_upwards [htail] with n hn
     dsimp only [ε, δ, dpGamma]
-    rw [if_pos hn.1, if_pos hn.1, Real.exp_log (by positivity)]
+    rw [ite_eq_left hn.1, ite_eq_left hn.1, Real.exp_log (by positivity)]
     ring
   have htau : Tendsto (fun n : ℕ => (n : ℝ) * g n) atTop atTop := by
     have ht := (Real.tendsto_sqrt_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))).const_mul_atTop
@@ -214,8 +214,8 @@ theorem exists_finite_transition_budget_sequence {κ lam : ℝ}
     filter_upwards [htail, hγ] with n hn hγn
     have hgpos : 0 < g n := div_pos (Real.sqrt_pos.mpr hlam)
       (Real.sqrt_pos.mpr (by exact_mod_cast hn.2))
-    rw [dpKappa, hγn, if_neg hgpos.ne']
-    simp only [ε, if_pos hn.1]
+    rw [dpKappa, hγn, ite_eq_right hgpos.ne']
+    simp only [ε, ite_eq_left hn.1]
     rw [Real.exp_log (by positivity), add_sub_cancel_left, mul_div_cancel_right₀ _ hgpos.ne']
   · apply tendsto_const_nhds.congr'
     filter_upwards [htail, hγ] with n hn hγn

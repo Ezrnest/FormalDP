@@ -84,7 +84,7 @@ theorem radialClip_norm_sub_le (r : ℝ) (hr : 0 ≤ r) (x y : H) (hy : ‖y‖ 
     (real_inner_le_norm x y).trans (mul_le_mul_of_nonneg_left hy (norm_nonneg x))
   have hm := mul_le_mul_of_nonneg_left hi (sub_nonneg.mpr hc1)
   have he := congrArg (fun z : ℝ => z * r) (div_mul_cancel₀ r hxp.ne')
-  rw [radialClipFactor, if_neg hx]
+  rw [radialClipFactor, ite_eq_right hx]
   apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
   rw [norm_sub_sq_real, norm_sub_sq_real, hn, real_inner_smul_left]
   nlinarith [sq_nonneg (‖x‖ - r)]

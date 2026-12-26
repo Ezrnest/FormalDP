@@ -52,7 +52,7 @@ variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {n : ℕ}
 
 private theorem datasetUpdate_measurable (i : Fin n) :
     Measurable (fun z : Dataset X n × X => Function.update z.1 i z.2) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   by_cases h : j = i
   · subst j
@@ -146,7 +146,7 @@ theorem iidFreshReplacementKernel_conditional_privacy (M : Mechanism X Y n) (P :
   constructor
   · have h := lintegral_mono (μ := P) (fun x =>
       hDP S (Function.update S i x) (hOne x) A hA)
-    rw [lintegral_add_left (measurable_const.mul hE), lintegral_const_mul _ hE] at h
+    rw [lintegral_add_left (measurable_const.fun_mul hE), lintegral_const_mul _ hE] at h
     simpa [lintegral_const, measure_univ] using h
   · have h := lintegral_mono (μ := P) (fun x =>
       hDP (Function.update S i x) S (hRev x) A hA)
@@ -265,15 +265,15 @@ def datasetOverwrite (I : Finset (Fin n)) (S T : Dataset X n) : Dataset X n :=
 
 private theorem datasetOverwrite_measurable (I : Finset (Fin n)) :
     Measurable (fun z : Dataset X n × Dataset X n => datasetOverwrite I z.1 z.2) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   by_cases hi : i ∈ I
   · have hm : Measurable (fun z : Dataset X n × Dataset X n => z.2 i) :=
       (measurable_pi_apply i).comp measurable_snd
-    simpa only [datasetOverwrite, if_pos hi] using hm
+    simpa only [datasetOverwrite, ite_eq_left hi] using hm
   · have hm : Measurable (fun z : Dataset X n × Dataset X n => z.1 i) :=
       (measurable_pi_apply i).comp measurable_fst
-    simpa only [datasetOverwrite, if_neg hi] using hm
+    simpa only [datasetOverwrite, ite_eq_right hi] using hm
 
 omit [MeasurableSpace X] in
 /-- Replacing a specified group changes at most the size of that group. -/
@@ -356,7 +356,7 @@ theorem datasetOverwrite_output_groupPrivacy (M : Mechanism X Y n) {ε δ : ℝ}
     simpa only [a, b, f, recordContractionFactor_one] using h
   constructor
   · have h := lintegral_mono (μ := Q) h₁
-    rw [lintegral_add_left (measurable_const.mul hf), lintegral_const_mul _ hf] at h
+    rw [lintegral_add_left (measurable_const.fun_mul hf), lintegral_const_mul _ hf] at h
     simpa using h
   · simpa using lintegral_mono (μ := Q) h₂
 

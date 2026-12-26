@@ -291,11 +291,11 @@ theorem truncatedLaplaceLocationDensityLaw_probabilityTV_tendsto_zero
   intro η
   by_cases hη : |θ - η| ≤ L
   · dsimp [upper]
-    rw [if_pos hη]
+    rw [ite_eq_left hη]
     exact truncatedLaplaceLocationDensityLaw_probabilityTV_le
       κ L θ η hκ hL hη
   · dsimp [upper]
-    rw [if_neg hη]
+    rw [ite_eq_right hη]
     letI : IsProbabilityMeasure
         (truncatedLaplaceLocationDensityLaw κ L θ) :=
       truncatedLaplaceLocationDensityLaw_isProbability κ L θ hκ hL

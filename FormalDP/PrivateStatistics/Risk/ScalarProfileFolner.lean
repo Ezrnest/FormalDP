@@ -50,13 +50,13 @@ theorem scalarFolnerAverage_probabilityTV_le {κ : ℝ}
   let π := uniformLocationLaw 0 (2 * T)
   have hm : Measurable (fun a : ℝ => a + x) := by fun_prop
   letI : IsProbabilityMeasure (π.map (fun a => a + x)) :=
-    Measure.isProbabilityMeasure_map hm.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
   have h := scalarProfileAverage_probabilityTV_le_shift K π hκ hκ1 x 0
   rw [← scalarProfileAverage_translated_eq_shifted K π hκ hκ1 x] at h
   simp only [translated_kernel_apply, zero_add] at h
   letI : IsProbabilityMeasure
       (((scalarProfileAverage K π hκ hκ1).kernel x).map (fun z => z - x)) :=
-    Measure.isProbabilityMeasure_map (by fun_prop)
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   have hh := probabilityTV_map_le
     ((scalarProfileAverage K π hκ hκ1).kernel 0)
     (((scalarProfileAverage K π hκ hκ1).kernel x).map (fun z => z - x))
@@ -67,7 +67,9 @@ theorem scalarFolnerAverage_probabilityTV_le {κ : ℝ}
     Measure.map_id] at hh
   have he : π.map (fun a => a + x) = uniformLocationLaw x (2 * T) :=
     uniformLocationLaw_shift_map_add T x
-  simpa only [π, scalarFolnerAverage, scalarFolnerZeroLaw, translatedProbabilityMeasure_coe, ProbabilityMeasure.coe_mk, he] using hh.trans h
+  have hfinal := hh.trans h
+  simp only [he] at hfinal
+  exact hfinal
 
 /-- A single weak limit at zero determines every averaged fiber along the
 same sequence of expanding intervals. -/

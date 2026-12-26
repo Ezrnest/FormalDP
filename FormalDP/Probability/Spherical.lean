@@ -43,8 +43,9 @@ theorem unitDirection_inner (z : E p) : ⟪z, unitDirection z⟫ = ‖z‖ := by
 /-- Canonical uniform law on the unit sphere in positive dimension. -/
 def uniformSphereLaw (p : ℕ) : Measure (E p) := (stdGaussian (E p)).map unitDirection
 
-instance uniformSphereLaw_isProbability (p : ℕ) : IsProbabilityMeasure (uniformSphereLaw p) :=
-  Measure.isProbabilityMeasure_map unitDirection_measurable.aemeasurable
+instance uniformSphereLaw_isProbability (p : ℕ) : IsProbabilityMeasure (uniformSphereLaw p) := by
+  unfold uniformSphereLaw
+  infer_instance
 
 theorem stdGaussian_zero_singleton (hp : 0 < p) : (stdGaussian (E p)) {0} = 0 := by
   let v := EuclideanSpace.basisFun (Fin p) ℝ ⟨0, hp⟩
@@ -56,7 +57,7 @@ theorem stdGaussian_zero_singleton (hp : 0 < p) : (stdGaussian (E p)) {0} = 0 :=
     norm_num
   have hz : (stdGaussian (E p)).map L {0} = 0 := by
     rw [he]
-    haveI := noAtoms_gaussianReal (μ := (0 : ℝ)) (v := (1 : NNReal)) (by norm_num)
+    haveI := nullSingletonClass_gaussianReal (μ := (0 : ℝ)) (v := (1 : NNReal)) (by norm_num)
     exact measure_singleton 0
   rw [Measure.map_apply L.continuous.measurable (measurableSet_singleton _)] at hz
   apply measure_mono_null _ hz
@@ -114,7 +115,7 @@ theorem independent_smul_uniformSphere_identDistrib {T : X → ℝ} {U : X → E
     simpa only [Function.comp_def, id_eq] using hInd.comp measurable_id G.continuous.measurable
   have hj := (IdentDistrib.refl hT).prodMk hu hInd hind
   have he := hj.comp (measurable_fst.smul measurable_snd : Measurable (fun z : ℝ × E p => z.1 • z.2))
-  simpa only [Function.comp_def, map_smul] using he
+  simpa only [Function.comp_def, map_smul] using! he
 
 /-- The manuscript's independent pair (A,R) supplies the required signed
 radius T=A*R, without requiring independence between A and R. -/
@@ -124,8 +125,7 @@ theorem factorized_uniformSphere_identDistrib {A R : X → ℝ} {U : X → E p}
     (hInd : IndepFun (fun x => (A x, R x)) U μ) (G : E p ≃ₗᵢ[ℝ] E p) :
     IdentDistrib (fun x => (A x*R x) • U x) (fun x => G ((A x*R x) • U x)) μ μ := by
   apply independent_smul_uniformSphere_identDistrib (hA.mul hR) hU _ G
-  simpa only [Function.comp_def, id_eq] using
-    hInd.comp (measurable_fst.mul measurable_snd) measurable_id
+  exact hInd.comp (measurable_fst.mul measurable_snd) measurable_id
 
 omit [IsProbabilityMeasure μ] in
 /-- The true radius is |A|R for nonnegative R, also when either factor is zero. -/

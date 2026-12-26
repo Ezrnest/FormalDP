@@ -68,7 +68,7 @@ theorem privateAverage_weighted (hf : Measurable f) (j : Fin p)
   rcases hw with rfl | ⟨hn,hρ,rfl⟩
   · simp only [zero_mul]
     exact MeanVariance.constant _ _
-  · rw [privateAverage, if_pos hρ]
+  · rw [privateAverage, ite_eq_left hρ]
     have hb := (boundedGaussianMean_moments (D := D) hf hn hρ j h).scale
       (v / n + D^2 / (2 * (n : ℝ)^2 * ρ))⁻¹
     have hi (x : ℝ) : x⁻¹^2 * x = x⁻¹ := by

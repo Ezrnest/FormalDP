@@ -70,7 +70,7 @@ def normalizedScalarInfluence (S : X → ℝ) (hSLp : MemLp S 2 μ)
     simp
   cross_one := by
     have hprod : Integrable (fun x => S x * Φ.toFun x) μ :=
-      memLp_one_iff_integrable.mp ((Φ.memLp μ 2).mul hSLp)
+      memLp_one_iff_integrable.mp (hSLp.mul (Φ.memLp μ 2))
     have he : (fun x => S x * ((Φ.toFun x - ∫ y, Φ.toFun y ∂μ) /
         (∫ y, S y * Φ.toFun y ∂μ))) =
       (fun x => (S x * Φ.toFun x - S x * (∫ y, Φ.toFun y ∂μ)) /

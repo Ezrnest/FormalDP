@@ -33,7 +33,7 @@ theorem vectorMeanPrivacyLog_ge_dimension_fraction (d s : ℕ) {ε δ k : ℝ}
     k*vectorMeanPrivacyLog d ε δ ≤ vectorMeanPrivacyLog s ε δ := by
   by_cases hδ : δ=0
   · simpa [vectorMeanPrivacyLog,hδ] using hs
-  · simp only [vectorMeanPrivacyLog,if_neg hδ]
+  · simp only [vectorMeanPrivacyLog,ite_eq_right hδ]
     apply le_min
     · exact (mul_le_mul_of_nonneg_left (min_le_left _ _) hk).trans hs
     · exact (mul_le_mul_of_nonneg_left (min_le_right _ _) hk).trans
@@ -361,7 +361,7 @@ theorem vectorSignMinimaxRisk_meaningful_privacy_of_replicated
     have hmatch : α*min (vectorMeanPrivacyLog s ε δ) (A^2/(s:ℝ)) ≤ 1+Real.log Ξ := by
       have hLs : vectorMeanPrivacyLog s ε δ ≤ 1+L := by
         unfold vectorMeanPrivacyLog relativeGaussianLog
-        rw [if_neg hzero,hLog,max_eq_right (show 0 ≤ L by linarith only [hL])]
+        rw [ite_eq_right hzero,hLog,max_eq_right (show 0 ≤ L by linarith only [hL])]
         exact min_le_right _ _
       calc
         _ ≤ α*(1+L) := mul_le_mul_of_nonneg_left ((min_le_left _ _).trans hLs) hα.le

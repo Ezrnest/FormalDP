@@ -72,7 +72,7 @@ theorem identity (t : E p) : ∑ i, w i * ⟪u i,t⟫^2 = ‖t‖^2 := by
 include hw hd in
 theorem compact_domain (B : ℝ) : IsCompact (domain u B) := by
   have hc : IsClosed (domain u B) := by
-    rw [domain, Set.setOf_forall]
+    rw [domain, Set.ofPred_forall]
     exact isClosed_iInter (fun i => isClosed_le
       (continuous_const.inner continuous_id).abs continuous_const)
   apply (isCompact_closedBall (0 : E p) (Real.sqrt (∑ i, w i * B^2))).of_isClosed_subset hc

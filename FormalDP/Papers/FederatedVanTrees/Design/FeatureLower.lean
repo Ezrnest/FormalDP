@@ -42,7 +42,7 @@ theorem rate_lower (p q N : ℕ) (hs : 0 < s) (hC : β ≤ C) :
   have h₁ : rate p s q N β * (q * (N : ℝ) * t) ≤ p * (1 + factor C) := by
     by_cases h : 0 < q ∧ 0 < N ∧ 0 < β
     · obtain ⟨hq',hn',hb'⟩ := h
-      rw [rate, if_pos ⟨hq',hn',hb'⟩]
+      rw [rate, ite_eq_left ⟨hq',hn',hb'⟩]
       apply (mul_le_mul_of_nonneg_right (min_le_right _ _) (by positivity)).trans
       rw [add_mul, mul_add (p : ℝ) 1]
       apply add_le_add

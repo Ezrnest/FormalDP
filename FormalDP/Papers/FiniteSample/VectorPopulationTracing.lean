@@ -1,6 +1,6 @@
 import FormalDP.Papers.FiniteSample.VectorMean
 import FormalDP.PrivateStatistics.FiniteLabelRecovery
-import Mathlib.Probability.Distributions.Uniform
+import FormalDP.Probability.UniformPMF
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 
 noncomputable section
@@ -25,8 +25,8 @@ private instance {d m : ℕ} : MeasurableSingletonClass (VectorSignRecord d ⊕ 
 /-- The zero-mean background record and the code-row label are sampled independently of the code. -/
 def vectorTraceLabelLaw (d m : ℕ) [Nonempty (Fin m)] (mass : Set.Icc (0 : ℝ) 1) :
     Measure (VectorSignRecord d ⊕ Fin m) :=
-  ENNReal.ofReal (1 - mass.val) • ((PMF.uniformOfFintype (VectorSignRecord d)).toMeasure.map Sum.inl) +
-    ENNReal.ofReal mass.val • ((PMF.uniformOfFintype (Fin m)).toMeasure.map Sum.inr)
+  ENNReal.ofReal (1 - mass.val) • ((uniformOfFintype (VectorSignRecord d)).toMeasure.map Sum.inl) +
+    ENNReal.ofReal mass.val • ((uniformOfFintype (Fin m)).toMeasure.map Sum.inr)
 
 instance vectorTraceLabelLaw_probability (d m : ℕ) [Nonempty (Fin m)] (mass : Set.Icc (0 : ℝ) 1) :
     IsProbabilityMeasure (vectorTraceLabelLaw d m mass) where
@@ -46,7 +46,7 @@ private theorem vectorTraceLabelLaw_rowMass {d m : ℕ} [Nonempty (Fin m)]
   have hleft : Sum.inl ⁻¹' ({Sum.inr i} : Set (VectorSignRecord d ⊕ Fin m)) = ∅ := by ext x; simp
   have hright : Sum.inr ⁻¹' ({Sum.inr i} : Set (VectorSignRecord d ⊕ Fin m)) = {i} := by ext x; simp
   rw [hleft, hright, measure_empty, smul_eq_mul, smul_eq_mul, mul_zero, zero_add,
-    PMF.toMeasure_uniformOfFintype_apply _ (measurableSet_singleton _)]
+    toMeasure_uniformOfFintype_apply _ (measurableSet_singleton _)]
   simp [ENNReal.toReal_mul, ENNReal.toReal_ofReal mass.property.1, div_eq_mul_inv]
 
 /-- Return the sampled background record or the selected row of the current code. -/
@@ -62,7 +62,7 @@ def vectorTracePopulation {d m : ℕ} [Nonempty (Fin m)] (mass : Set.Icc (0 : �
 instance vectorTracePopulation_probability {d m : ℕ} [Nonempty (Fin m)]
     (mass : Set.Icc (0 : ℝ) 1) (C : VectorTraceCode d m) :
     IsProbabilityMeasure (vectorTracePopulation mass C) :=
-  Measure.isProbabilityMeasure_map (measurable_of_finite _).aemeasurable
+  (Measure.isProbabilityMeasure_map_iff (measurable_of_finite _).aemeasurable).mpr inferInstance
 
 /-- For the actual vector population, each row's accusation probability is bounded
 by the exact binomial composition expression from its deterministic-code soundness. -/
@@ -103,7 +103,7 @@ theorem vectorTracePopulation_accusation_le {d m n : ℕ} [Nonempty (Fin m)]
     letI (c : VectorTraceCode d m) : IsProbabilityMeasure (A c) := inferInstanceAs
       (IsProbabilityMeasure (M.kernel (fun j => vectorTraceSelection c (S j))))
     have h := finiteInput_tracer_event_le_of_deterministic ρ C' hC' B hB A hSound
-    let κ := M.kernel.comap (fun ω j => ref ω (S j)) (measurable_pi_lambda _ (fun j => href (S j)))
+    let κ := M.kernel.comap (fun ω j => ref ω (S j)) (Measurable.of_eval (fun j => href (S j)))
     change (∫ ω, (κ ω (Prod.mk ω ⁻¹' B)).toReal ∂ρ) ≤ γ
     rw [integral_toReal (Kernel.measurable_kernel_prodMk_left (κ := κ) hB).aemeasurable
       (ae_of_all _ fun _ => measure_lt_top _ _)]
@@ -117,16 +117,16 @@ private theorem uniformFinite_integral {A F : Type*} [Fintype A] [Nonempty A]
     [MeasurableSpace A] [MeasurableSingletonClass A]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     (f : A → F) :
-    (∫ a, f a ∂(PMF.uniformOfFintype A).toMeasure) =
+    (∫ a, f a ∂(uniformOfFintype A).toMeasure) =
       ((Fintype.card A : ℝ)⁻¹) • ∑ a, f a := by
   rw [integral_fintype Integrable.of_finite, Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro a _
   rw [measureReal_def, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _),
-    PMF.uniformOfFintype_apply, ENNReal.toReal_inv, ENNReal.toReal_natCast]
+    uniformOfFintype_apply, ENNReal.toReal_inv, ENNReal.toReal_natCast]
 
 private theorem uniformSign_integral (d : ℕ) :
-    (∫ a, vectorSignRecordValue a ∂(PMF.uniformOfFintype (VectorSignRecord d)).toMeasure) = 0 := by
+    (∫ a, vectorSignRecordValue a ∂(uniformOfFintype (VectorSignRecord d)).toMeasure) = 0 := by
   let flip : VectorSignRecord d ≃ VectorSignRecord d := {
     toFun := fun a j => !a j
     invFun := fun a j => !a j
@@ -159,10 +159,10 @@ theorem vectorTracePopulation_mean {d m : ℕ} [Nonempty (Fin m)]
   rw [vectorTracePopulation, integral_map (measurable_of_finite _).aemeasurable
     (measurable_of_finite _).aestronglyMeasurable]
   change (∫ a, f a ∂vectorTraceLabelLaw d m mass) = _
-  let Left := (PMF.uniformOfFintype (VectorSignRecord d)).toMeasure.map (Sum.inl : _ → _ ⊕ Fin m)
-  let Right := (PMF.uniformOfFintype (Fin m)).toMeasure.map (Sum.inr : _ → VectorSignRecord d ⊕ _)
-  letI : IsProbabilityMeasure Left := Measure.isProbabilityMeasure_map measurable_inl.aemeasurable
-  letI : IsProbabilityMeasure Right := Measure.isProbabilityMeasure_map measurable_inr.aemeasurable
+  let Left := (uniformOfFintype (VectorSignRecord d)).toMeasure.map (Sum.inl : _ → _ ⊕ Fin m)
+  let Right := (uniformOfFintype (Fin m)).toMeasure.map (Sum.inr : _ → VectorSignRecord d ⊕ _)
+  letI : IsProbabilityMeasure Left := (Measure.isProbabilityMeasure_map_iff measurable_inl.aemeasurable).mpr inferInstance
+  letI : IsProbabilityMeasure Right := (Measure.isProbabilityMeasure_map_iff measurable_inr.aemeasurable).mpr inferInstance
   letI := Left.smul_finite (c := ENNReal.ofReal (1 - mass.val)) ENNReal.ofReal_ne_top
   letI := Right.smul_finite (c := ENNReal.ofReal mass.val) ENNReal.ofReal_ne_top
   change (∫ a, f a ∂(ENNReal.ofReal (1 - mass.val) • Left + ENNReal.ofReal mass.val • Right)) = _
@@ -172,8 +172,8 @@ theorem vectorTracePopulation_mean {d m : ℕ} [Nonempty (Fin m)]
     ENNReal.toReal_ofReal (sub_nonneg.mpr mass.property.2)]
   rw [integral_map measurable_inl.aemeasurable (measurable_of_finite f).aestronglyMeasurable,
     integral_map measurable_inr.aemeasurable (measurable_of_finite f).aestronglyMeasurable]
-  change (1 - mass.val) • (∫ a, vectorSignRecordValue a ∂(PMF.uniformOfFintype _).toMeasure) +
-    mass.val • (∫ i : Fin m, vectorSignRecordValue (C i) ∂(PMF.uniformOfFintype _).toMeasure) = _
+  change (1 - mass.val) • (∫ a, vectorSignRecordValue a ∂(uniformOfFintype _).toMeasure) +
+    mass.val • (∫ i : Fin m, vectorSignRecordValue (C i) ∂(uniformOfFintype _).toMeasure) = _
   rw [uniformSign_integral d, uniformFinite_integral, Fintype.card_fin, smul_zero, zero_add]
 
 /-- Coordinate mean of the realized code rows. -/
@@ -191,7 +191,7 @@ private theorem vectorTraceL1_measurable {d : ℕ} : Measurable (fun z : E d × 
   apply Finset.measurable_fun_sum
   intro j _
   have h := (EuclideanSpace.proj (𝕜 := ℝ) j).continuous.measurable
-  exact ((h.comp measurable_fst).sub (h.comp measurable_snd)).abs
+  exact continuous_abs.measurable.comp ((h.comp measurable_fst).fun_sub (h.comp measurable_snd))
 
 private theorem traceCodeMean_memCube {d m : ℕ} [Nonempty (Fin m)]
     (C : VectorTraceCode d m) (j : Fin d) : |traceCodeMean C j| ≤ 1 := by
@@ -220,7 +220,7 @@ private theorem vectorTraceClip_measurable {d : ℕ} (r : ℝ) :
   apply Measurable.subtype_mk
   change Measurable (fun x : E d => WithLp.toLp 2 (fun j : Fin d => max (-1) (min 1 (x j / r))))
   apply (PiLp.continuous_toLp 2 (fun _ : Fin d => ℝ)).measurable.comp
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   have h := (EuclideanSpace.proj (𝕜 := ℝ) j).continuous.measurable
   exact measurable_const.max (measurable_const.min (h.div_const r))
@@ -286,7 +286,8 @@ theorem vectorPopulationTracing_of_robustCode {d m n : ℕ} [Nonempty (Fin m)]
   let J := ρ ⊗ₘ κ
   let loss (v : Ω × VectorCubeRecord d) := vectorTraceL1 v.2.val (traceCodeMean (C v.1))
   have hloss : Measurable loss :=
-    vectorTraceL1_measurable.comp ((measurable_subtype_coe.comp measurable_snd).prodMk
+    vectorTraceL1_measurable.comp (f := fun v : Ω × VectorCubeRecord d => (v.2.val, traceCodeMean (C v.1)))
+      ((measurable_subtypeVal.comp measurable_snd).prodMk
       ((measurable_of_finite traceCodeMean).comp (hC.comp measurable_fst)))
   have hExp (c : VectorTraceCode d m) :
       (∫⁻ z : VectorCubeRecord d, ENNReal.ofReal (vectorTraceL1 z.val (traceCodeMean c)) ∂A c) ≤
@@ -295,8 +296,8 @@ theorem vectorPopulationTracing_of_robustCode {d m n : ℕ} [Nonempty (Fin m)]
     have hP : (∫ x, vectorSignRecordValue x ∂(P : Measure (VectorSignRecord d))) =
         mass.val • traceCodeMean c := vectorTracePopulation_mean mass c
     let u (z : VectorCubeRecord d) := ENNReal.ofReal (vectorTraceL1 z.val (traceCodeMean c))
-    have hu : Measurable u := (vectorTraceL1_measurable.comp
-      (measurable_subtype_coe.prodMk measurable_const)).ennreal_ofReal
+    have hu : Measurable u := (vectorTraceL1_measurable.comp (f := fun z : VectorCubeRecord d => (z.val, traceCodeMean c))
+      (measurable_subtypeVal.prodMk measurable_const)).ennreal_ofReal
     change (∫⁻ z, u z ∂iidOutputLaw Post (P : Measure _)) ≤ _
     rw [iidOutputLaw_postprocess_lintegral M _ _ (vectorTraceClip_measurable mass.val) _ hu]
     have h := hRisk P
@@ -316,7 +317,7 @@ theorem vectorPopulationTracing_of_robustCode {d m n : ℕ} [Nonempty (Fin m)]
           (∫⁻ z, ENNReal.ofReal (vectorTraceL1 z (mass.val • traceCodeMean c)) ∂iidOutputLaw M (P : Measure _)) := by
         have hm : Measurable (fun z : E d => ENNReal.ofReal
             (vectorTraceL1 z (mass.val • traceCodeMean c))) :=
-          (vectorTraceL1_measurable.comp (measurable_id.prodMk measurable_const)).ennreal_ofReal
+          (vectorTraceL1_measurable.comp (f := fun z : E d => (z, mass.val • traceCodeMean c)) (measurable_id.prodMk measurable_const)).ennreal_ofReal
         exact lintegral_const_mul _ hm
       _ ≤ ENNReal.ofReal ((mass.val)⁻¹) * ENNReal.ofReal (α * (d : ℝ)) := mul_le_mul_right h _
       _ = _ := by
@@ -378,7 +379,7 @@ theorem vectorPopulationTracing_of_robustCode {d m n : ℕ} [Nonempty (Fin m)]
       hPost hε.le hδ hγ _ (hTrace i) (hSound i (fun _ => false))
     change (∫ ω, ((iidLaw (vectorTracePopulation mass (C ω)) n).bind Post.kernel).real
       (Prod.mk ω ⁻¹' (trace i)) ∂ρ) ≤ T
-    simpa only [p, x, T, if_neg hε.ne'] using h
+    simpa only [p, x, T, ite_eq_right hε.ne'] using h
   change 49/100 ≤ (m : ℝ) * T
   calc
     _ ≤ J.real named := hYes

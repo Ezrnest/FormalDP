@@ -61,7 +61,7 @@ theorem design_input (σ : ℝ) :
 include hσ hv in
 theorem design_law (θ : E p) : MeasurePreserving (design v)
     (law P σ (model v θ)) (gaussianRegressionLaw (P.map v) σ θ) := by
-  letI : IsProbabilityMeasure (P.map v) := Measure.isProbabilityMeasure_map hv.aemeasurable
+  letI : IsProbabilityMeasure (P.map v) := (Measure.isProbabilityMeasure_map_iff hv.aemeasurable).mpr inferInstance
   refine ⟨design_measurable v hv,?_⟩
   rw [gaussianRegressionLaw_eq_map hσ, law, Measure.map_map (design_measurable v hv)
     (observe_measurable (model_measurable v hv θ))]
@@ -107,7 +107,7 @@ theorem density_joint (σ : ℝ) :
 variable (U : Set (E p))
 
 def experiment : RegularExperiment U (X × E 1) :=
-  letI : IsProbabilityMeasure (P.map v) := Measure.isProbabilityMeasure_map hv.aemeasurable
+  letI : IsProbabilityMeasure (P.map v) := (Measure.isProbabilityMeasure_map_iff hv.aemeasurable).mpr inferInstance
   let M := RegularExperiment.gaussianRegression hσ (P.map v) (design_memLp P v hv hm) U
   { ref := P.prod (gaussianLocationReference 1)
     law := ⟨fun θ => law P σ (model v θ),
@@ -115,8 +115,8 @@ def experiment : RegularExperiment U (X × E 1) :=
         (fun θ z => gaussianRegressionDensity σ θ (design v z))
         (density_joint v hv σ)
         (density_law hσ P v hv)⟩
-    markov := ⟨fun θ => Measure.isProbabilityMeasure_map
-      (observe_measurable (model_measurable v hv θ)).aemeasurable⟩
+    markov := ⟨fun θ => (Measure.isProbabilityMeasure_map_iff
+      (observe_measurable (model_measurable v hv θ)).aemeasurable).mpr inferInstance⟩
     score θ := ⟨(M.score θ).toFun ∘ design v,
       (M.score θ).memLp.comp_measurePreserving (design_law hσ P v hv θ), by
         have hμ : (law P σ (model v θ)).map (design v) = M.law θ :=
@@ -138,7 +138,7 @@ def experiment : RegularExperiment U (X × E 1) :=
 theorem fisher (θ : E p) :
     operatorMatrix p (fisherInformation ((experiment hσ P v hv hm U).score θ)) =
       σ⁻¹^2 • designMoment (P.map v) := by
-  letI : IsProbabilityMeasure (P.map v) := Measure.isProbabilityMeasure_map hv.aemeasurable
+  letI : IsProbabilityMeasure (P.map v) := (Measure.isProbabilityMeasure_map_iff hv.aemeasurable).mpr inferInstance
   let M := RegularExperiment.gaussianRegression hσ (P.map v) (design_memLp P v hv hm) U
   have he := secondMoment_comp_measurePreserving (M.score θ).toFun (M.score θ).memLp
     (design v) (design_law hσ P v hv θ)

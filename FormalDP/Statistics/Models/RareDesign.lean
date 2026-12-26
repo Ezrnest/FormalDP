@@ -36,7 +36,7 @@ def rescaled (P : Measure (E p)) (m : ℕ) :=
   P.map (fun x => √((m : ℝ) + 1) • x)
 
 instance (P : Measure (E p)) [IsProbabilityMeasure P] (m : ℕ) :
-    IsProbabilityMeasure (rescaled P m) := Measure.isProbabilityMeasure_map (by fun_prop)
+    IsProbabilityMeasure (rescaled P m) := (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
 
 def law (P : Measure (E p)) (m : ℕ) : Measure (E p) :=
   ENNReal.ofReal (silent m) • Measure.dirac 0 +
@@ -131,7 +131,7 @@ def canonical (S : Mat) :=
   (stdGaussian (E p)).map ((operatorMatrix p).symm (CFC.sqrt S))
 
 instance (S : Mat) : IsProbabilityMeasure (canonical S) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+  (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
 
 theorem canonical_memLp (S : Mat) : MemLp id 2 (canonical S) :=
   (memLp_map_measure_iff measurable_id.aestronglyMeasurable (by fun_prop)).mpr

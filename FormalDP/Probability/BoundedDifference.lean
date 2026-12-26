@@ -341,8 +341,8 @@ private lemma agree_of_amplitude_update {n : ℕ} {X : Type*} {f : Dataset X n �
     funext j
     rw [Function.update_apply]
     by_cases hj : j = i
-    · rw [if_pos hj, hj]
-    · rw [if_neg hj]; exact (h j hj).symm
+    · rw [ite_eq_left hj, hj]
+    · rw [ite_eq_right hj]; exact (h j hj).symm
   have hmain := hbd i ω (ω' i) (ω i)
   rw [show Function.update ω i (ω i) = ω from funext fun j => by
         rw [Function.update_apply]

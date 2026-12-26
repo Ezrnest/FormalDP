@@ -28,7 +28,7 @@ def gaussianLinearLocationLaw (B : E p ≃L[ℝ] E p) (θ : E p) : Measure (E p)
 
 instance gaussianLinearLocationLaw_isProbability (B : E p ≃L[ℝ] E p) (θ : E p) :
     IsProbabilityMeasure (gaussianLinearLocationLaw B θ) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+  (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
 
 /-- Translation of the observations translates the actual Gaussian center. -/
 theorem gaussianLinearLocationLaw_map_add (B : E p ≃L[ℝ] E p) (θ c : E p) :
@@ -67,7 +67,7 @@ theorem gaussianLinearLocationDQM_law (B : E p ≃L[ℝ] E p) (θ : Set.univ (α
       gaussianLinearLocationLaw B θ.val := by
   apply B.symm.toHomeomorph.toMeasurableEquiv.measurableEmbedding.map_injective
   unfold gaussianLinearLocationDQM
-  rw [DQMDensityModel.reindex_law]
+  erw [DQMDensityModel.reindex_law]
   change (gaussianLocationReference p).withDensity
     (fun x => (gaussianLocationDensity (B.symm θ.val) 1 x : ℝ≥0∞)) = _
   rw [gaussianLocationDensity_law _ (by norm_num)]
@@ -102,7 +102,7 @@ theorem gaussianLinearLocationDQM_fisher (B : E p ≃L[ℝ] E p)
     fisherInformation ((gaussianLinearLocationDQM B).score θ) =
       B.symm.toContinuousLinearMap.adjoint.comp B.symm.toContinuousLinearMap := by
   unfold gaussianLinearLocationDQM
-  rw [DQMDensityModel.reindex_fisher, DQMDensityModel.submodel_fisher,
+  erw [DQMDensityModel.reindex_fisher, DQMDensityModel.submodel_fisher,
     gaussianLocationDQM_fisher]
   simp
 

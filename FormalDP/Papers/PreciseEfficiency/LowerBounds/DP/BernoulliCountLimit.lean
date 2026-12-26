@@ -69,7 +69,7 @@ def bernoulliScaledCountLaw
     ProbabilityMeasure ℝ :=
   ⟨(iidLaw (categoricalLaw (q n)) n).map
       (fun S => γ n * ((datasetCounts S (some 0) : ℝ) - (n : ℝ) * p₀)),
-    Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff (measurable_of_countable _).aemeasurable).mpr inferInstance⟩
 
 theorem bernoulliScaledCountLaw_eq_shifted_sum
     (q : ℕ → CategoricalParameter 1) (γ : ℕ → ℝ) (p₀ : ℝ) (n : ℕ) :
@@ -119,14 +119,14 @@ theorem bernoulliScaledCountLaw_tendsto_gaussian
         ⟨lambda_lim * (p₀ * (1 - p₀)), by
           exact mul_nonneg hlambda0
             (mul_nonneg hp₀_nonneg (sub_nonneg.mpr hp₀_le_one))⟩,
-        inferInstance⟩ : ProbabilityMeasure ℝ)) := by
+        instIsProbabilityMeasureGaussianReal _ _⟩ : ProbabilityMeasure ℝ)) := by
   have hcoord : Tendsto (fun n : ℕ => (q n).val 0) atTop (𝓝 p₀) := by
     have hh : Tendsto (fun n : ℕ => (q n).val 0) atTop (𝓝 (q₀.val 0)) := by
       have hcontE : Continuous (fun x : E 1 => x 0) :=
         (continuous_apply (0 : Fin 1)).comp
           (PiLp.continuous_ofLp 2 (fun _ : Fin 1 => ℝ))
       have hcont : Continuous (fun q : CategoricalParameter 1 => q.val 0) :=
-        hcontE.comp continuous_subtype_val
+        hcontE.comp continuous_subtypeVal
       exact hcont.continuousAt.tendsto.comp hq
     simpa [hp₀] using hh
   have hvariance : Tendsto
@@ -231,7 +231,7 @@ theorem bernoulliScaledCountLaw_tendsto_gaussian_of_local_alternative
         ⟨lambda_lim * (p₀ * (1 - p₀)), by
           exact mul_nonneg hlambda0
             (mul_nonneg hp₀.1.le (sub_nonneg.mpr hp₀.2.le))⟩,
-        inferInstance⟩ : ProbabilityMeasure ℝ)) := by
+        instIsProbabilityMeasureGaussianReal _ _⟩ : ProbabilityMeasure ℝ)) := by
   let q : ℕ → CategoricalParameter 1 := fun n => bernoulliCountCategoricalParameter
     ⟨p₀ + σ n * h n, hp n⟩
   let q₀ : CategoricalParameter 1 := bernoulliCountCategoricalParameter ⟨p₀, hp₀⟩
@@ -307,7 +307,7 @@ theorem bernoulliScaledCountLaw_tendsto_gaussian_of_local_alternative_eventually
         ⟨lambda_lim * (p₀ * (1 - p₀)), by
           exact mul_nonneg hlambda0
             (mul_nonneg hp₀.1.le (sub_nonneg.mpr hp₀.2.le))⟩,
-        inferInstance⟩ : ProbabilityMeasure ℝ)) := by
+        instIsProbabilityMeasureGaussianReal _ _⟩ : ProbabilityMeasure ℝ)) := by
   let q : ℕ → CategoricalParameter 1 :=
     fun n => bernoulliLocalParameterTotal p₀ hp₀ σ h n
   let q₀ : CategoricalParameter 1 := bernoulliCountCategoricalParameter ⟨p₀, hp₀⟩
@@ -360,7 +360,7 @@ def bernoulliBoolScaledCountLaw
     ProbabilityMeasure ℝ :=
   ⟨(iidLaw (dpBernoulliProbability (p n)) n).map
       (fun S => γ n * ((datasetCounts S true : ℝ) - (n : ℝ) * p₀)),
-    Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff (measurable_of_countable _).aemeasurable).mpr inferInstance⟩
 
 theorem datasetCounts_comp_equiv_for_transport
     {X Y : Type*} [Fintype X] [Fintype Y] {n : ℕ}
@@ -482,7 +482,7 @@ theorem bernoulliBoolScaledCountLaw_tendsto_gaussian_of_local_alternative_eventu
         ⟨lambda_lim * (p₀ * (1 - p₀)), by
           exact mul_nonneg hlambda0
             (mul_nonneg hp₀.1.le (sub_nonneg.mpr hp₀.2.le))⟩,
-        inferInstance⟩ : ProbabilityMeasure ℝ)) := by
+        instIsProbabilityMeasureGaussianReal _ _⟩ : ProbabilityMeasure ℝ)) := by
   have hopt := bernoulliScaledCountLaw_tendsto_gaussian_of_local_alternative_eventually
     p₀ hp₀ σ h γ h_lim hp hσ hh hγ hlambda0 hlambda hscale
   apply hopt.congr'
@@ -540,7 +540,7 @@ theorem dpBernoulliScaledCountLaw_tendsto_gaussian_of_local_alternative
         ⟨lambda_lim * (p₀ * (1 - p₀)), by
           exact mul_nonneg hlambda0
             (mul_nonneg hp₀.1.le (sub_nonneg.mpr hp₀.2.le))⟩,
-        inferInstance⟩ : ProbabilityMeasure ℝ)) := by
+        instIsProbabilityMeasureGaussianReal _ _⟩ : ProbabilityMeasure ℝ)) := by
   have hσsq : Tendsto (fun n : ℕ => dpSigmaSq n (ε n) (δ n)) atTop (𝓝 0) :=
     dpSigmaSq_tendsto_zero_of_tau_atTop ε δ hτ
   have hσ : Tendsto
@@ -579,7 +579,7 @@ theorem dpBernoulliScaledCountLaw_tendsto_gaussian_of_local_alternative_eventual
         ⟨lambda_lim * (p₀ * (1 - p₀)), by
           exact mul_nonneg hlambda0
             (mul_nonneg hp₀.1.le (sub_nonneg.mpr hp₀.2.le))⟩,
-        inferInstance⟩ : ProbabilityMeasure ℝ)) := by
+        instIsProbabilityMeasureGaussianReal _ _⟩ : ProbabilityMeasure ℝ)) := by
   have hσsq : Tendsto (fun n : ℕ => dpSigmaSq n (ε n) (δ n)) atTop (𝓝 0) :=
     dpSigmaSq_tendsto_zero_of_tau_atTop ε δ hτ
   have hσ : Tendsto
@@ -620,7 +620,7 @@ theorem dpBernoulliBoolScaledCountLaw_tendsto_gaussian_of_local_alternative_even
         ⟨lambda_lim * (p₀ * (1 - p₀)), by
           exact mul_nonneg hlambda0
             (mul_nonneg hp₀.1.le (sub_nonneg.mpr hp₀.2.le))⟩,
-        inferInstance⟩ : ProbabilityMeasure ℝ)) := by
+        instIsProbabilityMeasureGaussianReal _ _⟩ : ProbabilityMeasure ℝ)) := by
   have hσsq : Tendsto (fun n : ℕ => dpSigmaSq n (ε n) (δ n)) atTop (𝓝 0) :=
     dpSigmaSq_tendsto_zero_of_tau_atTop ε δ hτ
   have hσ : Tendsto
@@ -670,7 +670,7 @@ theorem dpBernoulliBoolScaledCountLaw_tendsto_gaussian
         ⟨lambda_lim * (p₀ * (1 - p₀)), by
           exact mul_nonneg (dpLambda_tendsto_limit_nonneg ε δ hlambda)
             (mul_nonneg hp₀.1.le (sub_nonneg.mpr hp₀.2.le))⟩,
-        inferInstance⟩ : ProbabilityMeasure ℝ)) := by
+        instIsProbabilityMeasureGaussianReal _ _⟩ : ProbabilityMeasure ℝ)) := by
   have hσsq : Tendsto (fun n : ℕ => dpSigmaSq n (ε n) (δ n)) atTop (𝓝 0) :=
     dpSigmaSq_tendsto_zero_of_tau_atTop ε δ hτ
   have hσ : Tendsto

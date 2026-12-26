@@ -46,11 +46,11 @@ theorem countChart_value_eq_canonicalPartition
     rw [he.fderiv_eq, (M.partitionCoordinates_hasFDerivAt f hf t).fderiv]
     rfl
   have hnorm (h : E p) : ‖A h‖ = M.scoreTangentNorm t.val h := by
-    rw [dpAmbientScoreMap_norm, M.scoreTangentNorm_eq t h]
+    erw [dpAmbientScoreMap_norm, M.scoreTangentNorm_eq t h]
     rfl
   have hwin : {h | M.scoreTangentNorm t.val h ≤ (R : ℝ)} = {h | ‖A h‖ ≤ (R : ℝ)} := by
     ext h
-    simp only [mem_setOf_eq, hnorm]
+    simp only [mem_ofPred_eq, hnorm]
   have hpos : M.partitionCoordinates f hf t.val ∈ openCategoricalSimplex d := by
     rw [← hq t.val ht]
     exact (q t.val).property
@@ -63,7 +63,7 @@ theorem countChart_value_eq_canonicalPartition
   change dpExpandingWindowValue κ
     (fun h => (countStateLimitLaw (categoricalCountCovarianceFactor (q t.val)) lam
       (Real.sqrt (1 + (lam : ℝ))) (fderiv ℝ (fun u => (q u).val) t.val h)).map
-        countStateCenteredEmbedding_measurable.aemeasurable)
+        countStateCenteredEmbedding)
     (fun h z => quadraticLoss W (J h) z) {h | ‖A h‖ ≤ (R : ℝ)} = _
   rw [countWindowValue_eq_partitionProfileConstant hκ hκ1 A (q t.val)
     (fderiv ℝ (fun u => (q u).val) t.val) J W lam R, hB,
@@ -114,7 +114,7 @@ theorem exists_finiteProfile_partition_chart
   change dpCanonicalProjectiveConstant M₀.centerLaw M₀.score
     (M₀.score_integrable.integrable (by norm_num)) M₀.score_centered κ lam A
     (fderiv ℝ ψ t₀.val) W ≤ ENNReal.ofReal (C t₀.val) at hv
-  rw [dpCanonicalProjectiveConstant_eq_positive _ _ _ _ _ _ _ _ _ hκ hκ1] at hv
+  erw [dpCanonicalProjectiveConstant_eq_positive _ _ _ _ _ _ _ _ _ hκ hκ1] at hv
   have hfixed : (⨅ par : I,
       dpCanonicalPartitionConstant M₀.centerLaw M₀.score
         (M₀.score_integrable.integrable (by norm_num)) M₀.score_centered κ lam A

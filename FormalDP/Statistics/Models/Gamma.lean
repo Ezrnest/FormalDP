@@ -30,11 +30,11 @@ theorem gammaPDFReal_hasDerivAt_rate {a r : ℝ} (ha : 0 < a) (hr : 0 < r) (x : 
     have hd := ((hp.div_const (Real.Gamma a)).mul_const (x^(a-1))).mul he
     convert! hd using 1
     · ext t; simp [gammaPDFReal, hx]
-    · simp only [gammaPDFReal, if_pos hx, gammaRateScoreValue, id_eq, Pi.neg_apply]
+    · simp only [gammaPDFReal, ite_eq_left hx, gammaRateScoreValue, id_eq, Pi.neg_apply]
       rw [Real.rpow_sub_one hr.ne']
       field_simp
       ring
-  · simpa only [gammaPDFReal, if_neg hx, zero_mul] using hasDerivAt_const r (0 : ℝ)
+  · simpa only [gammaPDFReal, ite_eq_right hx, zero_mul] using hasDerivAt_const r (0 : ℝ)
 
 theorem gammaLogDensity_hasDerivAt_rate {a r : ℝ} (ha : 0 < a) (hr : 0 < r)
     {x : ℝ} (hx : 0 < x) :

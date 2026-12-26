@@ -175,8 +175,8 @@ theorem federated_event_lower_on (x y : (i : ι) → Dataset (E i) (n i))
   have he : z A = y := by
     funext i
     by_cases hi : i ∈ A
-    · exact if_pos hi
-    · exact (if_neg hi).trans (ha i hi)
+    · exact ite_eq_left hi
+    · exact (ite_eq_right hi).trans (ha i hi)
   exact he ▸ ht A
 
 /-- Site-specific costs add on the square-root scale along a full

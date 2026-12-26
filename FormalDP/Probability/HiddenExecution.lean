@@ -103,13 +103,14 @@ theorem live_law (T : ℕ) (x : Data) (t : ℕ) (ht : t ≤ T) :
 
 instance (x : Data) (t : ℕ) : IsProbabilityMeasure (P.stateLaw x t) := by
   rw [← P.live_law t x t le_rfl]
-  exact Measure.isProbabilityMeasure_map (P.measurable_live t x t).aemeasurable
+  exact inferInstance
 
 /-- The actual public history of a finite run, forgetting all private states. -/
 def publicAt (x : Data) (T : ℕ) : Measure (Hist T) := (P.stateLaw x T).map Prod.fst
 
-instance (x : Data) (T : ℕ) : IsProbabilityMeasure (P.publicAt x T) :=
-  Measure.isProbabilityMeasure_map measurable_fst.aemeasurable
+instance (x : Data) (T : ℕ) : IsProbabilityMeasure (P.publicAt x T) := by
+  unfold publicAt
+  infer_instance
 
 end HiddenProtocol
 
@@ -139,13 +140,13 @@ theorem measurable_record (T : ℕ) : Measurable (P.record T) := by
     split_ifs
     · exact (measurable_pi_apply _).comp measurable_snd
     · exact measurable_const
-  exact measurable_fst.prodMk (measurable_pi_lambda _ fun t =>
+  exact measurable_fst.prodMk (Measurable.of_eval fun t =>
     ((P.measurable_sender t).comp
-      (measurable_fst.prodMk (measurable_pi_lambda _ fun j => hm j.val))).prodMk (hm t))
+      (measurable_fst.prodMk (Measurable.of_eval fun j => hm j.val))).prodMk (hm t))
 
 theorem measurable_truncate (T : ℕ) :
     Measurable (truncate (G := G) (Y := Y) (ι := ι) T) :=
-  measurable_fst.prodMk (measurable_pi_lambda _ fun j =>
+  measurable_fst.prodMk (Measurable.of_eval fun j =>
     measurable_snd.comp ((measurable_pi_apply j.val).comp measurable_snd))
 
 theorem truncate_record (T : ℕ) (g : Hist T) : truncate T (P.record T g) = g := by
@@ -184,7 +185,7 @@ theorem record_live (T : ℕ) (x : Data) (z : G × (ι → Tape T)) :
     unfold messageAt
     split
     next ht => exact he T ⟨t,ht⟩
-    next ht => simp only [Q, PublicTranscript.Protocol.nextMessage, compiled, if_neg ht]
+    next ht => simp only [Q, PublicTranscript.Protocol.nextMessage, compiled, ite_eq_right ht]
   refine Prod.ext rfl (funext fun t => ?_)
   have hg : (g.1,fun j : Fin t => P.messageAt T g j.val) = Q.history seed state t z :=
     Prod.ext rfl (funext fun j => (hm j.val).trans (he t j).symm)

@@ -268,7 +268,7 @@ def centeredCountGaussianLaw : Measure (CountChannelCentered (StratifiedBinaryRe
   D.centerCountGaussian.map D.centerCountProjection
 
 instance centeredCountGaussianLaw_probability : IsProbabilityMeasure D.centeredCountGaussianLaw :=
-  Measure.isProbabilityMeasure_map D.centerCountProjection.measurable.aemeasurable
+  (Measure.isProbabilityMeasure_map_iff D.centerCountProjection.measurable.aemeasurable).mpr inferInstance
 
 /-- Actual residual law on the same ambient count space. -/
 def centeredResidualGaussianLaw : Measure (CountChannelCentered (StratifiedBinaryRecord m)) :=
@@ -276,8 +276,8 @@ def centeredResidualGaussianLaw : Measure (CountChannelCentered (StratifiedBinar
 
 instance centeredResidualGaussianLaw_probability :
     IsProbabilityMeasure D.centeredResidualGaussianLaw :=
-  Measure.isProbabilityMeasure_map
-    (D.centerCountProjection.comp D.centerGaussianResidual).measurable.aemeasurable
+  (Measure.isProbabilityMeasure_map_iff
+    (D.centerCountProjection.comp D.centerGaussianResidual).measurable.aemeasurable).mpr inferInstance
 
 theorem centeredResidualGaussianLaw_readout_zero :
     ∀ᵐ r ∂D.centeredResidualGaussianLaw, D.countReadout r = 0 := by

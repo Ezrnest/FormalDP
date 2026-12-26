@@ -64,7 +64,7 @@ theorem exists_kernel_density_pos (h : ∀ x, K x ≪ ν) (hr : ∀ x, ν ≪ K 
     exact Filter.Eventually.of_forall fun y hy => pos_of_ne_zero (by simpa using hy)
   refine (withDensity_congr_ae ?_).trans (hl x)
   filter_upwards [(hr x).ae_le hp] with y hy
-  rw [if_pos hy]
+  rw [ite_eq_left hy]
 
 end FormalDP
 end

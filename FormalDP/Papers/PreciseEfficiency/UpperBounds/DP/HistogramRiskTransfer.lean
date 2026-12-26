@@ -295,7 +295,7 @@ theorem profileRisk_ambient_projection_transfer
         ENNReal.ofReal (4 * (Λ * R) ^ 2) *
           (∫⁻ x, profileDefect κ (dist (H x) (r • A h)) ∂P) := by
   have hreadout : Measurable (fun z : E d => weightedRadialClip W 0 (Λ * R) (r⁻¹ • z)) :=
-    (weightedRadialClip_measurable W 0 (Λ * R)).comp (measurable_const.smul measurable_id)
+    (weightedRadialClip_measurable W 0 (Λ * R)).comp ((measurable_const (a := r⁻¹)).fun_smul measurable_id)
   have hθ : weightedNorm W (J h - 0) ≤ Λ * R := by simpa using hJh
   have hB : ∀ z, quadraticLoss W (J h) (weightedRadialClip W 0 (Λ * R) (r⁻¹ • z)) ≤
       ((Real.toNNReal (4 * (Λ * R) ^ 2) : NNReal) : ℝ≥0∞) := fun z =>

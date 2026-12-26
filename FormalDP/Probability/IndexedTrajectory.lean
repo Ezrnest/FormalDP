@@ -56,7 +56,8 @@ def nextNode (t : ℕ) : Kernel (Node t) (Node (t+1)) :=
   kernelWithInput (P.advance t) (fun z s => (z.1,s))
     (measurable_fst.fst.prodMk measurable_snd)
 
-instance (t : ℕ) : IsMarkovKernel (P.nextNode t) := by unfold nextNode; infer_instance
+instance (t : ℕ) : IsMarkovKernel (P.nextNode t) := by
+  exact ⟨fun z => inferInstanceAs (IsProbabilityMeasure ((P.advance t z).map (Prod.mk z.1)))⟩
 
 theorem nextNode_apply (t : ℕ) (z : Node t) :
     P.nextNode t z = (P.stepLaw z.1 t z.2).map (Prod.mk z.1) := rfl
@@ -82,7 +83,7 @@ def pathReadout (z : ∀ t, Node t) : IndexedPath G (IndexedBatch M A) :=
 omit [Fintype ι] in
 theorem measurable_pathReadout :
     Measurable (pathReadout (G := G) (D := D) (H := H) (M := M) (A := A)) :=
-  (measurable_pi_apply 0).snd.fst.fst.prodMk (measurable_pi_lambda _ fun t =>
+  (measurable_pi_apply 0).snd.fst.fst.prodMk (Measurable.of_eval fun t =>
     measurable_latest.comp (measurable_pi_apply (t+1)).snd.fst)
 
 /-- Full path on the original public spaces. -/

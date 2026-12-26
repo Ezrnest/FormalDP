@@ -33,10 +33,10 @@ theorem renyiMoment_through (hpq : P ≪ Q) (hqr : Q ≪ R)
   have ha' := sub_pos.mpr ha
   have hq' := zero_lt_one.trans hq
   have he : (∫⁻ y, P.rnDeriv R y ^ a ∂R) = ∫⁻ y, f y * g y ∂Q := by
-    rw [← lintegral_rnDeriv_mul hqr (hf.mul hg).aemeasurable]
+    rw [← lintegral_rnDeriv_mul hqr (f := fun y => f y * g y) (hf.mul hg).aemeasurable]
     apply lintegral_congr_ae
     filter_upwards [Measure.rnDeriv_mul_rnDeriv (κ := R) hpq] with y hy
-    rw [← hy,Pi.mul_apply,ENNReal.mul_rpow_of_nonneg _ _ (zero_lt_one.trans ha).le]
+    rw [← hy, Pi.mul_apply, ENNReal.mul_rpow_of_nonneg _ _ (zero_lt_one.trans ha).le]
     have ht : Q.rnDeriv R y ^ a = Q.rnDeriv R y ^ (a-1) * Q.rnDeriv R y := by
       simpa only [sub_add_cancel,ENNReal.rpow_one] using
         ENNReal.rpow_add_of_nonneg (x := Q.rnDeriv R y) (a-1) 1 ha'.le zero_le_one
@@ -44,7 +44,7 @@ theorem renyiMoment_through (hpq : P ≪ Q) (hqr : Q ≪ R)
     unfold f g
     ac_rfl
   have ht : (∫⁻ y, Q.rnDeriv R y ^ ((a-1)*q + 1) ∂R) = ∫⁻ y, g y ^ q ∂Q := by
-    rw [← lintegral_rnDeriv_mul hqr (hg.pow_const q).aemeasurable]
+    rw [← lintegral_rnDeriv_mul hqr (f := fun y => g y ^ q) (hg.pow_const q).aemeasurable]
     refine lintegral_congr fun y => ?_
     rw [ENNReal.rpow_add_of_nonneg _ _ (by positivity) zero_le_one,
       ENNReal.rpow_one,ENNReal.rpow_mul,mul_comm]

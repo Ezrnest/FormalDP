@@ -22,7 +22,7 @@ private theorem vectorCubeSignProbability_measurable (j : Fin d) :
     Measurable (fun x : VectorCubeRecord d => vectorCubeSignProbability x j) := by
   apply Measurable.subtype_mk
   exact (measurable_const.add ((EuclideanSpace.proj j).continuous.measurable.comp
-    measurable_subtype_coe)).div_const 2
+    measurable_subtypeVal)).div_const 2
 
 /-- Independently round each coordinate to a sign with the same mean. -/
 def vectorCubeRoundingKernel (d : ℕ) : Kernel (VectorCubeRecord d) (VectorSignRecord d) where
@@ -39,7 +39,7 @@ def vectorCubeRoundingKernel (d : ℕ) : Kernel (VectorCubeRecord d) (VectorSign
     apply Finset.measurable_prod Finset.univ
     intro j _
     simp only [bernoulliMeasure_apply _ (measurableSet_singleton _)]
-    have h := measurable_subtype_coe.comp (vectorCubeSignProbability_measurable j)
+    have h := measurable_subtypeVal.comp (vectorCubeSignProbability_measurable j)
     cases y j
     · simp only [Set.mem_singleton_iff, if_true]
       have hm := ENNReal.measurable_ofReal.comp (measurable_const (a := (1 : ℝ)).sub h)
@@ -134,7 +134,7 @@ private theorem vectorCubeRounding_mean (P : Measure (VectorCubeRecord d)) [IsPr
     (∫ z, vectorSignRecordValue z ∂(vectorCubeRoundingKernel d ∘ₘ P)) =
       ∫ x, x.val ∂P := by
   have hB : Integrable (fun x : VectorCubeRecord d => x.val) P :=
-    Integrable.of_bound measurable_subtype_coe.aestronglyMeasurable (Real.sqrt d)
+    Integrable.of_bound measurable_subtypeVal.aestronglyMeasurable (Real.sqrt d)
       (Filter.Eventually.of_forall vectorCubeRecord_norm_le)
   have hQ : Integrable (vectorSignRecordValue (d := d)) (vectorCubeRoundingKernel d ∘ₘ P) :=
     Integrable.of_finite

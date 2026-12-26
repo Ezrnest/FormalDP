@@ -138,12 +138,11 @@ theorem vectorSignColumnCounts_productLaw (t : Fin d → ℝ) (ht : ∀ j, |t j|
   have hcol : vectorScoreColumnsKernel d n t =
       Measure.pi (fun j : Fin d => bernoulliSampleLaw n (bernoulliSignParameter (t j) (ht j))) := by
     change (Measure.pi fun j : Fin d => iidLaw (bernoulliSignLaw (max (-1) (min 1 (t j))) _) n) = _
-    congr 1
+    apply congrArg Measure.pi
     funext j
     have he : max (-1) (min 1 (t j)) = t j := by
       rw [min_eq_right (abs_le.mp (ht j)).2, max_eq_right (abs_le.mp (ht j)).1]
-    unfold bernoulliSampleLaw bernoulliSignLaw
-    congr 2
+    apply congrArg (fun p => iidLaw (bernoulliMeasure true false p) n)
     apply Subtype.ext
     change (1 + max (-1) (min 1 (t j))) / 2 = (1 + t j) / 2
     rw [he]
@@ -153,7 +152,7 @@ theorem vectorSignColumnCounts_productLaw (t : Fin d → ℝ) (ht : ∀ j, |t j|
     vectorScoreRowsKernel_map_columns d n t, hcol]
   letI (j : Fin d) : IsProbabilityMeasure
       ((bernoulliSampleLaw n (bernoulliSignParameter (t j) (ht j))).map bernoulliPositiveCount) :=
-    Measure.isProbabilityMeasure_map (measurable_of_finite _).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (measurable_of_finite _).aemeasurable).mpr inferInstance
   exact Measure.pi_map_pi (fun _ => (measurable_of_finite _).aemeasurable)
 
 /-- The private output law at a product sign population for the original
@@ -231,7 +230,7 @@ theorem vectorSignProductReleaseLaw_localPrivacy (hn : 0 < n)
   have hl := lintegral_mono_ae (μ := Γ) (hΓ.mono fun z hz =>
     vectorSignMeanChannel_countPrivacy hn M K hK hε hδ hM (f z) (g z) hz A hA)
   have hm : Measurable (fun z => K (vectorSignMeanOfCounts (g z)) A) := measurable_of_finite _
-  rw [lintegral_add_left (measurable_const.mul hm), lintegral_const_mul _ hm,
+  rw [lintegral_add_left (measurable_const.fun_mul hm), lintegral_const_mul _ hm,
     lintegral_const, measure_univ, mul_one] at hl
   exact hl
 

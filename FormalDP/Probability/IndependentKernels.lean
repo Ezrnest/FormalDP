@@ -130,16 +130,16 @@ theorem disintegrate_pi (f : ∀ i, D i → X i) (hf : ∀ i, Measurable (f i)) 
   let R (i) := condDistrib id (f i) (ν i)
   let μ (i) := (ν i).map (f i)
   letI (i : ι) : IsProbabilityMeasure (μ i) :=
-    Measure.isProbabilityMeasure_map (hf i).aemeasurable
+    inferInstance
   have he (i) : μ i ⊗ₘ R i = (ν i).map (fun x => (f i x,x)) :=
-    compProd_map_condDistrib measurable_id.aemeasurable
+    compProd_map_condDistrib (hf i).aemeasurable measurable_id.aemeasurable
   let φ := fun z : (∀ i, X i) × (∀ i, D i) => fun i => (z.1 i,z.2 i)
   let ψ := fun z : ∀ i, X i × D i => (fun i => (z i).1,fun i => (z i).2)
   have hφ : Measurable φ := by unfold φ; fun_prop
   have hψ : Measurable ψ := by unfold ψ; fun_prop
   have hf' (i) : Measurable (fun x => (f i x,x)) := (hf i).prodMk measurable_id
   haveI hp (i : ι) : IsProbabilityMeasure ((ν i).map (fun x => (f i x,x))) :=
-    Measure.isProbabilityMeasure_map (hf' i).aemeasurable
+    inferInstance
   have hh : (Measure.pi μ ⊗ₘ localKernels R).map φ =
       (Measure.pi ν).map (fun x i => (f i (x i), x i)) := by
     rw [show (Measure.pi μ ⊗ₘ localKernels R).map φ = _ from compProd_pi μ R,
@@ -148,7 +148,7 @@ theorem disintegrate_pi (f : ∀ i, D i → X i) (hf : ∀ i, Measurable (f i)) 
   have hx := congrArg (Measure.map ψ) hh
   rw [Measure.map_map hψ hφ, show ψ ∘ φ = id from rfl, Measure.map_id,
     Measure.map_map hψ (show Measurable (fun x : ∀ i, D i => fun i => (f i (x i), x i)) from
-      measurable_pi_lambda _ fun i => (hf' i).comp (measurable_pi_apply i))] at hx
+      Measurable.of_eval fun i => (hf' i).comp (measurable_pi_apply i))] at hx
   exact hx.symm
 
 end LocalKernels

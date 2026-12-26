@@ -33,7 +33,6 @@ theorem binomialThreeQueryExtension_integral (q : Fin 4 → ℝ) :
   rw [binomialThreeCenter_integral]
   norm_num [binomialThreeQueryExtension]
   ring_nf
-  rfl
 
 theorem binomialThreeQueryExtension_secondMoment (q : Fin 4 → ℝ) :
     (∫ x, (binomialThreeQueryExtension q x)^2 ∂binomialThreeCenterLaw) =
@@ -41,7 +40,6 @@ theorem binomialThreeQueryExtension_secondMoment (q : Fin 4 → ℝ) :
   rw [binomialThreeCenter_integral]
   norm_num [binomialThreeQueryExtension]
   ring_nf
-  rfl
 
 theorem binomialThreeQueryExtension_response (q : Fin 4 → ℝ) :
     (∫ x, binomialThreeScoreValue x * binomialThreeQueryExtension q x
@@ -49,7 +47,6 @@ theorem binomialThreeQueryExtension_response (q : Fin 4 → ℝ) :
   rw [binomialThreeCenter_integral]
   norm_num [binomialThreeQueryExtension, binomialThreeScoreValue]
   ring_nf
-  rfl
 
 theorem binomialThreeQuery_centered (a : ℝ) :
     (∫ x, binomialThreeQuery a x ∂binomialThreeCenterLaw) = 0 := by

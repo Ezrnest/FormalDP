@@ -121,14 +121,14 @@ def version (θ : E p) (y : Y) :=
 
 theorem version_eq {θ : E p} (hθ : θ ∈ Θ) {y : Y} (hy : y ∈ M.region) :
     M.version θ y = M.density θ y := by
-  rw [version, if_pos hθ, Set.indicator_of_mem hy]
+  rw [version, ite_eq_left hθ, Set.indicator_of_mem hy]
 
 theorem version_ae :
     ∀ᵐ y ∂M.ref, ∀ θ ∈ Θ, M.version θ y = M.density θ y := by
   filter_upwards [M.zero_off_region] with y hy θ hθ
   by_cases hx : y ∈ M.region
   · exact M.version_eq hθ hx
-  rw [version, if_pos hθ, Set.indicator_of_notMem hx, hy hx θ hθ]
+  rw [version, ite_eq_left hθ, Set.indicator_of_notMem hx, hy hx θ hθ]
 
 theorem version_smooth (y : Y) :
     ContDiffOn ℝ 1 (fun θ => (M.version θ y : ℝ)) Θ := by
@@ -144,14 +144,14 @@ theorem version_measurable (hΘ : MeasurableSet Θ) :
   have hc (y) : Continuous (fun t => f t y) :=
     continuousOn_iff_continuous_restrict.mp (M.version_smooth y).continuousOn
   have hm (t : Θ) : Measurable (f t) := by
-    simp only [f, version, if_pos t.property]
+    simp only [f, version, ite_eq_left t.property]
     exact ((M.measurable t t.property).indicator M.measurableSet_region).coe_nnreal_real
   have hh := measurable_uncurry_of_continuous_of_measurable (u := f) hc hm
   apply measurable_coe_nnreal_real_iff.mp
   apply measurable_of_restrict_of_restrict_compl (s := U) (measurable_fst hΘ)
   · let g : U → Θ := fun z => ⟨z.val.1,z.property⟩
-    have hg : Measurable g := (measurable_fst.comp measurable_subtype_coe).subtype_mk
-    exact hh.comp (hg.prodMk (measurable_snd.comp measurable_subtype_coe))
+    have hg : Measurable g := (measurable_fst.comp measurable_subtypeVal).subtype_mk
+    exact hh.comp (hg.prodMk (measurable_snd.comp measurable_subtypeVal))
   · convert! (measurable_const (a := (0 : ℝ))) using 1
     funext z
     have hx : z.val.1 ∉ Θ := z.property

@@ -24,7 +24,7 @@ theorem capped_ofReal {r v s : ℝ} (hv : 0 < v) (hs : 0 ≤ s) :
   rcases hs.eq_or_lt with he | hp
   · subst s
     simp [capped, ENNReal.div_zero (ENNReal.ofReal_pos.mpr hv).ne']
-  · rw [capped, if_neg hp.ne', ENNReal.ofReal_min, ENNReal.ofReal_div_of_pos hp]
+  · rw [capped, ite_eq_right hp.ne', ENNReal.ofReal_min, ENNReal.ofReal_div_of_pos hp]
 
 theorem capped_le (r v s : ℝ) : capped r v s ≤ r := by
   unfold capped
@@ -35,7 +35,7 @@ theorem capped_le (r v s : ℝ) : capped r v s ≤ r := by
 theorem capped_mul_le {r v s : ℝ} (hv : 0 ≤ v) (hs : 0 ≤ s) : capped r v s * s ≤ v := by
   rcases hs.eq_or_lt with he | hp
   · simpa only [← he, mul_zero] using hv
-  · rw [capped, if_neg hp.ne']
+  · rw [capped, ite_eq_right hp.ne']
     exact (le_div_iff₀ hp).mp (min_le_right _ _)
 
 theorem capped_nonneg {r v s : ℝ} (hr : 0 ≤ r) (hv : 0 ≤ v) (hs : 0 ≤ s) :

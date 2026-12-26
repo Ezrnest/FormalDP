@@ -219,7 +219,7 @@ theorem sampling_regression_residual (s : Score μ p) (Φ : UnitDiameterStatisti
   have hs := s.memLp.inner_const (𝕜 := ℝ) h
   have hv := (centeredStatistic_memLp (μ := μ) Φ).inner_const (𝕜 := ℝ) u
   have hx : Integrable (fun x => ⟪s.toFun x, h⟫ * ⟪centeredStatistic Φ μ x, u⟫) μ :=
-    memLp_one_iff_integrable.mp (hv.mul hs)
+    memLp_one_iff_integrable.mp (hs.mul hv)
   have heq : (fun x => (⟪s.toFun x, h⟫ - ⟪centeredStatistic Φ μ x, u⟫) ^ 2) =
       (fun x => ⟪s.toFun x, h⟫ ^ 2 -
         2 * (⟪s.toFun x, h⟫ * ⟪centeredStatistic Φ μ x, u⟫) +
@@ -285,9 +285,9 @@ theorem sampling_normal_equation_residual_orthogonal (s : Score μ p) (Φ : Unit
   have hu' := (centeredStatistic_memLp (μ := μ) Φ).inner_const (𝕜 := ℝ) u
   have hv := (centeredStatistic_memLp (μ := μ) Φ).inner_const (𝕜 := ℝ) v
   have h₁ : Integrable (fun x => ⟪s.toFun x, h⟫ * ⟪centeredStatistic Φ μ x, v⟫) μ :=
-    memLp_one_iff_integrable.mp (hv.mul hs)
+    memLp_one_iff_integrable.mp (hs.mul hv)
   have h₂ : Integrable (fun x => ⟪centeredStatistic Φ μ x, u⟫ *
-      ⟪centeredStatistic Φ μ x, v⟫) μ := memLp_one_iff_integrable.mp (hv.mul hu')
+      ⟪centeredStatistic Φ μ x, v⟫) μ := memLp_one_iff_integrable.mp (hu'.mul hv)
   simp only [sub_mul]
   rw [integral_sub h₁ h₂, statistic_score_cross_moment, statisticCovariance_bilinear, hu, sub_self]
 end FormalDP
@@ -336,9 +336,9 @@ theorem statisticCovarianceMatrix_comap (Φ : UnitDiameterStatistic C (E d)) (f 
   unfold centeredStatistic
   rw [Φ.comap_integral f hf P]
   exact (integral_map hf.aemeasurable
-    (((Φ.measurable_toFun.stronglyMeasurable.sub stronglyMeasurable_const).inner
-      stronglyMeasurable_const).smul
-        (Φ.measurable_toFun.stronglyMeasurable.sub stronglyMeasurable_const)).aestronglyMeasurable).symm
+    (((Φ.measurable_toFun.stronglyMeasurable.fun_sub stronglyMeasurable_const).inner (𝕜 := ℝ)
+      stronglyMeasurable_const).fun_smul
+        (Φ.measurable_toFun.stronglyMeasurable.fun_sub stronglyMeasurable_const)).aestronglyMeasurable).symm
 
 end FormalDP
 end
@@ -377,7 +377,7 @@ theorem normalizedScoreStatistic_ae_eq (s : Score μ p) {R : ℝ} (hR : 0 < R)
   filter_upwards [s.memLp.aestronglyMeasurable.ae_eq_mk, hb] with x hx hbound
   change (if ‖s.memLp.aestronglyMeasurable.mk s.toFun x‖ ≤ R then
     (2 * R)⁻¹ • s.memLp.aestronglyMeasurable.mk s.toFun x else 0) = _
-  rw [← hx, if_pos hbound]
+  rw [← hx, ite_eq_left hbound]
 
 theorem normalizedScoreStatistic_integral (s : Score μ p) {R : ℝ} (hR : 0 < R)
     (hb : ∀ᵐ x ∂μ, ‖s.toFun x‖ ≤ R) :

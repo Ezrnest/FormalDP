@@ -94,7 +94,7 @@ theorem countProfileReach_bool_shortest
         CountProfileReach u v m := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro u v huv
         by_cases hlt : u.val true < v.val true
         · have hle : u.val true ≤ v.val true := le_of_lt hlt

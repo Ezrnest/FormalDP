@@ -543,7 +543,7 @@ theorem targetEfficiencyConstant_continuousOn
   have hd := ((hψ.continuousOn_fderiv_of_isOpen hN (by norm_num)) θ.val
     (hKN hθ)).continuousAt (hN.mem_nhds (hKN hθ))
   have hB : ContinuousAt (fun t : U => fderiv ℝ ψ t.val) θ :=
-    hd.comp (f := Subtype.val) continuous_subtype_val.continuousAt
+    hd.comp (f := Subtype.val) continuous_subtypeVal.continuousAt
   have hp : ContinuousAt (fun t : U => pullbackWeight (fderiv ℝ ψ t.val) L) θ := by
     convert! (continuous_pullbackWeight (p := p) (m := d)).continuousAt.comp
       (f := fun t : U => (fderiv ℝ ψ t.val,L)) (hB.prodMk continuousAt_const) using 1

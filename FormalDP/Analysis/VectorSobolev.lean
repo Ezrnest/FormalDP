@@ -29,7 +29,7 @@ theorem point_map (d : ℕ) :
   let S := {z : Point d | ∀ i, z i ∈ unitInterval}
   have hS : MeasurableSet S := by
     unfold S
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact MeasurableSet.iInter fun i =>
       measurableSet_Icc.preimage (PiLp.continuous_apply _ _ i).measurable
   have ht := PiLp.volume_preserving_toLp (Fin d)
@@ -96,7 +96,7 @@ theorem vectorSeminorm_one (α : ℝ) {f : Box d → ℝ} (hf : Measurable f) :
   have hm : Measurable (fun h : Point d => vectorDifference h f 1 x) :=
     (vectorDifference_measurable hf 1).comp (measurable_id.prodMk (measurable_const (a := x)))
   rw [← displacement_map x, lintegral_map (by fun_prop)
-    ((point_continuous d).measurable.sub measurable_const)]
+    ((point_continuous d).measurable.fun_sub measurable_const)]
   simp only [vectorDifference,vectorShift_sub]
 
 variable {m : ℕ} {α N : ℝ}
@@ -136,7 +136,7 @@ theorem vectorNormSq_le (hd : 0 < d) (hp : 0 < p) (hα : 0 < α) (hm : α < m)
     ring
   have hW : 0 ≤ ∑ r, (a r)^2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hC := vectorCost_nonneg hα hm
-  have hi := ((planeSeries_continuous j φ a).pow 2).integrable_of_hasCompactSupport
+  have hi := ((planeSeries_continuous j φ a).fun_pow 2).integrable_of_hasCompactSupport
     (μ := uniform d) (HasCompactSupport.of_compactSpace _)
   rw [vectorNormSq, ← ofReal_integral_eq_lintegral_ofReal hi
     (Filter.Eventually.of_forall fun x => sq_nonneg _), planeSeries_norm_sq hd, ← he,

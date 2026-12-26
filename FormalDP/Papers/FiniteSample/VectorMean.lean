@@ -206,7 +206,7 @@ theorem vectorMeanMinimaxRisk_scaled_embedding {Y : Type*} [MeasurableSpace Y]
     {s ε δ : ℝ} (hs : 0 < s) (hfg : ∀ x, g (u x) = s • f x)
     (hε : 0 ≤ ε) (hδ : 0 ≤ δ) :
     ENNReal.ofReal (s ^ 2) * vectorMeanMinimaxRisk f n ε δ ≤ vectorMeanMinimaxRisk g n ε δ := by
-  let e (P : ProbabilityMeasure X) := P.map hu.aemeasurable
+  let e (P : ProbabilityMeasure X) := P.map u
   have hmap (P : ProbabilityMeasure X) : (P : Measure X).map u = (e P : Measure Y) := rfl
   have htarget (P : ProbabilityMeasure X) :
       (∫ y, g y ∂(e P : Measure Y)) = s • ∫ x, f x ∂(P : Measure X) := by
@@ -230,7 +230,7 @@ theorem vectorSignMinimaxRisk_le_cube (d n : ℕ) {ε δ : ℝ} (hε : 0 ≤ ε)
     ⟨vectorSignRecordValue x, fun j => (vectorSignRecordValue_abs x j).le⟩
   simpa [vectorSignMinimaxRisk, vectorCubeMinimaxRisk] using
     vectorMeanMinimaxRisk_scaled_embedding (n := n) vectorSignRecordValue Subtype.val
-      measurable_subtype_coe u (measurable_of_finite u) zero_lt_one (fun x => by simp [u]) hε hδ
+      measurable_subtypeVal u (measurable_of_finite u) zero_lt_one (fun x => by simp [u]) hε hδ
 
 /-- Scaling sign vectors by `1/√d` embeds them in the full unit-ball experiment. -/
 theorem vectorSignMinimaxRisk_scaled_le_ball (d n : ℕ) (hd : 0 < d)
@@ -243,7 +243,7 @@ theorem vectorSignMinimaxRisk_scaled_le_ball (d n : ℕ) (hd : 0 < d)
     rw [norm_smul, vectorSignRecordValue_norm, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr hs.le)]
     exact (inv_mul_cancel₀ hs.ne').le⟩
   have h := vectorMeanMinimaxRisk_scaled_embedding (n := n) vectorSignRecordValue Subtype.val
-    measurable_subtype_coe u (measurable_of_finite u) (inv_pos.mpr hs) (fun _ => rfl) hε hδ
+    measurable_subtypeVal u (measurable_of_finite u) (inv_pos.mpr hs) (fun _ => rfl) hε hδ
   have hscale : ENNReal.ofReal (s ^ 2) = (d : ℝ≥0∞)⁻¹ := by
     rw [show s ^ 2 = (d : ℝ)⁻¹ by dsimp [s]; rw [inv_pow, Real.sq_sqrt hdR.le],
       ENNReal.ofReal_inv_of_pos hdR, ENNReal.ofReal_natCast]
@@ -316,7 +316,7 @@ private theorem vectorAntipodalLaw_sampleTV [MeasurableSingletonClass X]
   let a (b : Bool) := if b then u else v
   have ha : Measurable a := measurable_of_finite a
   let A (S : Dataset Bool n) : Dataset X n := fun i => a (S i)
-  have hA : Measurable A := measurable_pi_lambda _ (fun i => ha.comp (measurable_pi_apply i))
+  have hA : Measurable A := Measurable.of_eval (fun i => ha.comp (measurable_pi_apply i))
   have hmap (q : ℝ) (hq : |q| ≤ 1) :
       (iidLaw (bernoulliSignLaw q hq) n).map A =
         iidLaw (vectorAntipodalLaw u v q hq : Measure X) n := by
@@ -328,9 +328,9 @@ private theorem vectorAntipodalLaw_sampleTV [MeasurableSingletonClass X]
   have hp : |t| ≤ 1 := by rw [abs_of_nonneg ht]; linarith
   have hq : |-t| ≤ 1 := by rwa [abs_neg]
   letI : IsProbabilityMeasure ((iidLaw (bernoulliSignLaw t hp) n).map A) :=
-    Measure.isProbabilityMeasure_map hA.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hA.aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure ((iidLaw (bernoulliSignLaw (-t) hq) n).map A) :=
-    Measure.isProbabilityMeasure_map hA.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hA.aemeasurable).mpr inferInstance
   rw [probabilityTV_congr_measure (hmap t hp).symm (hmap (-t) hq).symm]
   exact (probabilityTV_map_le _ _ _ hA).trans (bernoulliSignLaw_iidTV_le t ht ht1 n)
 
@@ -430,9 +430,9 @@ theorem vectorMeanMinimaxRisk_transport_lower [MeasurableSingletonClass X]
     let g (S : Dataset X 1) := S 0
     have hm : Measurable g := measurable_pi_apply 0
     letI : IsProbabilityMeasure ((iidLaw (P : Measure X) 1).map g) :=
-      Measure.isProbabilityMeasure_map hm.aemeasurable
+      (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
     letI : IsProbabilityMeasure ((iidLaw (Q : Measure X) 1).map g) :=
-      Measure.isProbabilityMeasure_map hm.aemeasurable
+      (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
     have hg := probabilityTV_map_le (iidLaw (P : Measure X) 1)
       (iidLaw (Q : Measure X) 1) g hm
     rw [probabilityTV_congr_measure (iidLaw_coordinate _ (0 : Fin 1))

@@ -1,3 +1,4 @@
+import Mathlib.MeasureTheory.Order.Group.Lattice
 import Mathlib.Probability.Moments.Variance
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Algebra.Order.Chebyshev
@@ -272,7 +273,7 @@ private lemma integral_cellIf (f : X → Option (Fin d)) (hf : Measurable f)
         (P (f ⁻¹' {c})).toReal := by
     rw [Finset.sum_eq_single c]
     · simp
-    · intro b _ hb; rw [if_neg hb, zero_mul]
+    · intro b _ hb; rw [ite_eq_right hb, zero_mul]
     · intro hc; exact absurd (Finset.mem_univ c) hc
   rwa [hsum] at hle
 
@@ -327,8 +328,8 @@ private lemma integral_cellIf_sub_sq (f : X → Option (Fin d)) (hf : Measurable
       (1 - 2 * p c) * (if f x = c then (1 : ℝ) else 0) + (p c) ^ 2 := by
     intro x
     by_cases h : f x = c
-    · simp only [if_pos h]; ring
-    · simp only [if_neg h]; ring
+    · simp only [ite_eq_left h]; ring
+    · simp only [ite_eq_right h]; ring
   rw [integral_congr_ae (Filter.Eventually.of_forall hpt),
     integral_add ((integrable_cellIf f hf c (P := P)).const_mul _) (integrable_const _),
     integral_const_mul, integral_cellIf f hf c, integral_const, Measure.real_def,
@@ -358,9 +359,9 @@ private lemma variance_cellCountDev (f : X → Option (Fin d)) (hf : Measurable 
     filter_upwards with x
     rw [Real.norm_eq_abs]
     by_cases h : f x = c
-    · rw [if_pos h, abs_sub_le_iff]
+    · rw [ite_eq_left h, abs_sub_le_iff]
       constructor <;> nlinarith [le_abs_self (p c), neg_le_abs (p c)]
-    · rw [if_neg h, show (0 : ℝ) - p c = -(p c) from by ring, abs_neg]
+    · rw [ite_eq_right h, show (0 : ℝ) - p c = -(p c) from by ring, abs_neg]
       linarith [abs_nonneg (p c)]
   have hfe : (fun S : Dataset X n => ∑ i : Fin n,
         ((if f (S i) = c then (1 : ℝ) else 0) - p c)) =
@@ -470,7 +471,7 @@ theorem integral_histogramFluctuation_le (f : X → Option (Fin d)) (hf : Measur
   have hmeasP : Measurable fun S : Dataset X n =>
       (Fintype.card (Option (Fin d)) : ℝ) * ∑ c : Option (Fin d),
         ((histogramCellCount f S c : ℝ) - (n : ℝ) * p c) ^ 2 :=
-    measurable_const.mul (Finset.measurable_sum _ fun c _ =>
+    measurable_const.fun_mul (Finset.measurable_sum _ fun c _ =>
       ((measurable_histogramCellCount_coe f hf c).sub_const _).pow_const 2)
   have hIntP : Integrable (fun S : Dataset X n =>
       (Fintype.card (Option (Fin d)) : ℝ) * ∑ c : Option (Fin d),

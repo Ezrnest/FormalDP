@@ -36,7 +36,7 @@ def path (hc : Measurable c) (i : Fin m) : RegressionFunction μ where
   measurable := Measurable.ite (measurableSet_eq_fun hc (measurable_const (a := i)))
     (measurable_const.mul f.measurable) measurable_const
   memLp := by
-    have h := (f.memLp.const_mul (m:ℝ)).indicator (measurableSet_eq_fun hc (measurable_const (a := i)))
+    have h := (f.memLp.const_mul (m:ℝ)).indicator (measurableSet_eq_fun hc (measurable_const (a := i))).nullMeasurableSet
     convert! h using 1
     funext x
     by_cases hx : c x = i <;> simp [hx]

@@ -17,7 +17,7 @@ private abbrev SignData (d n : ℕ) := Dataset (VectorSignRecord d) n
 private def signRowKernel (p : T → (Fin n × Fin d) → ℝ) (hp : Measurable p) (i : Fin n) :
     Kernel T (VectorSignRecord d) :=
   (vectorScoreRowKernel d).comap (fun t j => p t (i, j))
-    (measurable_pi_lambda _ fun j => (measurable_pi_apply (i, j)).comp hp)
+    (Measurable.of_eval fun j => (measurable_pi_apply (i, j)).comp hp)
 
 private instance (p : T → (Fin n × Fin d) → ℝ) (hp : Measurable p) (i : Fin n) :
     IsMarkovKernel (signRowKernel p hp i) := by unfold signRowKernel; infer_instance
@@ -161,7 +161,7 @@ private theorem signSampleOperator_measurable (p : T → (Fin n × Fin d) → �
   have hc : Continuous e := e.toContinuousLinearEquiv.continuous
   have hD : Measurable (fun t : T => fun (i : Fin n) (j : Fin d) =>
       (if S i j then (1 : ℝ) else -1) - p t (i, j)) :=
-    measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j =>
+    Measurable.of_eval fun i => Measurable.of_eval fun j =>
       measurable_const.sub ((measurable_pi_apply (i, j)).comp hp)
   change Continuous (fun a : Fin n → Fin d → ℝ => e a) at hc
   exact hc.measurable.comp hD
@@ -352,7 +352,7 @@ private theorem signWeightedRowExperiment_integral_le
     let e (q : T × (VectorSignRecord d × Y)) : (Fin d → ℝ) × (VectorSignRecord d × E d) :=
       ((fun j => p q.1 (i, j)), (q.2.1, U (q.1, q.2.2)))
     have he : Measurable e := by
-      refine (measurable_pi_lambda _ fun j => ((measurable_pi_apply (i, j)).comp
+      refine (Measurable.of_eval fun j => ((measurable_pi_apply (i, j)).comp
         (hp.comp measurable_fst))).prodMk ?_
       exact (measurable_fst.comp measurable_snd).prodMk
         (hU.comp (measurable_fst.prodMk (measurable_snd.comp measurable_snd)))
@@ -409,7 +409,7 @@ private theorem signWeightedRowExperiment_integral_le
     rw [ofReal_integral_eq_lintegral_ofReal hAi (Filter.Eventually.of_forall fun _ => abs_nonneg _),
       ofReal_integral_eq_lintegral_ofReal hGi (Filter.Eventually.of_forall fun q => hG0 (f q))]
     refine signFresh_lintegral_le_output M ν p hp i
-      (fun q => ENNReal.ofReal |F i q|) ((hF i).abs.ennreal_ofReal)
+      (fun q => ENNReal.ofReal |F i q|) ((continuous_abs.measurable.comp (hF i)).ennreal_ofReal)
       (fun q => ENNReal.ofReal (G i q)) ((hG i).ennreal_ofReal) ?_
     intro t y
     let v := fun j : Fin d => p t (i, j)
@@ -455,7 +455,7 @@ private def gaussianTypePrior (d m n : ℕ) [NeZero m] : Measure (GaussianTypeCo
 
 private instance [NeZero m] : IsProbabilityMeasure (gaussianTypePrior d m n) := by
   haveI : IsProbabilityMeasure ((vectorScoreParameterLaw d).map (euclideanCoordinateEquiv d)) :=
-    Measure.isProbabilityMeasure_map (euclideanCoordinateEquiv d).measurable.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (euclideanCoordinateEquiv d).measurable.aemeasurable).mpr inferInstance
   unfold gaussianTypePrior
   infer_instance
 
@@ -467,7 +467,7 @@ private theorem gaussianTypeRowMeans_measurable :
   have htanh : Continuous Real.tanh := by
     rw [show Real.tanh = fun x => Real.sinh x / Real.cosh x from funext Real.tanh_eq_sinh_div_cosh]
     exact Real.continuous_sinh.div Real.continuous_cosh (fun x => (Real.cosh_pos x).ne')
-  exact measurable_pi_lambda _ fun i => htanh.measurable.comp
+  exact Measurable.of_eval fun i => htanh.measurable.comp
     ((measurable_pi_apply i).comp vectorTypeParameter_measurable)
 
 private def gaussianTypeReassociate (q : VectorGaussianSignOutcome d m n Y) :
@@ -631,7 +631,7 @@ theorem vectorGaussianSignExperiment_recordScore_le [NeZero m] (hd : 0 < d) (hn 
     let t (z : (L × SignData d n) × E d) : (Fin d → ℝ) × (VectorSignRecord d × E d) :=
       ((fun j => gaussianTypeRowMeans z.1.1 (i, j)), (z.1.2 i, v (g z)))
     have ht : Measurable t := by
-      refine (measurable_pi_lambda _ fun j => ((measurable_pi_apply (i, j)).comp
+      refine (Measurable.of_eval fun j => ((measurable_pi_apply (i, j)).comp
         (hp.comp (measurable_fst.comp measurable_fst)))).prodMk ?_
       exact (((measurable_pi_apply i).comp (measurable_snd.comp measurable_fst))).prodMk
         (hv.comp hg)

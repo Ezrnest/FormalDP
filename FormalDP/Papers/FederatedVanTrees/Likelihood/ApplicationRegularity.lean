@@ -101,7 +101,7 @@ theorem smoothRecords_joint : (F.smoothRecords h).JointScores := by
   intro i
   let G := RegularExperiment.independent (F i)
   refine ⟨fun θ => (G.score θ).toFun,
-    G.measurable_score.comp ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd),
+    G.measurable_score.comp ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd),
     fun θ => ?_⟩
   change _ =ᵐ[(RegularExperiment.site (F i) (h i)).law θ] _
   rw [RegularExperiment.site_law]

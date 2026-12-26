@@ -62,7 +62,7 @@ lemma measurable_carriedPrefix (j : ℕ) :
       (x (zeroIndex j)).1) := measurable_fst.comp (measurable_pi_apply (zeroIndex j))
   have hsecond : Measurable (fun x : (Π i : Finset.Iic j, carriedState (D := D) (Z := Z) i) ↦
       fun i ↦ (x i).2) :=
-    measurable_pi_lambda _ (fun i ↦ measurable_snd.comp (measurable_pi_apply i))
+    Measurable.of_eval (fun i ↦ measurable_snd.comp (measurable_pi_apply i))
   exact Measurable.prod (f := carriedPrefix (D := D) (Z := Z) j) hfirst hsecond
 
 def carriedStage (T : ConditionalTranscript (D := D) (Z := Z)) (j : ℕ) :
@@ -147,7 +147,7 @@ def dropDataset : (Π j, carriedState (D := D) (Z := Z) j) → Π j, Z j :=
 
 lemma measurable_dropDataset :
     Measurable (dropDataset (D := D) (Z := Z)) := by
-  exact measurable_pi_lambda _ (fun j ↦ measurable_snd.comp (measurable_pi_apply j))
+  exact Measurable.of_eval (fun j ↦ measurable_snd.comp (measurable_pi_apply j))
 def fullKernel (T : ConditionalTranscript (D := D) (Z := Z)) : Kernel D (Π j, Z j) :=
   (carriedTrajectory T).map (dropDataset (D := D) (Z := Z))
 
@@ -173,7 +173,7 @@ def dropPrefix (k : ℕ) :
   fun x i ↦ (x i).2
 
 lemma measurable_dropPrefix (k : ℕ) : Measurable (dropPrefix (D := D) (Z := Z) k) := by
-  exact measurable_pi_lambda _ (fun i ↦ measurable_snd.comp (measurable_pi_apply i))
+  exact Measurable.of_eval (fun i ↦ measurable_snd.comp (measurable_pi_apply i))
 
 omit [MeasurableSpace D] [(j : ℕ) → MeasurableSpace (Z j)] in
 lemma dropPrefix_comp_frestrictLe (k : ℕ) :

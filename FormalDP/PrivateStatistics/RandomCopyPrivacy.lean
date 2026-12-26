@@ -95,7 +95,7 @@ theorem IsApproxDP.changeCount_real_le_of_le (M : Mechanism X Y n) {ε δ : ℝ}
     ← ENNReal.ofReal_mul (Real.exp_pos _).le,
     ← ENNReal.ofReal_add hfirst hsecond] at h
   have hreal := (ENNReal.ofReal_le_ofReal_iff (add_nonneg hfirst hsecond)).1 h
-  rw [if_neg hpos.ne']
+  rw [ite_eq_right hpos.ne']
   convert hreal using 1
   ring
 

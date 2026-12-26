@@ -72,7 +72,7 @@ theorem dpFiniteBudgetNormalizedNoise_isApproxDP_of_gamma_sensitivity
     simpa [dpFiniteBudgetNormalizedNoise, he, dpPureLaplaceNormalizedNoise] using
       dpPureLaplaceNormalizedNoise_isApproxDP_of_sensitivity hep q hq hsens
   have hdp : 0 < δ := lt_of_le_of_ne hδ (Ne.symm hd)
-  simp only [dpFiniteBudgetNormalizedNoise, dif_neg he, dif_neg hd]
+  simp only [dpFiniteBudgetNormalizedNoise, dite_eq_right he, dite_eq_right hd]
   rw [dpTruncatedLaplaceNormalizedNoise_mechanism_eq_postprocess hep hdp q hq]
   apply IsApproxDP.postprocess
   apply isApproxDP_truncatedLaplaceRelease_of_dpRadius_unit _ _ hep hdp hdlt
@@ -111,7 +111,7 @@ theorem dpFiniteBudgetQueryMechanism_isApproxDP
     IsApproxDP (dpFiniteBudgetQueryMechanism q hq ε δ hε hδ) ε δ := by
   by_cases hg : dpGamma ε δ = 0
   · simpa [dpFiniteBudgetQueryMechanism, hg] using isApproxDP_constant (X := X) (n := n) (0 : ℝ) ε δ hε hδ
-  simp only [dpFiniteBudgetQueryMechanism, if_neg hg]
+  simp only [dpFiniteBudgetQueryMechanism, ite_eq_right hg]
   apply IsApproxDP.postprocess
   apply dpFiniteBudgetNormalizedNoise_isApproxDP_of_gamma_sensitivity hε hδ hg
     (fun S => dpGamma ε δ * q S) (hq.const_mul (dpGamma ε δ))
@@ -126,7 +126,7 @@ theorem dpFiniteBudgetQueryMechanism_apply
     (S : Dataset X n) :
     (dpFiniteBudgetQueryMechanism q hq ε δ hε hδ).kernel S =
       (dpFiniteBudgetRawNoiseLaw ε δ hε hδ).map (fun z => q S + z) := by
-  simp only [dpFiniteBudgetQueryMechanism, if_neg hg]
+  simp only [dpFiniteBudgetQueryMechanism, ite_eq_right hg]
   rw [Mechanism.postprocess_apply, FiniteDimensionalCenteredNoise.mechanism_apply,
     FiniteDimensionalCenteredNoise.noiseKernel_apply, FiniteDimensionalCenteredNoise.translatedLaw,
     dpFiniteBudgetRawNoiseLaw, Measure.map_map (by fun_prop) (by fun_prop),

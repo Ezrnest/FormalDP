@@ -89,7 +89,7 @@ theorem centerReadoutGaussianLaw_coordinate_mean (i : Fin m) :
 theorem centerReadoutGaussianLaw_coordinate_secondMoment (i : Fin m) :
     (∫ x, (x i)^2 ∂D.centerReadoutGaussianLaw) = 1 / (4 * D.weight i) := by
   have h2 : MemLp (fun x : E m => x i) 2 D.centerReadoutGaussianLaw :=
-    IsGaussian.memLp_two_fun_id.eval_piLp i
+    (IsGaussian.memLp_two_fun_id (μ := D.centerReadoutGaussianLaw)).eval_piLp i
   have hc := D.centerReadoutGaussianLaw_covariance i i
   rw [covariance_eq_sub h2 h2, D.centerReadoutGaussianLaw_coordinate_mean] at hc
   simpa [centerReadoutCovariance, pow_two] using hc
@@ -98,7 +98,7 @@ theorem centerReadoutGaussianLaw_coordinate_lintegral (i : Fin m) :
     (∫⁻ x, ENNReal.ofReal ((x i)^2) ∂D.centerReadoutGaussianLaw) =
       ENNReal.ofReal (1 / (4 * D.weight i)) := by
   have h2 : MemLp (fun x : E m => x i) 2 D.centerReadoutGaussianLaw :=
-    IsGaussian.memLp_two_fun_id.eval_piLp i
+    (IsGaussian.memLp_two_fun_id (μ := D.centerReadoutGaussianLaw)).eval_piLp i
   rw [← ofReal_integral_eq_lintegral_ofReal h2.integrable_sq
     (Filter.Eventually.of_forall (fun x => sq_nonneg (x i))),
     D.centerReadoutGaussianLaw_coordinate_secondMoment]

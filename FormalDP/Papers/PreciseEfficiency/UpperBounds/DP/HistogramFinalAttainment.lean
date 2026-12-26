@@ -102,7 +102,7 @@ theorem measurable_quadraticLoss_readoutClip (W : E d →L[ℝ] E d) (J : E p �
     Measurable (fun z : E d => quadraticLoss W (J u)
       (weightedRadialClip W 0 ρ (r⁻¹ • z))) :=
   (measurable_quadraticLoss W (J u)).comp
-    ((weightedRadialClip_measurable W 0 ρ).comp (measurable_const.smul measurable_id))
+    ((weightedRadialClip_measurable W 0 ρ).comp (measurable_const.fun_smul measurable_id))
 
 /-- **The `href` slot of `histogramTargetReconstruction_limsup_le`.**  A
 `limsup` bound on the window-uniform profile risks of the pushed-forward query
@@ -212,7 +212,7 @@ theorem estimatorRisk_limsup_le_of_slowDiagonal_tangentL1
       halfTangentCoordinate (G n u ω) (hGint n u ω) (hGm n u ω)))).bind K.kernel)
     (fun n ω => weightedRadialClip W 0 (readoutRadius J W K₀ * R n) ((r n)⁻¹ • ω))
     (fun n => (weightedRadialClip_measurable W 0 _).comp
-      (measurable_const.smul measurable_id))
+      (measurable_const.fun_smul measurable_id))
     θ₀ ψ J τ (fun _ => K₀) _ gap hgap_nn hgap0 htarget hpr
 
 /-! ## The growing window `R_n K₀`
@@ -415,7 +415,7 @@ theorem histogramProfileEstimator_windowRisk_limsup_le
   have htrue := histogramTargetReconstruction_limsup_le_of_uniform hW ν
     (fun n z => weightedRadialClip W 0 (readoutRadius J W K₀ * R n) ((r n)⁻¹ • z))
     (fun n => (weightedRadialClip_measurable W 0 _).comp
-      (measurable_const.smul measurable_id)) θ₀ ψ J τ T _ htarget href
+      (measurable_const.fun_smul measurable_id)) θ₀ ψ J τ T _ htarget href
   simp_rw [quadraticLoss_smul_add] at htrue
   refine le_trans (le_of_eq (Filter.limsup_congr ?_)) htrue
   filter_upwards [hτ.eventually_gt_atTop 0] with n hn
@@ -582,7 +582,7 @@ theorem exists_kernel_estimatorRisk_limsup_le
       halfTangentCoordinate (G n u ω) (hGint n u ω) (hGm n u ω)))).bind K.kernel)
     (fun n ω => weightedRadialClip W 0 (readoutRadius J W K₀ * R n) ((r n)⁻¹ • ω))
     (fun n => (weightedRadialClip_measurable W 0 _).comp
-      (measurable_const.smul measurable_id))
+      (measurable_const.fun_smul measurable_id))
     θ₀ ψ J τ T _ htarget
     (windowRisk_limsup_le_of_slowDiagonal_tangentL1 hκ hκ1 K s (fun h => J h) W hW
       hbdd hK₀ T P G hGint hGm hGmeas hSint hSm r R x c hrpos hr hR hwin

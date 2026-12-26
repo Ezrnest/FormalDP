@@ -95,7 +95,7 @@ theorem exists_contraction_factor (A : E p →L[ℝ] H) (B : E p →L[ℝ] K)
   have hL (x : E p) : L ⟨A x, ⟨x, rfl⟩⟩ = B x := by
     change ((LinearMap.ker A.toLinearMap).liftQ B.toLinearMap hker)
       (A.toLinearMap.quotKerEquivRange.symm ⟨A.toLinearMap x, ⟨x, rfl⟩⟩) = _
-    rw [A.toLinearMap.quotKerEquivRange_symm_apply_image x]
+    rw [A.toLinearMap.quotKerEquivRange_symm_apply_image x ⟨x, rfl⟩]
     rfl
   let C := LinearMap.toContinuousLinearMap L
   have hC : ‖C‖ ≤ 1 := by

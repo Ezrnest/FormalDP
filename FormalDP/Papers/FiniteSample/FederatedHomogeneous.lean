@@ -25,7 +25,7 @@ private theorem homogeneousCappedRadius_additive_sq {ι : Type*} [Fintype ι] [N
       if w = 0 ∨ a = 0 then h ^ 2 else
         min (h ^ 2) (max ((Fintype.card ι : ℝ) * w)⁻¹ (((Fintype.card ι : ℝ) * a)⁻¹ ^ 2)) := by
   by_cases hz : w = 0 ∨ a = 0
-  · rw [if_pos hz, federatedCappedRadius,
+  · rw [ite_eq_left hz, federatedCappedRadius,
       federatedRateThreshold_eq_top_of_zero (ι := ι) 0 (fun _ => w) (fun _ => a)]
     · simp [ENNReal.toReal_ofReal hh]
     · intro t ht
@@ -33,7 +33,7 @@ private theorem homogeneousCappedRadius_additive_sq {ι : Type*} [Fintype ι] [N
       rcases hz with hw0 | ha0
       · simp [hw0, min_eq_left (show 0 ≤ (Fintype.card ι : ℝ) * a * t by positivity)]
       · simp [ha0, min_eq_right (show 0 ≤ (Fintype.card ι : ℝ) * w * t ^ 2 by positivity)]
-  · rw [if_neg hz]
+  · rw [ite_eq_right hz]
     have hw' : 0 < w := lt_of_le_of_ne hw (Ne.symm fun h => hz (.inl h))
     have ha' : 0 < a := lt_of_le_of_ne ha (Ne.symm fun h => hz (.inr h))
     let m := (Fintype.card ι : ℝ)
@@ -303,12 +303,12 @@ theorem federatedHomogeneousBalancedRate_compare {m n : ℕ} (hm : 0 < m) (hn : 
   have heAdd : federatedHomogeneousRate m n 0 δ h = min (h ^ 2) Z := by
     dsimp only [federatedHomogeneousRate]
     rw [show federatedMultiplicativeWeight n 0 = 0 by simp [federatedMultiplicativeWeight],
-      if_pos rfl, if_neg (show ¬(w = 0 ∨ a = 0) from not_or.mpr ⟨hw.ne', ha.ne'⟩)]
+      ite_eq_left rfl, ite_eq_right (show ¬(w = 0 ∨ a = 0) from not_or.mpr ⟨hw.ne', ha.ne'⟩)]
     change min (h ^ 2) (min (h ^ 2) Z) = min (h ^ 2) Z
     exact min_eq_right (min_le_left _ _)
   have heSum : federatedHomogeneousBalancedRate m n δ h = min (h ^ 2) S := by
     unfold federatedHomogeneousBalancedRate
-    rw [if_neg hd0]
+    rw [ite_eq_right hd0]
     have e : A = (m : ℝ) * n * δ := by unfold A a federatedTransportWeight; ring
     dsimp only [S, U, V]
     rw [e]
@@ -316,7 +316,7 @@ theorem federatedHomogeneousBalancedRate_compare {m n : ℕ} (hm : 0 < m) (hn : 
     by_cases hb0 : b = 0
     · have he : federatedHomogeneousRate m n ε δ h = min (h ^ 2) Z := by
         dsimp only [federatedHomogeneousRate]
-        rw [if_pos hb0, if_neg (show ¬(w = 0 ∨ a = 0) from not_or.mpr ⟨hw.ne', ha.ne'⟩)]
+        rw [ite_eq_left hb0, ite_eq_right (show ¬(w = 0 ∨ a = 0) from not_or.mpr ⟨hw.ne', ha.ne'⟩)]
         change min (h ^ 2) (min (h ^ 2) Z) = min (h ^ 2) Z
         exact min_eq_right (min_le_left _ _)
       rw [he]
@@ -344,7 +344,7 @@ theorem federatedHomogeneousBalancedRate_compare {m n : ℕ} (hm : 0 < m) (hn : 
         exact max_le (inv_le_mul_inv_of_le_mul hB hW hBW) (inv_le_mul_inv_of_le_mul hB (sq_pos_of_pos hA) hBA)
       unfold federatedHomogeneousRate
       dsimp only
-      rw [if_neg hb0, if_neg (show ¬(w = 0 ∨ a = 0) from not_or.mpr ⟨hw.ne', ha.ne'⟩)]
+      rw [ite_eq_right hb0, ite_eq_right (show ¬(w = 0 ∨ a = 0) from not_or.mpr ⟨hw.ne', ha.ne'⟩)]
       change min (h ^ 2) Z ≤ C * min (min (h ^ 2) B⁻¹) (min (h ^ 2) Z)
       rw [mul_min_of_nonneg _ _ (zero_le_one.trans hC)]
       apply le_min
@@ -446,22 +446,22 @@ theorem federatedHomogeneousBalancedRate_regimes {m n : ℕ}
       simpa only [one_mul] using mul_le_mul h1x h1 zero_le_one (zero_le_one.trans h1x)
     have hfs : f ≤ s := by rw [hf]; simpa only [div_one] using hdiv zero_lt_one hx h1
     have hts : t ≤ s := by rw [ht]; simpa only [div_one] using hdiv zero_lt_one hy h1y
-    rw [if_pos h1, max_eq_left (max_le hfs hts)]
+    rw [ite_eq_left h1, max_eq_left (max_le hfs hts)]
   · have hsf : s ≤ f := by
       rw [hf]
       simpa only [div_one] using hdiv hx zero_lt_one (le_of_not_ge h1)
-    rw [if_neg h1]
+    rw [ite_eq_right h1]
     by_cases h2 : 1 ≤ (m : ℝ) * x
     · have hxy : x ≤ y := by
         rw [hY]
         simpa only [one_mul] using mul_le_mul_of_nonneg_right h2 hx.le
       have htf : t ≤ f := by rw [ht, hf]; exact hdiv hx hy hxy
-      rw [if_pos h2, max_eq_left htf, max_eq_right hsf]
+      rw [ite_eq_left h2, max_eq_left htf, max_eq_right hsf]
     · have hyx : y ≤ x := by
         rw [hY]
         simpa only [one_mul] using mul_le_mul_of_nonneg_right (le_of_not_ge h2) hx.le
       have hft : f ≤ t := by rw [ht, hf]; exact hdiv hy hx hyx
-      rw [if_neg h2, max_eq_right hft, max_eq_right (hsf.trans hft)]
+      rw [ite_eq_right h2, max_eq_right hft, max_eq_right (hsf.trans hft)]
 
 section ZeroBudget
 

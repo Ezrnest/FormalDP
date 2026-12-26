@@ -179,15 +179,13 @@ private theorem vectorTraceL1_of_worstCase {d n : ℕ}
   let Q := iidOutputLaw M P
   letI : IsProbabilityMeasure Q := iidOutputLaw_isProbability M P
   let a := ∫ x, vectorSignRecordValue x ∂P
-  have hw := (le_worstCaseQuadraticRisk
-    (fun p : ProbabilityMeasure (VectorSignRecord d) => (p : Measure _))
-    (fun p => ∫ x, vectorSignRecordValue x ∂(p : Measure _)) M
-    (ContinuousLinearMap.id ℝ (E d)) univ p (mem_univ _)).trans hW
+  unfold worstCaseQuadraticRisk at hW
+  have hw := iSup_le_iff.mp hW ⟨p, mem_univ _⟩
   let L := fun y : E d => ENNReal.ofReal (‖y - a‖ ^ 2)
   have hL : quadraticLoss (ContinuousLinearMap.id ℝ (E d)) a = L := by
     funext y
     simp [quadraticLoss, L]
-  have hm : Measurable L := ((measurable_id.sub measurable_const).norm.pow_const _).ennreal_ofReal
+  have hm : Measurable L := ((measurable_id.fun_sub (measurable_const (a := a))).norm.pow_const 2).ennreal_ofReal
   change mechanismRisk M (iidLaw P n)
     (quadraticLoss (ContinuousLinearMap.id ℝ (E d)) a) ≤ _ at hw
   rw [hL, mechanismRisk_iidOutputLaw M P L hm] at hw
@@ -245,7 +243,7 @@ private theorem vectorTracingLogCap_eq_privacyLog (d : ℕ) {ε δ : ℝ}
   rcases eq_or_lt_of_le hδ with he | he
   · simp [← he, vectorTracingLogCap, vectorMeanPrivacyLog]
   · unfold vectorTracingLogCap vectorMeanPrivacyLog relativeGaussianLog
-    rw [if_neg (div_pos he hv).ne', if_neg he.ne']
+    rw [ite_eq_right (div_pos he hv).ne', ite_eq_right he.ne']
     congr 2
     field_simp
 

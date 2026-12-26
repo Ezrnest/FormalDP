@@ -41,7 +41,7 @@ theorem countLatticeFrequencies_sum
 theorem countLatticeFrequencies_nonneg
     {m n : ℕ} (hn : 0 < n) (p : FiniteProbabilitySimplex m) (i : Fin (m + 1)) :
     0 ≤ countLatticeFrequencies m n p i := by
-  rw [countLatticeFrequencies, if_neg hn.ne']
+  rw [countLatticeFrequencies, ite_eq_right hn.ne']
   exact div_nonneg (by positivity) (by positivity)
 
 theorem countLatticeFrequencies_coordinate_tendsto
@@ -156,7 +156,7 @@ def normalizedCategoricalCountVector (q : CategoricalParameter d) (n : ℕ)
 def normalizedCategoricalCountLaw (q : CategoricalParameter d) (n : ℕ) :
     ProbabilityMeasure (E d) :=
   ⟨(iidLaw (categoricalLaw q) n).map (normalizedCategoricalCountVector q n),
-    Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff (measurable_of_countable _).aemeasurable).mpr inferInstance⟩
 
 private theorem categoricalCenteredIndicator_secondMoment_operator
     (q : CategoricalParameter d) :
@@ -238,7 +238,7 @@ theorem normalizedCategoricalCountLaw_tendsto_gaussian
       ⟪t, categoricalCountCovarianceOperator q t⟫) :
     Tendsto (fun n => normalizedCategoricalCountLaw q n) atTop
       (𝓝 (⟨(stdGaussian (E d)).map A,
-        Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+        (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
         ProbabilityMeasure (E d))) := by
   let f : Option (Fin d) → E d := categoricalCenteredIndicator q
   have hf : Measurable f := measurable_of_countable _
@@ -293,7 +293,7 @@ theorem exists_normalizedCategoricalCountLaw_tendsto_gaussian
     ∃ A : E d →L[ℝ] E d,
       Tendsto (fun n => normalizedCategoricalCountLaw q n) atTop
         (𝓝 (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d))) := by
   have hpsd : PositiveSemidefinite (categoricalCountCovarianceOperator q) := by
     rw [← categoricalCenteredIndicator_secondMoment_operator]
@@ -357,8 +357,8 @@ def normalizedCategoricalCountLawVarying
     (q : ℕ → CategoricalParameter d) (n : ℕ) : ProbabilityMeasure (E d) :=
   ⟨(iidLaw (categoricalLaw (q n)) n).map
       (normalizedCategoricalCountVectorVarying q n),
-    Measure.isProbabilityMeasure_map
-      (measurable_of_countable _).aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff
+      (measurable_of_countable _).aemeasurable).mpr inferInstance⟩
 
 /-- Convergence of categorical parameters supplies the directional covariance
 limit required by the moving triangular-array CLT. -/
@@ -388,7 +388,7 @@ theorem categoricalIIDSumLaw_tendsto_gaussian_of_rowSize
       (categoricalCenteredIndicator (q n)) (measurable_of_countable _) (m n) (c n)) atTop
       (𝓝 (⟨(stdGaussian (E d)).map
         (fun z => Real.sqrt v • categoricalCountCovarianceFactor q₀ z),
-        Measure.isProbabilityMeasure_map (by fun_prop)⟩ : ProbabilityMeasure (E d))) := by
+        (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩ : ProbabilityMeasure (E d))) := by
   apply vectorIIDSumLaw_tendsto_scaled_gaussian_of_rowSize
     (fun n => categoricalLaw (q n)) (fun n => categoricalCenteredIndicator (q n))
     (fun _ => measurable_of_countable _) (by norm_num : (0 : ℝ) ≤ 2)
@@ -414,7 +414,7 @@ theorem normalizedCategoricalCountLawVarying_tendsto_gaussian
       atTop (𝓝 (‖A.adjoint t‖ ^ 2))) :
     Tendsto (fun n => normalizedCategoricalCountLawVarying q n) atTop
       (𝓝 (⟨(stdGaussian (E d)).map A,
-        Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+        (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d))) := by
   let f : ℕ → Option (Fin d) → E d := fun n => categoricalCenteredIndicator (q n)
   have hf : ∀ n, Measurable (f n) := fun n => measurable_of_countable _
@@ -487,7 +487,7 @@ theorem normalizedCategoricalCountLawVarying_tendsto_gaussian_of_parameter_tends
       ⟪t, categoricalCountCovarianceOperator q₀ t⟫) :
     Tendsto (fun n => normalizedCategoricalCountLawVarying q n) atTop
       (𝓝 (⟨(stdGaussian (E d)).map A,
-        Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+        (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
         ProbabilityMeasure (E d))) := by
   apply normalizedCategoricalCountLawVarying_tendsto_gaussian q A 2 (by norm_num)
   · intro n
@@ -507,18 +507,18 @@ def normalizedCategoricalCountLawVaryingShifted
     (q : ℕ → CategoricalParameter d) (μ : ℕ → E d) (n : ℕ) :
     ProbabilityMeasure (E d) :=
   ⟨(normalizedCategoricalCountLawVarying q n : Measure (E d)).map (μ n + ·),
-    Measure.isProbabilityMeasure_map
-      (show Measurable (μ n + ·) by fun_prop).aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff
+      (show Measurable (μ n + ·) by fun_prop).aemeasurable).mpr inferInstance⟩
 
 /-- The Gaussian state translated by a limiting deterministic local mean. -/
 def translatedCategoricalGaussianLaw
     (A : E d →L[ℝ] E d) (μ : E d) : ProbabilityMeasure (E d) :=
   let G : ProbabilityMeasure (E d) :=
     ⟨(stdGaussian (E d)).map A,
-      Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩
+      (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩
   ⟨(G : Measure (E d)).map (μ + ·),
-    Measure.isProbabilityMeasure_map
-      (show Measurable (μ + ·) by fun_prop).aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff
+      (show Measurable (μ + ·) by fun_prop).aemeasurable).mpr inferInstance⟩
 
 @[simp] theorem normalizedCategoricalCountLawVaryingShifted_coe
     (q : ℕ → CategoricalParameter d) (μ : ℕ → E d) (n : ℕ) :
@@ -568,14 +568,10 @@ theorem translatedCategoricalGaussianLaw_add
       (translatedCategoricalGaussianLaw (Real.sqrt w • A) c) =
       translatedCategoricalGaussianLaw (Real.sqrt (v + w) • A) (b + c) := by
   apply Subtype.ext
-  change (additiveOutputProbabilityMeasure
-      (translatedCategoricalGaussianLaw (Real.sqrt v • A) b)
-      (translatedCategoricalGaussianLaw (Real.sqrt w • A) c) : Measure (E d)) =
-    (translatedCategoricalGaussianLaw (Real.sqrt (v + w) • A) (b + c) : Measure (E d))
+  simp only [ProbabilityMeasure.val_eq_to_measure, additiveOutputProbabilityMeasure_coe,
+    ProbabilityMeasure.toMeasure_prod]
   apply Measure.ext_of_charFun
   funext t
-  change charFun (((translatedCategoricalGaussianLaw (Real.sqrt v • A) b : Measure (E d)).prod
-    (translatedCategoricalGaussianLaw (Real.sqrt w • A) c)).map (fun z => z.1 + z.2)) t = _
   rw [charFun_map_add_prod_eq_mul, Pi.mul_apply,
     charFun_translatedCategoricalGaussianLaw_scaled A hv,
     charFun_translatedCategoricalGaussianLaw_scaled A hw,

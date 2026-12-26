@@ -108,8 +108,8 @@ def privateBoundedMeanEstimator (p : ℕ) (l r : ℝ) (hlr : l < r) (n : ℕ) (�
 theorem privateBoundedMeanEstimator_isZCDP (hlr : l < r) (n : ℕ) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     IsZCDP (privateBoundedMeanEstimator p l r hlr n ρ) ρ := by
   by_cases hp : 0 < ρ
-  · simpa only [privateBoundedMeanEstimator, if_pos hp] using boundedMeanEstimator_isZCDP (p := p) hlr n hp
-  · simpa only [privateBoundedMeanEstimator, if_neg hp] using
+  · simpa only [privateBoundedMeanEstimator, ite_eq_left hp] using boundedMeanEstimator_isZCDP (p := p) hlr n hp
+  · simpa only [privateBoundedMeanEstimator, ite_eq_right hp] using
       isZCDP_constant_estimator (X := MeanBox p l r) n (0 : E p) ρ hρ
 
 end FormalDP
@@ -242,7 +242,7 @@ theorem privateBoundedMeanEstimator_eventually_eq (hlr : l < r) (ρ : ℕ → �
     ∀ᶠ n in atTop, privateBoundedMeanEstimator p l r hlr n (ρ n) = boundedMeanEstimator p l r hlr n (ρ n) := by
   filter_upwards [hbudget.eventually_gt_atTop 0] with n hb
   have hp : 0 < ρ n := lt_of_le_of_ne (hρ n) (by intro h; rw [← h, mul_zero] at hb; exact lt_irrefl _ hb)
-  simp only [privateBoundedMeanEstimator, if_pos hp]
+  simp only [privateBoundedMeanEstimator, ite_eq_left hp]
 
 /-- The everywhere-private bounded-mean estimator attains the transition upper constant. -/
 theorem privateBoundedMeanEstimator_transition_risk_tendsto (hlr : l < r) (ρ : ℕ → ℝ)

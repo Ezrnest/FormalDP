@@ -556,7 +556,7 @@ private theorem centeredMoment_ratio_integrable (K : Kernel (Fin (n + 1)) Y) [Is
     exact Finset.measurable_sum _ (fun k _ => (hf k).const_mul _)
   apply hupper.mono' ((hnum.pow_const _).div hden).aestronglyMeasurable
   filter_upwards with y
-  rw [Real.norm_eq_abs, abs_of_nonneg (div_nonneg (sq_nonneg _)
+  rw [Pi.div_apply, Real.norm_eq_abs, abs_of_nonneg (div_nonneg (sq_nonneg _)
     (countMixture_nonneg hp0 hp1 (fun k => bernoulliCountOutputDensity_nonneg K k y)))]
   exact countCenteredMoment_ratio_le hp0 hp1 (fun k => bernoulliCountOutputDensity_nonneg K k y)
 

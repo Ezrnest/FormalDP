@@ -78,6 +78,10 @@ theorem taggedBeliefs_data (r : Out) (i : ι) :
     Measure.map_map hm (measurable_sigmaMk (X := fun t => D i × H t i) r.1), Kernel.map_apply _ measurable_fst]
   rfl
 
+local instance taggedBeliefs_atRecord_markov (i : ι) :
+    IsMarkovKernel (atRecord (fun t => P.taggedBeliefs ν t i)) :=
+  ⟨fun r => inferInstanceAs (IsProbabilityMeasure (P.taggedBeliefs ν r.1 i r.2))⟩
+
 variable (ht : ∀ᵐ g ∂(Measure.pi ν).bind P.publicPath, S.terminates g)
 include ht
 
@@ -104,7 +108,7 @@ theorem conditional_privateAtStop :
   rw [← P.trajectoryJoint_stopped ν S]
   apply condDistrib_ae_eq_of_measure_eq_compProd
     (κ := independentKernel (fun i => atRecord (fun t => P.taggedBeliefs ν t i)))
-    (S.record ∘ trajectoryPublic) (measurable_privateAtStop S).aemeasurable
+    (S.measurable_record.comp measurable_trajectoryPublic).aemeasurable (measurable_privateAtStop S).aemeasurable
   rw [P.trajectoryJoint_stopped ν S]
   exact P.stopped_private_disintegration ν S ht
 
@@ -117,7 +121,7 @@ theorem stopped_private_posterior :
           (S.record ∘ trajectoryPublic) (P.trajectoryJoint ν) r) := by
   letI : ∀ i, Nonempty (Tagged D H i) := P.tagged_nonempty ν
   have he (i : ι) := condDistrib_comp (μ := P.trajectoryJoint ν)
-    (mβ := inferInstanceAs (MeasurableSpace Out)) (S.record ∘ trajectoryPublic)
+    (S.measurable_record.comp measurable_trajectoryPublic).aemeasurable
     (measurable_privateAtStop S).aemeasurable
     (show Measurable (fun x : Tuple => x i) from measurable_pi_apply i)
   have he' := ae_all_iff.mpr he

@@ -166,7 +166,7 @@ theorem generalizedGaussianLaw_probability (hp : 0 < p)
   norm_num
 
 theorem generalizedGaussianLaw_noAtoms (hp : 0 < p) (b α : ℝ) :
-    NoAtoms (generalizedGaussianLaw p b α) := by
+    NullSingletonClass (generalizedGaussianLaw p b α) := by
   letI : Nonempty (Fin p) := ⟨⟨0, hp⟩⟩
   unfold generalizedGaussianLaw
   infer_instance
@@ -246,7 +246,8 @@ theorem generalizedGaussianLocationLaw_probability (hp : 0 < p)
     {b α : ℝ} (hb : 0 < b) (hα : 0 < α) (θ : E p) :
     IsProbabilityMeasure (generalizedGaussianLocationLaw b α θ) := by
   letI := generalizedGaussianLaw_probability hp hb hα
-  exact Measure.isProbabilityMeasure_map (measurable_const.add measurable_id).aemeasurable
+  unfold generalizedGaussianLocationLaw
+  infer_instance
 
 theorem generalizedGaussianLocationLaw_density (b α : ℝ) (θ : E p) :
     generalizedGaussianLocationLaw b α θ =
@@ -269,7 +270,7 @@ theorem generalizedGaussianLocationLaw_centered_hasLaw (b α : ℝ) (θ : E p) :
   exact Measure.map_id
 
 theorem generalizedGaussianLocationLaw_noAtoms (hp : 0 < p) (b α : ℝ) (θ : E p) :
-    NoAtoms (generalizedGaussianLocationLaw b α θ) := by
+    NullSingletonClass (generalizedGaussianLocationLaw b α θ) := by
   letI : Nonempty (Fin p) := ⟨⟨0, hp⟩⟩
   rw [generalizedGaussianLocationLaw_density]
   infer_instance

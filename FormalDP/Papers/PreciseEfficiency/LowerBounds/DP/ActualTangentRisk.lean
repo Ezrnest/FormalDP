@@ -68,7 +68,7 @@ theorem exists_actual_normalized_tangent_profile_kernel_limit_risk_along
                   (centeredScaledReadout_measurable (ψ M₀.center) (τ (N n))))
                 (M₀.localLineLaw h (τ (N n))⁻¹), inferInstance⟩ :
                 ProbabilityMeasure (E d))) atTop
-              (𝓝 (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), inferInstance⟩ :
+              (𝓝 (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), K.markov.isProbabilityMeasure _⟩ :
                 ProbabilityMeasure (E d)))) := by
   let τ : ℕ → ℝ := fun n => dpTau n (ε n) (δ n)
   let r : ∀ n : ℕ, E d → OnePoint (E d) := fun n z =>
@@ -112,7 +112,7 @@ theorem exists_actual_normalized_tangent_profile_kernel_limit_risk_along
         (centeredScaledReadout (ψ M₀.center) (τ (N n)))
         (centeredScaledReadout_measurable (ψ M₀.center) (τ (N n))))
         (P n : Measure X), inferInstance⟩ : ProbabilityMeasure (E d))) atTop
-      (𝓝 (⟨Kc.kernel (M₀.scoreHalfTangentCoordinate h), inferInstance⟩ :
+      (𝓝 (⟨Kc.kernel (M₀.scoreHalfTangentCoordinate h), Kc.markov.isProbabilityMeasure _⟩ :
         ProbabilityMeasure (OnePoint (E d)))) := by
     have hh := hall h
     apply hh.congr'
@@ -138,7 +138,7 @@ theorem exists_actual_normalized_tangent_profile_kernel_limit_risk_along
     normalized_iid_quadraticRisk_liminf_of_compactified_output_indexed
       N (fun n => M (N n)) P ψ J M₀.center h hψ
       (fun n => τ (N n)) hτN hW
-      (⟨Kc.kernel (M₀.scoreHalfTangentCoordinate h), inferInstance⟩ :
+      (⟨Kc.kernel (M₀.scoreHalfTangentCoordinate h), Kc.markov.isProbabilityMeasure _⟩ :
         ProbabilityMeasure (OnePoint (E d)))
       fallback hweak
   have htarget : ∀ᶠ n in atTop,
@@ -176,7 +176,8 @@ theorem exists_actual_normalized_tangent_profile_kernel_limit_risk_along
       (∫⁻ z, quadraticLoss W (J h) z ∂
         (Kc.kernel (M₀.scoreHalfTangentCoordinate h) :
           Measure (OnePoint (E d))).map (onePointRestore fallback)) := by
-    simp [K, ProfileKernel.postprocess_kernel]
+    rw [show K.kernel (M₀.scoreHalfTangentCoordinate h) = _ from
+      Kc.postprocess_kernel _ (measurable_onePointRestore fallback) (M₀.scoreHalfTangentCoordinate h)]
   rw [hK]
   rw [hliminf] at hraw'
   refine ⟨hraw', ?_⟩
@@ -190,24 +191,25 @@ theorem exists_actual_normalized_tangent_profile_kernel_limit_risk_along
   have hz := normalized_iid_cemetery_eq_zero_of_risk_liminf_ne_top
     N (fun n => M (N n)) P ψ J M₀.center h hψ
     (fun n => τ (N n)) hτN hW
-    (⟨Kc.kernel (M₀.scoreHalfTangentCoordinate h), inferInstance⟩ :
+    (⟨Kc.kernel (M₀.scoreHalfTangentCoordinate h), Kc.markov.isProbabilityMeasure _⟩ :
       ProbabilityMeasure (OnePoint (E d))) hweak hfinite'
   have hw := onePointRestore_tendsto_of_cemetery_eq_zero
     (fun n => (⟨iidOutputLaw ((M (N n)).postprocess
         (centeredScaledReadout (ψ M₀.center) (τ (N n)))
         (centeredScaledReadout_measurable (ψ M₀.center) (τ (N n))))
         (P n : Measure X), inferInstance⟩ : ProbabilityMeasure (E d)))
-    (⟨Kc.kernel (M₀.scoreHalfTangentCoordinate h), inferInstance⟩ :
+    (⟨Kc.kernel (M₀.scoreHalfTangentCoordinate h), Kc.markov.isProbabilityMeasure _⟩ :
       ProbabilityMeasure (OnePoint (E d))) hweak fallback hz
   have heq :
       ProbabilityMeasure.map
-        (⟨Kc.kernel (M₀.scoreHalfTangentCoordinate h), inferInstance⟩ :
+        (⟨Kc.kernel (M₀.scoreHalfTangentCoordinate h), Kc.markov.isProbabilityMeasure _⟩ :
           ProbabilityMeasure (OnePoint (E d)))
-        (measurable_onePointRestore fallback).aemeasurable =
-      (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), inferInstance⟩ :
+        (onePointRestore fallback) =
+      (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), K.markov.isProbabilityMeasure _⟩ :
         ProbabilityMeasure (E d)) := by
     apply Subtype.ext
-    simp [K, ProfileKernel.postprocess_kernel]
+    exact (Kc.postprocess_kernel _ (measurable_onePointRestore fallback)
+      (M₀.scoreHalfTangentCoordinate h)).symm
   rw [heq] at hw
   exact hw
 

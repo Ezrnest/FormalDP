@@ -72,7 +72,7 @@ theorem polynomial_deriv (i : Fin d) (j : Fin p ↪ (Fin d → ℕ)) (φ : Fin d
   have he (ψ : Fin d → ℕ → ℝ) (u : ℝ) (hs : ∀ k, k ≠ i → ψ k = φ k) :
       (∏ k, carrier (ψ k) (j r k) (Function.update x i u k)) = carrier (ψ i) (j r i) u * P := by
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i), Function.update_self]
-    congr 1
+    apply congrArg (carrier (ψ i) (j r i) u * ·)
     exact Finset.prod_congr rfl fun k hk => by
       rw [hs k (Finset.mem_erase.mp hk).1,Function.update_of_ne (Finset.mem_erase.mp hk).1]
   simp only [he φ _ (fun _ _ => rfl), he (quarterTurn i φ) t
@@ -98,9 +98,9 @@ theorem weakPartial_restrict (i : Fin d) (F G : (Fin d → ℝ) → ℝ)
     (fun t _ => h (embed x) t) (fun t _ => (hψ.differentiable one_ne_zero t).hasDerivAt)
     ((hG.comp hc).intervalIntegrable _ _) (hd.intervalIntegrable _ _)
   simp only [Function.comp_apply, he]
-  refine ⟨(((hF.comp hc).mul hd).comp continuous_subtype_val).integrable_of_hasCompactSupport
+  refine ⟨(((hF.comp hc).mul hd).comp continuous_subtypeVal).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _),
-    (((hG.comp hc).mul hψ.continuous).comp continuous_subtype_val).integrable_of_hasCompactSupport
+    (((hG.comp hc).mul hψ.continuous).comp continuous_subtypeVal).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _), ?_⟩
   rw [interval, integral_subtype_comap measurableSet_Icc (fun t => F (line t) * deriv ψ t),
     integral_subtype_comap measurableSet_Icc (fun t => G (line t) * ψ t),

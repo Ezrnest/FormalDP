@@ -39,15 +39,15 @@ def decodePath (g : Full) : Path :=
 theorem take_encodePath (g : Path) (t : ℕ) :
     PublicPath.take (L.offset t) (L.encodePath g) = L.label (L.encode (PublicPath.take t g)) := by
   refine Prod.ext rfl (funext fun j => ?_)
-  simp only [PublicPath.take, encodePath, label, encode, blockPrefix, dif_pos (L.div_lt.mpr j.isLt)]
+  simp only [PublicPath.take, encodePath, label, encode, blockPrefix, dite_eq_left (L.div_lt.mpr j.isLt)]
 
 theorem take_decodePath (g : Full) (t : ℕ) :
     PublicPath.take t (L.decodePath g) = L.decode t (truncate (L.offset t) g) := by
   refine Prod.ext rfl (funext fun j => Prod.ext (funext fun i => ?_) ?_)
   · simp only [PublicPath.take, decodePath, decode, unpack, atSlot, truncate,
-      dif_pos (L.slot_before j.isLt (Nat.lt_succ_of_lt (L.index i).isLt))]
+      dite_eq_left (L.slot_before j.isLt (Nat.lt_succ_of_lt (L.index i).isLt))]
   · simp only [PublicPath.take, decodePath, decode, unpack, atSlot, truncate,
-      dif_pos (L.slot_before j.isLt (Nat.lt_succ_self _))]
+      dite_eq_left (L.slot_before j.isLt (Nat.lt_succ_self _))]
 
 theorem decodePath_encodePath (g : Path) : L.decodePath (L.encodePath g) = g := by
   refine Prod.ext rfl (funext fun t => Prod.ext (funext fun i => ?_) ?_)
@@ -59,11 +59,11 @@ theorem decodePath_encodePath (g : Path) : L.decodePath (L.encodePath g) = g := 
 variable [MeasurableSpace ι] [MeasurableSpace G] [MeasurableSpace M] [MeasurableSpace A]
 
 theorem measurable_label (u : ℕ) : Measurable (L.label (G := G) (u := u)) :=
-  measurable_fst.prodMk (measurable_pi_lambda _ fun j =>
+  measurable_fst.prodMk (Measurable.of_eval fun j =>
     measurable_const.prodMk ((measurable_pi_apply j).comp measurable_snd))
 
 theorem measurable_encodePath : Measurable (L.encodePath (G := G)) :=
-  measurable_fst.prodMk (measurable_pi_lambda _ fun _ =>
+  measurable_fst.prodMk (Measurable.of_eval fun _ =>
     measurable_const.prodMk ((L.measurable_stamp _).comp
       ((measurable_pi_apply _).comp measurable_snd)))
 

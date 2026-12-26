@@ -259,7 +259,7 @@ theorem categoricalCountResidual_memLp (q : CategoricalParameter d)
   have hf := (categoricalCountVector_memLp q n).comp_measurePreserving
     (show MeasurePreserving Prod.fst (iidLaw (categoricalLaw q) n ⊗ₘ K)
       (iidLaw (categoricalLaw q) n) from ⟨measurable_fst, Measure.fst_compProd _ _⟩)
-  exact hf.condExp.sub hf
+  exact (hf.condExp (by norm_num)).sub hf
 
 /-- Subtracting nq before conditioning does not change the manuscript's residual E[M|Z]-M. -/
 theorem categoricalCountResidual_eq_raw (q : CategoricalParameter d)

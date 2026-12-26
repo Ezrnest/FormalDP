@@ -21,8 +21,8 @@ def clippedScoreVector (t : ℝ) (z : E p) : E p :=
 
 theorem continuous_clippedScoreVector {t : ℝ} (ht : 0 < t) :
     Continuous (clippedScoreVector (p := p) t) := by
-  apply Continuous.smul _ continuous_id
-  apply Continuous.inv₀ (continuous_const.mul (continuous_const.max continuous_norm))
+  apply Continuous.fun_smul _ continuous_id
+  apply Continuous.fun_inv₀ (continuous_const.fun_mul (continuous_const.max continuous_norm))
   intro z
   have hh : 0 < 2 * max t ‖z‖ := mul_pos (by norm_num) (lt_of_lt_of_le ht (le_max_left _ _))
   exact ne_of_gt hh
@@ -173,7 +173,7 @@ theorem clippedScoreStatistic_scoreOperator_commutes (s : Score μ p)
       ((clippedScoreStatistic s t ht).memLp μ 2) v) := by
   simp only [clippedScoreStatistic_scoreOperator_apply s ht]
   have he := ((hs G).comp
-    (((continuous_id.inner continuous_const).smul (continuous_clippedScoreVector ht)).measurable :
+    (((continuous_id.inner (𝕜 := ℝ) continuous_const).fun_smul (continuous_clippedScoreVector ht)).measurable :
       Measurable (fun z : E p => ⟪z, G v⟫ • clippedScoreVector t z))).integral_eq
   simp only [Function.comp_apply, id_eq, clippedScoreVector_isometry, G.inner_map_map] at he
   rw [he]
@@ -221,7 +221,7 @@ theorem clippedScoreStatistic_covariance_commutes (s : Score μ p)
       G (statisticCovarianceOperator (clippedScoreStatistic s t ht) μ v) := by
   simp only [clippedScoreStatistic_covariance_apply s hs.centralSymmetry ht]
   have he := ((hs G).comp
-    ((((continuous_clippedScoreVector ht).inner continuous_const).smul
+    ((((continuous_clippedScoreVector ht).inner (𝕜 := ℝ) continuous_const).fun_smul
       (continuous_clippedScoreVector ht)).measurable :
       Measurable (fun z : E p => ⟪clippedScoreVector t z, G v⟫ • clippedScoreVector t z))).integral_eq
   simp only [Function.comp_apply, clippedScoreVector_isometry, G.inner_map_map] at he

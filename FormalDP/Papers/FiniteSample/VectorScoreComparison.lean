@@ -41,7 +41,7 @@ theorem abs_integral_le_sqrt_of_secondMoment {Ω : Type*} [MeasurableSpace Ω] {
     {R : ℝ} (hR : 0 ≤ R) (h2 : (∫⁻ z, ENNReal.ofReal (f z ^ 2) ∂μ) ≤ ENNReal.ofReal R) :
     (∫ z, |f z| ∂μ) ≤ Real.sqrt R := by
   let F := fun z => ENNReal.ofReal |f z|
-  have hFm : Measurable F := hf.abs.ennreal_ofReal
+  have hFm : Measurable F := (continuous_abs.measurable.comp hf).ennreal_ofReal
   have h :=
     ENNReal.lintegral_mul_le_Lp_mul_Lq μ Real.HolderConjugate.two_two hFm.aemeasurable
       (g := fun _ => 1) measurable_const.aemeasurable
@@ -121,7 +121,8 @@ theorem vectorSharedScore_weightedIndependentRows_integral_le
     apply (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp
     rw [ENNReal.ofReal_sum_of_nonneg (fun i _ => hF0 i)]
     simp_rw [hFform]
-    rw [← lintegral_finsetSum _ (fun i _ => (kernelDefectWeight_measurable K (L i) a measurable_const).mul
+    rw [← lintegral_finsetSum _ (f := fun i z => W i z * ENNReal.ofReal (max 0 (T i z)))
+      (fun i _ => (kernelDefectWeight_measurable K (L i) a measurable_const).mul
         ((measurable_const.max (hTm i)).ennreal_ofReal))]
     have h := vectorSharedScore_expected_weighted_rows μ K L (fun _ => a) (fun _ => b)
       (fun _ => measurable_const) (fun _ => measurable_const) (fun _ _ => ENNReal.ofReal_ne_top)
@@ -244,7 +245,8 @@ theorem vectorSharedScore_truncatedRows_lintegral_le
     have hAF : Measurable (fun z : B × Y => a i z.1 * F i z) :=
       ((ha i).comp measurable_fst).mul (hF i)
     rw [Measure.lintegral_compProd (hF i), Measure.lintegral_compProd hAF,
-      Measure.lintegral_compProd ((hW i).mul (measurable_const.max (hS i)).ennreal_ofReal)]
+      Measure.lintegral_compProd (f := fun z => W i z * ENNReal.ofReal (max 0 (S i z)))
+        ((hW i).mul (measurable_const.max (hS i)).ennreal_ofReal)]
     have hfirst (x : B) : Measurable (fun y => F i (x, y)) :=
       (hF i).comp measurable_prodMk_left
     have hMF (x : B) :
@@ -281,7 +283,8 @@ theorem vectorSharedScore_truncatedRows_lintegral_le
   refine (Finset.sum_le_sum fun i _ => hscore i).trans ?_
   simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   apply add_le_add le_rfl
-  rw [← lintegral_finsetSum _ (fun i _ => (hW i).mul (measurable_const.max (hS i)).ennreal_ofReal)]
+  rw [← lintegral_finsetSum _ (f := fun i z => W i z * ENNReal.ofReal (max 0 (S i z)))
+    (fun i _ => (hW i).mul (measurable_const.max (hS i)).ennreal_ofReal)]
   exact vectorSharedScore_expected_weighted_rows μ K L a b ha hb hat hDP Z hZ U hU
 
 

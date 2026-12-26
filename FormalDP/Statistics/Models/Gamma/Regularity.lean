@@ -71,7 +71,7 @@ theorem gammaLogRateSqrtPDF_hasDerivAt {a : ℝ} (ha : 0 < a) {x : ℝ} (hx : x 
     field_simp
     nlinarith only [congrArg (fun z : ℝ => z*(a-Real.exp t*x)) hsq]
   · have hn : ¬0 ≤ x := not_le.mpr (lt_of_le_of_ne (le_of_not_gt hxp) hx)
-    simpa only [gammaPDFReal, if_neg hn, Real.sqrt_zero, gammaLogRateTangent, mul_zero,
+    simpa only [gammaPDFReal, ite_eq_right hn, Real.sqrt_zero, gammaLogRateTangent, mul_zero,
       zero_mul] using hasDerivAt_const t (0 : ℝ)
 
 theorem gammaLogRateTangent_continuous {a : ℝ} (ha : 0 < a) (x : ℝ) :
@@ -99,7 +99,7 @@ theorem gammaPDFReal_le_of_rate_bounds {a l r u : ℝ} (ha : 0 < a) (hl : 0 < l)
         (Real.rpow_nonneg hx (a-1))) he (Real.exp_pos _).le
       (mul_nonneg (div_nonneg (Real.rpow_nonneg hu.le _) (Real.Gamma_pos_of_pos ha).le)
         (Real.rpow_nonneg hx (a-1)))
-    simp only [gammaPDFReal, if_pos hx]
+    simp only [gammaPDFReal, ite_eq_left hx]
     calc
       _ ≤ u^a/Real.Gamma a*x^(a-1)*Real.exp (-(l*x)) := hprod
       _ = _ := by field_simp [(Real.rpow_pos_of_pos hl a).ne']

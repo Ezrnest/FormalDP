@@ -275,7 +275,7 @@ theorem vectorEmpiricalMeanRate_ratio (d n : ℕ) (hn : 0 < n) (ε : ℝ) {δ : 
   have ht : 0 ≤ t := by
     dsimp [t]
     apply div_nonneg (mul_nonneg (by positivity) _) (sq_nonneg _)
-    rw [vectorMeanPrivacyLog, if_neg hδ.ne']
+    rw [vectorMeanPrivacyLog, ite_eq_right hδ.ne']
     exact le_min (by positivity) (by unfold relativeGaussianLog; positivity)
   have hxb : 1 / (n : ℝ) ≤ b⁻¹ := by
     rw [← one_div]
@@ -292,7 +292,7 @@ theorem vectorEmpiricalMeanRate_ratio (d n : ℕ) (hn : 0 < n) (ε : ℝ) {δ : 
     dsimp [t, b]; ring
   rw [← he]
   unfold vectorEmpiricalMeanRate vectorTransitionRate
-  simp only [if_neg hδ.ne']
+  simp only [ite_eq_right hδ.ne']
   change _ / 2 ≤ min 1 (1 / (n : ℝ) + t) / min 1 (1 / (n : ℝ) + min t b⁻¹) ∧ _
   have hall : 0 < min 1 (1 / (n : ℝ) + min t b⁻¹) :=
     lt_min zero_lt_one (add_pos_of_pos_of_nonneg (by positivity) (le_min ht (inv_nonneg.mpr hb.le)))
@@ -328,7 +328,7 @@ theorem vectorEmpiricalMeanRisk_ratio_of_matching_rates (d n : ℕ) (hd : 0 < d)
     apply add_pos_of_pos_of_nonneg (by positivity)
     apply le_min _ (by positivity)
     apply div_nonneg (mul_nonneg hd0.le _) (sq_nonneg _)
-    rw [vectorMeanPrivacyLog, if_neg hδ.ne']
+    rw [vectorMeanPrivacyLog, ite_eq_right hδ.ne']
     exact le_min hd0.le (by unfold relativeGaussianLog; positivity)
   have hb : 0 < b := ha.trans_le (vectorTransitionRate_le_empiricalMeanRate d n ε δ)
   have hAll : 0 < rAll := (mul_pos hLow (mul_pos hd0 ha)).trans_le hAllLow

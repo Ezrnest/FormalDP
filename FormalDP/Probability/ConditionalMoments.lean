@@ -30,7 +30,7 @@ theorem integral_condExp_sq_le (hm : m ≤ m₀)
     (hf.integrable (by norm_num)) hf.integrable_sq
   calc
     _ ≤ ∫ x, μ[(fun x => f x ^ 2) | m] x ∂μ :=
-      integral_mono_ae hf.condExp.integrable_sq integrable_condExp hj
+      integral_mono_ae (hf.condExp (by norm_num)).integrable_sq integrable_condExp hj
     _ = _ := integral_condExp hm
 
 section L1Contraction
@@ -42,7 +42,7 @@ theorem integral_norm_condExp_le {m : MeasurableSpace X} (hm : m ≤ mX)
     (∫ x, ‖P[s | m] x‖ ∂P) ≤ ∫ x, ‖s x‖ ∂P := by
   calc
     _ ≤ ∫ x, P[(fun x => ‖s x‖) | m] x ∂P :=
-      integral_mono_ae integrable_condExp.norm integrable_condExp norm_condExp_le
+      integral_mono_ae integrable_condExp.norm integrable_condExp (norm_condExp_le s)
     _ = _ := integral_condExp hm
 
 end L1Contraction
@@ -111,12 +111,12 @@ theorem exists_scalarStatistic_conditioned_moments (Φ : UnitDiameterStatistic X
   let m := MeasurableSpace.comap S inferInstance
   have hm : m ≤ mX := hS.comap_le
   change (fun x => ψ.toFun (S x)) =ᵐ[μ] μ[f | m] at he
-  have hψ : MemLp (fun x => ψ.toFun (S x)) 2 μ := MemLp.ae_eq he.symm hΦ.condExp
+  have hψ : MemLp (fun x => ψ.toFun (S x)) 2 μ := MemLp.ae_eq he.symm (hΦ.condExp (by norm_num))
   have hmean : (∫ x, ψ.toFun (S x) ∂μ) = ∫ x, f x ∂μ := by
     rw [integral_congr_ae he, integral_condExp hm]
   refine ⟨ψ, hmean, ?_, ?_⟩
   · have hSm : StronglyMeasurable[m] S := (show @Measurable X ℝ m inferInstance S from measurable_iff_comap_le.mpr le_rfl).stronglyMeasurable
-    have hprod : Integrable (S * f) μ := memLp_one_iff_integrable.mp (hΦ.mul hSLp)
+    have hprod : Integrable (S * f) μ := memLp_one_iff_integrable.mp (hSLp.mul hΦ)
     have hpull := condExp_mul_of_stronglyMeasurable_left hSm hprod (hΦ.integrable (by norm_num))
     calc
       _ = ∫ x, S x * μ[f | m] x ∂μ := integral_congr_ae (he.mono fun x hx => congrArg (fun t : ℝ => S x * t) hx)
@@ -165,8 +165,8 @@ theorem intervalProjection_secondMoment_min {S f g : X → ℝ}
     (∫ x, (f x - g x)^2 ∂μ) + (∫ x, (g x)^2 ∂μ) ≤ ∫ x, (f x)^2 ∂μ := by
   have hfI := hf.integrable (by norm_num : (1 : ENNReal) ≤ 2)
   have hgI := hg.integrable (by norm_num : (1 : ENNReal) ≤ 2)
-  have hSf : Integrable (fun x => S x * f x) μ := memLp_one_iff_integrable.mp (hf.mul hS)
-  have hSg : Integrable (fun x => S x * g x) μ := memLp_one_iff_integrable.mp (hg.mul hS)
+  have hSf : Integrable (fun x => S x * f x) μ := memLp_one_iff_integrable.mp (hS.mul hf)
+  have hSg : Integrable (fun x => S x * g x) μ := memLp_one_iff_integrable.mp (hS.mul hg)
   have hlin : Integrable (fun x => (α + γ * S x) * (f x - g x)) μ := by
     have he : (fun x => (α + γ * S x) * (f x - g x)) =
         (fun x => α * (f x - g x) + γ * (S x * f x - S x * g x)) := by
@@ -307,7 +307,7 @@ theorem integral_clippingPotential_interior_lower {Z f : X → ℝ}
     2*δ*(∫ x, |Z x| ∂μ)-1 ≤
       (∫ x, clippingPotential (Z x) ∂μ) - 2*(∫ x, Z x * f x ∂μ) := by
   have hZi := hZ.integrable (by norm_num)
-  have hprod : Integrable (fun x => Z x * f x) μ := memLp_one_iff_integrable.mp (hf.mul hZ)
+  have hprod : Integrable (fun x => Z x * f x) μ := memLp_one_iff_integrable.mp (hZ.mul hf)
   have hleft : Integrable (fun x => 2*δ*|Z x|-1) μ :=
     (hZi.abs.const_mul _).sub (integrable_const 1)
   have hright : Integrable (fun x => clippingPotential (Z x)-2*(Z x*f x)) μ :=
@@ -384,7 +384,7 @@ theorem clippingDualObjective_coercive_lower {S f : X → ℝ}
   have hSLp : MemLp (fun x => p.1+p.2*S x) 2 μ :=
     (memLp_const p.1).add (hS.const_mul p.2)
   have hfi := hf.integrable (by norm_num)
-  have hprod : Integrable (fun x => S x*f x) μ := memLp_one_iff_integrable.mp (hf.mul hS)
+  have hprod : Integrable (fun x => S x*f x) μ := memLp_one_iff_integrable.mp (hS.mul hf)
   have hpair : (∫ x, (p.1+p.2*S x)*f x ∂μ) =
       p.1*(∫ x, f x ∂μ) + p.2*(∫ x, S x*f x ∂μ) := by
     have he : (fun x => (p.1+p.2*S x)*f x) =
@@ -616,7 +616,7 @@ theorem unitClip_cross_nonpos_of_slope_nonpos {S : X → ℝ} (hS : MemLp S 2 μ
     (∫ x, S x*unitClip (α+γ*S x) ∂μ) ≤ 0 := by
   have hg := unitClip_affine_memLp hS α γ
   have hprod : Integrable (fun x => S x*unitClip (α+γ*S x)) μ :=
-    memLp_one_iff_integrable.mp (hg.mul hS)
+    memLp_one_iff_integrable.mp (hS.mul hg)
   have hconst := (hS.integrable (by norm_num : (1 : ENNReal) ≤ 2)).mul_const (unitClip α)
   have hmono : Monotone unitClip := fun a b hab => min_le_min (max_le_max hab le_rfl) le_rfl
   have hp : ∀ x, S x*(unitClip (α+γ*S x)-unitClip α) ≤ 0 := by
@@ -693,7 +693,7 @@ theorem exists_observed_condExp_in_closedConvexHull (P : Measure X) [IsProbabili
     have he' : g₀ (T x) = P[f | MeasurableSpace.comap T inferInstance] x :=
       (congrFun he x).symm
     have hm : g₀ (T x) ∈ K := he' ▸ hx
-    simp only [g, if_pos hm, he']
+    simp only [g, ite_eq_left hm, he']
 end FormalDP
 namespace FormalDP
 open scoped ENNReal
@@ -736,7 +736,7 @@ theorem integral_norm_sq_condExp_le {m : MeasurableSpace X} (hm : m ≤ mX)
     (∫ x, ‖P[f | m] x‖^2 ∂P) ≤ ∫ x, ‖f x‖^2 ∂P := by
   calc
     _ ≤ ∫ x, (P[(fun x => ‖f x‖) | m] x)^2 ∂P := by
-      apply integral_mono_ae hf.condExp.norm.integrable_sq hf.norm.condExp.integrable_sq
+      apply integral_mono_ae (hf.condExp (by norm_num)).norm.integrable_sq (hf.norm.condExp (by norm_num)).integrable_sq
       filter_upwards [norm_condExp_le (μ := P) (m := m) (f := f)] with x hx
       exact (sq_le_sq₀ (norm_nonneg _) ((norm_nonneg _).trans hx)).mpr hx
     _ ≤ _ := integral_condExp_sq_le hm hf.norm

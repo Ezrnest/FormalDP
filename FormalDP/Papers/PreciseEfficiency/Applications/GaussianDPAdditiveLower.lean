@@ -40,7 +40,7 @@ theorem dpScalarAdditiveMeanMechanism_apply {X : Type*} [MeasurableSpace X] {n :
 /-- The centered law on the privacy scale. Its extended second moment is the
 scaled variance, including infinite second moments. -/
 def dpCenteredNoise (a : ℝ) (N : ProbabilityMeasure ℝ) : ProbabilityMeasure ℝ :=
-  N.map (f := fun z => a * (z - ∫ x, x ∂(N : Measure ℝ))) (by fun_prop)
+  N.map (fun z => a * (z - ∫ x, x ∂(N : Measure ℝ)))
 
 private theorem dpScalarAdditiveMean_normalize {X : Type*} [MeasurableSpace X] {n : ℕ}
     (f : X → ℝ) (hf : Measurable f) (center a baseline : ℝ)
@@ -326,7 +326,7 @@ theorem dpScalarAdditiveMeanMechanism_centerRisk {X : Type*} [MeasurableSpace X]
   let m := dpScalarSampleMean (n := n) f
   have hm := dpScalarSampleMean_measurable hf n
   let U : ProbabilityMeasure (Dataset X n) := ⟨iidLaw P n, inferInstance⟩
-  let Q : ProbabilityMeasure ℝ := U.map (f := m) hm.aemeasurable
+  let Q : ProbabilityMeasure ℝ := U.map m
   have hQ : (Q : Measure ℝ) = (iidLaw P n).map m := by
     rw [ProbabilityMeasure.toMeasure_map]
     rfl

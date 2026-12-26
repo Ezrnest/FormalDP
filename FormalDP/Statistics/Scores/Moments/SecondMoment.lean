@@ -582,7 +582,7 @@ theorem conditionalResidual_pairing (hm : m ≤ m₀) {f g : Ω → E p}
     (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (hgm : AEStronglyMeasurable[m] g μ)
     (a b : E p) :
     (∫ x, ⟪μ[f | m] x - f x, a⟫ * ⟪g x, b⟫ ∂μ) = 0 := by
-  have hc := (hf.condExp (m := m)).inner_const (𝕜 := ℝ) a
+  have hc := (hf.condExp (m := m) (by norm_num)).inner_const (𝕜 := ℝ) a
   have ha := hf.inner_const (𝕜 := ℝ) a
   have hb := hg.inner_const (𝕜 := ℝ) b
   have hp := integral_condExp_pairing hm ha hb hgm.inner_const
@@ -599,11 +599,11 @@ theorem conditionalResidual_pairing (hm : m ≤ m₀) {f g : Ω → E p}
 /-- The exact total second moment is the sum of the conditional and residual second moments. -/
 theorem conditional_secondMoment_decomposition (hm : m ≤ m₀) {f : Ω → E p}
     (hf : MemLp f 2 μ) :
-    secondMoment f hf = secondMoment (μ[f | m]) hf.condExp +
-      secondMoment (fun x => μ[f | m] x - f x) (hf.condExp.sub hf) := by
+    secondMoment f hf = secondMoment (μ[f | m]) (hf.condExp (by norm_num)) +
+      secondMoment (fun x => μ[f | m] x - f x) ((hf.condExp (by norm_num)).sub hf) := by
   let c := μ[f | m]
   have ho (a : E p) : (∫ x, ⟪c x, a⟫ * ⟪f x - c x, a⟫ ∂μ) = 0 := by
-    have h := conditionalResidual_pairing hm hf hf.condExp
+    have h := conditionalResidual_pairing hm hf (hf.condExp (by norm_num))
       stronglyMeasurable_condExp.aestronglyMeasurable a a
     have he : (fun x => ⟪c x, a⟫ * ⟪f x - c x, a⟫) =
         fun x => -(⟪c x - f x, a⟫ * ⟪c x, a⟫) := by
@@ -611,12 +611,12 @@ theorem conditional_secondMoment_decomposition (hm : m ≤ m₀) {f : Ω → E p
       simp only [inner_sub_left]
       ring
     rw [he, integral_neg, h, neg_zero]
-  have hd := secondMoment_add_orthogonal hf.condExp (hf.sub hf.condExp) ho
+  have hd := secondMoment_add_orthogonal (hf.condExp (m := m) (by norm_num)) (hf.sub (hf.condExp (m := m) (by norm_num))) ho
   have he : secondMoment (fun x => c x + (f x - c x))
-      (hf.condExp.add (hf.sub hf.condExp)) = secondMoment f hf :=
+      ((hf.condExp (by norm_num)).add (hf.sub (hf.condExp (m := m) (by norm_num)))) = secondMoment f hf :=
     secondMoment_congr_ae _ _ (Filter.Eventually.of_forall fun x => by dsimp; abel)
   change secondMoment (fun x => c x + (f x - c x)) _ =
-    secondMoment c hf.condExp + secondMoment (fun x => f x - c x) _ at hd
+    secondMoment c (hf.condExp (by norm_num)) + secondMoment (fun x => f x - c x) _ at hd
   rw [he] at hd
   rw [hd]
   congr 1
@@ -631,14 +631,14 @@ theorem conditional_secondMoment_decomposition (hm : m ≤ m₀) {f : Ω → E p
 theorem conditional_secondMoment_linearResidual (hm : m ≤ m₀) {f : Ω → E p}
     (hf : MemLp f 2 μ) (B : E p →L[ℝ] E p) :
     secondMoment (μ[(fun x => B (f x)) | m])
-        (hf.continuousLinearMap_comp B).condExp =
+        ((hf.continuousLinearMap_comp B).condExp (m := m) (by norm_num)) =
       B.comp ((secondMoment f hf).comp B.adjoint) -
       B.comp ((secondMoment (fun x => μ[f | m] x - f x)
-        (hf.condExp.sub hf)).comp B.adjoint) := by
+        ((hf.condExp (by norm_num)).sub hf)).comp B.adjoint) := by
   have hc := B.comp_condExp_comm (m := m) (hf.integrable (by norm_num))
-  have he := secondMoment_congr_ae (hf.condExp.continuousLinearMap_comp B)
-    (hf.continuousLinearMap_comp B).condExp hc
-  rw [← he, secondMoment_linearMap (μ[f | m]) (hf.condExp (m := m)) B]
+  have he := secondMoment_congr_ae ((hf.condExp (m := m) (by norm_num)).continuousLinearMap_comp B)
+    ((hf.continuousLinearMap_comp B).condExp (m := m) (by norm_num)) hc
+  rw [← he, secondMoment_linearMap (μ[f | m]) (hf.condExp (m := m) (by norm_num)) B]
   have hd := congrArg (fun J : E p →L[ℝ] E p => B.comp (J.comp B.adjoint))
     (conditional_secondMoment_decomposition hm hf)
   simp only [ContinuousLinearMap.add_comp, ContinuousLinearMap.comp_add] at hd
@@ -647,7 +647,7 @@ theorem conditional_secondMoment_linearResidual (hm : m ≤ m₀) {f : Ω → E 
 /-- Conditional Fisher information has an exact PSD residual, strengthening contraction. -/
 theorem conditionalScore_fisher_decomposition (s : Score μ p) (hm : m ≤ m₀) :
     fisherInformation s = fisherInformation (conditionalScore s hm) +
-      secondMoment (fun x => μ[s.toFun | m] x - s.toFun x) (s.memLp.condExp.sub s.memLp) := by
+      secondMoment (fun x => μ[s.toFun | m] x - s.toFun x) ((s.memLp.condExp (by norm_num)).sub s.memLp) := by
   simpa only [← secondMoment_score, conditionalScore] using
     conditional_secondMoment_decomposition hm s.memLp
 

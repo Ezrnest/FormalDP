@@ -171,8 +171,8 @@ theorem simpleFunc_exists_positive_fibers [IsProbabilityMeasure P] (g : X →ₛ
   let r : E p → E p := fun v => if P (g ⁻¹' {v}) ≠ 0 then v else g x₀
   have hr (v : E p) : P (g ⁻¹' {r v}) ≠ 0 := by
     by_cases hv : P (g ⁻¹' {v}) ≠ 0
-    · simpa only [r, if_pos hv] using hv
-    · simpa only [r, if_neg hv] using hx₀
+    · simpa only [r, ite_eq_left hv] using hv
+    · simpa only [r, ite_eq_right hv] using hx₀
   have hfix (v : E p) (hv : P (g ⁻¹' {v}) ≠ 0) : r v = v := by simp [r, hv]
   refine ⟨g.map r, ?_, ?_⟩
   · filter_upwards [simpleFunc_ae_positive_fiber (P := P) g] with x hx
@@ -194,8 +194,8 @@ theorem exists_simpleFunc_positive_fibers_L1 [IsProbabilityMeasure P]
   obtain ⟨g, hg, hgm⟩ := (memLp_one_iff_integrable.mpr hs).exists_simpleFunc_eLpNorm_sub_lt (by simp : (1 : ENNReal) ≠ ⊤)
     ((ENNReal.ofReal_pos.mpr hε).ne' : ENNReal.ofReal ε ≠ 0)
   have hi : (∫ x, ‖s x - g x‖ ∂P) < ε := by
-    rw [eLpNorm_one_eq_lintegral_enorm] at hg
-    have he := ofReal_integral_norm_eq_lintegral_enorm (hs.sub (hgm.integrable le_rfl))
+    rw [eLpNorm_one_eq_lintegral_eNorm (hs.sub (hgm.integrable le_rfl)).aestronglyMeasurable] at hg
+    have he := ofReal_integral_norm_eq_lintegral_eNorm (hs.sub (hgm.integrable le_rfl))
     change ENNReal.ofReal (∫ x, ‖s x - g x‖ ∂P) = _ at he
     rw [← he] at hg
     exact (ENNReal.ofReal_lt_ofReal_iff hε).mp hg
@@ -355,11 +355,10 @@ theorem partition_residual_L2_le_twice {m : MeasurableSpace X}
   rw [eLpNorm_congr_ae he]
   calc
     _ ≤ eLpNorm (s - g) 2 P + eLpNorm (P[s - g | m]) 2 P :=
-      eLpNorm_sub_le (hs.sub hg).aestronglyMeasurable
-        (hs.sub hg).condExp.aestronglyMeasurable (by norm_num)
+      eLpNorm_sub_le (by norm_num)
     _ ≤ 2 * eLpNorm (s - g) 2 P := by
       rw [two_mul]
-      exact add_le_add le_rfl (eLpNorm_condExp_le (μ := P) (f := s - g) (m := m))
+      exact add_le_add le_rfl (eLpNorm_condExp_le_eLpNorm (μ := P) (m := m) (s - g) (by norm_num))
 
 /-- A finite positive-cell partition approximates a square-integrable score
 by its own conditional expectation in L². -/
@@ -471,7 +470,7 @@ theorem exists_option_positive_partition_cellMean_L2 [IsProbabilityMeasure P]
     filter_upwards [hcell] with x hx
     rw [hx]
   rw [hi]
-  have hn := (hs.sub (hs.condExp (m := MeasurableSpace.comap f inferInstance))).eLpNorm_eq_integral_rpow_norm
+  have hn := (hs.sub (hs.condExp (m := MeasurableSpace.comap f inferInstance) (by norm_num))).eLpNorm_eq_integral_rpow_norm
     (by norm_num : (2 : ENNReal) ≠ 0) (by norm_num : (2 : ENNReal) ≠ ⊤)
   change eLpNorm (fun x => s x - P[s | MeasurableSpace.comap f inferInstance] x) 2 P = _ at hn
   simp only [ENNReal.toReal_ofNat, Real.rpow_two, Pi.sub_apply] at hn
@@ -826,7 +825,7 @@ theorem partitionCoordinates_mem (θ : U)
     (hp : ∀ a, (μ.withDensity (fun x => M.density θ.val x)) (f ⁻¹' {a}) ≠ 0) :
     M.partitionCoordinates f hf θ.val ∈ openCategoricalSimplex d := by
   letI : IsProbabilityMeasure ((μ.withDensity (fun x => M.density θ.val x)).map f) :=
-    Measure.isProbabilityMeasure_map hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   rw [M.partitionCoordinates_eq f hf θ]
   apply categoricalCoordinates_mem
   intro a
@@ -839,7 +838,7 @@ theorem partitionCoordinates_law (θ : U)
     categoricalLaw ⟨M.partitionCoordinates f hf θ.val, hq⟩ =
       (μ.withDensity (fun x => M.density θ.val x)).map f := by
   letI : IsProbabilityMeasure ((μ.withDensity (fun x => M.density θ.val x)).map f) :=
-    Measure.isProbabilityMeasure_map hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   have hcoords : categoricalCoordinates ((μ.withDensity (fun x => M.density θ.val x)).map f) ∈
       openCategoricalSimplex d := by rwa [← M.partitionCoordinates_eq f hf θ]
   simpa only [M.partitionCoordinates_eq f hf θ] using categoricalLaw_coordinates _ hcoords
@@ -970,7 +969,7 @@ theorem Score.exists_finite_label (P : Measure X) [IsProbabilityMeasure P]
   intro c
   apply measure_congr
   filter_upwards [hval] with x hx
-  change (f x = c) = (s.toFun x = v c)
+  change (f x = c) ↔ (s.toFun x = v c)
   rw [hx, hv.eq_iff]
 end FormalDP
 
@@ -1051,7 +1050,7 @@ theorem partitionCoordinates_mem (θ : U)
     (hp : ∀ a, M.modelLaw θ (f ⁻¹' {a}) ≠ 0) :
     M.partitionCoordinates f hf θ.val ∈ openCategoricalSimplex d := by
   letI : IsProbabilityMeasure ((M.modelLaw θ).map f) :=
-    Measure.isProbabilityMeasure_map hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   rw [M.partitionCoordinates_eq f hf θ]
   apply categoricalCoordinates_mem
   intro a
@@ -1062,7 +1061,7 @@ theorem partitionCoordinates_law (θ : U)
     (hq : M.partitionCoordinates f hf θ.val ∈ openCategoricalSimplex d) :
     categoricalLaw ⟨M.partitionCoordinates f hf θ.val, hq⟩ = (M.modelLaw θ).map f := by
   letI : IsProbabilityMeasure ((M.modelLaw θ).map f) :=
-    Measure.isProbabilityMeasure_map hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   have hc : categoricalCoordinates ((M.modelLaw θ).map f) ∈ openCategoricalSimplex d := by
     rwa [← M.partitionCoordinates_eq f hf θ]
   simpa only [M.partitionCoordinates_eq f hf θ] using categoricalLaw_coordinates _ hc
@@ -1091,13 +1090,13 @@ theorem partitionParameter_val_center :
     (M.partitionParameter f hf hp M.center).val = M.partitionCoordinates f hf M.center := by
   classical
   simp only [partitionParameter,
-    dif_pos (M.partitionCoordinates_mem f hf ⟨M.center, M.center_mem⟩ hp)]
+    dite_eq_left (M.partitionCoordinates_mem f hf ⟨M.center, M.center_mem⟩ hp)]
 
 theorem partitionParameter_eventually_val :
     (fun θ => (M.partitionParameter f hf hp θ).val) =ᶠ[𝓝 M.center]
       M.partitionCoordinates f hf := by
   filter_upwards [M.partitionCoordinates_eventually_mem f hf hp] with θ hθ
-  simp only [partitionParameter, dif_pos hθ]
+  simp only [partitionParameter, dite_eq_left hθ]
 
 theorem partitionParameter_hasFDerivAt :
     HasFDerivAt (fun θ => (M.partitionParameter f hf hp θ).val)
@@ -1114,7 +1113,7 @@ theorem partitionParameter_eventually_law :
   filter_upwards [M.open_domain.mem_nhds M.center_mem,
     M.partitionCoordinates_eventually_mem f hf hp] with θ hθ hq
   rw [M.modelProbability_coe_of_mem hθ]
-  simp only [partitionParameter, dif_pos hq]
+  simp only [partitionParameter, dite_eq_left hq]
   exact (M.partitionCoordinates_law f hf ⟨θ, hθ⟩ hq).symm
 
 end CentralL1DensityModel

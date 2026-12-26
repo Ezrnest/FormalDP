@@ -29,7 +29,7 @@ namespace Mechanism
 theorem measurable_finSnoc {k : ℕ} :
     Measurable (fun p : (Fin k → Z) × Z =>
       Fin.snoc (α := fun _ : Fin (k + 1) => Z) p.1 p.2) := by
-  refine measurable_pi_lambda _ ?_
+  refine Measurable.of_eval ?_
   intro i
   refine Fin.lastCases ?_ ?_ i
   · simpa only [Fin.snoc_last] using

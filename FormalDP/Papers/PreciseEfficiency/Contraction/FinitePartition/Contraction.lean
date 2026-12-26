@@ -258,7 +258,7 @@ namespace FormalDP
 variable {d p : ℕ}
 
 local instance : ContinuousENorm (Matrix (Fin p) (Fin p) ℝ) :=
-  SeminormedAddGroup.toContinuousENorm
+  SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm
 
 /-- Pointwise fixed-center categorical bounds average to one feasible Gram, with
 exactly the same deterministic error, for any integrable information field. -/
@@ -426,7 +426,7 @@ theorem partition_centerGram_mem_scaled_unified (M : DQMDensityModel μ U)
 
 variable {Y : Type*} [MeasurableSpace Y] [SigmaFinite μ]
 local instance : ContinuousENorm (Matrix (Fin p) (Fin p) ℝ) :=
-  SeminormedAddGroup.toContinuousENorm
+  SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm
 
 /-- `eq:trans-averaged-info-bound`, in uniform arbitrary-tolerance form. The actual
 prior-averaged output Fisher is dominated by the fixed-center scaled unified region.

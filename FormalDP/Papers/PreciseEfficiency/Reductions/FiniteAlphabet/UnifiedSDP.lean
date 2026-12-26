@@ -112,8 +112,9 @@ theorem finiteAlphabet_unified_sdp (s : Score μ p) {W : Matrix (Fin p) (Fin p) 
       (finiteAlphabetScoreMatrix μ s)
     simp only [Matrix.conjTranspose_eq_transpose_of_trivial, Matrix.mul_sub, Matrix.sub_mul] at hbound
     have hjg : (finiteAlphabetUnifiedInformation μ s β G').PosDef := by
-      convert! hjt.add_posSemidef hbound using 1
-      abel
+      have hsum := hjt.add_posSemidef hbound
+      rw [add_comm, sub_add_cancel] at hsum
+      exact hsum
     have hj' : finiteAlphabetUnifiedInformation μ s β G' ∈ unifiedInformationRegion s hβ := by
       rw [finiteAlphabet_unifiedInformationRegion μ s hβ hβ1]
       exact ⟨G', hfeas.1, rfl⟩

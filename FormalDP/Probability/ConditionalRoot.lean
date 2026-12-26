@@ -110,9 +110,7 @@ variable {X : Type*} {m m₀ : MeasurableSpace X} {μ : Measure X}
 
 theorem integrable_product_of_memLp_two {f g : X → ℝ} (hf : MemLp f 2 μ)
     (hg : MemLp g 2 μ) : Integrable (fun x => f x * g x) μ := by
-  convert! (memLp_one_iff_integrable.mp (show MemLp (g * f) 1 μ from hf.mul hg)) using 1
-  funext x
-  exact mul_comm _ _
+  exact memLp_one_iff_integrable.mp (hf.mul hg)
 
 /-- Conditional second moments of every real linear combination have the expected quadratic expansion. -/
 theorem conditional_quadratic_eq {f g : X → ℝ} (hf : MemLp f 2 μ)

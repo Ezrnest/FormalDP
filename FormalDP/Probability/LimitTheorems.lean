@@ -165,8 +165,7 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 def scalarIIDSumLaw (P : Measure Ω) [IsProbabilityMeasure P]
     (X : Ω → ℝ) (hX : Measurable X) (n : ℕ) (c : ℝ) : ProbabilityMeasure ℝ :=
   ⟨(iidLaw P n).map (fun S => c * ∑ i, X (S i)),
-    Measure.isProbabilityMeasure_map
-      ((show Measurable (fun S : Dataset Ω n => c * ∑ i, X (S i)) by fun_prop).aemeasurable)⟩
+    inferInstance⟩
 
 /-- Exact characteristic function of each finite triangular row, including n=0. -/
 theorem scalarIIDSumLaw_charFun (P : Measure Ω) [IsProbabilityMeasure P]
@@ -199,7 +198,7 @@ theorem scalarIIDSumLaw_tendsto_gaussian
     (ha : Tendsto (fun n : ℕ => (n : ℝ) * c n ^ 2) atTop (𝓝 a))
     (hv : Tendsto (fun n => ∫ x, X n x ^ 2 ∂P n) atTop (𝓝 v)) :
     Tendsto (fun n => scalarIIDSumLaw (P n) (X n) (hX n) n (c n)) atTop
-      (𝓝 (⟨gaussianReal 0 ⟨a * v, mul_nonneg ha0 hv0⟩, inferInstance⟩ : ProbabilityMeasure ℝ)) := by
+      (𝓝 (⟨gaussianReal 0 (NNReal.mk (a * v) (mul_nonneg ha0 hv0)), inferInstance⟩ : ProbabilityMeasure ℝ)) := by
   apply ProbabilityMeasure.tendsto_iff_tendsto_charFun.mpr
   intro t
   simp only [scalarIIDSumLaw_charFun]
@@ -211,7 +210,7 @@ theorem scalarIIDSumLaw_tendsto_gaussian
     (fun n => c n * t) hu hat hv
   convert hh using 1
   congr 1
-  change charFun (gaussianReal 0 ⟨a * v, mul_nonneg ha0 hv0⟩) t =
+  change charFun (gaussianReal 0 (NNReal.mk (a * v) (mul_nonneg ha0 hv0))) t =
     Complex.exp (- ((a * t^2 : ℝ) : ℂ) * v / 2)
   simp only [charFun_gaussianReal, Complex.ofReal_zero, mul_zero, zero_mul, zero_sub,
     Complex.ofReal_mul, Complex.ofReal_pow]
@@ -227,8 +226,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 def vectorIIDSumLaw (P : Measure Ω) [IsProbabilityMeasure P]
     (X : Ω → H) (hX : Measurable X) (n : ℕ) (c : ℝ) : ProbabilityMeasure (H) :=
   ⟨(iidLaw P n).map (fun S => c • ∑ i, X (S i)),
-    Measure.isProbabilityMeasure_map
-      ((show Measurable (fun S : Dataset Ω n => c • ∑ i, X (S i)) by fun_prop).aemeasurable)⟩
+    inferInstance⟩
 
 /-- Every directional characteristic function is that of the actual scalar row. -/
 theorem vectorIIDSumLaw_charFun (P : Measure Ω) [IsProbabilityMeasure P]
@@ -260,7 +258,7 @@ theorem vectorIIDSumLaw_tendsto_scaled_gaussian_of_rowSize
     (hv : ∀ t : H, Tendsto (fun n => ∫ x, ⟪X n x, t⟫ ^ 2 ∂P n) atTop
       (𝓝 (‖A.adjoint t‖^2))) :
     Tendsto (fun n => vectorIIDSumLaw (P n) (X n) (hX n) (m n) (c n)) atTop
-      (𝓝 (⟨(stdGaussian (H)).map (fun z => Real.sqrt a • A z), Measure.isProbabilityMeasure_map (by fun_prop)⟩ : ProbabilityMeasure (H))) := by
+      (𝓝 (⟨(stdGaussian (H)).map (fun z => Real.sqrt a • A z), inferInstance⟩ : ProbabilityMeasure (H))) := by
   apply ProbabilityMeasure.tendsto_iff_tendsto_charFun.mpr
   intro t
   have hproj (n : ℕ) : Measurable (fun x => ⟪X n x, t⟫) := (hX n).inner measurable_const
@@ -301,7 +299,7 @@ theorem vectorIIDSumLaw_tendsto_scaled_gaussian
     (hv : ∀ t : H, Tendsto (fun n => ∫ x, ⟪X n x, t⟫ ^ 2 ∂P n) atTop
       (𝓝 (‖A.adjoint t‖^2))) :
     Tendsto (fun n => vectorIIDSumLaw (P n) (X n) (hX n) n (c n)) atTop
-      (𝓝 (⟨(stdGaussian (H)).map (fun z => Real.sqrt a • A z), Measure.isProbabilityMeasure_map (by fun_prop)⟩ : ProbabilityMeasure (H))) := by
+      (𝓝 (⟨(stdGaussian (H)).map (fun z => Real.sqrt a • A z), inferInstance⟩ : ProbabilityMeasure (H))) := by
   exact vectorIIDSumLaw_tendsto_scaled_gaussian_of_rowSize P X hX hB hb h0
     id tendsto_id c hc ha0 ha A hv
 
@@ -316,7 +314,7 @@ theorem vectorIIDSumLaw_tendsto_gaussian
     (hv : ∀ t : H, Tendsto (fun n => ∫ x, ⟪X n x, t⟫ ^ 2 ∂P n) atTop
       (𝓝 (‖A.adjoint t‖^2))) :
     Tendsto (fun n => vectorIIDSumLaw (P n) (X n) (hX n) n (c n)) atTop
-      (𝓝 (⟨(stdGaussian (H)).map A, Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ : ProbabilityMeasure (H))) := by
+      (𝓝 (⟨(stdGaussian (H)).map A, inferInstance⟩ : ProbabilityMeasure (H))) := by
   have h := vectorIIDSumLaw_tendsto_scaled_gaussian P X hX hB hb h0 c hc zero_le_one ha A hv
   simpa using h
 end Vector
@@ -340,7 +338,7 @@ variable {p : ℕ}
 def covarianceGaussianLaw (C : E p →L[ℝ] E p) (hC : PositiveSemidefinite C) :
     ProbabilityMeasure (E p) :=
   ⟨(stdGaussian (E p)).map (Classical.choose (positiveSemidefinite_exists_gram hC)).adjoint,
-    Measure.isProbabilityMeasure_map (by fun_prop)⟩
+    inferInstance⟩
 
 /-- Its characteristic function specifies the covariance exactly, including
 singular, zero and zero-dimensional covariances. -/

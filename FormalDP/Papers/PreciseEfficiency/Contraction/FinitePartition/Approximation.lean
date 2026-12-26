@@ -38,7 +38,7 @@ theorem Mechanism.frozenCell_joint_measurePreserving (M : Mechanism X Y n)
       (iidLaw P n ⊗ₘ M.kernel) (iidLaw q n ⊗ₘ (M.frozenCell R).kernel) := by
   apply cellChannel_joint_measurePreserving (iidLaw P n) (iidLaw q n)
     (fun c : Dataset C n => Measure.pi (fun i => R (c i))) (fun S i => f (S i))
-    (measurable_pi_lambda _ fun i => hf.comp (measurable_pi_apply i))
+    (Measurable.of_eval fun i => hf.comp (measurable_pi_apply i))
     _ (cellDatasetKernel_labels R f hs) M.kernel
   exact (cellDatasetKernel_iidLaw R q).trans (congrArg (fun μ => iidLaw μ n) hmix)
 
@@ -64,7 +64,7 @@ theorem Mechanism.frozenCell_score_fisher (M : Mechanism X Y n)
 def partitionIIDOutputScore {P : Measure X} [IsProbabilityMeasure P] (s : Score P p)
     {f : X → C} (hf : Measurable f) (N : Mechanism C Y n) :
     Score (N.kernel ∘ₘ iidLaw (P.map f) n) p := by
-  letI : IsProbabilityMeasure (P.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  letI : IsProbabilityMeasure (P.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   exact kernelScore (iidScore (observedScore s hf) n) N.kernel
 
 /-- One actual private frozen experiment has the conditional-input Fisher exactly.
@@ -78,7 +78,7 @@ theorem Mechanism.exists_frozenPartition_score
       (∀ c, N.kernel c = M.kernel ∘ₘ Measure.pi (fun i => P[|f ⁻¹' {c i}])) ∧
       fisherInformation (partitionIIDOutputScore s hf N) =
         fisherInformation (kernelScore (iidScore (conditionalScore s hf.comap_le) n) M.kernel) := by
-  letI : IsProbabilityMeasure (P.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  letI : IsProbabilityMeasure (P.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   let R := fun c => P[|f ⁻¹' {c}]
   letI (c : C) : IsProbabilityMeasure (R c) := cond_isProbabilityMeasure (hp c)
   refine ⟨M.frozenCell R, M.frozenCell_isZCDP R hρ hM,
@@ -103,7 +103,7 @@ theorem Mechanism.exists_frozenPartition_isApproxDP_score
       (∀ c, N.kernel c = M.kernel ∘ₘ Measure.pi (fun i => P[|f ⁻¹' {c i}])) ∧
       fisherInformation (partitionIIDOutputScore s hf N) =
         fisherInformation (kernelScore (iidScore (conditionalScore s hf.comap_le) n) M.kernel) := by
-  letI : IsProbabilityMeasure (P.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  letI : IsProbabilityMeasure (P.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   let R := fun c => P[|f ⁻¹' {c}]
   letI (c : C) : IsProbabilityMeasure (R c) := cond_isProbabilityMeasure (hp c)
   refine ⟨M.frozenCell R, M.frozenCell_isApproxDP R hε hδ hM,
@@ -189,7 +189,7 @@ theorem partitionStatistic_covariance (Φ : UnitDiameterStatistic (Option (Fin d
   dsimp only
   letI := M.probability ⟨θ.val, hVU θ.property⟩
   letI : IsProbabilityMeasure ((μ.withDensity (fun x => M.density θ.val x)).map f) :=
-    Measure.isProbabilityMeasure_map hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   rw [statisticCovarianceMatrix_comap]
   congr 1
   exact ((M.toC1DensityScoreModel hC1).partitionCoordinates_law f hf
@@ -477,7 +477,7 @@ theorem exists_partitionIIDOutput_fisher (M : DQMDensityModel μ U) (θ₀ : U)
       (∀ η : U, fisherInformation (A.score η) =
         fisherInformation (partitionIIDOutputScore (M.score η) hf F)) := by
   letI : NeZero μ := ⟨M.dominating_ne_zero θ₀⟩
-  letI : IsProbabilityMeasure (μ.toFinite.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  letI : IsProbabilityMeasure (μ.toFinite.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   obtain ⟨A, hl, hscore⟩ := (M.finiteObserved hf).exists_iidKernelOutput_fisher F.kernel θ₀
   refine ⟨_, A, ?_, ?_⟩
   · intro η
@@ -485,7 +485,7 @@ theorem exists_partitionIIDOutput_fisher (M : DQMDensityModel μ U) (θ₀ : U)
   · intro η
     rw [hscore η]
     letI : IsProbabilityMeasure ((μ.withDensity (fun x => (M.density η.val x : ENNReal))).map f) :=
-      Measure.isProbabilityMeasure_map hf.aemeasurable
+      (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
     exact iidKernelScore_fisher_congr ((M.finiteObserved hf).score η) (observedScore (M.score η) hf)
       (M.finiteObserved_law hf η) (M.finiteObserved_score_ae hf η) F.kernel
 
@@ -786,6 +786,7 @@ theorem categoricalInformation_uniform_shrinking {T : Type*} [PseudoMetricSpace 
 namespace C1DensityScoreModel
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {U V : Set (E p)}
 
+set_option maxHeartbeats 500000 in
 /-- Actual cell probabilities and derivatives admit uniform center replacement on
 every shrinking window, simultaneously for all feasible Grams. -/
 theorem partitionInformation_uniform_shrinking (M : C1DensityScoreModel μ U)
@@ -813,7 +814,7 @@ theorem partitionInformation_uniform_shrinking (M : C1DensityScoreModel μ U)
   have hcD : Continuous D := hcR.comp
     ((M.partitionCoordinates_derivative_continuous f hf).comp
       (show Continuous (fun θ : V => (⟨θ.val, hVU θ.property⟩ : U)) from
-        continuous_subtype_val.subtype_mk (fun θ => hVU θ.property)))
+        continuous_subtypeVal.subtype_mk (fun θ => hVU θ.property)))
   exact categoricalInformation_uniform_shrinking q D hcq hcD θ₀ r t hr hlam ht hε
 
 end C1DensityScoreModel

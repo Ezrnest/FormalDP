@@ -27,7 +27,7 @@ private theorem exists_measurable_nearest_finite {U : Type*} [Fintype U] [Nonemp
       have he : {z : E d | p z j} =
           ⋂ v : U, {z | dist z (m u) ≤ dist z (m v)} := by
         ext z
-        simp only [mem_setOf_eq, p, mem_iInter]
+        simp only [mem_ofPred_eq, p, mem_iInter]
         exact ⟨fun ⟨_, hr⟩ => hr, fun hr => ⟨hj, hr⟩⟩
       rw [he]
       exact MeasurableSet.iInter fun v => measurableSet_le
@@ -43,7 +43,7 @@ private theorem exists_measurable_nearest_finite {U : Type*} [Fintype U] [Nonemp
   refine ⟨g ∘ idx, (measurable_of_countable g).comp hi, fun z u => ?_⟩
   obtain ⟨hz, hNear⟩ := Nat.find_spec (hp z)
   change dist z (m (g (idx z))) ≤ dist z (m u)
-  simpa only [g, idx, dif_pos hz] using hNear u
+  simpa only [g, idx, dite_eq_left hz] using hNear u
 
 /-- Nearest-neighbor decoding converts any uniform finite-label recovery
 bound into a squared-error lower bound for at least one candidate. -/

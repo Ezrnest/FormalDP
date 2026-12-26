@@ -85,8 +85,8 @@ theorem radialFactor_peak (d : ℕ) : radialFactor d ≤ radialFactor 7 := by
       rcases this with rfl | rfl
       · exact le_rfl
       · exact radialFactor_eight
-  induction d using Nat.strong_induction_on with
-  | h d ih =>
+  induction d using Nat.strongRecOn with
+  | ind d ih =>
     rcases Nat.eq_zero_or_pos d with rfl | hd
     · simp [radialFactor]
     by_cases h : d ≤ 8

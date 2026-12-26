@@ -168,20 +168,16 @@ theorem renyiMoment_map_le (a : RenyiOrder) (P Q : Measure X)
   have hpow : Integrable (fun x => (P.rnDeriv Q x).toReal ^ (a : ℝ)) Q := by
     simpa only [ENNReal.toReal_rpow] using
       (integrable_toReal_of_lintegral_ne_top
+        (f := fun x => P.rnDeriv Q x ^ (a : ℝ))
         ((P.measurable_rnDeriv Q).pow_const (a : ℝ)).aemeasurable hmom)
-  letI : IsProbabilityMeasure (P.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
-  letI : IsProbabilityMeasure (Q.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
   rw [renyiMoment_of_ac a _ _ (hac.map hf), renyiMoment_of_ac a _ _ hac,
     lintegral_rnDeriv_rpow_eq, lintegral_rnDeriv_rpow_eq]
   rw [lintegral_map (by fun_prop) hf]
-  calc
-    _ = ∫⁻ x, ENNReal.ofReal ((Q[(fun x => (P.rnDeriv Q x).toReal) |
-        MeasurableSpace.comap f ‹MeasurableSpace Y›] x) ^ (a : ℝ)) ∂Q := by
-      apply lintegral_congr_ae
-      filter_upwards [toReal_rnDeriv_map hac hf] with x hx
-      rw [hx]
-    _ ≤ _ := lintegral_condExp_rpow_le hf.comap_le a.property.le
-      Measure.integrable_toReal_rnDeriv (Filter.Eventually.of_forall (fun _ => ENNReal.toReal_nonneg)) hpow
+  refine le_trans ?_ (lintegral_condExp_rpow_le (f := fun x => (P.rnDeriv Q x).toReal)
+    hf.comap_le a.property.le Measure.integrable_toReal_rnDeriv
+    (Filter.Eventually.of_forall (fun _ => ENNReal.toReal_nonneg)) hpow)
+  exact le_of_eq (lintegral_congr_ae ((toReal_rnDeriv_map hac hf).mono fun _ hx =>
+    congrArg (fun t : ℝ => ENNReal.ofReal (t ^ (a : ℝ))) hx))
 
 theorem renyiDivergence_map_le (a : RenyiOrder) (P Q : Measure X)
     [IsProbabilityMeasure P] [IsProbabilityMeasure Q] (f : X → Y) (hf : Measurable f) :
@@ -197,8 +193,6 @@ theorem renyiMoment_map_likelihood (a : RenyiOrder) (P Q : Measure X)
       (Q.map (fun x => (P.rnDeriv Q x).toReal)) = renyiMoment a P Q := by
   let f := fun x => (P.rnDeriv Q x).toReal
   have hf : Measurable f := (P.measurable_rnDeriv Q).ennreal_toReal
-  letI : IsProbabilityMeasure (P.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
-  letI : IsProbabilityMeasure (Q.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
   have hc : Q[f | MeasurableSpace.comap f inferInstance] = f :=
     condExp_of_stronglyMeasurable hf.comap_le (comap_measurable f).stronglyMeasurable
       Measure.integrable_toReal_rnDeriv
@@ -277,8 +271,6 @@ variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
 theorem renyiMoment_measurableEquiv (a : RenyiOrder) (P Q : Measure X)
     [IsProbabilityMeasure P] [IsProbabilityMeasure Q] (e : X ≃ᵐ Y) :
     renyiMoment a (P.map e) (Q.map e) = renyiMoment a P Q := by
-  letI : IsProbabilityMeasure (P.map e) := Measure.isProbabilityMeasure_map e.measurable.aemeasurable
-  letI : IsProbabilityMeasure (Q.map e) := Measure.isProbabilityMeasure_map e.measurable.aemeasurable
   apply le_antisymm (renyiMoment_map_le a P Q e e.measurable)
   have h := renyiMoment_map_le a (P.map e) (Q.map e) e.symm e.symm.measurable
   simpa only [MeasurableEquiv.map_symm_map] using h

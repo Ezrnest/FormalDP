@@ -555,7 +555,7 @@ theorem probabilityTV_mixedIID_step_le
   let i : Fin n := ⟨k, hk⟩
   let F : Dataset X n × X → Dataset X n := fun z => Function.update z.1 i z.2
   have hF : Measurable F := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     by_cases hj : j = i
     · subst j
@@ -693,7 +693,7 @@ theorem probabilityTV_mixedIID_event_step_le
   let i : Fin n := ⟨k, hk⟩
   let F : Dataset X n × X → Dataset X n := fun z => Function.update z.1 i z.2
   have hF : Measurable F := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     by_cases hj : j = i
     · subst j

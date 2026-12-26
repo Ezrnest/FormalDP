@@ -68,8 +68,8 @@ theorem slope_error_tendsto (t : ℝ) :
   obtain ⟨r, hr, C, hC, hb⟩ := F.local_bound t
   have hm (h : ℝ) : AEStronglyMeasurable
       (fun x => ((F.value (t+h) x-F.value t x)/h-F.tangent t x)^2) μ := by
-    have hd := ((F.value_memLp (t+h)).1.sub (F.value_memLp t).1).mul_const h⁻¹
-    convert! (hd.sub (F.tangent_memLp t).1).pow 2 using 1
+    have hd := ((F.value_memLp (t+h)).aestronglyMeasurable.sub (F.value_memLp t).aestronglyMeasurable).mul_const h⁻¹
+    convert! (hd.sub (F.tangent_memLp t).aestronglyMeasurable).pow 2 using 1
   have hsmall : ∀ᶠ h : ℝ in 𝓝[≠] 0, |h| ≤ r := by
     have hh : ∀ᶠ h : ℝ in 𝓝 0, h ∈ Metric.ball 0 r := Metric.ball_mem_nhds 0 hr
     filter_upwards [hh.filter_mono nhdsWithin_le_nhds] with h hh
@@ -117,7 +117,7 @@ theorem tangentMap_continuous : Continuous F.tangentMap := by
   intro t
   obtain ⟨r, hr, C, hC, hb⟩ := F.local_bound t
   have hm (u : ℝ) : AEStronglyMeasurable (fun x => (F.tangent u x-F.tangent t x)^2) μ :=
-    ((F.tangent_memLp u).1.sub (F.tangent_memLp t).1).pow 2
+    ((F.tangent_memLp u).aestronglyMeasurable.sub (F.tangent_memLp t).aestronglyMeasurable).pow 2
   have hnear : ∀ᶠ u : ℝ in 𝓝 t, |u-t| ≤ r := by
     filter_upwards [Metric.ball_mem_nhds t hr] with u hu
     exact (by simpa only [Metric.mem_ball, Real.dist_eq] using hu : |u-t| < r).le
@@ -155,7 +155,7 @@ theorem contDiff : ContDiff ℝ 1 F.toLp := by
   · apply continuous_clm_apply.mpr
     intro v
     change Continuous (fun t => v • F.tangentMap t)
-    exact continuous_const.smul F.tangentMap_continuous
+    exact (continuous_const (y := v)).smul F.tangentMap_continuous
   · intro t
     exact (F.hasDerivAt t).hasFDerivAt
 
@@ -203,8 +203,8 @@ theorem hasFDerivAt (t : E p) : HasFDerivAt F.toLp (F.derivative t) t := by
   obtain ⟨r, hr, B, hB, hb⟩ := F.local_bound t
   let err := fun h x => (F.value (t+h) x-F.value t x-F.tangent t x h)/‖h‖
   have hm (h : E p) : AEStronglyMeasurable (fun x => (err h x)^2) μ :=
-    ((((F.value_memLp (t+h)).1.sub (F.value_memLp t).1).sub
-      (F.tangent_memLp t h).1).mul_const ‖h‖⁻¹).pow 2
+    ((((F.value_memLp (t+h)).aestronglyMeasurable.sub (F.value_memLp t).aestronglyMeasurable).sub
+      (F.tangent_memLp t h).aestronglyMeasurable).mul_const ‖h‖⁻¹).pow 2
   have hsmall : ∀ᶠ h : E p in 𝓝 0, ‖h‖ ≤ r := by
     filter_upwards [Metric.ball_mem_nhds (0 : E p) hr] with h hh
     exact (by simpa using hh : ‖h‖ < r).le
@@ -263,7 +263,7 @@ theorem derivative_apply_continuous (h : E p) : Continuous (fun t => F.derivativ
   intro t
   obtain ⟨r, hr, B, hB, hb⟩ := F.local_bound t
   have hm (u : E p) : AEStronglyMeasurable (fun x => (F.tangent u x h-F.tangent t x h)^2) μ :=
-    ((F.tangent_memLp u h).1.sub (F.tangent_memLp t h).1).pow 2
+    ((F.tangent_memLp u h).aestronglyMeasurable.sub (F.tangent_memLp t h).aestronglyMeasurable).pow 2
   have hnear : ∀ᶠ u : E p in 𝓝 t, ‖u-t‖ ≤ r := by
     filter_upwards [Metric.ball_mem_nhds t hr] with u hu
     exact (by simpa [Metric.mem_ball, dist_eq_norm] using hu : ‖u-t‖ < r).le

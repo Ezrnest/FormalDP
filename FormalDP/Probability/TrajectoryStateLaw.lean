@@ -63,7 +63,7 @@ theorem measurable_trajectoryAt (t : ℕ) :
 omit [Fintype ι] in
 theorem measurable_tag (t : ℕ) :
     Measurable (tag (D := D) (H := H) t) :=
-  measurable_pi_lambda _ fun i => (measurable_sigmaMk t).comp (measurable_pi_apply i)
+  Measurable.of_eval fun i => (measurable_sigmaMk t).comp (measurable_pi_apply i)
 
 omit [Fintype ι] in
 theorem measurable_trajectoryPrivate (t : ℕ) :
@@ -129,7 +129,7 @@ theorem taggedBeliefs_pi (t : ℕ) :
   rw [Kernel.map_apply _ (measurable_tag t), independentKernel_apply, independentKernel_apply]
   haveI prob (i : ι) : IsProbabilityMeasure
       (((P.beliefs ν t).localLaw i g).map (@Sigma.mk ℕ (fun s => D i × H s i) t)) :=
-    Measure.isProbabilityMeasure_map (measurable_sigmaMk _).aemeasurable
+    inferInstance
   unfold tag
   rw [Measure.pi_map_pi (f := fun i => (@Sigma.mk ℕ (fun s => D i × H s i) t))
     (fun i => (measurable_sigmaMk (X := fun s => D i × H s i) t).aemeasurable)]

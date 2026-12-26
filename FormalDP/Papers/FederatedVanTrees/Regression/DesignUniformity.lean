@@ -134,7 +134,7 @@ theorem noData_projection (L : E r →L[ℝ] E p)
   rw [noDataRisk_symmetric hs]
   rcases Nat.eq_zero_or_pos r with rfl | hr
   · simp [show ∀ x : E 0, x = 0 from fun _ => Subsingleton.elim _ _]
-  rw [if_neg hr.ne']
+  rw [ite_eq_right hr.ne']
   refine le_antisymm (iSup₂_le fun θ hθ => ?_) ?_
   · have hb := adjoint_norm_le_of_orthonormal L hL θ
     rw [Metric.mem_closedBall,dist_zero_right] at hθ

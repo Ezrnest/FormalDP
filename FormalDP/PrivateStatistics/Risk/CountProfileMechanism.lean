@@ -97,7 +97,7 @@ theorem normalizedCategoricalCount_profileRisk_tendsto_of_sampling_noise
           (fun z => ENNReal.ofReal (F z))).toReal) atTop (𝓝 C) ∧
       (profileRisk K
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d))
         (fun z => ENNReal.ofReal (F z))).toReal = C := by
   have hsum : Tendsto (fun n => sampling n + noise n) atTop (𝓝 C) := by
@@ -160,18 +160,18 @@ theorem normalizedCategoricalCountProfileMechanism_iidQuadraticRisk_tendsto_of_u
       (quadraticLoss W θ)) ≠ ∞)
     (hfinite_lim : (profileRisk K
       (⟨(stdGaussian (E d)).map A,
-        Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+        (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
         ProbabilityMeasure (E d))
       (quadraticLoss W θ)) ≠ ∞)
     (hTail : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ,
       |(profileRisk K
           (⟨(stdGaussian (E d)).map A,
-            Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+            (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
             ProbabilityMeasure (E d))
           (quadraticLoss W θ)).toReal -
           (profileRisk K
             (⟨(stdGaussian (E d)).map A,
-              Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+              (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
               ProbabilityMeasure (E d))
             (fun z => min (quadraticLoss W θ z) (k : ℝ≥0∞))).toReal| < ε ∧
       ∀ᶠ n in atTop,
@@ -185,7 +185,7 @@ theorem normalizedCategoricalCountProfileMechanism_iidQuadraticRisk_tendsto_of_u
         (iidLaw (categoricalLaw q) n) (quadraticLoss W θ)).toReal) atTop
       (𝓝 ((profileRisk K
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d))
         (quadraticLoss W θ)).toReal)) := by
   have hprofile := normalizedCategoricalCount_profileQuadraticRisk_toReal_tendsto_of_uniform_tail
@@ -213,7 +213,7 @@ theorem normalizedCategoricalCountProfileMechanism_iidQuadraticRisk_tendsto_of_v
         (normalizedCategoricalCountLaw q n)) atTop
       (𝓝 (profileKernelOutputProbabilityMeasure K_lim
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d)))))
     (W : E p →L[ℝ] E p) (θ : E p) (hW : PositiveSemidefinite W)
     (hfinite : ∀ n, (profileRisk (K n)
@@ -221,18 +221,18 @@ theorem normalizedCategoricalCountProfileMechanism_iidQuadraticRisk_tendsto_of_v
       (quadraticLoss W θ)) ≠ ∞)
     (hfinite_lim : (profileRisk K_lim
       (⟨(stdGaussian (E d)).map A,
-        Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+        (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
         ProbabilityMeasure (E d))
       (quadraticLoss W θ)) ≠ ∞)
     (hTail : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ,
       |(profileRisk K_lim
           (⟨(stdGaussian (E d)).map A,
-            Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+            (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
             ProbabilityMeasure (E d))
           (quadraticLoss W θ)).toReal -
           (profileRisk K_lim
             (⟨(stdGaussian (E d)).map A,
-              Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+              (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
               ProbabilityMeasure (E d))
             (fun z => min (quadraticLoss W θ z) (k : ℝ≥0∞))).toReal| < ε ∧
       ∀ᶠ n in atTop,
@@ -248,7 +248,7 @@ theorem normalizedCategoricalCountProfileMechanism_iidQuadraticRisk_tendsto_of_v
         (iidLaw (categoricalLaw q) n) (quadraticLoss W θ)).toReal) atTop
       (𝓝 ((profileRisk K_lim
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d))
         (quadraticLoss W θ)).toReal)) := by
   have hprofile :=

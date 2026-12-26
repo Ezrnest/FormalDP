@@ -205,7 +205,7 @@ theorem totalEstimator_eventually_iidOutputLaw (P : M.CompactChartPlan K W hβ �
       iidOutputLaw (P.totalEstimator ρ θ₀ n) Q = iidOutputLaw (P.estimator ρ n) Q := by
   filter_upwards [hv] with n hn
   intro Q
-  simp only [totalEstimator, dif_pos hn, Mechanism.castSize_iidOutputLaw]
+  simp only [totalEstimator, dite_eq_left hn, Mechanism.castSize_iidOutputLaw]
 
 /-- Finite initial repair preserves the actual extended maximal relative-risk
 limsup, with the original n-indexed total scale and parameter normalization. -/
@@ -299,7 +299,7 @@ theorem exists_compact_private_upper
   refine ⟨E, fun n => (plans (k n)).totalEstimator_isZCDP ρ hρ θ₀ n,
     by simpa only [ENNReal.ofReal_one] using hlim, ⟨θ₀, hθ₀⟩, plans, k, hk, fun _ => rfl, ?_⟩
   filter_upwards [hv'] with n hn
-  exact ⟨hn.1, dif_pos hn⟩
+  exact ⟨hn.1, dite_eq_left hn⟩
 /-- The same diagonal Gaussian sequence attains the constant-one compact upper bound under GDP. -/
 theorem exists_compact_gdp_upper
     (hC1 : ContDiffOn ℝ 1 M.densityL1Map U) {K : Set (E p)}

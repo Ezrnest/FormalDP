@@ -40,7 +40,7 @@ theorem homogeneous_comparison (hd : 0 < d) (hc : 0 ≤ c) (hv : 0 < v) (hρ : 0
     have he : a = min c (v * max x y) := by
       have hh : 0 < m * precision d n ρ := by unfold precision; positivity
       unfold a
-      rw [capped,if_neg hh.ne',div_eq_mul_inv]
+      rw [capped,ite_eq_right hh.ne',div_eq_mul_inv]
       congr 2
       unfold precision x y
       have hmin (x y : ℝ) (hx : 0 < x) (hy : 0 < y) : (min x y)⁻¹ = max x⁻¹ y⁻¹ := by

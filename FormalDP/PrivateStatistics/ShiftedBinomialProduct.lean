@@ -29,7 +29,7 @@ theorem feasibleShiftedBinMass_pos {n L : ℕ} {p : ℝ} (hp : 0 < p) (hp' : p <
       bernoulliCountMass n p j else 0)
     (fun j _ => by split_ifs <;> simp [bernoulliCountMass_nonneg n hp.le hp'.le])
     (Finset.mem_univ k)
-  rw [if_pos hk] at h
+  rw [ite_eq_left hk] at h
   exact (bernoulliCountMass_pos n hp hp' k (Nat.le_of_lt_succ k.isLt)).trans_le h
 
 theorem feasibleShiftedBinMass_continuous {n L : ℕ} (y : FeasibleShiftedBin n L) :
@@ -39,9 +39,9 @@ theorem feasibleShiftedBinMass_continuous {n L : ℕ} (y : FeasibleShiftedBin n 
   apply continuous_finsetSum
   intro k _
   by_cases hk : (k.val + y.val.1.val) / L = y.val.2.val
-  · simp only [if_pos hk, bernoulliCountMass]
+  · simp only [ite_eq_left hk, bernoulliCountMass]
     fun_prop
-  · simp only [if_neg hk]
+  · simp only [ite_eq_right hk]
     exact continuous_const
 
 private theorem shiftedBinomialBinMass_eq_zero_of_infeasible (n L : ℕ) (p : ℝ)
@@ -50,7 +50,7 @@ private theorem shiftedBinomialBinMass_eq_zero_of_infeasible (n L : ℕ) (p : �
   unfold shiftedBinomialBinMass
   apply Finset.sum_eq_zero
   intro k _
-  exact if_neg (fun hk => hb ⟨k,hk⟩)
+  exact ite_eq_right (fun hk => hb ⟨k,hk⟩)
 
 theorem feasibleShiftedBinMass_total (n L : ℕ) (hL : 0 < L) (p : ℝ) :
     (∑ y : FeasibleShiftedBin n L, feasibleShiftedBinMass p y) = 1 := by

@@ -75,7 +75,7 @@ def addShift (k : ℕ) (z : Dataset (X × E 1) k × E p) : Dataset (X × E 1) k 
   fun i => FeatureRegression.observe (V.regression z.2).eval (z.1 i)
 
 theorem addShift_measurable (k : ℕ) : Measurable (addShift V k) := by
-  refine measurable_pi_lambda _ fun i => ?_
+  refine Measurable.of_eval fun i => ?_
   have hi : Measurable (fun z : Dataset (X × E 1) k × E p => z.1 i) :=
     (measurable_pi_apply i).comp measurable_fst
   exact hi.fst.prodMk ((FeatureRegression.response_measurable.comp
@@ -90,7 +90,7 @@ theorem addShift_law (k : ℕ) (θ : E p) :
   let f := FeatureRegression.observe (V.regression θ).eval
   have hf := FeatureRegression.observe_measurable (V.regression θ).measurable
   have hg : Measurable (fun z : Dataset (X × E 1) k => fun i => f (z i)) :=
-    measurable_pi_lambda _ fun i => hf.comp (measurable_pi_apply i)
+    Measurable.of_eval fun i => hf.comp (measurable_pi_apply i)
   have he := Measure.map_prod_map (iidLaw R k) (prior p a) hg measurable_id
   rw [Measure.map_id, iidLaw_map R k f hf] at he
   change ((iidLaw (R.map f) k).prod (prior p a)).map _ =

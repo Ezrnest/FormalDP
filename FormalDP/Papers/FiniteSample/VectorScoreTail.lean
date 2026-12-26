@@ -1,3 +1,4 @@
+import FormalDP.Probability.UniformPMF
 import FormalDP.Papers.FiniteSample.VectorScoreExperiment
 import FormalDP.PrivateStatistics.ReplicatedRelease
 import Mathlib.MeasureTheory.Integral.MeanInequalities
@@ -47,7 +48,9 @@ theorem vectorScoreRowLaw_directionalSubgaussian (t : Fin d → ℝ) (ht : ∀ j
   have hif : iIndepFun f μ :=
     hi.comp (fun j b => u j*a j b) (fun _ => measurable_of_finite _)
   have hf (j : Fin d) : HasSubgaussianMGF (f j) (c j) μ := by
-    simpa only [f,c,mul_one] using (ha j).const_mul (u j)
+    have h := (ha j).const_mul (u j)
+    change HasSubgaussianMGF (f j) (c j * 1) μ at h
+    rwa [mul_one] at h
   have hs := HasSubgaussianMGF.sum_of_iIndepFun hif (s := Finset.univ) (fun j _ => hf j)
   have hc : ∑ j, c j = (⟨‖u‖^2,sq_nonneg _⟩ : ℝ≥0) := by
     apply NNReal.eq
@@ -78,7 +81,7 @@ theorem vectorScoreRowLaw_directionalTail_le (t : Fin d → ℝ) (ht : ∀ j, |t
     have hs : {x : Fin d → Bool | a*‖u‖ < vectorSignRowDirectionalScore t u x} ⊆
         {x : Fin d → Bool | a*‖u‖ ≤ vectorSignRowDirectionalScore t u x} := by
       intro x hx
-      exact Set.mem_setOf_eq.mpr (le_of_lt (Set.mem_setOf_eq.mp hx))
+      exact Set.mem_ofPred_eq.mpr (le_of_lt (Set.mem_ofPred_eq.mp hx))
     exact (measure_mono (μ := μ) hs).trans he
 
 /-- The truncated conditional mean is at most the error norm multiplied by
@@ -211,7 +214,7 @@ variable {n : ℕ}
 private theorem vectorScoreReplicated_editMultiplier_secondMoment {ε : ℝ} (hε : 0 ≤ ε)
     (hε₁ : ε ≤ 1) [NeZero m] (i : Fin m) :
     (∫ labels : Dataset (Fin m) n, Real.exp ((datasetCounts labels i:ℝ)*ε)^2
-        ∂iidLaw (PMF.uniformOfFintype (Fin m)).toMeasure n) ≤
+        ∂iidLaw (uniformOfFintype (Fin m)).toMeasure n) ≤
       Real.exp ((Real.exp 1+1)*((n:ℝ)*(Real.exp ε-1)/m)) := by
   have he (labels : Dataset (Fin m) n) : Real.exp ((datasetCounts labels i:ℝ)*ε)^2 =
       Real.exp ((datasetCounts labels i:ℝ)*(2*ε)) := by
@@ -233,7 +236,7 @@ private theorem vectorScoreReplicated_editMultiplier_secondMoment {ε : ℝ} (h�
     exact mul_le_mul_of_nonneg_left (by linarith only [Real.exp_le_exp.mpr hε₁]) hv
   calc
     (1+x)^n ≤ (Real.exp x)^n := pow_le_pow_left₀ (by positivity) hbe _
-    _ = Real.exp ((n:ℝ)*x) := (Real.exp_nat_mul x n).symm
+    _ = Real.exp ((n:ℝ)*x) := (Real.exp_natCast_mul n x).symm
     _ ≤ _ := by
       apply Real.exp_le_exp.mpr
       calc
@@ -253,18 +256,18 @@ theorem vectorScoreReplicated_directionalTruncated_weighted_le
         (∫⁻ z : ((Fin d → ℝ) × Dataset (Fin d → Bool) m) × Y, ENNReal.ofReal (‖U (z.1.1,z.2)‖^2)
           ∂((vectorScoreParameterLaw d ⊗ₘ vectorScoreRowsKernel d m) ⊗ₘ
             (replicatedMechanism M labels).kernel.comap Prod.snd measurable_snd))
-        ∂iidLaw (PMF.uniformOfFintype (Fin m)).toMeasure n) ≤ ENNReal.ofReal R) :
+        ∂iidLaw (uniformOfFintype (Fin m)).toMeasure n) ≤ ENNReal.ofReal R) :
     (∫⁻ labels : Dataset (Fin m) n, ENNReal.ofReal (Real.exp ((datasetCounts labels i:ℝ)*ε)) *
       (∫⁻ z : ((Fin d → ℝ) × Dataset (Fin d → Bool) m) × Y,
         if a*‖U (z.1.1,z.2)‖ < vectorSignRowDirectionalScore z.1.1 (U (z.1.1,z.2)) (z.1.2 i)
         then ENNReal.ofReal (vectorSignRowDirectionalScore z.1.1 (U (z.1.1,z.2)) (z.1.2 i)) else 0
         ∂((vectorScoreParameterLaw d ⊗ₘ vectorScoreRowsKernel d m) ⊗ₘ
           vectorScoreFreshKernel (replicatedMechanism M labels) i))
-      ∂iidLaw (PMF.uniformOfFintype (Fin m)).toMeasure n) ≤
+      ∂iidLaw (uniformOfFintype (Fin m)).toMeasure n) ≤
       ENNReal.ofReal (Real.sqrt R*Real.exp ((Real.exp 1+1)/2*((n:ℝ)*(Real.exp ε-1)/m)-a^2/4)) := by
   let Lb := Dataset (Fin m) n
   let Z := ((Fin d → ℝ) × Dataset (Fin d → Bool) m) × Y
-  let μ : Measure Lb := iidLaw (PMF.uniformOfFintype (Fin m)).toMeasure n
+  let μ : Measure Lb := iidLaw (uniformOfFintype (Fin m)).toMeasure n
   let P (labels : Lb) : Measure Z := (vectorScoreParameterLaw d ⊗ₘ vectorScoreRowsKernel d m) ⊗ₘ
     (replicatedMechanism M labels).kernel.comap Prod.snd measurable_snd
   let K : Kernel Lb Z := Kernel.ofFunOfCountable P
@@ -326,7 +329,7 @@ theorem vectorScoreReplicated_directionalTruncated_weighted_le
         exact mul_le_mul_right (vectorScoreFreshKernel_directionalTruncated_le
           (replicatedMechanism M labels) i U hU ha) _
     _ = c * (∫⁻ z, f z*g z ∂ν) := by
-      rw [Measure.lintegral_compProd (hf.mul hg), ← lintegral_const_mul c (measurable_of_finite _)]
+      rw [Measure.lintegral_compProd (hf.fun_mul hg), ← lintegral_const_mul c (measurable_of_finite _)]
       apply lintegral_congr
       intro labels
       have hf' : (∫⁻ z : Z, f (labels,z)*g (labels,z) ∂K labels) =

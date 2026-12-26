@@ -22,7 +22,7 @@ variable {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
 def localized {S : Set X} (hs : MeasurableSet S) (R : ℝ) : RegressionFunction μ where
   eval := S.indicator (fun _ => R / √(μ.real S))
   measurable := measurable_const.indicator hs
-  memLp := (memLp_const _).indicator hs
+  memLp := (memLp_const _).indicator hs.nullMeasurableSet
 
 theorem localized_norm {S : Set X} (hs : MeasurableSet S) (hp : 0 < μ S) (R : ℝ) :
     ‖(localized (μ := μ) hs R).toLp‖^2 = R^2 := by
@@ -75,7 +75,7 @@ theorem strip_volume (i : Fin d) (m : ℕ) :
   have he : MeasurePreserving (fun x : Box d => (x i).val) (uniform d)
       (volume.restrict unitInterval) :=
     (show MeasurePreserving (fun t : unitInterval => t.val) interval
-      (volume.restrict unitInterval) from ⟨measurable_subtype_coe,
+      (volume.restrict unitInterval) from ⟨measurable_subtypeVal,
         map_comap_subtype_coe measurableSet_Icc _⟩).comp h
   have hr : r ≤ 1 := inv_le_one_of_one_le₀ (by simp)
   have hs : Set.Ioc 0 r ⊆ unitInterval :=
@@ -152,12 +152,13 @@ theorem flat_mem {α R c : ℝ} (hc : c^2 ≤ R^2) : flat d c ∈ weakBall d α 
 theorem flat_mem_ball {q : ℕ} {α R c : ℝ} (hc : c^2 ≤ R^2) : flat d c ∈ ball d q α R := by
   let j : Fin 1 ↪ (Fin d → ℤ) := ⟨fun _ _ => 0, fun _ _ _ => Subsingleton.elim _ _⟩
   let θ : E 1 := WithLp.toLp 2 fun _ => c
+  have hj (r : Fin 1) (i : Fin d) : j r i = 0 := rfl
   refine ⟨fun _ => by rw [flat_eval]; exact continuous_const,
     subset_closure (show (flat d c).toLp ∈ polynomials d q α R from
       ⟨1, j, θ, flat d c, ?_, ?_, rfl⟩)⟩
-  · simpa [j,θ,weight] using hc
+  · simpa [hj,θ,weight] using hc
   · intro x
-    simp [flat_eval,j,θ,basis]
+    simp [flat_eval,hj,θ,basis]
 
 theorem differenceNormSq_flat (d m : ℕ) (α c : ℝ) :
     differenceNormSq (fun _ : Box d => c) (m + 1) α = ENNReal.ofReal (c^2) := by

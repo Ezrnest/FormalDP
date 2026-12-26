@@ -42,7 +42,7 @@ private def pooled (v : Seed → Row) (z : (i : ι) → Dataset Seed (n i)) :
 
 omit [Fintype ι] in
 private theorem measurable_pooled {v : Seed → Row} (hv : Measurable v) : Measurable (pooled n v) :=
-  measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j =>
+  Measurable.of_eval fun i => Measurable.of_eval fun j =>
     hv.comp ((measurable_pi_apply j).comp (measurable_pi_apply i))
 
 private theorem gridSeed_map (f b : Signal) (c : ℝ) (m : ℕ) :
@@ -53,9 +53,9 @@ private theorem gridSeed_map (f b : Signal) (c : ℝ) (m : ℕ) :
   have hv : Measurable v := (GridSignals.variation f b c m).gridRead_measurable t
   let A (i : ι) (x : Dataset Seed (n i)) : Dataset Row (n i) := fun j => v (x j)
   have hA (i : ι) : Measurable (A i) :=
-    measurable_pi_lambda _ fun j => hv.comp (measurable_pi_apply j)
+    Measurable.of_eval fun j => hv.comp (measurable_pi_apply j)
   haveI prob (i : ι) : IsProbabilityMeasure ((iidLaw P (n i)).map (A i)) :=
-    Measure.isProbabilityMeasure_map (hA i).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (hA i).aemeasurable).mpr inferInstance
   refine (Measure.pi_map_pi (μ := fun i => iidLaw P (n i)) (f := A)
     (fun i => (hA i).aemeasurable)).trans ?_
   exact congrArg Measure.pi (funext fun i => iidLaw_map P (n i) _ hv)

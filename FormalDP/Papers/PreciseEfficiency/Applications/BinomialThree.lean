@@ -24,13 +24,13 @@ theorem binomialThreeThreshold_pos {lam : ℝ} (hlam : 0 < lam) : 0 < binomialTh
 
 theorem binomialThreeThreshold_low {lam : ℝ} (hlam : 0 < lam) (h : lam ≤ 4) :
     binomialThreeThreshold lam ≤ 2 := by
-  rw [binomialThreeThreshold, if_pos h]
+  rw [binomialThreeThreshold, ite_eq_left h]
   apply (div_le_iff₀ (by positivity)).mpr
   linarith
 
 theorem binomialThreeThreshold_high {lam : ℝ} (h : 4 < lam) :
     2 ≤ binomialThreeThreshold lam ∧ binomialThreeThreshold lam < 6 := by
-  rw [binomialThreeThreshold, if_neg (not_le.mpr h)]
+  rw [binomialThreeThreshold, ite_eq_right (not_le.mpr h)]
   constructor
   · apply (le_div_iff₀ (by positivity)).mpr
     linarith
@@ -49,7 +49,7 @@ theorem binomialThreeScore_threshold {lam : ℝ} (hlam : 0 < lam) :
     have h6 : 0 ≤ 6/binomialThreeThreshold lam-1 := by
       have hh : 1 ≤ 6/binomialThreeThreshold lam := (le_div_iff₀ ht).mpr (by linarith [binomialThreeThreshold_low hlam h])
       linarith
-    rw [max_eq_left h2, max_eq_left h6, binomialThreeThreshold, if_pos h]
+    rw [max_eq_left h2, max_eq_left h6, binomialThreeThreshold, ite_eq_left h]
     field_simp
     ring
   · have hh := binomialThreeThreshold_high (lt_of_not_ge h)
@@ -59,7 +59,7 @@ theorem binomialThreeScore_threshold {lam : ℝ} (hlam : 0 < lam) :
     have h6 : 0 ≤ 6/binomialThreeThreshold lam-1 := by
       have he : 1 ≤ 6/binomialThreeThreshold lam := (le_div_iff₀ ht).mpr (by linarith [hh.2])
       linarith
-    rw [max_eq_right h2, max_eq_left h6, binomialThreeThreshold, if_neg h]
+    rw [max_eq_right h2, max_eq_left h6, binomialThreeThreshold, ite_eq_right h]
     field_simp
     ring
 
@@ -70,14 +70,14 @@ theorem binomialThreeScore_inversePairing {lam : ℝ} (hlam : 0 < lam) :
   by_cases h : lam ≤ 4
   · have ht := binomialThreeThreshold_low hlam h
     rw [min_eq_right ht, min_eq_right (by linarith : binomialThreeThreshold lam ≤ 6),
-      binomialThreeThreshold, binomialThreeSamplingFormula, if_pos h]
-    simp only [if_pos h]
+      binomialThreeThreshold, binomialThreeSamplingFormula, ite_eq_left h]
+    simp only [ite_eq_left h]
     field_simp
     ring
   · have ht := binomialThreeThreshold_high (lt_of_not_ge h)
     rw [min_eq_left ht.1, min_eq_right ht.2.le, binomialThreeThreshold,
-      binomialThreeSamplingFormula, if_neg h]
-    simp only [if_neg h]
+      binomialThreeSamplingFormula, ite_eq_right h]
+    simp only [ite_eq_right h]
     field_simp
     ring
 
@@ -175,7 +175,7 @@ theorem binomialThreeSamplingFormula_atTop :
     norm_num
   apply hh.congr'
   filter_upwards [eventually_gt_atTop (4 : ℝ)] with l hl
-  rw [binomialThreeSamplingFormula, if_neg (not_le.mpr hl)]
+  rw [binomialThreeSamplingFormula, ite_eq_right (not_le.mpr hl)]
   field_simp
 
 theorem binomialThreeSamplingFormula_private_limit :
@@ -188,7 +188,7 @@ theorem binomialThreeSamplingFormula_private_limit :
   filter_upwards [self_mem_nhdsWithin,
     (eventually_lt_nhds (by norm_num : (0 : ℝ) < 4)).filter_mono inf_le_left] with l hl h4
   have hl0 : 0 < l := hl
-  rw [binomialThreeSamplingFormula, if_pos h4.le]
+  rw [binomialThreeSamplingFormula, ite_eq_left h4.le]
   field_simp
 
 /-- The DQM representation retains the actual-law variational constant. -/
@@ -234,7 +234,7 @@ theorem binomialThree_local_minimax_tendsto (θ₀ : binomialThreeDomain)
   filter_upwards [affineParameterWindows_eventually_subset binomialThreeDomain_isOpen θ₀.val θ₀.property
     (fun n => (R n : ℝ)) (fun n => Real.sqrt (commonVarianceScale (n : ℝ) ((n : ℝ)^2*ρ n)))
     (fun n => Real.sqrt_nonneg _) hradius] with n hn
-  congr 1
+  apply congrArg (ENNReal.ofReal ((commonVarianceScale (n : ℝ) ((n : ℝ)^2*ρ n))⁻¹) * ·)
   apply privateMinimaxRisk_congr_law
   rintro θ ⟨u, hu, rfl⟩
   exact binomialThreeDQM_extendedLaw ⟨_, hn u hu⟩
@@ -312,7 +312,7 @@ theorem binomialThree_compact_minimax_tendsto
   rw [heq] at hh
   apply hh.congr'
   filter_upwards [] with n
-  congr 1
+  apply congrArg (ENNReal.ofReal ((commonVarianceScale (n : ℝ) ((n : ℝ)^2*ρ n))⁻¹) * ·)
   apply privateMinimaxRisk_congr_law
   intro θ hθ
   exact binomialThreeDQM_extendedLaw ⟨θ, hKU hθ⟩
@@ -485,7 +485,7 @@ theorem binomialThree_clipped_coordinates_high {lam : ℝ} (h : 4 ≤ lam) (i : 
   rw [binomialThree_clipped_apply _ (by omega)]
   have ht := binomialThreeThreshold_high h4
   fin_cases i <;> norm_num [binomialThreeScoreValue, max_eq_left ht.1, max_eq_right ht.2.le]
-  all_goals rw [binomialThreeThreshold, if_neg (not_le.mpr h4)]
+  all_goals rw [binomialThreeThreshold, ite_eq_right (not_le.mpr h4)]
   all_goals field_simp
   all_goals ring
 

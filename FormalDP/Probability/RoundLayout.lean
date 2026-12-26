@@ -71,7 +71,7 @@ def blockPrefix {t : ℕ} (g : Hist t) (w : Msg) (k : ℕ) : Flat (L.offset t + 
 theorem measurable_blockPrefix [MeasurableSpace G] [MeasurableSpace M] [MeasurableSpace A]
     (t k : ℕ) :
     Measurable (fun z : Hist t × Msg => L.blockPrefix z.1 z.2 k) := by
-  refine (measurable_fst.comp measurable_fst).prodMk (measurable_pi_lambda _ fun j => ?_)
+  refine (measurable_fst.comp measurable_fst).prodMk (Measurable.of_eval fun j => ?_)
   apply (L.measurable_stamp (j.val % L.width)).comp
   split_ifs <;> fun_prop
 
@@ -84,7 +84,7 @@ theorem measurable_encode [MeasurableSpace G] [MeasurableSpace M] [MeasurableSpa
 
 theorem blockPrefix_zero {t : ℕ} (g : Hist t) (w : Msg) : L.blockPrefix g w 0 = L.encode g := by
   refine Prod.ext rfl (funext fun j => ?_)
-  simp only [blockPrefix, encode, dif_pos (L.div_lt.mpr j.isLt)]
+  simp only [blockPrefix, encode, dite_eq_left (L.div_lt.mpr j.isLt)]
 
 theorem blockPrefix_succ {t : ℕ} (g : Hist t) (w : Msg) (k : ℕ) (hk : k < L.width) :
     L.blockPrefix g w (k+1) = HiddenProtocol.extend (L.blockPrefix g w k) (L.stamp w k) := by
@@ -106,7 +106,7 @@ theorem blockPrefix_congr {t : ℕ} (g : Hist t) (w v : Msg) (k : ℕ) (hk : k �
     rw [L.blockPrefix_succ _ _ _ hh, L.blockPrefix_succ _ _ _ hh,
       ih hlt.le (fun i hi => h i (Nat.lt_succ_of_lt hi))]
     have hi := h (L.index.symm ⟨k,hlt⟩) (by simp)
-    simp only [stamp, dif_pos hlt, hi]
+    simp only [stamp, dite_eq_left hlt, hi]
 
 
 /-- At the end of a block, appending the whole round or all individual
@@ -115,11 +115,11 @@ theorem encode_extend {t : ℕ} (g : Hist t) (w : Msg) :
     L.encode (HiddenProtocol.extend g w) = L.blockPrefix g w L.width := by
   refine Prod.ext rfl (funext fun j => ?_)
   have hj : j.val / L.width < t + 1 := L.div_lt.mpr j.isLt
-  simp only [encode, blockPrefix, HiddenProtocol.extend, dif_pos hj]
+  simp only [encode, blockPrefix, HiddenProtocol.extend, dite_eq_left hj]
   by_cases h : j.val / L.width < t
-  · rw [dif_pos h, show (⟨j.val / L.width,hj⟩ : Fin (t+1)) =
+  · rw [dite_eq_left h, show (⟨j.val / L.width,hj⟩ : Fin (t+1)) =
       (⟨_,h⟩ : Fin t).castSucc from rfl, Fin.snoc_castSucc]
-  · rw [dif_neg h, show (⟨j.val / L.width,hj⟩ : Fin (t+1)) =
+  · rw [dite_eq_right h, show (⟨j.val / L.width,hj⟩ : Fin (t+1)) =
       Fin.last t from Fin.ext (by simp; omega), Fin.snoc_last]
 
 /-- Obtain a slot with fixed padding outside the available history. -/
@@ -138,7 +138,7 @@ def unpack {u : ℕ} (g : Flat u) (t : ℕ) : Msg :=
 
 theorem measurable_unpack [MeasurableSpace G] [MeasurableSpace M] [MeasurableSpace A]
     (u t : ℕ) : Measurable (fun g : Flat u => L.unpack g t) :=
-  (measurable_pi_lambda _ (fun _ => (L.measurable_atSlot u _).fst)).prodMk
+  (Measurable.of_eval (fun _ => (L.measurable_atSlot u _).fst)).prodMk
     (L.measurable_atSlot u _).snd
 
 def decode (t : ℕ) {u : ℕ} (g : Flat u) : Hist t :=
@@ -146,7 +146,7 @@ def decode (t : ℕ) {u : ℕ} (g : Flat u) : Hist t :=
 
 theorem measurable_decode [MeasurableSpace G] [MeasurableSpace M] [MeasurableSpace A]
     (t u : ℕ) : Measurable (L.decode (G := G) t (u := u)) :=
-  measurable_fst.prodMk (measurable_pi_lambda _ fun j => L.measurable_unpack _ j.val)
+  measurable_fst.prodMk (Measurable.of_eval fun j => L.measurable_unpack _ j.val)
 
 theorem atSlot_blockPrefix {t : ℕ} (g : Hist t) (w : Msg) (k : ℕ) (j : Fin t)
     (l : ℕ) (hl : l < L.width) :

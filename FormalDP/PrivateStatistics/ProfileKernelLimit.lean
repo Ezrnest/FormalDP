@@ -119,7 +119,7 @@ theorem dpProfileOmega_tendsto_of_tendsto
       (𝓝 (ENNReal.ofReal (dpProfileOmega κ_lim d_lim))) := by
   have hpair : Tendsto (fun n => (κ n, d n)) atTop
       (𝓝 (κ_lim, d_lim)) := hκ.prodMk_nhds hd
-  exact (ENNReal.continuous_ofReal.tendsto
+  simpa only [Function.comp_def] using (ENNReal.continuous_ofReal.tendsto
     (dpProfileOmega κ_lim d_lim)).comp
     ((dpProfileOmega_continuous_pair.tendsto (κ_lim, d_lim)).comp hpair)
 
@@ -210,14 +210,14 @@ theorem ProfileKernel.event_affine_le_limit_of_probabilityTV_tendsto
   have hc : Tendsto
       (fun n => profileFactor (κ n) (dist (x n) (y n))) atTop
       (𝓝 (profileFactor κ_lim (dist x_lim y_lim))) := by
-    exact (profileFactor_continuous_pair.tendsto
+    simpa only [Function.comp_def] using (profileFactor_continuous_pair.tendsto
       (κ_lim, dist x_lim y_lim)).comp hparam
   have hb : Tendsto
       (fun n => profileDefect (κ n) (dist (x n) (y n))) atTop
       (𝓝 (profileDefect κ_lim (dist x_lim y_lim))) := by
     have hcont : Continuous (fun p : ℝ × ℝ => profileDefect p.1 p.2) :=
       profileDefect_continuous_pair
-    exact (hcont.tendsto (κ_lim, dist x_lim y_lim)).comp hparam
+    simpa only [Function.comp_def] using (hcont.tendsto (κ_lim, dist x_lim y_lim)).comp hparam
   intro A hA
   exact (measure_affine_le_of_probabilityTV_tendsto
     (P := fun n => (K n).kernel (y n))
@@ -409,12 +409,12 @@ theorem limitLaw_event_affine_le
       (fun n => profileFactor κ
         (dist (H.approximant x n : E) (H.approximant y n : E))) atTop
       (𝓝 (profileFactor κ (dist x y))) := by
-    exact (profileFactor_continuous_pair.tendsto (κ, dist x y)).comp hparam
+    simpa only [Function.comp_def] using (profileFactor_continuous_pair.tendsto (κ, dist x y)).comp hparam
   have hb : Tendsto
       (fun n => profileDefect κ
         (dist (H.approximant x n : E) (H.approximant y n : E))) atTop
       (𝓝 (profileDefect κ (dist x y))) := by
-    exact (profileDefect_continuous_pair.tendsto (κ, dist x y)).comp hparam
+    simpa only [Function.comp_def] using (profileDefect_continuous_pair.tendsto (κ, dist x y)).comp hparam
   exact (measure_affine_le_of_probabilityTV_tendsto
     (P := fun n => (H.law (H.approximant y n) : Measure Z))
     (Q := fun n => (H.law (H.approximant x n) : Measure Z))
@@ -506,7 +506,7 @@ theorem profileRisk_toProfileKernel_map_subtype_eq
     Measurable.lintegral_kernel (κ := H.toProfileKernel.kernel) hloss
   unfold profileRisk
   rw [MeasureTheory.lintegral_map' hinner.aemeasurable
-    measurable_subtype_coe.aemeasurable]
+    measurable_subtypeVal.aemeasurable]
   apply lintegral_congr
   intro d
   change (∫⁻ z, loss z ∂H.kernel (d : E)) =

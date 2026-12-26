@@ -34,8 +34,8 @@ theorem renyiDivergence_adaptive_ae_le [MeasurableSpace.CountableOrCountablyGene
   rw [← Measure.compProd_congr hk]
   refine renyiDivergence_adaptive_le a P Q hQP K' L b c hbase fun y => ?_
   by_cases hy : y ∈ N
-  · simpa only [K', Kernel.piecewise_apply, if_pos hy, renyiDivergence_self] using hc
-  · simp only [K', Kernel.piecewise_apply, if_neg hy]
+  · simpa only [K', Kernel.piecewise_apply, ite_eq_left hy, renyiDivergence_self] using hc
+  · simp only [K', Kernel.piecewise_apply, ite_eq_right hy]
     exact of_not_not fun h => hy (hs h)
 
 /-- Adding independent randomness to the right preserves every order,

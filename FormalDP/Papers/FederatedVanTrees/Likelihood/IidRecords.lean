@@ -108,7 +108,7 @@ theorem iid_value {α : Type*} [CompleteLattice α]
     rw [he θ hθ]
   have ht : R.total π B = allocationInformation π.law π.information J B := by
     unfold RecordSample.total allocationInformation
-    congr 1
+    apply congrArg (π.information + ·)
     ext i j
     apply integral_congr_ae
     filter_upwards [π.concentrated] with θ hθ

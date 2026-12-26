@@ -225,10 +225,10 @@ theorem probabilityTV_map_le {Y : Type*} [MeasurableSpace Y]
     (P Q : Measure X) (f : X → Y) (hf : Measurable f)
     [IsProbabilityMeasure P] [IsProbabilityMeasure Q] :
     @probabilityTV Y _ (P.map f) (Q.map f)
-      (Measure.isProbabilityMeasure_map hf.aemeasurable)
-      (Measure.isProbabilityMeasure_map hf.aemeasurable) ≤ probabilityTV P Q := by
-  letI : IsProbabilityMeasure (P.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
-  letI : IsProbabilityMeasure (Q.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+      (inferInstance)
+      (inferInstance) ≤ probabilityTV P Q := by
+  letI : IsProbabilityMeasure (P.map f) := inferInstance
+  letI : IsProbabilityMeasure (Q.map f) := inferInstance
   let K : Kernel X Y := Kernel.deterministic f hf
   have hmap (R : Measure X) [IsProbabilityMeasure R] : R.bind K = R.map f := by
     ext A hA

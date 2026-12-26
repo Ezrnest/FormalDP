@@ -94,7 +94,7 @@ theorem exists_dpCompact_twoStage_risk_bound_with_family
   obtain ⟨s, V, L, hV, hcover, _, hlocal⟩ := hcharts R hR.le ξ hξ
   let Vs : s → Set K := fun i => Subtype.val ⁻¹' V i.val
   have hVs (i : s) : MeasurableSet (Vs i) :=
-    (hV i.val).1.measurableSet.preimage measurable_subtype_coe
+    (hV i.val).1.measurableSet.preimage measurable_subtypeVal
   have hcovers (t : K) : ∃ i : s, t ∈ Vs i := by
     obtain ⟨i, hi, ht⟩ := hcover t.val t.property
     exact ⟨⟨i, hi⟩, ht⟩
@@ -156,7 +156,7 @@ theorem exists_dpCompact_twoStage_risk_bound_with_family
   have hgood (t : K) (ht : dist t.val θ.val ≤ σ n * R / B) :
       profileRisk (dpCompactProjectedKernel (Ls (j t)) W ρ)
         ((countStateCompletedLaw (q θ.val) (q t.val) (dpCalibratedEta κ (ε n) (δ n))
-          (b n) a lam).map countStateCenteredEmbedding_measurable.aemeasurable)
+          (b n) a lam).map countStateCenteredEmbedding)
         (fun z => quadraticLoss W (ψ θ.val) (ψ t.val + (σ n * β) • z)) ≤ g t := by
     let h := (σ n)⁻¹ • (θ.val - t.val)
     have heq : t.val + σ n • h = θ.val := by
@@ -178,7 +178,7 @@ theorem exists_dpCompact_twoStage_risk_bound_with_family
     unfold dpCompactCompletedCountSample at hi
     change profileRisk _ ((countStateCompletedLaw (q (t.val + σ n • h)) (q t.val)
       (dpCalibratedEta κ (ε n) (δ n)) (b n) a lam).map
-        countStateCenteredEmbedding_measurable.aemeasurable :
+        countStateCenteredEmbedding :
         Measure (CountChannelCentered (Option (Fin d))))
       (fun z => quadraticLoss W (ψ (t.val + σ n • h)) (ψ t.val + (σ n * β) • z)) ≤ _ at hi
     rw [heq] at hi

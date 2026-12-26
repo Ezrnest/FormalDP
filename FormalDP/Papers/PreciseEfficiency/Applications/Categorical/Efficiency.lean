@@ -304,12 +304,12 @@ theorem closedCategorical_exists_global_attainment (ρ : ℕ → ℝ) (hρ : ∀
     filter_upwards [hnρ.eventually (lt_mem_nhds hlam)] with n hn
     have hp : 0 < ρ n := lt_of_le_of_ne (hρ n)
       (by intro h; rw [← h, mul_zero] at hn; exact lt_irrefl _ hn)
-    simp only [K, if_pos hp]
+    simp only [K, ite_eq_left hp]
   refine ⟨K, ?_, he, ?_⟩
   · intro n
     by_cases hp : 0 < ρ n
-    · simpa only [K, if_pos hp] using C.estimator_isZCDP n hp
-    · simpa only [K, if_neg hp] using
+    · simpa only [K, ite_eq_left hp] using C.estimator_isZCDP n hp
+    · simpa only [K, ite_eq_right hp] using
         (isZCDP_constant_estimator (X := Option (Fin d)) n (0 : E d) (ρ n) (hρ n))
   · apply (C.global_risk_tendsto ρ hρ hlam hnρ).congr'
     filter_upwards [he] with n hn
@@ -738,7 +738,7 @@ theorem projectedEstimator_kernel (n : ℕ) {ρ : ℝ} (hρ : 0 < ρ)
         (Real.toNNReal (1 / (2 * ((n : ℝ) * Real.sqrt ρ)^2)))).map
       (fun z => categoricalFullProbabilityProjection d
         ((n : ℝ)⁻¹ • ∑ i, categoricalIndicatorVector (S i) + C.equiv.symm z)) := by
-  rw [projectedEstimator, if_pos hρ, Mechanism.postprocess_apply, C.estimator_kernel,
+  rw [projectedEstimator, ite_eq_left hρ, Mechanism.postprocess_apply, C.estimator_kernel,
     Measure.map_map (by fun_prop) (by fun_prop)]
   rfl
 
@@ -771,7 +771,7 @@ theorem projectedEstimator_risk_le (q : ClosedCategoricalParameter d) (n : ℕ)
     iidQuadraticRisk closedCategoricalLaw Subtype.val (C.estimator n ρ)
       ((operatorMatrix d).symm (categoricalFullProbabilityWeight d)) q := by
   unfold projectedEstimator
-  rw [if_pos hρ]
+  rw [ite_eq_left hρ]
   exact mechanismRisk_weightedCompactProjection_le _ _ _
     (categorical_fullWeight_posDef d) _ _ _ q.property
 

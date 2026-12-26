@@ -30,11 +30,11 @@ theorem measurable_parameter_gradient {A : Type*} [MeasurableSpace A]
     Measurable (fun a => gradient (fun t => f t (y a)) (x a)) := by
   let g (a : A) := gradient (fun t => f t (y a)) (x a)
   change Measurable (fun a => WithLp.toLp 2 (fun i : Fin p => g a i))
-  refine (PiLp.continuous_toLp 2 _).measurable.comp (measurable_pi_lambda _ fun i => ?_)
+  refine (PiLp.continuous_toLp 2 _).measurable.comp (Measurable.of_eval fun i => ?_)
   let b := EuclideanSpace.basisFun (Fin p) ℝ i
   let h (t : ℝ) (a : A) := t⁻¹ • (f (x a + t • b) (y a) - f (x a) (y a))
   refine measurable_of_tendsto_metrizable' (f := h) (𝓝[≠] (0 : ℝ)) (fun t =>
-    measurable_const.smul ((hf.comp ((hx.add measurable_const).prodMk hy)).sub
+    measurable_const.fun_smul ((hf.comp ((hx.fun_add measurable_const).prodMk hy)).fun_sub
       (hf.comp (hx.prodMk hy)))) (tendsto_pi_nhds.mpr fun a => ?_)
   have ha : HasDerivAt (fun t : ℝ => f (x a + t • b) (y a)) (g a i) 0 := by
     simpa only [HasLineDerivAt, InnerProductSpace.toDual_apply_apply, b, EuclideanSpace.inner_basisFun_real, g]
@@ -107,7 +107,7 @@ def version (θ : E p) (y : Y) := if y ∈ M.bad then 0 else M.density θ y
 theorem version_ae : ∀ᵐ y ∂M.ref, (fun θ => M.version θ y) = (fun θ => M.density θ y) := by
   have he : ∀ᵐ y ∂M.ref, y ∉ M.bad := ae_iff.mpr (by simpa using M.bad_null)
   filter_upwards [he] with y hy
-  exact funext fun _ => if_neg hy
+  exact funext fun _ => ite_eq_right hy
 
 theorem measurable_version : Measurable (fun z : E p × Y => M.version z.1 z.2) :=
   Measurable.ite (measurable_snd (measurableSet_toMeasurable M.ref _))
@@ -116,9 +116,9 @@ theorem measurable_version : Measurable (fun z : E p × Y => M.version z.1 z.2) 
 theorem version_diff {θ : E p} (hθ : θ ∈ U) (y : Y) :
     DifferentiableAt ℝ (fun x => (M.version x y : ℝ)) θ := by
   by_cases hy : y ∈ M.bad
-  · simp only [version, if_pos hy]
+  · simp only [version, ite_eq_left hy]
     exact differentiableAt_const _
-  simp only [version, if_neg hy]
+  simp only [version, ite_eq_right hy]
   by_contra hn
   exact hy (subset_toMeasurable M.ref _ fun h => hn (h θ hθ))
 
@@ -131,7 +131,7 @@ theorem parameter_mem (θ : E p) : M.parameter θ ∈ U := by
   · assumption
   · exact M.anchor.property
 
-theorem parameter_eq {θ : E p} (hθ : θ ∈ U) : M.parameter θ = θ := if_pos hθ
+theorem parameter_eq {θ : E p} (hθ : θ ∈ U) : M.parameter θ = θ := ite_eq_left hθ
 
 theorem measurable_parameter : Measurable M.parameter :=
   Measurable.ite M.open_domain.measurableSet measurable_id measurable_const
@@ -160,7 +160,8 @@ theorem weighted_logScore {θ : E p} (hθ : θ ∈ U) :
   exact priorLogScore_mul_density (fun x => M.density x y) θ
 
 theorem logScore_memLp {θ : E p} (hθ : θ ∈ U) : MemLp (M.logScore θ) 2 (M.law θ) := by
-  have hm : Measurable (M.logScore θ) := M.measurable_logScore.comp measurable_prodMk_left
+  have hm := M.measurable_logScore.comp (measurable_prodMk_left (x := θ) (β := Y))
+  simp only [Function.comp_def] at hm
   rw [memLp_two_iff_integrable_sq_norm hm.aestronglyMeasurable]
   apply (integrable_withDensity_iff_integrable_coe_smul₀ (M.measurable_at θ).aemeasurable).mpr
   apply (M.energy θ hθ).congr

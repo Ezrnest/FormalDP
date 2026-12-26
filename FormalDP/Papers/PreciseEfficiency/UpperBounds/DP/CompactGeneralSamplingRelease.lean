@@ -74,7 +74,7 @@ theorem dpCompactPartitionInfluenceRelease_risk
           W (a - center - (c * η * n) • L (r.val - (q t).val))⟫) := by
   dsimp only
   have hloss : Measurable (fun z => quadraticLoss W a (center + c • z)) :=
-    (measurable_quadraticLoss W a).comp (measurable_const.add (measurable_const.smul measurable_id))
+    (measurable_quadraticLoss W a).comp (measurable_const.fun_add ((measurable_const (a := c)).fun_smul measurable_id))
   rw [dpCompactPartitionInfluenceRelease_atHistory, mechanismRisk_iidOutputLaw _ _ _ hloss,
     iidOutputLaw, Mechanism.mapRecords_iidLaw, hr]
   rw [← iidOutputLaw, ← mechanismRisk_iidOutputLaw _ _ _ hloss]
@@ -138,7 +138,7 @@ def dpCompactGeneralSamplingEstimator {n₁ n₂ : ℕ}
     (κ η c : ℝ) (ψ : S → E m) (hψ : Measurable ψ) : EstimatorKernel X (n₁ + n₂) m :=
   (adaptiveBlockMechanism M
     (dpCompactPartitionInfluenceFamilyRelease d f hf q hq T hT j hj κ η n₂)).postprocess
-    (fun tz => ψ tz.1 + c • tz.2) ((hψ.comp measurable_fst).add (measurable_const.smul measurable_snd))
+    (fun tz => ψ tz.1 + c • tz.2) ((hψ.comp measurable_fst).fun_add ((measurable_const (a := c)).fun_smul measurable_snd))
 
 theorem dpCompactGeneralSamplingEstimator_isApproxDP {n₁ n₂ : ℕ}
     (M : Mechanism X S n₁) (d : I → ℕ)
@@ -183,7 +183,7 @@ theorem dpCompactGeneralSamplingEstimator_risk {n₁ n₂ : ℕ}
         ∂iidOutputLaw M P := by
   dsimp only
   have hread : Measurable (fun tz : S × E m => ψ tz.1 + c • tz.2) :=
-    (hψ.comp measurable_fst).add (measurable_const.smul measurable_snd)
+    (hψ.comp measurable_fst).fun_add ((measurable_const (a := c)).fun_smul measurable_snd)
   have hloss := measurable_quadraticLoss W a
   rw [mechanismRisk_iidOutputLaw _ _ _ hloss, dpCompactGeneralSamplingEstimator,
     iidOutputLaw_postprocess_lintegral _ _ _ hread _ hloss,
@@ -192,7 +192,7 @@ theorem dpCompactGeneralSamplingEstimator_risk {n₁ n₂ : ℕ}
   apply lintegral_congr
   intro t
   have ht : Measurable (fun z => quadraticLoss W a (ψ t + c • z)) :=
-    hloss.comp (measurable_const.add (measurable_const.smul measurable_id))
+    hloss.comp (measurable_const.fun_add ((measurable_const (a := c)).fun_smul measurable_id))
   rw [iidOutputLaw, Measure.lintegral_bind (mechanismAtHistory _ t).kernel.aemeasurable ht.aemeasurable]
   change mechanismRisk (mechanismAtHistory _ t) (iidLaw P n₂) _ = _
   rw [dpCompactPartitionInfluenceFamilyRelease_atHistory]
@@ -211,7 +211,7 @@ theorem dpCompactGeneralSamplingEstimator_physical_risk {n₁ n₂ : ℕ}
     (P : ProbabilityMeasure X)
     (W : E m →L[ℝ] E m) (hW : PositiveSemidefinite W) (a : E m) :
     let r := fun i => closedCategoricalParameterOfLaw
-      ((P.map (hf i).aemeasurable : ProbabilityMeasure (Option (Fin (d i)))) : Measure (Option (Fin (d i))))
+      ((P.map (f i) : ProbabilityMeasure (Option (Fin (d i)))) : Measure (Option (Fin (d i))))
     let L := fun t => (T (j t) t).comp countStateCenteredLinearEmbedding
     mechanismRisk (dpCompactGeneralSamplingEstimator (n₂ := n₂) M d f hf q hq T hT j hj κ η ((n₂ : ℝ) * η)⁻¹ ψ hψ)
         (iidLaw (P : Measure X) (n₁ + n₂)) (quadraticLoss W a) =
@@ -224,10 +224,10 @@ theorem dpCompactGeneralSamplingEstimator_physical_risk {n₁ n₂ : ℕ}
         ∂iidOutputLaw M (P : Measure X) := by
   dsimp only
   let r := fun i => closedCategoricalParameterOfLaw
-    ((P.map (hf i).aemeasurable : ProbabilityMeasure (Option (Fin (d i)))) : Measure (Option (Fin (d i))))
+    ((P.map (f i) : ProbabilityMeasure (Option (Fin (d i)))) : Measure (Option (Fin (d i))))
   have hr (i : I) : (P : Measure X).map (f i) = closedCategoricalLaw (r i) :=
     (closedCategoricalLaw_parameterOfLaw
-      (((P.map (hf i).aemeasurable : ProbabilityMeasure (Option (Fin (d i)))) : Measure (Option (Fin (d i)))))).symm
+      (((P.map (f i) : ProbabilityMeasure (Option (Fin (d i)))) : Measure (Option (Fin (d i)))))).symm
   rw [dpCompactGeneralSamplingEstimator_risk M d f hf q hq T hT j hj κ η _ ψ hψ
     (P : Measure X) r hr W hW a]
   have hn : (n₂ : ℝ) ≠ 0 := (mul_ne_zero_iff.mp hscale).1

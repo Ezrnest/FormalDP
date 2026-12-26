@@ -21,7 +21,7 @@ private def parallelSender (order : ι ≃ Fin (Fintype.card ι)) (tailSite : ι
 omit [Fintype ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] in
 private theorem measurable_updateOutput (base : ∀ i, Y i) (i : ι) :
     Measurable (Function.update base i : Y i → ((j : ι) → Y j)) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   by_cases hj : j = i
   · subst j
@@ -46,21 +46,21 @@ def parallelDecoder (order : ι ≃ Fin (Fintype.card ι))
 omit [MeasurableSingletonClass ι] in
 theorem measurable_parallelEncoder (order : ι ≃ Fin (Fintype.card ι)) (tailSite : ι)
     (base : ∀ i, Y i) : Measurable (parallelEncoder order tailSite base) := by
-  refine measurable_const.prodMk (measurable_pi_lambda _ fun r => ?_)
+  refine measurable_const.prodMk (Measurable.of_eval fun r => ?_)
   let i := parallelSender order tailSite r
   change Measurable (fun y : ∀ i, Y i =>
     (i, if r < Fintype.card ι then Function.update base i (y i) else base))
   apply measurable_const.prodMk
   by_cases h : r < Fintype.card ι
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     exact (measurable_updateOutput base i).comp (measurable_pi_apply i)
-  · simp only [if_neg h]
+  · simp only [ite_eq_right h]
     exact measurable_const
 
 omit [DecidableEq ι] [MeasurableSingletonClass ι] in
 theorem measurable_parallelDecoder (order : ι ≃ Fin (Fintype.card ι)) :
     Measurable (parallelDecoder (Y := Y) order) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact (measurable_pi_apply i).comp
     (measurable_snd.comp ((measurable_pi_apply (order i).val).comp measurable_snd))
@@ -73,9 +73,9 @@ theorem parallelDecoder_encoder (order : ι ≃ Fin (Fintype.card ι)) (tailSite
   funext y i
   have hs : parallelSender order tailSite (order i).val = i := by
     unfold parallelSender
-    rw [dif_pos (order i).isLt]
+    rw [dite_eq_left (order i).isLt]
     exact order.symm_apply_apply i
-  simp only [Function.comp_apply, parallelDecoder, parallelEncoder, if_pos (order i).isLt, id_eq]
+  simp only [Function.comp_apply, parallelDecoder, parallelEncoder, ite_eq_left (order i).isLt, id_eq]
   rw [hs, Function.update_self]
 
 /-- The kernel induced by reading a site's own data and its private seed. -/
@@ -115,9 +115,9 @@ def parallel (order : ι ≃ Fin (Fintype.card ι)) (tailSite : ι) (base : ∀ 
         if r < Fintype.card ι then Function.update base i (release i z.2) else base
       measurable_send := fun r i => by
         by_cases hr : r < Fintype.card ι
-        · simp only [if_pos hr]
+        · simp only [ite_eq_left hr]
           exact (measurable_updateOutput base i).comp ((hrelease i).comp measurable_snd)
-        · simp only [if_neg hr]
+        · simp only [ite_eq_right hr]
           exact measurable_const }
   publicSeedLaw := ⟨Measure.dirac (), inferInstance⟩
   privateSeedLaw := seed
@@ -164,7 +164,7 @@ theorem parallel_transcriptKernel
   have hf (i : ι) : Measurable (f i) :=
     (hrelease i).comp (measurable_const.prodMk measurable_id)
   have hmf : Measurable (fun z : ∀ i, Seed i => fun i => f i (z i)) :=
-    measurable_pi_lambda _ (fun i => (hf i).comp (measurable_pi_apply i))
+    Measurable.of_eval (fun i => (hf i).comp (measurable_pi_apply i))
   have hpoint :
       ((P.fullTranscript ∘ Prod.mk x) ∘ Prod.mk ()) =
         T ∘ (fun z : ∀ i, Seed i => fun i => f i (z i)) := by

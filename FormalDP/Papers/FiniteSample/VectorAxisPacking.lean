@@ -160,9 +160,9 @@ theorem vectorMeanMinimaxRisk_orthogonalRareAxis_lower
   have hPair (i : Fin k) (ξ : I) : F ≤ L i ξ + L i (rareAxisFlip i ξ) := by
     let η := rareAxisFlip i ξ
     have h₁ : IsProbabilityMeasure ((Q ξ).map (g i)) :=
-      Measure.isProbabilityMeasure_map (hg i).aemeasurable
+      (Measure.isProbabilityMeasure_map_iff (hg i).aemeasurable).mpr inferInstance
     have h₂ : IsProbabilityMeasure ((Q η).map (g i)) :=
-      Measure.isProbabilityMeasure_map (hg i).aemeasurable
+      (Measure.isProbabilityMeasure_map_iff (hg i).aemeasurable).mpr inferInstance
     have h := metricSquaredLoss_pair_lower_of_probabilityTV_le ((Q ξ).map (g i)) ((Q η).map (g i))
       (t i ξ) (t i η) ((probabilityTV_map_le _ _ _ (hg i)).trans (hTV i ξ))
     rw [lintegral_map (measurable_metricSquaredLoss _) (hg i),

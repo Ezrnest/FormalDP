@@ -355,7 +355,7 @@ theorem extendedInverseLoss_one_lower_of_trace_bound {J : Matrix (Fin p) (Fin p)
     ENNReal.ofReal ((p : ℝ)^2 / Γ) ≤ extendedInverseLoss 1 J := by
   have hc : ContinuousAt (fun t : ℝ => ENNReal.ofReal ((p : ℝ)^2 / (Γ + p * t))) 0 := by
     apply ENNReal.continuous_ofReal.continuousAt.comp
-    apply ContinuousAt.div continuousAt_const (by fun_prop)
+    apply ContinuousAt.div (g := fun t : ℝ => Γ + p * t) continuousAt_const (by fun_prop)
     simpa using hΓ.ne'
   have hh : Tendsto (fun t : ℝ => ENNReal.ofReal ((p : ℝ)^2 / (Γ + p * t)))
       (𝓝[>] 0) (𝓝 (ENNReal.ofReal ((p : ℝ)^2 / Γ))) := by

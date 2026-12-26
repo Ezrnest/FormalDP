@@ -100,7 +100,7 @@ theorem federatedCommonMean_rate_upper :
   · intro hB
     obtain ⟨g, hg, hR⟩ := federatedCommonMean_multiplicative_upper n ε hn hε hh hB
     refine multiplicative_attainable laws target ε δ (fun _ => 2) (fun _ => 1)
-      (fun _ x => x.val) (fun _ => measurable_subtype_coe) hn hε (fun i => (hδ i).1)
+      (fun _ x => x.val) (fun _ => measurable_subtypeVal) hn hε (fun i => (hδ i).1)
       (fun _ => by norm_num) ?_ g hg _ fun V => ?_
     · intro i x y
       rw [abs_le]

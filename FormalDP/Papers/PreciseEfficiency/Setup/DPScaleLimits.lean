@@ -878,7 +878,7 @@ theorem dpCalibratedRiskWeights_tendsto (ε δ : ℕ → ℝ) {κ : ℝ} (lam : 
       simpa only [Function.comp_def, ENNReal.toReal_ofReal (dpLambda_nonneg _ _ _)] using
         (ENNReal.tendsto_toReal ht).comp hlam
     have he : 1 - lam.toReal / (1 + lam.toReal) = 1 / (1 + lam.toReal) := by field_simp; ring
-    simp only [dpLimitSamplingShare, if_neg ht, he]
+    simp only [dpLimitSamplingShare, ite_eq_right ht, he]
     exact ⟨dpSamplingShare_tendsto_of_lambda ε δ hε hδ (hγ.mono fun _ h => h.ne') hl,
       dpCalibratedNoiseWeight_tendsto_of_lambda ε δ hκ hκ1 hε hδ hγ0 hτ hshare hl⟩
 

@@ -438,17 +438,17 @@ theorem spherical_constant_eq_of_radiusLaw {Y : Type*} [MeasurableSpace Y]
     {β : ℝ} (hβ0 : 0 < β) (hβ1 : β < 1) :
     unifiedEfficiencyConstant s (1 : Matrix (Fin p) (Fin p) ℝ) ⟨hβ0.le, hβ1.le⟩ =
       unifiedEfficiencyConstant q (1 : Matrix (Fin p) (Fin p) ℝ) ⟨hβ0.le, hβ1.le⟩ := by
-  have hsq := (hrad.comp ((continuous_id.pow 2).measurable : Measurable (fun r : ℝ => r^2))).integral_eq
+  have hsq := (hrad.comp ((continuous_id.fun_pow 2).measurable : Measurable (fun r : ℝ => r^2))).integral_eq
   simp only [Function.comp_def, id_eq] at hsq
   have hsecondq : 0 < ∫ y, ‖q.toFun y‖^2 ∂ν := by rw [← hsq]; exact hsecond
   obtain ⟨t, ht, htail, hc, _⟩ := exists_spherical_clipped_optimum s hs hsecond hβ0 hβ1
   have htailEq := (hrad.comp
-    ((((continuous_id.div_const t).sub continuous_const).max continuous_const).measurable :
+    ((((continuous_id.div_const t).fun_sub continuous_const).max continuous_const).measurable :
       Measurable (fun r : ℝ => max (r/t-1) 0))).integral_eq
   have hdenEq := (hrad.comp
-    ((continuous_id.mul (continuous_id.min continuous_const)).measurable :
+    ((continuous_id.fun_mul (continuous_id.min continuous_const)).measurable :
       Measurable (fun r : ℝ => r*min r t))).integral_eq
-  simp only [Function.comp_def, Pi.mul_apply, id_eq] at htailEq hdenEq
+  simp only [Function.comp_def, id_eq] at htailEq hdenEq
   rw [htailEq] at htail
   rw [hc, spherical_unifiedEfficiencyConstant q hq hsecondq hβ0 hβ1 ht htail, hdenEq]
 

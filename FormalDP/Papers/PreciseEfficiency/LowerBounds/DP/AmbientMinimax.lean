@@ -40,7 +40,7 @@ theorem exists_ambient_local_limit_of_finite_risk
                 (centeredScaledReadout_measurable (ψ M₀.center) (τ (v n))))
               (M₀.localLineLaw h (τ (v n))⁻¹), inferInstance⟩ :
               ProbabilityMeasure (E d))) atTop
-            (𝓝 (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), inferInstance⟩ :
+            (𝓝 (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), K.markov.isProbabilityMeasure _⟩ :
               ProbabilityMeasure (E d)))) ∧
         (⨆ h : E p, ∫⁻ z, quadraticLoss W (J h) z ∂
           K.kernel (M₀.scoreHalfTangentCoordinate h)) ≤
@@ -114,7 +114,7 @@ theorem exists_privacy_q0_ambient_local_limit
                 (centeredScaledReadout_measurable (ψ M₀.center) (τ (v n))))
               (M₀.localLineLaw h (τ (v n))⁻¹), inferInstance⟩ :
               ProbabilityMeasure (E d))) atTop
-            (𝓝 (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), inferInstance⟩ :
+            (𝓝 (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), K.markov.isProbabilityMeasure _⟩ :
               ProbabilityMeasure (E d)))) ∧
         (⨆ h : E p, ∫⁻ z, quadraticLoss W (J h) z ∂
           K.kernel (M₀.scoreHalfTangentCoordinate h)) ≤
@@ -169,7 +169,7 @@ theorem ambientProfileConstant_le_sequence_liminf
           (ψ (localParameterLine ⟨M₀.center, M₀.center_mem⟩ h
             (dpTau (v (u n)) (ε (v (u n))) (δ (v (u n))))⁻¹).val) ≤ risk (v (u n)) := by
     filter_upwards [hmem] with n hn
-    apply mul_le_mul_left'
+    apply mul_le_mul_right
     exact le_worstCaseQuadraticRisk M₀.modelLaw (fun θ : U => ψ θ.val)
       (M (v (u n))) W (T (v (u n))) _ hn
   have hl := liminf_le_liminf hle (by isBoundedDefault) (by isBoundedDefault)

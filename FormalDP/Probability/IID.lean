@@ -52,7 +52,7 @@ theorem iidLaw_independent (P : Measure X) [IsProbabilityMeasure P] (n : ℕ) :
 theorem iidLaw_map (P : Measure X) [IsProbabilityMeasure P] (n : ℕ)
     (f : X → Y) (hf : Measurable f) :
     (iidLaw P n).map (fun S i => f (S i)) = iidLaw (P.map f) n := by
-  letI : IsProbabilityMeasure (P.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+  letI : IsProbabilityMeasure (P.map f) := inferInstance
   exact Measure.pi_map_pi (fun _ => hf.aemeasurable)
 
 theorem iidLaw_zero (P : Measure X) :
@@ -70,7 +70,7 @@ theorem iidLaw_of_independent {Ω : Type*} [MeasurableSpace Ω]
 /-- The measurable dataset obtained by replacing one coordinate. -/
 theorem measurable_fixedRecord {n : ℕ} (i : Fin n) :
     Measurable (fun z : X × Dataset X n => Function.update z.2 i z.1) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   by_cases hj : j = i
   · subst j
@@ -317,7 +317,7 @@ theorem Measure.pi_update_lintegral (R : ι → Measure X) [∀ i, IsProbability
       ∫⁻ y, (∫⁻ z, g (Function.update y i₀ z) ∂(R i₀)) ∂(Measure.pi R) := by
   classical
   have hmeas : Measurable (fun z : (ι → X) × X => Function.update z.1 i₀ z.2) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     by_cases hj : j = i₀
     · subst hj
@@ -434,7 +434,7 @@ theorem cellDatasetKernel_labels (R : C → Measure X) [∀ c, IsProbabilityMeas
   classical
   have hmeas : Measurable
       (fun z : Dataset X n × X => Function.update z.1 i z.2) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     by_cases hj : j = i
     · subst j
@@ -514,7 +514,7 @@ theorem mixedIIDLaw_update {P Q : Measure X} [IsProbabilityMeasure P]
     · subst j
       simp [ν, i]
     · by_cases hjk : j.val < k
-      · simp only [ν, Function.update_of_ne hji, if_pos hjk, if_pos (Nat.lt_succ_of_lt hjk)]
+      · simp only [ν, Function.update_of_ne hji, ite_eq_left hjk, ite_eq_left (Nat.lt_succ_of_lt hjk)]
       · have hkj : k < j.val := by
           have hle : k ≤ j.val := Nat.le_of_not_gt hjk
           have hne : j.val ≠ k := by
@@ -524,7 +524,7 @@ theorem mixedIIDLaw_update {P Q : Measure X} [IsProbabilityMeasure P]
             simpa [i] using he
           exact Nat.lt_of_le_of_ne hle (Ne.symm hne)
         have hj_succ : ¬ j.val < k + 1 := by omega
-        simp only [ν, Function.update_of_ne hji, if_neg hjk, if_neg hj_succ]
+        simp only [ν, Function.update_of_ne hji, ite_eq_right hjk, ite_eq_right hj_succ]
   simpa [mixedIIDLaw, hbase, i, hν] using hreplace
 
 end FormalDP

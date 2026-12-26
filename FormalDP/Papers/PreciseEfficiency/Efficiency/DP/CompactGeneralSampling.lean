@@ -201,7 +201,7 @@ theorem exists_compact_sampling_efficiency
   have hψd (θ : U) (hθ : θ.val ∈ K) : HasFDerivAt ψ (fderiv ℝ ψ θ.val) θ.val :=
     ((hψ.contDiffAt (M.open_domain.mem_nhds (hKU hθ))).differentiableAt (by norm_num)).hasFDerivAt
   have hCsub : ContinuousOn (fun θ : U => C θ.val) {θ : U | θ.val ∈ K} :=
-    hC.comp continuous_subtype_val.continuousOn (fun θ hθ => hθ)
+    hC.comp continuous_subtypeVal.continuousOn (fun θ hθ => hθ)
   have hlamENN : Tendsto (fun n => ENNReal.ofReal (dpLambda n (ε n) (δ n)))
       atTop (𝓝 ⊤) := ENNReal.tendsto_ofReal_nhds_top.mpr hlambda
   obtain ⟨θlo, hloK, hlomax, habsLower⟩ := M.exists_dpCompactMinimax_lower_max

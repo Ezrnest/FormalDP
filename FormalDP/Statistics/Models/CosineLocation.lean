@@ -72,7 +72,7 @@ theorem field_measurable (p : ℕ) (a : ℝ) :
     Measurable (fun z : E p × E p => field a z.1 z.2) := by
   have hm : Measurable (vectorScore p a) :=
     (show Measurable (WithLp.toLp 2 : (Fin p → ℝ) → E p) by fun_prop).comp
-      (measurable_pi_lambda _ fun i => (measurable_score a).comp (by fun_prop))
+      (Measurable.of_eval fun i => (measurable_score a).comp (by fun_prop))
   exact (hm.comp (measurable_snd.sub measurable_fst)).neg
 
 omit ha in
@@ -105,7 +105,7 @@ def experiment (ha : 0 < a) (U : Set (E p)) : RegularExperiment U (E p) :=
   { ref := volume
     law := ⟨law a, measurable_of_density (ν := volume) (law a) (fun θ y => density p a (y - θ))
       ((measurable_density p ha).comp (measurable_snd.sub measurable_fst)) (density_law ha)⟩
-    markov := ⟨fun θ => Measure.isProbabilityMeasure_map (by fun_prop)⟩
+    markov := ⟨fun θ => (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩
     score θ := ⟨field a θ, field_memLp ha θ, field_centered ha θ⟩
     measurable_score := field_measurable p a
     density := fun θ y => density p a (y - θ)

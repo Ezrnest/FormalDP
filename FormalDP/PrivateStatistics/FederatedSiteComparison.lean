@@ -122,7 +122,7 @@ theorem averagedSiteMechanism_private
       have hm : Measurable (fun u => P.transcriptKernel (Function.update u i T) A) :=
         (P.transcriptKernel.measurable_coe hA).comp
           ((measurable_dependent_update i).comp (measurable_const.prodMk measurable_id))
-      rw [lintegral_add_left (measurable_const.mul hm), lintegral_const_mul _ hm,
+      rw [lintegral_add_left (measurable_const.fun_mul hm), lintegral_const_mul _ hm,
         lintegral_const, measure_univ, mul_one]
 
 /-- Sampling a new law at the designated site in its averaged mechanism

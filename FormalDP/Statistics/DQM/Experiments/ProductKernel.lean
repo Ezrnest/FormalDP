@@ -181,6 +181,7 @@ def jointL2 : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 (μ ⊗ₘ K) :=
   (Lp.compMeasurePreservingₗᵢ ℝ Prod.fst
     ⟨measurable_fst, Measure.fst_compProd μ K⟩).toContinuousLinearMap
 
+set_option maxHeartbeats 400000 in
 /-- A complete model on input/output pairs with the original input score. -/
 def joint : DQMDensityModel (μ ⊗ₘ K) U where
   open_domain := M.open_domain
@@ -204,14 +205,14 @@ def joint : DQMDensityModel (μ ⊗ₘ K) U where
     have he : MeasurePreserving Prod.fst (μ ⊗ₘ K) μ :=
       ⟨measurable_fst, Measure.fst_compProd μ K⟩
     exact (Lp.coeFn_compMeasurePreserving (M.sqrtDensityMap θ.val) he).trans
-      (he.quasiMeasurePreserving.ae_eq (M.sqrtDensityMap_eq θ))
+      (he.quasiMeasurePreserving.ae_eq_comp (M.sqrtDensityMap_eq θ))
   derivative := fun θ => (jointL2 K).comp (M.derivative θ)
   dqm := fun θ => (jointL2 K).hasFDerivAt.comp θ.val (M.dqm θ)
   derivative_eq := fun θ h => by
     have he : MeasurePreserving Prod.fst (μ ⊗ₘ K) μ :=
       ⟨measurable_fst, Measure.fst_compProd μ K⟩
     exact (Lp.coeFn_compMeasurePreserving (M.derivative θ h) he).trans
-      (he.quasiMeasurePreserving.ae_eq (M.derivative_eq θ h))
+      (he.quasiMeasurePreserving.ae_eq_comp (M.derivative_eq θ h))
 
 theorem joint_law (θ : U) :
     (μ ⊗ₘ K).withDensity (fun z => (M.joint K).density θ.val z) =
@@ -508,7 +509,7 @@ variable {p : ℕ} {X : Type*} [MeasurableSpace X] {μ : Measure X}
 def l2SquareDensity (f : Lp ℝ 2 μ) (x : X) : ℝ≥0 := ⟨(f x)^2, sq_nonneg _⟩
 
 theorem l2SquareDensity_aemeasurable (f : Lp ℝ 2 μ) : AEMeasurable (l2SquareDensity f) μ :=
-  (Lp.aestronglyMeasurable f).aemeasurable.pow_const 2 |>.subtype_mk
+  aemeasurable_coe_nnreal_real_iff.mp ((Lp.aestronglyMeasurable f).aemeasurable.pow_const 2)
 
 /-- DQM at one parameter, tied to local actual probability laws and the given score.
 Square-root representatives are nonnegative locally. No derivative is requested at
@@ -644,7 +645,7 @@ theorem fisherInformation_quadratic_measurable (h : E p) :
     rw [M.fderiv_eq θ, M.derivative_norm_sq]
     ring
   simp_rw [he]
-  exact measurable_const.mul (hm.comp measurable_subtype_coe)
+  exact measurable_const.mul (hm.comp measurable_subtypeVal)
 
 /-- Polarization recovers every measurable Fisher matrix coordinate from directional forms. -/
 theorem fisherInformation_matrix_measurable (i j : Fin p) :
@@ -676,7 +677,7 @@ theorem fisherInformation_stronglyMeasurable :
   letI : BorelSpace (Matrix (Fin p) (Fin p) ℝ) :=
     inferInstanceAs (BorelSpace (Fin p → Fin p → ℝ))
   have hm : Measurable (fun θ : U => operatorMatrix p (fisherInformation (M.score θ))) :=
-    measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun j =>
+    Measurable.of_eval fun i => Measurable.of_eval fun j =>
       M.fisherInformation_matrix_measurable i j
   simpa only [Function.comp_def, ContinuousLinearEquiv.symm_apply_apply] using
     ((operatorMatrix p).symm.continuous.measurable.comp hm).stronglyMeasurable

@@ -443,7 +443,7 @@ theorem categoricalWeightedCovarianceTrace_pos (W : E d →L[ℝ] E d) (hW : Pos
   apply trace_mul_pos_of_posDef hWp.posSemidef _ (categoricalCovariance_posDef q.val q.property.1 q.property.2)
   intro hz
   have hh := hWp.det_pos
-  rw [hz, Matrix.det_zero inferInstance] at hh
+  rw [hz, Matrix.det_zero] at hh
   exact lt_irrefl 0 hh
 
 
@@ -658,7 +658,7 @@ theorem categoricalSubmodelDQM_fisher (q : E p → CategoricalParameter d)
         (categoricalBaselineMatrix d * rectangularOperatorMatrix (fderiv ℝ (fun t => (q t).val) θ.val)) := by
   rw [categoricalProbabilityInformation_eq]
   unfold categoricalSubmodelDQM
-  rw [DQMDensityModel.submodel_fisher, operatorMatrix_rectangular_congruence, categoricalDQM_fisher]
+  erw [DQMDensityModel.submodel_fisher, operatorMatrix_rectangular_congruence, categoricalDQM_fisher]
 
 /-- Full rank of the probability derivative gives positive actual Fisher
 information, without a new model-side positivity assumption. -/
@@ -728,7 +728,7 @@ theorem categoricalCentralSubmodelDQM_fisher :
         (categoricalBaselineMatrix d * rectangularOperatorMatrix B) := by
   rw [categoricalProbabilityInformation_eq]
   unfold categoricalCentralSubmodelDQM
-  rw [DQMDensityModel.centralSubmodel_fisher, operatorMatrix_rectangular_congruence,
+  erw [DQMDensityModel.centralSubmodel_fisher, operatorMatrix_rectangular_congruence,
     categoricalDQM_fisher]
 
 /-- Full rank of the actual center derivative supplies positive Fisher. -/

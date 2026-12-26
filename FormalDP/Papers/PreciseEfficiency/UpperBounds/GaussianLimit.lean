@@ -63,7 +63,7 @@ theorem exists_gaussianRelease_tendsto (Φ : UnitDiameterStatistic X (E d)) (θ�
         ((Real.sqrt (commonVarianceScale (n : ℝ) ((n : ℝ)^2 * ρ n)))⁻¹)) atTop
         (𝓝 (addCoordinateGaussianLaw
           ⟨(stdGaussian (E d)).map (fun z => Real.sqrt β • A z),
-            Measure.isProbabilityMeasure_map (by fun_prop)⟩
+            (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩
           ⟨(1 - β) / 2, by linarith [hβ.2]⟩)) := by
   obtain ⟨Q, hQ⟩ := positiveSemidefinite_exists_gram
     (statisticCovarianceOperator_positiveSemidefinite
@@ -99,8 +99,8 @@ def momentInverseGaussianLaw (B A : E p →L[ℝ] E p) (β : ℝ)
     (hβ : β ∈ Set.Icc (0 : ℝ) 1) : ProbabilityMeasure (E p) :=
   (addCoordinateGaussianLaw
     ⟨(stdGaussian (E p)).map (fun z => Real.sqrt β • A z),
-      Measure.isProbabilityMeasure_map (by fun_prop)⟩
-    ⟨(1 - β) / 2, by linarith [hβ.2]⟩).map B.measurable.aemeasurable
+      (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩
+    ⟨(1 - β) / 2, by linarith [hβ.2]⟩).map B
 
 /-- The normalized inverse-estimator output law. -/
 def momentInverseLaw (Φ : UnitDiameterStatistic X (E p)) (P : Measure X) [IsProbabilityMeasure P]
@@ -108,7 +108,7 @@ def momentInverseLaw (Φ : UnitDiameterStatistic X (E p)) (P : Measure X) [IsPro
     ProbabilityMeasure (E p) :=
   ⟨(iidOutputLaw (gaussianMechanism (empiricalMean Φ n) (empiricalMean_measurable Φ n) v) P).map
       (fun y => (Real.sqrt s)⁻¹ • (F y - θ)),
-    Measure.isProbabilityMeasure_map (by fun_prop)⟩
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩
 
 /-- This is exactly the normalized output law of the implemented private
 estimator, for every finite sample size and budget. -/
@@ -132,7 +132,7 @@ theorem charFun_momentInverseGaussianLaw (B A : E p →L[ℝ] E p)
         (1 - β) / 2 * ‖B.adjoint t‖^2 : ℝ) : ℂ) / 2) := by
   let S : ProbabilityMeasure (E p) :=
     ⟨(stdGaussian (E p)).map (fun z => Real.sqrt β • A z),
-      Measure.isProbabilityMeasure_map (by fun_prop)⟩
+      (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩
   let v : ℝ≥0 := ⟨(1 - β) / 2, by linarith [hβ.2]⟩
   have hB : charFun (momentInverseGaussianLaw B A β hβ : Measure (E p)) t =
       charFun (addCoordinateGaussianLaw S v : Measure (E p)) (B.adjoint t) := by
@@ -205,7 +205,7 @@ theorem momentInverseLaw_tendsto
     (Q : ProbabilityMeasure (E p))
     (hQ : Tendsto (fun n => scaledReleaseLaw Φ (P n) n (v n) ((Real.sqrt (s n))⁻¹)) atTop (𝓝 Q)) :
     Tendsto (fun n => momentInverseLaw Φ (P n) n (v n) F hF.continuous.measurable (θ n) (s n))
-      atTop (𝓝 (Q.map B.continuous.measurable.aemeasurable)) := by
+      atTop (𝓝 (Q.map B)) := by
   let ν := fun n => iidOutputLaw (gaussianMechanism (empiricalMean Φ n) (empiricalMean_measurable Φ n) (v n)) (P n)
   let f := fun n y => (Real.sqrt (s n))⁻¹ • (F y - θ n)
   let l := fun n y => (Real.sqrt (s n))⁻¹ • B (y - g (θ n))
@@ -225,8 +225,8 @@ theorem momentInverseLaw_tendsto
       sq_abs, inv_pow, Real.sq_sqrt (hsnonneg n), integral_const_mul]
     exact mul_comm _ _ |>.trans (div_eq_mul_inv _ _).symm
   have hlin : Tendsto (β := ProbabilityMeasure (E p))
-      (fun n => ⟨(ν n).map (l n), Measure.isProbabilityMeasure_map (hl n).aemeasurable⟩)
-      atTop (𝓝 (Q.map B.continuous.measurable.aemeasurable)) := by
+      (fun n => ⟨(ν n).map (l n), (Measure.isProbabilityMeasure_map_iff (hl n).aemeasurable).mpr inferInstance⟩)
+      atTop (𝓝 (Q.map B)) := by
     have ht := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ hQ B.continuous
     apply ht.congr
     intro n
@@ -292,7 +292,7 @@ theorem exists_fixedStatistic_sequential_gaussian_limit
       exact (inv_le_inv₀ (by positivity : 0 < 2 * T n) hT).mpr (by linarith)
     exact momentInverseLaw_tendsto Φ B hF (M.statisticMeanMap_hasFDerivAt Φ θ₀).continuousAt
       hleft hd (fun n => (θ n).val) (fun n => μ.withDensity (fun x => M.density (θ n).val x)) v s
-      (continuous_subtype_val.tendsto θ₀ |>.comp hθ) (fun _ => rfl) hs hsnonneg hscale _
+      (continuous_subtypeVal.tendsto θ₀ |>.comp hθ) (fun _ => rfl) hs hsnonneg hscale _
       (hrelease θ hθ ρ hρ β hβ hshare)
 end DQMDensityModel
 end FormalDP

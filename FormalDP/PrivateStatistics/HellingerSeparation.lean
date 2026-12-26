@@ -213,6 +213,7 @@ private theorem pi_withDensity_product {ι : Type*} [Fintype ι] {A : ι → Typ
       rw [lintegral_indicator (hE i), ← withDensity_apply _ (hE i),
         Measure.withDensity_rnDeriv_eq _ _ (hac i)]
 
+set_option maxHeartbeats 500000 in
 /-- Affinities multiply for finite independent products, including
 heterogeneous and nondiscrete output spaces. -/
 theorem squaredHellinger_pi {ι : Type*} [Fintype ι] {A : ι → Type*}
@@ -228,8 +229,12 @@ theorem squaredHellinger_pi {ι : Type*} [Fintype ι] {A : ι → Type*}
     (Measure.AbsolutelyContinuous.rfl.add_right' (P i)).smul_right (by norm_num)
   have hpd := pi_withDensity_product μ P hP
   have hqd := pi_withDensity_product μ Q hQ
-  have hπP : Measure.pi P ≪ Measure.pi μ := hpd ▸ withDensity_absolutelyContinuous _ _
-  have hπQ : Measure.pi Q ≪ Measure.pi μ := hqd ▸ withDensity_absolutelyContinuous _ _
+  have hπP : Measure.pi P ≪ Measure.pi μ := by
+    rw [← hpd]
+    exact withDensity_absolutelyContinuous _ _
+  have hπQ : Measure.pi Q ≪ Measure.pi μ := by
+    rw [← hqd]
+    exact withDensity_absolutelyContinuous _ _
   have hsite (i : ι) : 1 - squaredHellinger (P i) (Q i) / 2 =
       transcriptAffinity (μ i) (P i) (Q i) := by
     rw [squaredHellinger_eq (hP i) (hQ i)]
@@ -270,7 +275,7 @@ theorem min_one_sum_le_squaredHellinger_pi {ι : Type*} [Fintype ι] {A : ι →
   have hprod : ∏ i, (1 - h i/2) ≤ Real.exp (-(∑ i, h i)/2) := by
     rw [show -(∑ i, h i)/2 = ∑ i, -(h i)/2 by
       simp only [neg_div, Finset.sum_div, Finset.sum_neg_distrib], Real.exp_sum]
-    exact Finset.prod_le_prod (fun i _ => hh i) fun i _ => by
+    exact Finset.prod_le_prod₀ (fun i _ => hh i) fun i _ => by
       linarith only [Real.add_one_le_exp (-(h i)/2)]
   have hmin : min 1 (∑ i, f i) ≤ ∑ i, min 1 (f i) := by
     classical
@@ -367,9 +372,9 @@ instance {Z : Type*} [MeasurableSpace Z] (P : Measure Y) (Q : Measure Z)
     IsProbabilityMeasure (fairTaggedMeasure P Q) := by
   constructor
   have hp : IsProbabilityMeasure (P.map (Sum.inl : Y → Y ⊕ Z)) :=
-    Measure.isProbabilityMeasure_map measurable_inl.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff measurable_inl.aemeasurable).mpr inferInstance
   have hq : IsProbabilityMeasure (Q.map (Sum.inr : Z → Y ⊕ Z)) :=
-    Measure.isProbabilityMeasure_map measurable_inr.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff measurable_inr.aemeasurable).mpr inferInstance
   rw [fairTaggedMeasure, Measure.smul_apply, smul_eq_mul, Measure.add_apply,
     @measure_univ _ _ _ hp, @measure_univ _ _ _ hq]
   rw [show (1+1 : ℝ≥0∞) = 2 by norm_num, div_eq_mul_inv, one_mul,

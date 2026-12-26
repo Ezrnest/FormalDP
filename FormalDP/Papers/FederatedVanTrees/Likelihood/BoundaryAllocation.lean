@@ -164,15 +164,10 @@ theorem site_projection_sum {θ : E p} (r : F.RegularAt θ)
   have hfst : MeasurePreserving Prod.fst R (Measure.pi (F.law θ)) :=
     ⟨measurable_fst, Measure.fst_compProd _ _⟩
   have hi (i) : Integrable (f i) R := by
-    suffices g : Integrable ((F i).gradientSum θ) (F.law θ i) from
-      ((measurePreserving_eval (F.law θ) i).comp hfst).integrable_comp_of_integrable g
-    letI : ∀ j, IsProbabilityMeasure ((F i).recordLaw θ j) :=
-      fun j => (F i).probability j θ r.mem
-    unfold DominatedSite.gradientSum
+    unfold f DominatedSite.gradientSum
     apply integrable_finsetSum
     intro j _
-    exact (measurePreserving_eval ((F i).recordLaw θ) j).integrable_comp_of_integrable
-      (r.integrable i j)
+    exact ((F.record_marginal r.mem i j).comp hfst).integrable_comp_of_integrable (r.integrable i j)
   refine ⟨(Finset.measurable_fun_sum _ fun i _ => hm i).aemeasurable, ?_⟩
   have hs : F.fullGradient θ ∘ Prod.fst = ∑ i, f i := by
     funext z
@@ -211,7 +206,7 @@ omit [IsMarkovKernel K] in
 theorem closedAllocation_eq {θ : E p} (hθ : θ ∈ interior U) :
     F.closedAllocation h hr K θ = F.allocation K h π θ := by
   funext i
-  rw [closedAllocation, allocation, dif_pos hθ, dif_pos (interior_subset hθ)]
+  rw [closedAllocation, allocation, dite_eq_left hθ, dite_eq_left (interior_subset hθ)]
 
 omit [IsMarkovKernel K] in
 theorem closedAllocation_total :
@@ -233,10 +228,10 @@ theorem closedAllocation_unique (B : Alloc) (hb : IsAllocationOn U F.info n ρ B
   by_cases hθ : θ ∈ U
   · have hJ := F.info_posSemidef h (hr θ hθ) i
     obtain ⟨hp,hu,hr',_⟩ := (hb i).2 θ hθ
-    rw [closedAllocation, dif_pos hθ]
+    rw [closedAllocation, dite_eq_left hθ]
     exact informationAllocation_unique hJ hp ((allocation_range_iff hJ hp).mpr ⟨hu,hr'⟩)
       (he θ hθ i).symm
-  · rw [closedAllocation, dif_neg hθ, hz θ hθ i]
+  · rw [closedAllocation, dite_eq_right hθ, hz θ hθ i]
 
 variable (hρ : ∀ i, 0 ≤ ρ i) (hK : IsRecordTranscript K ρ)
 
@@ -256,7 +251,7 @@ theorem closedAllocation_site {θ : E p} (hθ : θ ∈ U) (i : ι) :
   obtain ⟨_,_,ht⟩ := F.exists_projection K θ
   have ha := (F.matrix_contraction K h (hr θ hθ) ht hρ hK).2 i
   have hb := informationAllocation_spec (F.info_posSemidef h (hr θ hθ) i) ha.1 ha.2.1
-  rw [closedAllocation, dif_pos hθ]
+  rw [closedAllocation, dite_eq_left hθ]
   exact ⟨hb.1,hb.2.1,hb.2.2.1,hb.2.2.2,hb.2.2.2.trans_le ha.2.2⟩
 
 include hj hU hne in
@@ -269,7 +264,7 @@ theorem closedAllocation_feasible [MeasurableSpace.CountablyGenerated V] :
       (F.info_measurable_on h hr hj hU hne i) (F.contribution_measurable_on h hr hj hU hne K i)
     convert! hm using 1
     funext θ
-    exact dif_pos θ.property
+    exact dite_eq_left θ.property
   · intro θ hθ
     obtain ⟨hp,hu,_,_,ht⟩ := F.closedAllocation_site h hr K hρ hK hθ i
     exact ⟨hp, ((allocation_range_iff _ hp).mp hu).1, ((allocation_range_iff _ hp).mp hu).2, ht⟩

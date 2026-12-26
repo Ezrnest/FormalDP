@@ -263,14 +263,14 @@ theorem ambientScoreSliceRisk_query_transfer
         lintegral_mono hcontract
       _ = c * ∫⁻ z, quadraticLoss W (J (r • h)) z ∂K.kernel (A (r • h)) :=
         lintegral_const_mul _ (measurable_quadraticLoss _ _)
-      _ ≤ _ := mul_le_mul_left' (le_iSup (fun h =>
+      _ ≤ _ := mul_le_mul_right (le_iSup (fun h =>
         ∫⁻ z, quadraticLoss W (J h) z ∂K.kernel (A h)) (r • h)) c
   unfold mechanismRisk
   simp_rw [ProfileKernel.mechanism_apply]
   apply lintegral_mono
   intro S
   exact (K.loss_lintegral_le_of_profile (q S) (A (r • h)) _ hloss B hbound).trans
-    (add_le_add (mul_le_mul_left' hideal _) le_rfl)
+    (add_le_add (mul_le_mul_right hideal _) le_rfl)
 
 /-! Identifiable-quotient reduction for the original ambient experiment. -/
 

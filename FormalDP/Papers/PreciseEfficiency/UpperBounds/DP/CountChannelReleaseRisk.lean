@@ -391,9 +391,9 @@ theorem radialClipFactor_eq_div_max {ρ : ℝ} (hρ : 0 < ρ) (t : ℝ) :
     radialClipFactor ρ t = ρ / max t ρ := by
   unfold radialClipFactor
   by_cases h : t ≤ ρ
-  · rw [if_pos h, max_eq_right h]
+  · rw [ite_eq_left h, max_eq_right h]
     exact (div_self hρ.ne').symm
-  · rw [if_neg h, max_eq_left (le_of_not_ge h)]
+  · rw [ite_eq_right h, max_eq_left (le_of_not_ge h)]
 
 /-- The radial clip factor is continuous at positive radius. -/
 theorem continuous_radialClipFactor {ρ : ℝ} (hρ : 0 < ρ) :

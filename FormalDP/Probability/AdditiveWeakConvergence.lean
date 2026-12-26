@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E] [
 pushforward of their product under addition. -/
 noncomputable def additiveOutputProbabilityMeasure
     (P Q : ProbabilityMeasure E) : ProbabilityMeasure E :=
-  ProbabilityMeasure.map (P.prod Q) ((show Continuous (fun p : E × E => p.1 + p.2) by fun_prop).measurable.aemeasurable)
+  ProbabilityMeasure.map (P.prod Q) (fun p : E × E => p.1 + p.2)
 
 @[simp] theorem additiveOutputProbabilityMeasure_coe
     (P Q : ProbabilityMeasure E) :
@@ -37,7 +37,7 @@ noncomputable def additiveOutputProbabilityMeasure
 /-- The law of a fixed input translated by an arbitrary noise law. -/
 noncomputable def translatedProbabilityMeasure
     (x : E) (Q : ProbabilityMeasure E) : ProbabilityMeasure E :=
-  ProbabilityMeasure.map Q ((show Continuous (fun y : E => x + y) by fun_prop).measurable.aemeasurable)
+  ProbabilityMeasure.map Q (fun y : E => x + y)
 
 omit [SecondCountableTopology E] in
 @[simp] theorem translatedProbabilityMeasure_coe
@@ -144,8 +144,7 @@ theorem boundedLipschitzDist_additive_le
   have heq (R : ProbabilityMeasure E) :
       (∫ z, f.val z ∂(additiveOutputProbabilityMeasure R N : Measure E)) =
         ∫ y, ∫ x, f.val (x + y) ∂R ∂N := by
-    rw [additiveOutputProbabilityMeasure_coe]
-    change (∫ z, f.val z ∂(((R : Measure E).prod N).map (fun z => z.1 + z.2))) = _
+    rw [additiveOutputProbabilityMeasure_coe, ProbabilityMeasure.toMeasure_prod]
     rw [integral_map (by fun_prop) f.val.continuous.aestronglyMeasurable]
     exact integral_prod_symm F (hi R)
   have hbound (y : E) :
@@ -175,12 +174,12 @@ theorem additiveOutputProbabilityMeasure_map
     [SecondCountableTopology F]
     (P Q : ProbabilityMeasure E) (g : E → F) (hg : Continuous g)
     (hadd : ∀ x y, g (x + y) = g x + g y) :
-    (additiveOutputProbabilityMeasure P Q).map hg.measurable.aemeasurable =
-      additiveOutputProbabilityMeasure (P.map hg.measurable.aemeasurable)
-        (Q.map hg.measurable.aemeasurable) := by
+    (additiveOutputProbabilityMeasure P Q).map g =
+      additiveOutputProbabilityMeasure (P.map g)
+        (Q.map g) := by
   apply Subtype.ext
-  change (((P : Measure E).prod Q).map (fun z => z.1 + z.2)).map g =
-    (((P : Measure E).map g).prod ((Q : Measure E).map g)).map (fun z => z.1 + z.2)
+  simp only [ProbabilityMeasure.val_eq_to_measure, ProbabilityMeasure.toMeasure_map,
+    additiveOutputProbabilityMeasure_coe, ProbabilityMeasure.toMeasure_prod]
   rw [Measure.map_prod_map _ _ hg.measurable hg.measurable,
     Measure.map_map hg.measurable (by fun_prop),
     Measure.map_map (by fun_prop) (hg.measurable.prodMap hg.measurable)]

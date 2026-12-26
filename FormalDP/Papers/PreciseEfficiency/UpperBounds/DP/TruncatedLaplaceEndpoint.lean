@@ -73,8 +73,6 @@ theorem dpTruncatedLaplace_scaled_secondMoment_tendsto_one_of_product_atTop
       atTop (𝓝 2) := by
     have h := hnum.div hden (by norm_num : (1 : ℝ) ≠ 0)
     convert h using 1
-    · funext n
-      rfl
     · norm_num
   have hlimit : Tendsto
       (fun n => (γ n / κ n) ^ 2 *

@@ -154,7 +154,7 @@ def binomialDPCountConditionalNoise {κ : ℝ}
   kernel := K.kernel.comap
     (fun r : E 2 => binomialDPCountFromCoordinates (WithLp.toLp 2 ![0,r 0,r 1]))
     (binomialDPCountCoordinateEquiv.symm.continuous.measurable.comp (by fun_prop))
-  markov := inferInstance
+  markov := ⟨fun _ => K.markov.isProbabilityMeasure _⟩
   feasible := by
     intro r s a A hA
     have h := K.profile

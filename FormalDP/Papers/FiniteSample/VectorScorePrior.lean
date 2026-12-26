@@ -142,7 +142,7 @@ theorem vectorPriorSignColumnLaw_sharedScore (a : (Fin m → Bool) → ℝ) :
       (a c - t) * ((if c i then 1 else -1) - t)) _
     have hw : ContinuousOn (fun t : ℝ => (1 / 4 - t ^ 2) / (1 - t ^ 2))
         (Icc (-1 / 2 : ℝ) (1 / 2)) := by
-      apply ContinuousOn.div (by fun_prop) (by fun_prop)
+      apply ContinuousOn.div₀ (by fun_prop) (by fun_prop)
       intro t ht
       have hs : 0 ≤ (t + 1 / 2) * (1 / 2 - t) := mul_nonneg (by linarith [ht.1]) (by linarith [ht.2])
       exact ne_of_gt (by nlinarith)
@@ -192,7 +192,7 @@ private theorem vectorPriorSignMatrixLaw_integrable_at {d : ℕ} (j : Fin d)
   let β := fun z : I => fun i => (z i).2
   let f := fun (c : C) (z : I) => F (z j).1 c
   have hβ : Measurable β :=
-    measurable_pi_lambda _ (fun i => measurable_snd.comp (measurable_pi_apply i))
+    Measurable.of_eval (fun i => measurable_snd.comp (measurable_pi_apply i))
   have hp : MeasurePreserving (fun z : I => z j) μ ν :=
     measurePreserving_eval (fun _ : Fin d => ν) j
   have hif (c : C) : Integrable (f c) μ := by
@@ -242,7 +242,7 @@ theorem vectorPriorSignMatrixLaw_coordinate_sharedScore {d : ℕ} (j : Fin (d + 
     unfold f
     have hw : ContinuousOn (fun t : ℝ => (1 / 4 - t ^ 2) / (1 - t ^ 2))
         (Icc (-1 / 2 : ℝ) (1 / 2)) := by
-      apply ContinuousOn.div (by fun_prop) (by fun_prop)
+      apply ContinuousOn.div₀ (by fun_prop) (by fun_prop)
       intro t ht
       have hs : 0 ≤ (t + 1 / 2) * (1 / 2 - t) := mul_nonneg (by linarith [ht.1]) (by linarith [ht.2])
       exact ne_of_gt (by nlinarith)
@@ -379,7 +379,7 @@ private theorem bounded_lintegral_pi_mul {d : ℕ} (μ : Measure ℝ) [IsProbabi
   let T := fun t : Fin d → ℝ => ∏ j, f j (t j)
   have hT₀ (t : Fin d → ℝ) : 0 ≤ T t := Finset.prod_nonneg fun j _ => hf₀ j (t j)
   have hT₁ (t : Fin d → ℝ) : T t ≤ 1 :=
-    Finset.prod_le_one (fun j _ => hf₀ j (t j)) (fun j _ => hf₁ j (t j))
+    Finset.prod_le_one₀ (fun j _ => hf₀ j (t j)) (fun j _ => hf₁ j (t j))
   have hTm : Measurable T := Finset.measurable_fun_prod _ fun j _ =>
     ((hFm j).ennreal_toReal.comp (measurable_pi_apply j))
   have hTi : Integrable T R :=
@@ -411,7 +411,7 @@ theorem vectorPriorSignMatrixLaw_eq_conditional_columns (d m : ℕ) :
   let X := Fin d → ℝ
   let Y := Fin d → Fin m → Bool
   let F : X × Y → Fin d → ℝ × (Fin m → Bool) := fun z j => (z.1 j, z.2 j)
-  have hF : Measurable F := measurable_pi_lambda _ fun j =>
+  have hF : Measurable F := Measurable.of_eval fun j =>
     ((measurable_pi_apply j).comp measurable_fst).prodMk ((measurable_pi_apply j).comp measurable_snd)
   change ((vectorScoreParameterLaw d) ⊗ₘ vectorScoreColumnsKernel d m).map F =
     Measure.pi (fun _ : Fin d => vectorPriorSignColumnLaw m)
@@ -634,7 +634,7 @@ private abbrev LatentPrior (d m : ℕ) := Fin d → ℝ × (Fin m → Bool)
 private def scorePriorColumns (z : LatentPrior d m) : ColumnMatrix d m := fun j => (z j).2
 
 private theorem scorePriorColumns_measurable : Measurable (scorePriorColumns (d := d) (m := m)) :=
-  measurable_pi_lambda _ (fun j => measurable_snd.comp (measurable_pi_apply j))
+  Measurable.of_eval (fun j => measurable_snd.comp (measurable_pi_apply j))
 
 /-- The actual joint experiment obtained by applying a Markov kernel to the
 inspected columns. Its independence from the latent parameter is built in. -/
@@ -716,7 +716,7 @@ theorem vectorPriorSignOutputLaw_coordinate_sharedScore (j : Fin (d + 1))
   have htJ : ∀ᵐ z ∂μ, t z.1 ∈ Icc (-1 / 2 : ℝ) (1 / 2) :=
     Measure.ae_compProd_of_ae_fst K' (ht measurableSet_Icc) htAE
   have hbJ : ∀ᵐ z ∂μ, |b z.2| ≤ B := by
-    apply Measure.ae_compProd_of_ae_ae (measurableSet_le (hb.abs.comp measurable_snd) measurable_const)
+    apply Measure.ae_compProd_of_ae_ae (measurableSet_le ((continuous_abs.measurable.comp hb).comp measurable_snd) measurable_const)
     exact Filter.Eventually.of_forall fun z => hbB (scorePriorColumns z)
   have hF : Integrable F μ := by
     refine (integrable_const (2 * (m : ℝ) * (B + 1 / 2))).mono' hFm.aestronglyMeasurable ?_
@@ -771,7 +771,7 @@ theorem vectorPriorSignMatrixLaw_eq_conditional_rows (d m : ℕ) :
   let tr := fun (U : Dataset (Fin d → Bool) m) (j : Fin d) (i : Fin m) => U i j
   let p := fun (z : (Fin d → ℝ) × (Fin d → Fin m → Bool)) (j : Fin d) => (z.1 j, z.2 j)
   have htr : Measurable tr := measurable_of_finite _
-  have hp : Measurable p := measurable_pi_lambda _ fun j =>
+  have hp : Measurable p := Measurable.of_eval fun j =>
     ((measurable_pi_apply j).comp measurable_fst).prodMk ((measurable_pi_apply j).comp measurable_snd)
   have hmap : (vectorScoreRowsKernel d m).map tr = vectorScoreColumnsKernel d m := by
     ext t A hA
@@ -807,7 +807,7 @@ theorem vectorPriorSignOutputLaw_eq_rows_output (M : Mechanism (Fin d → Bool) 
   let C := Fin d → ℝ × (Fin m → Bool)
   let p : R → C := fun z j => (z.1 j, fun i => z.2 i j)
   have hp : Measurable p := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     refine ((measurable_pi_apply j).comp measurable_fst).prodMk ?_
     exact (measurable_of_finite (fun (S : Dataset (Fin d → Bool) m) i => S i j)).comp measurable_snd
@@ -845,7 +845,7 @@ theorem vectorScoreWeightedError_measurable (d : ℕ) :
     Measurable (fun z : (Fin d → ℝ) × E d => vectorScoreWeightedError z.1 z.2) := by
   unfold vectorScoreWeightedError
   apply (euclideanCoordinateEquiv d).measurable.comp
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   have ht : Measurable (fun z : (Fin d → ℝ) × E d => z.1 j) :=
     (measurable_pi_apply j).comp measurable_fst
@@ -991,7 +991,7 @@ theorem vectorScoreRowExperiment_coordinate_sharedScore {d n : ℕ} (j : Fin (d 
   have hY' (C : C) : ∀ᵐ z ∂K C, |y z| ≤ 1 := hY _
   have hf : Measurable f := by
     apply Measurable.prodMk _ measurable_snd
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro l
     have hθ : Measurable (fun z : B => z.1.1 l) :=
       (measurable_pi_apply l).comp (measurable_fst.comp measurable_fst)

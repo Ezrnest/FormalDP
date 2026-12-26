@@ -132,7 +132,7 @@ theorem exists_finite_target_charts {d : ℕ}
       ((hψ.continuousOn_fderiv_of_isOpen hN (by norm_num)) θ.val (hKN hθ)).continuousAt
         (hN.mem_nhds (hKN hθ))
     have hb : ContinuousAt (fun t : U => fderiv ℝ ψ t.val) θ :=
-      hdf.comp (f := Subtype.val) continuous_subtype_val.continuousAt
+      hdf.comp (f := Subtype.val) continuous_subtypeVal.continuousAt
     have hp : ContinuousAt (fun t : U => pullbackWeight (fderiv ℝ ψ t.val) W) θ := by
       convert! (continuous_pullbackWeight (p := p) (m := d)).continuousAt.comp
         (f := fun t : U => (fderiv ℝ ψ t.val,W)) (hb.prodMk continuousAt_const) using 1

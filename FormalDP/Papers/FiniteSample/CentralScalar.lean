@@ -90,7 +90,7 @@ private theorem scalarSampleMean_sensitivity {S T : Dataset CentralScalarRecord 
 
 private theorem scalarRecord_memLp (P : ProbabilityMeasure CentralScalarRecord) :
     MemLp (fun x : CentralScalarRecord => x.val) 2 (P : Measure CentralScalarRecord) := by
-  apply MemLp.of_bound measurable_subtype_coe.aestronglyMeasurable 1
+  apply MemLp.of_bound measurable_subtypeVal.aestronglyMeasurable 1
   exact Filter.Eventually.of_forall fun x => by
     rw [Real.norm_eq_abs]
     exact abs_le.mpr x.property
@@ -107,7 +107,7 @@ private theorem scalarSampleMean_expectation (P : CentralScalarPopulation n h) (
     have hmap := (heval i).map_eq
     rw [← P.integral_eq_mean i, ← hmap]
     exact (integral_map (heval i).measurable.aemeasurable
-      measurable_subtype_coe.aestronglyMeasurable).symm
+      measurable_subtypeVal.aestronglyMeasurable).symm
   rw [integral_const_mul, integral_finsetSum]
   · simp_rw [hcoord]
     simp [hN]
@@ -135,7 +135,7 @@ private theorem scalarSampleMean_sampling (P : CentralScalarPopulation n h) (hn 
         (P.marginal i : Measure CentralScalarRecord) ≤ 1 := by
       simpa using variance_le_sq_of_bounded (μ := (P.marginal i : Measure CentralScalarRecord))
         (Filter.Eventually.of_forall fun x : CentralScalarRecord => x.property)
-        (measurable_subtype_coe : Measurable (fun x : CentralScalarRecord => x.val)).aemeasurable
+        (measurable_subtypeVal : Measurable (fun x : CentralScalarRecord => x.val)).aemeasurable
     calc
       _ ≤ ((n : ℝ)⁻¹) ^ 2 * ∑ _ : Fin n, (1 : ℝ) :=
         mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ => hv i) (sq_nonneg _)
@@ -213,11 +213,11 @@ private theorem signLaw_samplingTV_le (t : ℝ) (ht : 0 ≤ t) (ht1 : t ≤ 1 / 
   have hq : |-t| ≤ 1 := by rwa [abs_neg]
   have hbool := bernoulliSignLaw_iidTV_le t ht ht1 n
   have hm : Measurable (fun S : Dataset Bool n => fun i => signRecord (S i)) := by
-    exact measurable_pi_lambda _ (fun i => (measurable_of_finite signRecord).comp (measurable_pi_apply i))
+    exact Measurable.of_eval (fun i => (measurable_of_finite signRecord).comp (measurable_pi_apply i))
   letI : IsProbabilityMeasure ((iidLaw (bernoulliSignLaw t hp) n).map
-    (fun S : Dataset Bool n => fun i => signRecord (S i))) := Measure.isProbabilityMeasure_map hm.aemeasurable
+    (fun S : Dataset Bool n => fun i => signRecord (S i))) := (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure ((iidLaw (bernoulliSignLaw (-t) hq) n).map
-    (fun S : Dataset Bool n => fun i => signRecord (S i))) := Measure.isProbabilityMeasure_map hm.aemeasurable
+    (fun S : Dataset Bool n => fun i => signRecord (S i))) := (Measure.isProbabilityMeasure_map_iff hm.aemeasurable).mpr inferInstance
   have hmap (u : ℝ) (hu : |u| ≤ 1) :
       (iidLaw (bernoulliSignLaw u hu) n).map (fun S : Dataset Bool n => fun i => signRecord (S i)) =
         iidLaw (signLaw u hu) n := by
@@ -316,7 +316,7 @@ private theorem zeroBudget_output_eq (M : Mechanism CentralScalarRecord ℝ n)
 theorem centralScalarMinimaxRisk_zero (hh : 0 ≤ h) (hh1 : h ≤ 1) :
     centralScalarMinimaxRisk n h 0 0 = ENNReal.ofReal (h ^ 2) := by
   apply le_antisymm
-  · exact (iInf_le _ ⟨zeroScalarRelease n, isApproxDP_constant 0 0 0 le_rfl le_rfl⟩).trans
+  · exact iInf_le_of_le ⟨zeroScalarRelease n, isApproxDP_constant 0 0 0 le_rfl le_rfl⟩
       (zeroScalarRelease_worstRisk_le hh)
   · refine le_iInf fun M => ?_
     let P : CentralScalarPopulation n h := signPopulation h (by rwa [abs_of_nonneg hh]) (by rw [abs_of_nonneg hh])
@@ -530,7 +530,7 @@ theorem centralScalarMinimaxRisk_rate (hn : 0 < n) (hh : 0 < h) (hh1 : h ≤ 1)
       rw [hz.1, hz.2, centralScalarMinimaxRisk_zero hh.le hh1]
       have hc : ENNReal.ofReal (1 / 512) ≤ 1 := by norm_num
       exact (mul_le_mul (a := ENNReal.ofReal (1 / 512)) hc (min_le_left _ _) bot_le bot_le).trans_eq (one_mul _)
-  · exact (iInf_le _ ⟨centralScalarRelease n h ε δ, centralScalarRelease_isApproxDP hε hδ⟩).trans
+  · exact iInf_le_of_le ⟨centralScalarRelease n h ε δ, centralScalarRelease_isApproxDP hε hδ⟩
       (centralScalarRelease_worstRisk_le hn hh.le hε hδ)
 
 end FormalDP

@@ -253,7 +253,7 @@ private theorem fisherBitLaw_branch_real {ρ ε δ : ℝ} (hρ : 0 < ρ)
     (fisherBitLaw hρ hε hδ s).real {y | y.1 = b} = 1 / 2 := by
   rw [fisherBitLaw_real_apply]
   have hA : MeasurableSet {y : Bool × Bool | y.1 = b} := (Set.toFinite _).measurableSet
-  simp only [fisherBitBranchLaw, bernoulliMeasure_real_apply _ hA, mem_setOf_eq]
+  simp only [fisherBitBranchLaw, bernoulliMeasure_real_apply _ hA, mem_ofPred_eq]
   cases b <;> norm_num
 
 /-- The revealed branch has a fair conditional law on every input dataset. -/
@@ -581,7 +581,7 @@ private theorem fisherBit_pureSlope_lower {ρ ε ε₀ δ : ℝ} (hρ : 0 < ρ) 
     min 1 ((Real.exp ε - 1) * ρ) ≤ (16 * Real.exp ε₀) * (fisherBitSlope ρ ε δ true * ρ) := by
   have hC := Real.one_le_exp (hε.trans hε₀)
   unfold fisherBitSlope
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   rcases le_total (ε / 8) (1 / (16 * ρ)) with h | h
   · rw [min_eq_left h]
     apply (min_le_right _ _).trans

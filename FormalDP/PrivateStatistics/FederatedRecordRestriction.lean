@@ -21,9 +21,9 @@ private def mapData (T : (i : ι) → Dataset (Y i) (n i)) : (i : ι) → Datase
 omit [Fintype ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] in
 include hf in
 private theorem measurable_mapData : Measurable (mapData (n := n) f) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   exact (hf i).comp ((measurable_pi_apply j).comp (measurable_pi_apply i))
 
@@ -37,7 +37,7 @@ def comapRecords : FederatedProtocol PublicSeed PrivateSeed Y Message n where
         (h.1, ((fun j => f i (h.2.1 j)), h.2.2))
       measurable_send := fun r i => by
         apply (P.protocol.measurable_send r i).comp
-        refine measurable_fst.prodMk ((measurable_pi_lambda _ fun j => ?_).prodMk
+        refine measurable_fst.prodMk ((Measurable.of_eval fun j => ?_).prodMk
           (measurable_snd.comp measurable_snd))
         exact (hf i).comp ((measurable_pi_apply j).comp (measurable_fst.comp measurable_snd)) }
   publicSeedLaw := P.publicSeedLaw
@@ -118,7 +118,7 @@ theorem comapRecords_outputLaw
       (fun i => (ν i).map (fun T j => f i (T j))) := by
   let F (i : ι) (T : Dataset (Y i) (n i)) : Dataset (X i) (n i) := fun j => f i (T j)
   have hm (i : ι) : Measurable (F i) :=
-    measurable_pi_lambda _ (fun j => (hf i).comp (measurable_pi_apply j))
+    Measurable.of_eval (fun j => (hf i).comp (measurable_pi_apply j))
   have hmap : (Measure.pi ν).map (mapData (n := n) f) =
       Measure.pi (fun i => (ν i).map (F i)) := by
     change Measure.map (fun T i => F i (T i)) (Measure.pi ν) = _

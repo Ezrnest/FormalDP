@@ -39,7 +39,7 @@ theorem regression_upper (α R σ : ℝ) (Q : ι → Measure (Box d)) [∀ i, Is
     minimax n ρ Q σ (weakBall d α R) ≤ ENNReal.ofReal (R^2) := by
   haveI prob (f : RegressionFunction (uniform d)) (i : ι) :
       IsProbabilityMeasure (FeatureRegression.law (Q i) σ f.eval) :=
-    Measure.isProbabilityMeasure_map (FeatureRegression.observe_measurable f.measurable).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (FeatureRegression.observe_measurable f.measurable).aemeasurable).mpr inferInstance
   unfold minimax
   exact radius_bound n hρ (α := α) (fun _ hf => hf)
 

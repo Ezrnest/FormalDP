@@ -406,7 +406,6 @@ theorem privateLocal_minimax_upper_of_C1 (θ₀ : U)
   have ha : Tendsto (fun n : ℕ => ENNReal.ofReal (1 + (n : ℝ) * ρ n)) atTop (𝓝 1) := by
     have ht : Tendsto (fun n : ℕ => 1 + (n : ℝ) * ρ n) atTop (𝓝 1) := by simpa using hratio.const_add 1
     convert! (ENNReal.continuous_ofReal.tendsto 1).comp ht using 1
-    norm_num
   have hh := limsup_mul_tendsto_one_le _ _ ha hu'
   apply le_trans (le_of_eq (limsup_congr ?_)) hh
   filter_upwards [eventually_gt_atTop 0] with n hn

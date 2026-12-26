@@ -123,9 +123,11 @@ private theorem line_derivative (a θ : E p) (hθ : U ∈ 𝓝 θ) :
     densityTangent, mass, direction] using hd
 
 private theorem line_measurable (a θ : E p) :
-    Measurable (Function.uncurry (fun u : ℝ => M.densityTangent a (θ + u • a))) :=
-  (M.densityTangent_measurable a).comp
-    ((measurable_const.add (measurable_fst.smul measurable_const)).prodMk measurable_snd)
+    Measurable (Function.uncurry (fun u : ℝ => M.densityTangent a (θ + u • a))) := by
+  have hm : Measurable (fun z : ℝ × Y => (θ + z.1 • a, z.2)) :=
+    (measurable_const.fun_add (measurable_fst.fun_smul measurable_const)).prodMk measurable_snd
+  unfold Function.uncurry
+  simpa only [Function.comp_def] using (M.densityTangent_measurable a).comp hm
 
 /-- Directional L¹ differentiation follows from a local bound on just
 that quadratic form of the Fisher operator. -/
@@ -159,7 +161,7 @@ theorem density_line_L1 {θ : E p} (hθ : U ∈ 𝓝 θ) (a : E p)
     linarith [le_abs_self B]
   have hm : Measurable (M.mass θ) :=
     (M.measurable_density.comp measurable_prodMk_left).coe_nnreal_real
-  refine ⟨fun y => K * M.mass θ y, measurable_const.mul hm, (M.mass_integrable θ).const_mul K,
+  refine ⟨fun y => K * M.mass θ y, measurable_const.fun_mul hm, (M.mass_integrable θ).const_mul K,
     fun y => mul_nonneg hK.le (M.density θ y).coe_nonneg, ?_⟩
   have hs := ((hc.const_mul K).const_add (K⁻¹ * B))
   rw [mul_zero, add_zero] at hs

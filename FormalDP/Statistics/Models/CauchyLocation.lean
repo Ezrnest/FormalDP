@@ -355,7 +355,7 @@ theorem cauchyLocationSqrtPDF_slope_error_tendsto (θ : ℝ) {s : ℝ≥0} (hs :
   have hi := (cauchyLocationSqrtTangent_local_bound θ 1 hs).1.const_mul 4
   simp only [one_pow] at hi
   have hsmall : ∀ᶠ h : ℝ in 𝓝[≠] 0, |h| ≤ 1 := by
-    have hh : ∀ᶠ h : ℝ in 𝓝 0, h ∈ Metric.ball 0 1 := Metric.ball_mem_nhds 0 (by norm_num)
+    have hh : ∀ᶠ h : ℝ in 𝓝 0, h ∈ Metric.ball 0 1 := Metric.ball_mem_nhds (0 : ℝ) (ε := 1) (by norm_num)
     filter_upwards [hh.filter_mono nhdsWithin_le_nhds] with h hh
     exact (by simpa only [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs] using hh : |h| < 1).le
   have hbound : ∀ᶠ h : ℝ in 𝓝[≠] 0, ∀ᵐ x ∂volume,
@@ -416,7 +416,7 @@ theorem cauchyLocationSqrtTangentMap_continuous {s : ℝ≥0} (hs : 0 < (s : ℝ
   have hi : Integrable (fun x => 4*C x) := by
     simpa only [one_pow] using (cauchyLocationSqrtTangent_local_bound θ 1 hs).1.const_mul 4
   have hnear : ∀ᶠ t : ℝ in 𝓝 θ, |t-θ| ≤ 1 := by
-    have hh : ∀ᶠ t : ℝ in 𝓝 θ, t ∈ Metric.ball θ 1 := Metric.ball_mem_nhds θ (by norm_num)
+    have hh : ∀ᶠ t : ℝ in 𝓝 θ, t ∈ Metric.ball θ 1 := Metric.ball_mem_nhds θ (ε := 1) (by norm_num)
     filter_upwards [hh] with t ht
     exact (by simpa only [Metric.mem_ball, Real.dist_eq] using ht : |t-θ| < 1).le
   have hbound : ∀ᶠ t in 𝓝 θ, ∀ᵐ x ∂volume, ‖(T t x-T θ x)^2‖ ≤ 4*C x := by
@@ -461,7 +461,7 @@ theorem cauchyLocationSqrtMap_contDiff {s : ℝ≥0} (hs : 0 < (s : ℝ)) :
   · apply continuous_clm_apply.mpr
     intro v
     change Continuous (fun θ => v • cauchyLocationSqrtTangentMap θ s hs)
-    exact continuous_const.smul (cauchyLocationSqrtTangentMap_continuous hs)
+    exact continuous_const.fun_smul (cauchyLocationSqrtTangentMap_continuous hs)
   · intro θ
     exact (cauchyLocationSqrtMap_hasDerivAt θ hs).hasFDerivAt
 
@@ -479,7 +479,8 @@ def cauchyLocationDQM (s : ℝ≥0) (hs : 0 < (s : ℝ)) :
   density θ := cauchyLocationDensity (θ 0) s hs
   measurable_density θ := by
     apply Measurable.aemeasurable
-    apply Measurable.subtype_mk
+    apply measurable_coe_nnreal_real_iff.mp
+    change Measurable (cauchyPDFReal (θ.val 0) s)
     unfold cauchyPDFReal
     fun_prop
   probability θ := by

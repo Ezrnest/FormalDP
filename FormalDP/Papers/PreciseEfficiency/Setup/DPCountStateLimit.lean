@@ -109,12 +109,12 @@ def countStateLocalParameter (q₀ : CategoricalParameter d) (σ : ℝ) (h : E d
 theorem countStateLocalParameter_val_of_mem (q₀ : CategoricalParameter d) (σ : ℝ) (h : E d)
     (hmem : q₀.val + σ • h ∈ openCategoricalSimplex d) :
     (countStateLocalParameter q₀ σ h).val = q₀.val + σ • h := by
-  rw [countStateLocalParameter, dif_pos hmem]
+  rw [countStateLocalParameter, dite_eq_left hmem]
 
 theorem countStateLocalParameter_val_of_not_mem (q₀ : CategoricalParameter d) (σ : ℝ)
     (h : E d) (hmem : q₀.val + σ • h ∉ openCategoricalSimplex d) :
     (countStateLocalParameter q₀ σ h).val = q₀.val := by
-  rw [countStateLocalParameter, dif_neg hmem]
+  rw [countStateLocalParameter, dite_eq_right hmem]
 
 /-- **`B = id` 的逐字识别**。参数图是恒等图，所以位移恰好是 `σ • h`；
 原文 `eq:multinomial-state-limit` 里的 Fréchet 导数 `B` 在这里就是
@@ -250,7 +250,7 @@ theorem countStateNorm_pow_sub_cexp_le (z : ℂ) (n : ℕ) :
       _ = 1 + ‖z‖ := by simp
       _ ≤ Real.exp ‖z‖ := by linarith [Real.add_one_le_exp ‖z‖]
   have hnorme : ‖Complex.exp z‖ ≤ Real.exp ‖z‖ := Complex.norm_exp_le_exp_norm z
-  have hexp : Complex.exp ((n : ℂ) * z) = (Complex.exp z) ^ n := Complex.exp_nat_mul z n
+  have hexp : Complex.exp ((n : ℂ) * z) = (Complex.exp z) ^ n := Complex.exp_natCast_mul n z
   rw [hexp, ← (Commute.all (1 + z) (Complex.exp z)).mul_geom_sum₂ n, norm_mul]
   have hfirst : ‖1 + z - Complex.exp z‖ ≤ ‖z‖ ^ 2 * Real.exp ‖z‖ := by
     have h := Complex.norm_exp_sub_sum_le_norm_mul_exp z 2
@@ -636,7 +636,7 @@ def countStateVector (qCenter : CategoricalParameter d) (c : ℝ) (n : ℕ)
 def countStateLaw (qData qCenter : CategoricalParameter d) (c : ℝ) (n : ℕ) :
     ProbabilityMeasure (E d) :=
   ⟨(iidLaw (categoricalLaw qData) n).map (countStateVector qCenter c n),
-    Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff (measurable_of_countable _).aemeasurable).mpr inferInstance⟩
 
 /-- Restore the baseline coordinate of a free count vector. The target is
 exactly the zero-sum half-L¹ space used by the manuscript. -/
@@ -729,8 +729,7 @@ def countStateCenteredEquiv {d : ℕ} : E d ≃L[ℝ] CountChannelCentered (Opti
       cases a with
       | some i => rfl
       | none =>
-        have hy := y.property
-        simp only [Fintype.sum_option] at hy
+        have hy := (Fintype.sum_option y.val).symm.trans y.property
         change -(∑ i, y.val (some i)) = y.val none
         linarith
     map_add' := countStateCenteredEmbedding_add
@@ -780,10 +779,13 @@ theorem countStateCenteredEmbedding_countStateVector (q : CategoricalParameter d
   cases a with
   | some i => exact hsome i
   | none =>
-      simp only [Fintype.sum_option] at hleft hright
+      have hleft' := (Fintype.sum_option
+        (countStateCenteredEmbedding (countStateVector q c n S)).val).symm.trans hleft
+      have hright' := (Fintype.sum_option
+        (countChannelQuery c (categoricalWeight q.val) S)).symm.trans hright
       have hsum := Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl
         (fun i _ => hsome i)
-      linarith
+      linarith only [hleft', hright', hsum]
 
 /-- Exact one-record sensitivity in the original zero-sum half-L¹ metric. -/
 theorem countStateCenteredEmbedding_adjacent_dist (q : CategoricalParameter d)
@@ -1397,7 +1399,7 @@ theorem countChannelStateLaw_eq_countStateLaw_map
     (q q₀ : CategoricalParameter d) (γ : ℕ → ℝ) (n : ℕ) :
     countChannelStateLaw ⟨categoricalLaw q, inferInstance⟩ γ
       (categoricalWeight q₀.val) (categoricalWeight_sum q₀.val) n =
-      (countStateLaw q q₀ (γ n) n).map countStateCenteredEmbedding_measurable.aemeasurable := by
+      (countStateLaw q q₀ (γ n) n).map countStateCenteredEmbedding := by
   apply Subtype.ext
   change ((iidLaw (categoricalLaw q) n).map datasetCountProfile).map
       (countChannelLatticePoint γ (categoricalWeight q₀.val) (categoricalWeight_sum q₀.val)) =
@@ -1418,8 +1420,7 @@ theorem countChannelStateLaw_eq_iidMap {d : ℕ}
     countChannelStateLaw P γ (categoricalWeight q₀.val) (categoricalWeight_sum q₀.val) n =
       ProbabilityMeasure.map (⟨iidLaw (P : Measure (Option (Fin d))) n, inferInstance⟩ :
         ProbabilityMeasure (Dataset (Option (Fin d)) n))
-        (show Measurable (fun S => countStateCenteredEmbedding (countStateVector q₀ (γ n) n S))
-          from countStateCenteredEmbedding_measurable.comp (measurable_of_countable _)).aemeasurable := by
+        (fun S => countStateCenteredEmbedding (countStateVector q₀ (γ n) n S)) := by
   apply Subtype.ext
   change ((iidLaw (P : Measure (Option (Fin d))) n).map datasetCountProfile).map
       (countChannelLatticePoint γ (categoricalWeight q₀.val) (categoricalWeight_sum q₀.val)) =
@@ -1472,7 +1473,7 @@ theorem countChannelStateLaw_tendsto_of_differentiable_model
       (fun n => dpGamma (ε n) (δ n))
       (categoricalWeight (q θ₀).val) (categoricalWeight_sum (q θ₀).val) n) atTop
       (𝓝 ((countStateLimitLaw (categoricalCountCovarianceFactor (q θ₀))
-        lam (Real.sqrt (1 + lam)) (B h)).map countStateCenteredEmbedding_measurable.aemeasurable)) := by
+        lam (Real.sqrt (1 + lam)) (B h)).map countStateCenteredEmbedding)) := by
   let σ := fun n => Real.sqrt (dpSigmaSq n (ε n) (δ n))
   let γ := fun n => dpGamma (ε n) (δ n)
   have hσ : Tendsto σ atTop (𝓝 0) := by
@@ -1662,7 +1663,7 @@ theorem countState_categoricalLaw_integral_sub_le (q q' : CategoricalParameter d
 /-- 单坐标更新的可测性（`Dataset X n × X → Dataset X n`）。 -/
 theorem countState_measurable_update {X : Type*} [MeasurableSpace X] {n : ℕ} (i : Fin n) :
     Measurable (fun z : Dataset X n × X => Function.update z.1 i z.2) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   by_cases hj : j = i
   · subst hj
@@ -1746,9 +1747,9 @@ theorem countState_iidLaw_integral_sub_le_of_step
       ‖(∫ x, g x ∂P) - (∫ x, g x ∂Q)‖ ≤ A) :
     ‖(∫ S, H S ∂iidLaw P n) - (∫ S, H S ∂iidLaw Q n)‖ ≤ (n : ℝ) * A := by
   have hPn : iidLaw P n = mixedIIDLaw P Q n n :=
-    congrArg Measure.pi (funext fun j => by rw [if_pos j.isLt])
+    congrArg Measure.pi (funext fun j => by rw [ite_eq_left j.isLt])
   have hQn : iidLaw Q n = mixedIIDLaw P Q 0 n :=
-    congrArg Measure.pi (funext fun j => by rw [if_neg (Nat.not_lt_zero j.val)])
+    congrArg Measure.pi (funext fun j => by rw [ite_eq_right (Nat.not_lt_zero j.val)])
   have htel : (∫ S, H S ∂(mixedIIDLaw P Q n n)) - (∫ S, H S ∂(mixedIIDLaw P Q 0 n)) =
       ∑ k ∈ Finset.range n,
         ((∫ S, H S ∂(mixedIIDLaw P Q (k + 1) n)) -
@@ -1959,12 +1960,12 @@ theorem countState_tendstoUniformlyOn_of_isCompact_of_equicontinuous
   have hgH : ∀ y ∈ S, g y ∈ H := by
     intro y hy
     have h := hSsub y hy
-    simp only [hg, dif_pos h]
+    simp only [hg, dite_eq_left h]
     exact h.choose_spec.1
   have hgd : ∀ y ∈ S, dist (g y) y < min δ δ' / 2 := by
     intro y hy
     have h := hSsub y hy
-    simp only [hg, dif_pos h]
+    simp only [hg, dite_eq_left h]
     exact h.choose_spec.2
   have hev : ∀ᶠ n in atTop, ∀ y ∈ S, dist (Φ n (g y)) (Φ_lim (g y)) < e / 3 := by
     rw [Filter.eventually_all_finset]

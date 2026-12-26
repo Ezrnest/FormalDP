@@ -116,9 +116,9 @@ theorem logisticThreshold_rationalized {lam : ℝ} (hlam : 0 < lam) :
 theorem logisticThreshold_tendsto_zero : Tendsto logisticThreshold (𝓝 (0 : ℝ)) (𝓝 0) := by
   have hc : Continuous logisticThreshold := by
     unfold logisticThreshold
-    apply Continuous.div (by fun_prop) (by fun_prop)
-    intro x
-    positivity
+    have hr : Continuous (fun lam : ℝ => Real.sqrt (1+lam)) := by fun_prop
+    exact (hr.sub continuous_const).div (hr.add continuous_const)
+      (fun x => ne_of_gt (by positivity))
   convert! hc.continuousAt.tendsto using 1; norm_num [logisticThreshold]
 
 theorem logisticThreshold_tendsto_one : Tendsto logisticThreshold atTop (𝓝 1) := by
@@ -160,8 +160,8 @@ theorem logisticSamplingFormula_privacy_rewrite {s lam : ℝ} (hlam : 0 < lam) :
 theorem logisticSamplingFormula_privacy_tendsto (s : ℝ) :
     Tendsto (fun lam => lam*logisticSamplingFormula s lam) (𝓝[>] (0 : ℝ)) (𝓝 (8*s^2)) := by
   have hr : Tendsto (fun lam : ℝ => Real.sqrt (1+lam)+1) (𝓝 (0 : ℝ)) (𝓝 2) := by
-    convert! (((continuousAt_const.add continuousAt_id).sqrt.add continuousAt_const).tendsto :
-      Tendsto (fun lam : ℝ => Real.sqrt (1+lam)+1) (𝓝 0) (𝓝 (Real.sqrt (1+0)+1))) using 1; norm_num
+    have hc : Continuous (fun lam : ℝ => Real.sqrt (1+lam)+1) := by fun_prop
+    simpa [show (1 : ℝ) + 1 = 2 by norm_num] using (hc.tendsto (0 : ℝ))
   have hh := ((hr.pow 2).const_mul (6*s^2)).div
     (tendsto_const_nhds.sub (logisticThreshold_tendsto_zero.pow 2)) (by norm_num : (3 : ℝ)-0^2 ≠ 0)
   have hh' : Tendsto (fun lam : ℝ => 6*s^2*(Real.sqrt (1+lam)+1)^2/(3-(logisticThreshold lam)^2))
@@ -762,6 +762,7 @@ theorem logisticBetaConstant_continuousOn (s : ℝ) :
   apply hn.continuousOn.div ((continuous_const.sub (hr.pow 2)).continuousOn)
   intro β hβ
   have h := logisticBetaThreshold_mem_Icc hβ
+  change 3 - logisticBetaThreshold β ^ 2 ≠ 0
   nlinarith [mul_nonneg h.1 (sub_nonneg.mpr h.2)]
 
 private theorem logisticBetaThreshold_pos {β : ℝ} (hβ : β ∈ Set.Ioc 0 1) :
@@ -778,7 +779,7 @@ def logisticLocationTableStatistic (θ s : ℝ) [Fact (0 < s)]
     else clippedScoreVector (logisticBetaThreshold β/s) ((logisticLocationScore θ s Fact.out).toFun x)
   measurable_toFun := by
     split_ifs
-    · apply Measurable.smul _ measurable_const
+    · apply Measurable.fun_smul _ measurable_const
       apply measurable_halfSign.comp
       unfold logisticLocationCDF
       fun_prop
@@ -829,7 +830,7 @@ theorem logisticLocationTableStatistic_apply (θ s : ℝ) [Fact (0 < s)]
       (Real.sign (2*logisticLocationCDF θ s x-1) *
         min (|2*logisticLocationCDF θ s x-1|/logisticBetaThreshold β) 1 / 2) •
         EuclideanSpace.basisFun (Fin 1) ℝ 0 := by
-  simp only [logisticLocationTableStatistic, if_neg h0.ne']
+  simp only [logisticLocationTableStatistic, ite_eq_right h0.ne']
   exact logistic_clipped_scalar Fact.out (logisticBetaThreshold_pos ⟨h0,hβ.2⟩) _
 
 theorem logisticLocationTableStatistic_zero (θ s : ℝ) [Fact (0 < s)] (x : ℝ) :
@@ -844,7 +845,7 @@ theorem logisticLocationTableStatistic_ae_clipped (θ s : ℝ) [Fact (0 < s)]
         (div_pos (logisticBetaThreshold_pos ⟨h0,hβ.2⟩) Fact.out)).toFun := by
   have h := (clippedScoreStatistic_ae_eq (logisticLocationScore θ s Fact.out)
     (div_pos (logisticBetaThreshold_pos ⟨h0,hβ.2⟩) (show 0 < s from Fact.out))).symm
-  simpa only [logisticLocationTableStatistic, if_neg h0.ne'] using h
+  simpa only [logisticLocationTableStatistic, ite_eq_right h0.ne'] using h
 
 private theorem logistic_direction_scalar {s : ℝ} (hs : 0 < s) (u : ℝ) :
     (1/2 : ℝ) • unitDirection ((u/s) • EuclideanSpace.basisFun (Fin 1) ℝ 0) =

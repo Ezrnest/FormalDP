@@ -45,11 +45,11 @@ theorem take_succ (t : ℕ) (g : PublicPath G Y) :
 variable [MeasurableSpace G] [MeasurableSpace Y]
 
 theorem measurable_take (t : ℕ) : Measurable (take (G := G) (Y := Y) t) :=
-  measurable_fst.prodMk (measurable_pi_lambda _ fun j =>
+  measurable_fst.prodMk (Measurable.of_eval fun j =>
     (measurable_pi_apply j.val).comp measurable_snd)
 
 theorem measurable_cut (h : s ≤ t) : Measurable (cut (G := G) (Y := Y) h) :=
-  measurable_fst.prodMk (measurable_pi_lambda _ fun j =>
+  measurable_fst.prodMk (Measurable.of_eval fun j =>
     (measurable_pi_apply (Fin.castLE h j)).comp measurable_snd)
 
 def cylinders (G Y : Type*) [MeasurableSpace G] [MeasurableSpace Y] : Set (Set (PublicPath G Y)) :=
@@ -69,7 +69,7 @@ theorem cylinders_generate :
   · have hm (t : ℕ) : Measurable[m] (take (G := G) (Y := Y) t) :=
       fun S hS => MeasurableSpace.measurableSet_generateFrom ⟨t,S,hS,rfl⟩
     have hh : @Measurable _ _ m m₀ (id : PublicPath G Y → PublicPath G Y) := by
-      exact (hm 0).fst.prodMk (measurable_pi_lambda _ fun i =>
+      exact (hm 0).fst.prodMk (Measurable.of_eval fun i =>
         (measurable_pi_apply (Fin.last i)).comp (hm (i+1)).snd)
     simpa only [MeasurableSpace.comap_id] using hh.comap_le
   · rintro _ ⟨t,S,hS,rfl⟩

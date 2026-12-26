@@ -22,7 +22,7 @@ variable {m : ℕ} (D : StratifiedBinaryDesign m)
 def countProfileInput (a b : ℝ) (h : E m) :
     ProbabilityMeasure (CountChannelCentered (StratifiedBinaryRecord m)) :=
   ⟨D.centeredCountGaussianLaw.map (fun g => a • D.countSlice h + b • g),
-    Measure.isProbabilityMeasure_map (by fun_prop)⟩
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩
 
 theorem countProfileInput_zero (a : ℝ) (h : E m) :
     (D.countProfileInput a 0 h : Measure _) = Measure.dirac (a • D.countSlice h) := by
@@ -33,7 +33,7 @@ theorem countProfileInput_zero (a : ℝ) (h : E m) :
 def readoutProfileNoise (b : ℝ) : ProbabilityMeasure (CoordinateL1 m) :=
   ⟨D.centerReadoutGaussianLaw.map
       (b • (weightedL1CoordinateEquiv D.weight D.positive).toContinuousLinearMap),
-    Measure.isProbabilityMeasure_map (by fun_prop)⟩
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩
 
 instance readoutProfileNoise_isGaussian (b : ℝ) :
     IsGaussian (D.readoutProfileNoise b : Measure (CoordinateL1 m)) :=
@@ -68,7 +68,7 @@ theorem readoutProfileNoise_quadraticRisk (b : ℝ) (W : E m →L[ℝ] E m) :
 def readoutProfileInput (a b : ℝ) (h : E m) : ProbabilityMeasure (CoordinateL1 m) :=
   ⟨(D.readoutProfileNoise b : Measure (CoordinateL1 m)).map
       (fun x => a • weightedL1CoordinateEquiv D.weight D.positive h + x),
-    Measure.isProbabilityMeasure_map (by fun_prop)⟩
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance⟩
 
 theorem readoutProfileInput_map (a b : ℝ) (h : E m) :
     (D.readoutProfileInput a b h : Measure (CoordinateL1 m)) =

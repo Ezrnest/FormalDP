@@ -130,7 +130,7 @@ private theorem fairSign_hamming_tail {d : ℕ} (hd : 0 < d) (w : VectorSignReco
     change (Measure.pi (fun _ : Fin d => fairSign)).map f = _
     let g (i : Fin d) (b : Bool) := b.xor (w i)
     letI (i : Fin d) : IsProbabilityMeasure (fairSign.map (g i)) :=
-      Measure.isProbabilityMeasure_map (measurable_of_finite (g i)).aemeasurable
+      (Measure.isProbabilityMeasure_map_iff (measurable_of_finite (g i)).aemeasurable).mpr inferInstance
     have hg := Measure.pi_map_pi (μ := fun _ : Fin d => fairSign) (f := g)
       (fun i => (measurable_of_finite (g i)).aemeasurable)
     rw [show f = fun v i => g i (v i) from rfl, hg]
@@ -170,7 +170,7 @@ private theorem fairSign_hamming_tail {d : ℕ} (hd : 0 < d) (w : VectorSignReco
 private def guessSigns {d : ℕ} (z : E d) : VectorSignRecord d := fun i => if 0 ≤ z i then true else false
 
 private theorem guessSigns_measurable (d : ℕ) : Measurable (guessSigns (d := d)) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   apply Measurable.ite
   · exact measurableSet_le measurable_const (PiLp.continuous_apply 2 (fun _ : Fin d => ℝ) i).measurable
@@ -325,7 +325,7 @@ private theorem wrongSigns_loss_ge {d : ℕ} (k : ℕ) (v : VectorSignRecord d)
   by_cases h : v j = guessSigns z j
   · simp only [h, not_true_eq_false, ne_eq, if_false]
     positivity
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
     by_cases hj : 0 ≤ z j
     · have hv : v j = false := by
@@ -491,7 +491,7 @@ private theorem vectorSubsamplePureMinimaxRisk_lower_embedding {X : Type*} [Meas
   let N := Q.val.transform u hu F hF
   have hN : N.IsConditionallyPure ε := Q.val.transform_isConditionallyPure u hu F hF hε Q.property
   obtain ⟨P, hP⟩ := vectorSignSubsamplePure_risk_lower hd hk hε hdim N hN
-  let R : ProbabilityMeasure X := P.map hu.aemeasurable
+  let R : ProbabilityMeasure X := P.map u
   have hμ :
       (∫ x, f x ∂(R : Measure X)) = s • (∫ x, vectorSignRecordValue x ∂(P : Measure _)) := by
     change (∫ x, f x ∂(P : Measure _).map u) = _
@@ -542,10 +542,10 @@ theorem vectorSubsamplePureMinimaxRisk_rate {d k n : ℕ} (hd : 0 < d) (hk : k �
   · let u (x : VectorSignRecord d) : VectorCubeRecord d :=
       ⟨vectorSignRecordValue x, fun j => (vectorSignRecordValue_abs x j).le⟩
     simpa using vectorSubsamplePureMinimaxRisk_lower_embedding hd hk hε hdim
-      Subtype.val measurable_subtype_coe u (measurable_of_finite _) zero_lt_one (fun x => by simp [u])
+      Subtype.val measurable_subtypeVal u (measurable_of_finite _) zero_lt_one (fun x => by simp [u])
   · simpa [Real.sq_sqrt (show (0 : ℝ) ≤ d by positivity)] using
       vectorSubsamplePureMinimaxRisk_upper (fun x : VectorCubeRecord d => x.val)
-        measurable_subtype_coe hk hε (Real.sqrt_nonneg d) vectorCubeRecord_norm_le
+        measurable_subtypeVal hk hε (Real.sqrt_nonneg d) vectorCubeRecord_norm_le
   · have hdR : (0 : ℝ) < d := by exact_mod_cast hd
     let s := (Real.sqrt (d : ℝ))⁻¹
     let u (x : VectorSignRecord d) : VectorBallRecord d :=
@@ -554,7 +554,7 @@ theorem vectorSubsamplePureMinimaxRisk_rate {d k n : ℕ} (hd : 0 < d) (hk : k �
           abs_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _))]
         exact (inv_mul_cancel₀ (Real.sqrt_pos.2 hdR).ne').le⟩
     have hl := vectorSubsamplePureMinimaxRisk_lower_embedding hd hk hε hdim
-      Subtype.val measurable_subtype_coe u (measurable_of_finite _) (inv_pos.mpr (Real.sqrt_pos.2 hdR))
+      Subtype.val measurable_subtypeVal u (measurable_of_finite _) (inv_pos.mpr (Real.sqrt_pos.2 hdR))
       (fun _ => rfl)
     have hs : s ^ 2 = (d : ℝ)⁻¹ := by dsimp [s]; rw [inv_pow, Real.sq_sqrt hdR.le]
     rw [hs, ← ENNReal.ofReal_mul (inv_nonneg.mpr hdR.le)] at hl
@@ -562,6 +562,6 @@ theorem vectorSubsamplePureMinimaxRisk_rate {d k n : ℕ} (hd : 0 < d) (hk : k �
         subsamplePureLowerConstant / (1 + (k : ℝ)) := by field_simp
     rwa [he] at hl
   · simpa using vectorSubsamplePureMinimaxRisk_upper (fun x : VectorBallRecord d => x.val)
-      measurable_subtype_coe hk hε zero_le_one (fun x => x.property)
+      measurable_subtypeVal hk hε zero_le_one (fun x => x.property)
 
 end FormalDP

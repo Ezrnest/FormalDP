@@ -113,7 +113,7 @@ theorem stopped_local_budget (t : ℕ) (i : ι) (x : Data)
   rw [P.stopped_message, P.stopped_message, charged]
   by_cases h' : g ∈ S.byTime t
   · simp [h', renyiDivergence_self]
-  · simp only [if_neg h']
+  · simp only [ite_eq_right h']
     exact hg h' d e hd a
 
 variable [MeasurableSpace ι] [MeasurableSingletonClass ι] [DecidableEq ι] [Nonempty ι]

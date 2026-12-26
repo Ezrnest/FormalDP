@@ -307,14 +307,14 @@ theorem exists_dpCompact_count_charts {d p : ℕ}
     have hc := dpCompactCountInput_continuous (fun t : K => q t) hq.restrict
       (fun t : K => B t) hB.restrict hlam
     have hinc : Continuous (fun th : K × H => (th.1, (th.2 : E p))) :=
-      continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
+      continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)
     convert hc.comp hinc using 1
     funext th
     rfl
   have hθc : Continuous (Function.uncurry θ) := by
     have hJc : Continuous (fun th : K × H => J th.1) := hJ.restrict.comp continuous_fst
     have hhc : Continuous (fun th : K × H => (th.2 : E p)) :=
-      continuous_subtype_val.comp continuous_snd
+      continuous_subtypeVal.comp continuous_snd
     exact hJc.clm_apply hhc
   have hval (t : K) : dpExpandingWindowValue κ (P t)
       (fun h => quadraticLoss W (θ t h)) univ ≤ ENNReal.ofReal (C t) := by

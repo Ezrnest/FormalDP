@@ -64,11 +64,11 @@ theorem prior_eq :
 theorem probability : IsProbabilityMeasure (prior p a) := by
   letI : IsProbabilityMeasure (law a) := law_probability ha
   rw [prior_eq p ha]
-  exact Measure.isProbabilityMeasure_map (by fun_prop)
+  exact (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
 
 theorem support : tsupport (fun θ => (density p a θ : ℝ)) ⊆ cube p a := by
   have hc : IsClosed (cube p a) := by
-    rw [cube, setOf_forall]
+    rw [cube, ofPred_forall]
     exact isClosed_iInter fun i => isClosed_le (by fun_prop) continuous_const
   refine closure_minimal ?_ hc
   intro θ hθ i
@@ -90,7 +90,7 @@ theorem norm_sq_le (a : ℝ) {θ : E p} (hθ : θ ∈ cube p a) :
 omit ha in
 theorem cube_compact (a : ℝ) : IsCompact (cube p a) := by
   have hc : IsClosed (cube p a) := by
-    rw [cube, setOf_forall]
+    rw [cube, ofPred_forall]
     exact isClosed_iInter fun i => isClosed_le (by fun_prop) continuous_const
   apply (isCompact_closedBall (0 : E p) (Real.sqrt (p * a^2))).of_isClosed_subset hc
   intro θ hθ
@@ -128,7 +128,7 @@ theorem vectorScore_memLp : MemLp (vectorScore p a) 2 (prior p a) := by
   letI : IsProbabilityMeasure (law a) := law_probability ha
   have hm : Measurable (vectorScore p a) :=
     (show Measurable (WithLp.toLp 2 : (Fin p → ℝ) → E p) by fun_prop).comp
-      (measurable_pi_lambda _ fun i => (measurable_score a).comp (by fun_prop))
+      (Measurable.of_eval fun i => (measurable_score a).comp (by fun_prop))
   rw [prior_eq p ha]
   apply (memLp_map_measure_iff hm.aestronglyMeasurable (by fun_prop)).mpr
   apply memLp_piLp_iff.mpr
@@ -155,7 +155,7 @@ theorem vectorScore_entry (i j : Fin p) :
   have hθ (i : Fin p) : Measurable (fun θ => vectorScore p a θ i) :=
     (measurable_score a).comp (show Measurable (fun θ : E p => θ i) by fun_prop)
   rw [prior_eq p ha, integral_map (PiLp.volume_preserving_toLp (Fin p)).measurable.aemeasurable
-    ((hθ i).mul (hθ j)).aestronglyMeasurable]
+    ((hθ i).fun_mul (hθ j)).aestronglyMeasurable]
   change (∫ x, f i x * f j x ∂Measure.pi μ) = _
   have hev (i : Fin p) (g : ℝ → ℝ) (hg : Measurable g) :
       (∫ x, g (x i) ∂Measure.pi μ) = ∫ y, g y ∂law a := by
@@ -164,10 +164,10 @@ theorem vectorScore_entry (i j : Fin p) :
       (by rw [h.map_eq])
   by_cases hij : i = j
   · subst j
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     simp_rw [← pow_two]
     exact (hev i (fun x => score a x ^ 2) ((measurable_score a).pow_const _)).trans (score_second ha)
-  · rw [if_neg hij]
+  · rw [ite_eq_right hij]
     have h : iIndepFun f (Measure.pi μ) :=
       iIndepFun_pi (X := fun _ => score a) (fun _ => (measurable_score a).aemeasurable)
     refine ((h.indepFun hij).integral_mul_eq_mul_integral (hm i).aestronglyMeasurable

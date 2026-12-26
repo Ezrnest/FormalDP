@@ -387,7 +387,7 @@ open scoped Topology Matrix.Norms.Elementwise ENNReal
 namespace FormalDP
 variable {p : ℕ}
 local instance bayesInformationContinuousENorm : ContinuousENorm (Matrix (Fin p) (Fin p) ℝ) :=
-  SeminormedAddGroup.toContinuousENorm
+  SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm
 
 /-- A Loewner upper bound on normalized experiment information yields the
 normalized finite Bayes bound, with the exact prior information retained. -/

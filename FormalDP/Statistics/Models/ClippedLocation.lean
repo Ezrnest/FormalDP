@@ -180,7 +180,7 @@ def coords {p : ℕ} (T : ℝ → ℝ) (x : E p) : E p := WithLp.toLp 2 fun j =>
 theorem measurable_coords {p : ℕ} {T : ℝ → ℝ} (hT : Measurable T) :
     Measurable (coords (p := p) T) :=
   (PiLp.continuous_toLp 2 (fun _ : Fin p => ℝ)).measurable.comp
-    (measurable_pi_lambda _ fun j => hT.comp (by fun_prop))
+    (Measurable.of_eval fun j => hT.comp (by fun_prop))
 
 /-- The extension is applied after aggregation. The bound has no
 cost depending on the number of coordinates. -/

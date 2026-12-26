@@ -30,7 +30,7 @@ theorem exists_tightRadial (e : EllipsoidInfluence s) (hs : s.IsSpherical) (hp :
   let R : X → ℝ := fun x => ‖T x‖
   have hR : Measurable R := hT.norm
   let ν := μ.map R
-  haveI : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map hR.aemeasurable
+  haveI : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff hR.aemeasurable).mpr inferInstance
   let q := Matrix.trace e.shape / p
   have hq : 0 < q := by
     have hi := (orthogonalMatrixAverage_posDef e.posDef).diag_pos (i := (⟨0, hp⟩ : Fin p))

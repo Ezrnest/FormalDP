@@ -19,12 +19,11 @@ private theorem sampleColumnsLaw {d n : ℕ} (t : Fin d → ℝ) (ht : ∀ j, |t
       (fun (S : Dataset (VectorSignRecord d) n) (j : Fin d) (i : Fin n) => S i j) =
         vectorScoreColumnsKernel d n t from vectorScoreRowsKernel_map_columns d n t]
   change (Measure.pi fun j : Fin d => iidLaw (bernoulliSignLaw (max (-1) (min 1 (t j))) _) n) = _
-  congr 1
+  apply congrArg Measure.pi
   funext j
   have he : max (-1) (min 1 (t j)) = t j := by
     rw [min_eq_right (abs_le.mp (ht j)).2, max_eq_right (abs_le.mp (ht j)).1]
-  unfold bernoulliSignLaw
-  congr 2
+  apply congrArg (fun p => iidLaw (bernoulliMeasure true false p) n)
   apply Subtype.ext
   change (1 + max (-1) (min 1 (t j))) / 2 = (1 + t j) / 2
   rw [he]
@@ -68,9 +67,9 @@ private theorem vectorProductSignSamplingOutputTV {d n : ℕ}
   have hP := hsource t (by rw [abs_of_nonneg ht]; linarith)
   have hQ := hsource (-t) (by rw [abs_neg, abs_of_nonneg ht]; linarith)
   letI : IsProbabilityMeasure (Measure.map F ((Measure.pi ν).prod P)) :=
-    Measure.isProbabilityMeasure_map hF.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hF.aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure (Measure.map F ((Measure.pi ν).prod Q)) :=
-    Measure.isProbabilityMeasure_map hF.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hF.aemeasurable).mpr inferInstance
   have hmap := probabilityTV_map_le ((Measure.pi ν).prod P) ((Measure.pi ν).prod Q) F hF
   have hb := probabilityTV_bind_le
     (iidLaw (vectorScoreRowLaw (Function.update u j t)) n)

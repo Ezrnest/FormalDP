@@ -25,7 +25,7 @@ variable [IsFiniteMeasure μ]
 
 private theorem indicatorLp {A : Set Ω} (h : MeasurableSet A) :
     MemLp (eventIndicator A) 2 μ :=
-  (memLp_const (1 : ℝ)).indicator h
+  (memLp_const (1 : ℝ)).indicator h.nullMeasurableSet
 
 private theorem extend_tests (hH : H ≤ mΩ)
     {u v f : Ω → ℝ} (hu : MemLp u 2 μ) (hv : MemLp v 2 μ)
@@ -56,10 +56,10 @@ private theorem extend_projected (hF : F ≤ mΩ) (hH : H ≤ mΩ)
     (∫ x, μ[f | F] x * μ[g | F] x ∂μ) = ∫ x, f x * g x ∂μ := by
   have aux {w : Ω → ℝ} (hw : MemLp w 2 μ) :
       (∫ x, μ[f | F] x * μ[w | F] x ∂μ) = ∫ x, μ[f | F] x * w x ∂μ := by
-    simpa only [mul_comm] using integral_condExp_pairing hF hw (hf.condExp (m := F))
+    simpa only [mul_comm] using integral_condExp_pairing hF hw (hf.condExp (m := F) (by norm_num))
       stronglyMeasurable_condExp.aestronglyMeasurable
   rw [aux hg]
-  apply extend_tests hH hf.condExp hf hg hgm
+  apply extend_tests hH (hf.condExp (m := F) (by norm_num)) hf hg hgm
   intro B hB
   rw [← aux (indicatorLp (hH _ hB)), h B hB]
 
@@ -100,7 +100,7 @@ private theorem projected_events (hF : F ≤ mΩ) (hp : PosteriorFactors μ F S)
     · subst k; simp [D,hij]
     by_cases hj : k = j
     · subst k; simp [D,hij.symm]
-    simp only [D, if_neg hi, if_neg hj, hu, one_mul]
+    simp only [D, ite_eq_right hi, ite_eq_right hj, hu, one_mul]
   rw [← hAB, ← integral_condExp (f := eventIndicator (⋂ k, D k)) hF]
   apply integral_congr_ae
   filter_upwards [hp D hD] with x hx
@@ -144,8 +144,9 @@ theorem PosteriorFactors.condExp_mul (hp : PosteriorFactors μ F S) (hF : F ≤ 
     μ[(fun x => f x * g x) | F] =ᵐ[μ] fun x => μ[f | F] x * μ[g | F] x := by
   symm
   refine ae_eq_condExp_of_forall_setIntegral_eq hF (integrable_product_of_memLp_two hf hg)
-    (fun _ _ _ => (integrable_product_of_memLp_two hf.condExp hg.condExp).integrableOn) ?_
-    (stronglyMeasurable_condExp.mul stronglyMeasurable_condExp).aestronglyMeasurable
+    (fun _ _ _ => (integrable_product_of_memLp_two (hf.condExp (m := F) (by norm_num))
+      (hg.condExp (m := F) (by norm_num))).integrableOn) ?_
+    (stronglyMeasurable_condExp.fun_mul stronglyMeasurable_condExp).aestronglyMeasurable
   intro A hA _
   refine Eq.trans ?_ ((hp.restrict hF hS hA).projected_pairing hF hS hij
     (hf.restrict A) (hg.restrict A) hfm.restrict hgm.restrict)
@@ -205,11 +206,11 @@ theorem PosteriorFactors.secondMoment_condExp_sum (hp : PosteriorFactors μ F S)
     (hF : F ≤ mΩ) (hS : ∀ i, S i ≤ mΩ) (hind : iIndep S μ)
     (s : ι → Score μ p) (hm : ∀ i, AEStronglyMeasurable[S i] (s i).toFun μ) :
     secondMoment (μ[(fun x => ∑ i, (s i).toFun x) | F])
-      (memLp_finsetSum Finset.univ (fun i _ => (s i).memLp)).condExp =
-      ∑ i, secondMoment (μ[(s i).toFun | F]) (s i).memLp.condExp := by
+      ((memLp_finsetSum Finset.univ (fun i _ => (s i).memLp)).condExp (by norm_num)) =
+      ∑ i, secondMoment (μ[(s i).toFun | F]) ((s i).memLp.condExp (m := F) (by norm_num)) := by
   classical
   let u (i : ι) := μ[(s i).toFun | F]
-  have hu (i : ι) : MemLp (u i) 2 μ := (s i).memLp.condExp
+  have hu (i : ι) : MemLp (u i) 2 μ := ((s i).memLp.condExp (m := F) (by norm_num))
   have hs : MemLp (fun x => ∑ i, u i x) 2 μ := memLp_finsetSum _ (fun i _ => hu i)
   have he : μ[(fun x => ∑ i, (s i).toFun x) | F] =ᵐ[μ] fun x => ∑ i, u i x := by
     simpa only [u, ← Finset.sum_apply] using

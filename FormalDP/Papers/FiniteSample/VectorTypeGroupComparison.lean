@@ -21,7 +21,7 @@ private def typeContextLaw [NeZero m] : Measure (GaussianTypeContext d m n) :=
 private instance [NeZero m] : IsProbabilityMeasure (typeContextLaw (d := d) (m := m) (n := n)) := by
   unfold typeContextLaw
   letI : IsProbabilityMeasure ((vectorScoreParameterLaw d).map (euclideanCoordinateEquiv d)) :=
-    Measure.isProbabilityMeasure_map (euclideanCoordinateEquiv d).measurable.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (euclideanCoordinateEquiv d).measurable.aemeasurable).mpr inferInstance
   infer_instance
 
 private def typeRowKernel : Kernel (GaussianTypeContext d m n × Dataset (E d) m)
@@ -57,7 +57,7 @@ private def typeReplace (j : Fin m) (z : TypeInput d m n × E d) :
 
 private theorem typeReplace_measurable (j : Fin m) : Measurable (typeReplace (d := d) (n := n) j) := by
   apply Measurable.prodMk (by fun_prop)
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro k
   by_cases h : k = j
   · subst k
@@ -81,7 +81,7 @@ private def typeOverwrite (j : Fin m)
 
 private theorem typeOverwrite_measurable (j : Fin m) :
     Measurable (typeOverwrite (d := d) (n := n) j) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   change Measurable (fun z : (TypeInput d m n × E d) × Dataset (VectorSignRecord d) n =>
     if i ∈ typeGroup z.1.1.1.1 j then z.2 i else z.1.1.2 i)
@@ -157,7 +157,7 @@ private theorem typeRefresh_groupPrivacy (M : Mechanism (VectorSignRecord d) Y n
       x.2 (typeRowKernel (typeReplace j (x,z))) A hA).1
     simpa [typeOverwrite, typeGroup_card, c, F, b] using h
   have h := lintegral_mono (μ := stdGaussian (E d)) hF
-  rw [lintegral_add_left (measurable_const.mul hf), lintegral_const_mul _ hf] at h
+  rw [lintegral_add_left (measurable_const.fun_mul hf), lintegral_const_mul _ hf] at h
   have he : typeRefreshKernel M j x A = ∫⁻ z, F z ∂stdGaussian (E d) := by
     rw [← lintegral_indicator_one hA]
     exact Eq.trans (typeRefreshKernel_lintegral M j x (A.indicator (1 : Y → ℝ≥0∞))
@@ -220,7 +220,7 @@ private def typeReleaseMarginal [NeZero m] (M : Mechanism (VectorSignRecord d) Y
 
 private instance [NeZero m] (M : Mechanism (VectorSignRecord d) Y n) :
     IsProbabilityMeasure (typeReleaseMarginal (m := m) M) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+  (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
 
 private theorem typeReleaseMarginal_lintegral [NeZero m]
     (M : Mechanism (VectorSignRecord d) Y n) (f : GaussianTypeContext d m n × Y → ℝ≥0∞)
@@ -364,7 +364,7 @@ private theorem typeInputLaw_labels [NeZero m] (f : Dataset (Fin m) n → ℝ≥
   rw [typeInputLaw_lintegral _ (typeGroupWeight_measurable f)]
   simp only [lintegral_const, measure_univ, mul_one]
   letI : IsProbabilityMeasure ((vectorScoreParameterLaw d).map (euclideanCoordinateEquiv d)) :=
-    Measure.isProbabilityMeasure_map (euclideanCoordinateEquiv d).measurable.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (euclideanCoordinateEquiv d).measurable.aemeasurable).mpr inferInstance
   exact (measurePreserving_snd (μ := (vectorScoreParameterLaw d).map (euclideanCoordinateEquiv d))
     (ν := replicatedLabelLaw m n)).lintegral_comp (measurable_of_finite f)
 
@@ -470,7 +470,7 @@ theorem vectorGaussianTypeHinge_groupRefresh_le [NeZero m] [MeasurableSpace.Coun
       funext q
       dsimp [a,g,f,A,V',w']
       ac_rfl
-    rw [he, typeRefresh_joint_lintegral M j f hf, lintegral_prod _ hf.aemeasurable, ← lintegral_const_mul _ (hA.mul hV)]
+    rw [he, typeRefresh_joint_lintegral M j f hf, lintegral_prod _ hf.aemeasurable, ← lintegral_const_mul _ (hA.fun_mul hV)]
     apply lintegral_congr
     intro q
     have hwq : Measurable (fun z => w (q,z)) := hw.comp measurable_prodMk_left
@@ -611,8 +611,7 @@ theorem vectorGaussianTypeHinge_groupRefresh_real_le [NeZero m] [MeasurableSpace
       (vectorGaussianTypeDirection_measurable U hU).norm
   have hf₀ (x : VectorGaussianSignOutcome d m n Y) : 0 ≤ f x := by
     have hw := (standardNormalHingeStein_bounds T (vectorGaussianTypeProjection U j x)).1
-    unfold f
-    positivity
+    exact mul_nonneg (mul_nonneg (Nat.cast_nonneg _) hw) (norm_nonneg _)
   have hq : 0 ≤ q := div_nonneg hδ (sub_nonneg.mpr (Real.one_le_exp hε.le))
   have ht : 0 ≤ t := ENNReal.toReal_nonneg
   have hC : 0 ≤ C := by unfold C; positivity

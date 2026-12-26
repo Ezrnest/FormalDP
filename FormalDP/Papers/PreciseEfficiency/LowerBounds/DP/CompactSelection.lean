@@ -119,7 +119,7 @@ theorem exists_common_actual_iid_output_profile_subseq_along
       (fun i j => hv.tendsto_atTop.eventually (hineq i j))
   refine ⟨u, hu, law, ?_, hprofile⟩
   intro i
-  simpa [μ, actualIidOutputLaw, Function.comp_def] using hweak i
+  simpa [μ, actualIidOutputLaw, Function.comp_def] using! hweak i
 
 
 theorem exists_common_actual_iid_output_profile_subseq_onePoint_along

@@ -736,7 +736,7 @@ theorem countChannelReleaseUniform_weightedRadialClip_eq_self {p : ℕ}
     (hJ : weightedNorm W (J - θ₀) ≤ ρ) :
     weightedRadialClip W θ₀ ρ J = J := by
   unfold weightedRadialClip radialClipFactor
-  rw [if_pos hJ, one_smul]
+  rw [ite_eq_left hJ, one_smul]
   abel
 
 /-- On an in-ball target the “any target” test is literally the projected loss
@@ -809,12 +809,12 @@ theorem countChannelReleaseUniform_projectedTest_of_fixedTest_of_equicontinuous
   have hgH : ∀ y ∈ S, g y ∈ H := by
     intro y hy
     have h := hSsub y hy
-    simp only [hg, dif_pos h]
+    simp only [hg, dite_eq_left h]
     exact h.choose_spec.1
   have hgd : ∀ y ∈ S, dist (g y) y < ν := by
     intro y hy
     have h := hSsub y hy
-    simp only [hg, dif_pos h]
+    simp only [hg, dite_eq_left h]
     exact h.choose_spec.2
   -- (iv) fixed-test convergence at the net centres
   have hev1 : ∀ᶠ n in atTop, ∀ y ∈ S,
@@ -979,8 +979,8 @@ theorem countChannelReleaseUniform_outputTest_of_input_map
     (Plim : E d → ProbabilityMeasure (E d))
     (hinput : countStateUniformLipschitzTestConvergence (H := H) Pbar Plim) :
     CountChannelReleaseUniformOutputTest K H
-      (fun n h => (Pbar n h).map hT.continuous.measurable.aemeasurable)
-      (fun h => (Plim h).map hT.continuous.measurable.aemeasurable) := by
+      (fun n h => (Pbar n h).map T)
+      (fun h => (Plim h).map T) := by
   intro F
   let G := K.boundedLipschitzLift hκ hκ1 F
   have hGC : LipschitzWith (⟨2 * ‖F‖ * Real.exp 1 * (L : ℝ), by positivity⟩ : ℝ≥0)
@@ -1015,9 +1015,9 @@ theorem countChannelReleaseUniform_output_integral_sub_le_map
     (h h' : E d) (hh : q.val + σ • h ∈ openCategoricalSimplex d)
     (hh' : q.val + σ • h' ∈ openCategoricalSimplex d) :
     |(∫ z, F z ∂(profileKernelOutputProbabilityMeasure K
-        ((countStateLaw (countStateLocalParameter q σ h) q γ n).map hT.continuous.measurable.aemeasurable) : Measure (E p))) -
+        ((countStateLaw (countStateLocalParameter q σ h) q γ n).map T) : Measure (E p))) -
       (∫ z, F z ∂(profileKernelOutputProbabilityMeasure K
-        ((countStateLaw (countStateLocalParameter q σ h') q γ n).map hT.continuous.measurable.aemeasurable) : Measure (E p)))| ≤
+        ((countStateLaw (countStateLocalParameter q σ h') q γ n).map T) : Measure (E p)))| ≤
       4 * (d : ℝ) * (2 * C * Real.exp 1 * (L : ℝ)) * ((n : ℝ) * γ * σ) * dist h h' := by
   let G := K.boundedLipschitzLift hκ hκ1 F
   have hFnorm : ‖F‖ ≤ C := (BoundedContinuousFunction.norm_le hC).mpr
@@ -1064,7 +1064,7 @@ theorem countChannelReleaseUniform_outputEquicontinuity_of_scales_map
     {L : ℝ} (hscale : Tendsto (fun n : ℕ => (n : ℝ) * γ n * σ n) atTop (𝓝 L)) :
     CountChannelReleaseUniformOutputEquicontinuity K H
       (fun n h => (countStateLaw (countStateLocalParameter q₀ (σ n) h) q₀ (γ n) n).map
-        hT.continuous.measurable.aemeasurable) := by
+        T) := by
   intro C hC e he
   let B : ℝ := |4 * (d : ℝ) * (2 * C * Real.exp 1 * (LT : ℝ)) * L| + 1
   have hB : 0 < B := by dsimp [B]; positivity
@@ -1106,9 +1106,10 @@ theorem countChannelReleaseUniform_outputTest_of_input
   let G := K.boundedLipschitzLift hκ hκ1 F
   have hGC : LipschitzWith (⟨2 * ‖F‖ * Real.exp 1, by positivity⟩ : ℝ≥0)
       (fun x => (G x : ℂ)) := by
-    simpa only [one_mul, Function.comp_def] using
-      Complex.isometry_ofReal.lipschitz.comp
-        (K.boundedLipschitzLift_lipschitzWith hκ hκ1 F)
+    have hh := Complex.isometry_ofReal.lipschitzWith.comp
+      (K.boundedLipschitzLift_lipschitzWith hκ hκ1 F)
+    erw [one_mul] at hh
+    exact hh
   have hu := hinput (fun x => (G x : ℂ)) ⟨_, hGC⟩
     ⟨‖G‖, fun x => by simpa only [Complex.norm_real] using G.norm_coe_le_norm x⟩
   rw [Metric.tendstoUniformlyOn_iff] at hu ⊢
@@ -1143,7 +1144,9 @@ theorem countChannelReleaseUniform_output_integral_sub_le
       _ ≤ (2 * C * Real.exp 1) * dist x y := by gcongr
   have hGC : LipschitzWith (⟨2 * C * Real.exp 1, by positivity⟩ : ℝ≥0)
       (fun x => (G x : ℂ)) := by
-    simpa only [one_mul, Function.comp_def] using Complex.isometry_ofReal.lipschitz.comp hG
+    have hh := Complex.isometry_ofReal.lipschitzWith.comp hG
+    erw [one_mul] at hh
+    exact hh
   have hi := countStateLaw_integral_sub_le (n := n)
     (K := (⟨2 * C * Real.exp 1, by positivity⟩ : ℝ≥0)) q hσ hγ
     (fun x => (G x : ℂ)) hGC
@@ -1505,9 +1508,9 @@ theorem countChannelReleaseUniform_outputTest_of_calibrated_budget_map
     CountChannelReleaseUniformOutputTest K H
       (fun n h => (countStateLaw
         (countStateLocalParameter q₀ (Real.sqrt (dpSigmaSq n (ε n) (δ n))) h) q₀
-        (dpCalibratedEta κ (ε n) (δ n)) n).map hT.continuous.measurable.aemeasurable)
+        (dpCalibratedEta κ (ε n) (δ n)) n).map T)
       (fun h => (countStateLimitLaw A lambda_lim (Real.sqrt (1 + lambda_lim)) h).map
-        hT.continuous.measurable.aemeasurable) := by
+        T) := by
   obtain ⟨hη0, hηvar, hηmean⟩ := dpCalibratedEta_scale_limits ε δ hκ hκ1 hε hδ hτ hshare hlambda
   have hσ : Tendsto (fun n => Real.sqrt (dpSigmaSq n (ε n) (δ n))) atTop (𝓝 0) := by
     simpa only [Function.comp_def, Real.sqrt_zero] using
@@ -1541,9 +1544,9 @@ theorem countChannelReleaseUniform_projectedTest_of_calibrated_budget_map
     CountChannelReleaseUniformProjectedTestConvergence K H
       (fun n h => (countStateLaw
         (countStateLocalParameter q₀ (Real.sqrt (dpSigmaSq n (ε n) (δ n))) h) q₀
-        (dpCalibratedEta κ (ε n) (δ n)) n).map hT.continuous.measurable.aemeasurable)
+        (dpCalibratedEta κ (ε n) (δ n)) n).map T)
       (fun h => (countStateLimitLaw A lambda_lim (Real.sqrt (1 + lambda_lim)) h).map
-        hT.continuous.measurable.aemeasurable) W c ρ J := by
+        T) W c ρ J := by
   obtain ⟨_, _, hηmean⟩ := dpCalibratedEta_scale_limits ε δ hκ hκ1 hε hδ hτ hshare hlambda
   have hσ : Tendsto (fun n => Real.sqrt (dpSigmaSq n (ε n) (δ n))) atTop (𝓝 0) := by
     simpa only [Function.comp_def, Real.sqrt_zero] using
@@ -1584,13 +1587,13 @@ theorem countChannelReleaseUniform_projectedRisk_le_of_calibrated_budget_map
       profileRisk K
           ((countStateLaw
             (countStateLocalParameter q₀ (Real.sqrt (dpSigmaSq n (ε n) (δ n))) h) q₀
-            (dpCalibratedEta κ (ε n) (δ n)) n).map hT.continuous.measurable.aemeasurable)
+            (dpCalibratedEta κ (ε n) (δ n)) n).map T)
           (fun z => quadraticLoss W
             ((Real.sqrt (dpSigmaSq n (ε n) (δ n)))⁻¹ •
               (Ψ (q₀.val + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h) - Ψ q₀.val))
             (weightedRadialClip W c ρ z)) ≤
         profileRisk K ((countStateLimitLaw A lambda_lim (Real.sqrt (1 + lambda_lim)) h).map
-          hT.continuous.measurable.aemeasurable)
+          T)
           (fun z => quadraticLoss W (J h) (weightedRadialClip W c ρ z)) +
           ENNReal.ofReal e := by
   let σ : ℕ → ℝ := fun n => Real.sqrt (dpSigmaSq n (ε n) (δ n))
@@ -1649,7 +1652,7 @@ theorem countStateCenteredRelease_mechanismRisk {d p n : ℕ} {κ : ℝ}
     mechanismRisk (countStateCenteredRelease (n := n) K q₀ η)
         (iidLaw (categoricalLaw q) n) loss =
       profileRisk K ((countStateLaw q q₀ η n).map
-        countStateCenteredEmbedding_measurable.aemeasurable) loss := by
+        countStateCenteredEmbedding) loss := by
   rw [countStateCenteredRelease, countChannelRelease,
     K.mechanismRisk_eq_profileRisk_map _ _ _ loss hloss]
   congr 1
@@ -1688,7 +1691,7 @@ theorem countStateCenteredRelease_uniform_projectedRisk {d p : ℕ} {κ : ℝ}
               (Ψ (q₀.val + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h) - Ψ q₀.val))
             (weightedRadialClip W c ρ z)) ≤
         profileRisk K ((countStateLimitLaw A lambda_lim (Real.sqrt (1 + lambda_lim)) h).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
           (fun z => quadraticLoss W (J h) (weightedRadialClip W c ρ z)) + ENNReal.ofReal e := by
   have hr := countChannelReleaseUniform_projectedRisk_le_of_calibrated_budget_map K
     countStateCenteredEmbedding countStateCenteredEmbedding_lipschitz
@@ -1752,7 +1755,7 @@ theorem countStateCenteredEstimator_uniform_normalizedRisk {d p : ℕ} {κ : ℝ
             (Real.sqrt (dpSigmaSq n (ε n) (δ n))) h)) n)
           W (Ψ (q₀.val + Real.sqrt (dpSigmaSq n (ε n) (δ n)) • h)) ≤
         profileRisk K ((countStateLimitLaw A lambda_lim (Real.sqrt (1 + lambda_lim)) h).map
-          countStateCenteredEmbedding_measurable.aemeasurable)
+          countStateCenteredEmbedding)
           (fun z => quadraticLoss W (J h) (weightedRadialClip W c ρ z)) + ENNReal.ofReal e := by
   have hr := countStateCenteredRelease_uniform_projectedRisk K hκ hκ1 q₀ A hA hHc
     ε δ hε hδ hτ hlambda hshare W hW c hρ Ψ J hΨ hmargin

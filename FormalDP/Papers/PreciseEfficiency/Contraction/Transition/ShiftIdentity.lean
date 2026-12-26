@@ -358,11 +358,11 @@ theorem Mechanism.countDifference_measurable (M : Mechanism (Option (Fin d)) Y n
   apply measurable_from_prod_countable_right
   intro c
   by_cases hc : 0 < c.val none
-  · simp only [countDifference, dif_pos hc]
+  · simp only [countDifference, dite_eq_left hc]
     have hl := (Measure.measurable_rnDeriv
       (M.countChannel (countShift c none (some a) (by simp) hc)) (M.countChannel c)).ennreal_toReal
     fun_prop
-  · simp only [countDifference, dif_neg hc]
+  · simp only [countDifference, dite_eq_right hc]
     exact measurable_const
 
 /-- Products of integrable output-minus-count residuals with the difference are integrable. -/
@@ -389,10 +389,10 @@ theorem Mechanism.countDifference_residual_integrable
         (M.countChannel_mutuallyAC hM c c' (countShift_adjacent c none (some a) (by simp) hc)).2).mpr (hR c')
       convert (hg.const_mul r).sub (hR c) using 1
       funext y
-      simp only [countDifference, dif_pos hc]
+      simp only [countDifference, dite_eq_left hc]
       dsimp [r, c']
       ring
-    · simpa only [countDifference, dif_neg hc, mul_zero] using
+    · simpa only [countDifference, dite_eq_right hc, mul_zero] using
         (integrable_const (0 : ℝ) : Integrable (fun _ : Y => (0 : ℝ)) (M.countChannel c))
 
 /-- The finite-sum cross moment is exactly E[(T_i(Z)-M_i)D_a] under the actual joint law. -/
@@ -422,7 +422,7 @@ theorem Mechanism.countShiftCrossMoment_integral
   unfold countShiftCrossMoment
   apply Finset.sum_congr rfl
   intro c _
-  simp only [countDifference, dif_pos c.property]
+  simp only [countDifference, dite_eq_left c.property]
 
 /-- One fixed vector-valued version of the conditional count mean, independent of shift direction. -/
 def Mechanism.countMeanVector (M : Mechanism (Option (Fin d)) Y n)
@@ -531,13 +531,13 @@ theorem Mechanism.countZeroResidual_integral (M : Mechanism (Option (Fin d)) Y n
     by_cases hc : c.val a = 0
     · simpa [f, hc, countResidualVector] using
         (M.countMeanVector_coordinate_measurable q i).measurable.sub_const (c.val (some i) : ℝ)
-    · simpa only [f, if_neg hc] using (measurable_const : Measurable (fun _ : Y => (0 : ℝ)))
+    · simpa only [f, ite_eq_right hc] using (measurable_const : Measurable (fun _ : Y => (0 : ℝ)))
   have hi (c : DatasetCountProfile (Option (Fin d)) n) : Integrable (fun y => f (c, y)) (M.countChannel c) := by
     by_cases hc : c.val a = 0
     · have hr : Integrable (fun y => M.countMeanVector q y i - (c.val (some i) : ℝ)) (M.countChannel c) :=
         (M.countMeanVector_coordinate_integrable q i c).sub (integrable_const (c.val (some i) : ℝ))
       simpa [f, hc, countResidualVector] using hr
-    · simpa only [f, if_neg hc] using (integrable_const (0 : ℝ) : Integrable (fun _ : Y => (0 : ℝ)) (M.countChannel c))
+    · simpa only [f, ite_eq_right hc] using (integrable_const (0 : ℝ) : Integrable (fun _ : Y => (0 : ℝ)) (M.countChannel c))
   have hs : MeasurableSet {z : DatasetCountProfile (Option (Fin d)) n × Y | z.1.val a = 0} :=
     (Set.to_countable {c : DatasetCountProfile (Option (Fin d)) n | c.val a = 0}).measurableSet.preimage measurable_fst
   rw [← integral_indicator hs]

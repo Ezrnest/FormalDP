@@ -13,7 +13,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Order.Filter.ENNReal
 import FormalDP.LinearAlgebra.Euclidean
-import Mathlib.Data.NNReal.Defs
+import Mathlib.Basic.NNReal.Defs
 
 /-!
 # Analysis / Asymptotics
@@ -334,7 +334,7 @@ theorem shrinkingWindows_uniform_of_sequences
   have hh : |f n (t n)| < ε := by simpa only [Metric.mem_ball, Real.dist_eq, sub_zero] using hn
   by_contra hb
   have hbad : bad n := ⟨x, hx, not_lt.mp hb⟩
-  have he : t n = hbad.choose := dif_pos hbad
+  have he : t n = hbad.choose := dite_eq_left hbad
   rw [he] at hh
   exact (not_lt.mpr hbad.choose_spec.2) hh
 
@@ -757,20 +757,20 @@ theorem le_iSup_liminf_of_diverging_diagonal_lower
   let k : ℕ → ℕ := fun n => if h : ∃ j, v j = n then h.choose else n
   have hkv (j : ℕ) : k (v j) = j := by
     have he : ∃ i, v i = v j := ⟨j, rfl⟩
-    simp only [k, dif_pos he]
+    simp only [k, dite_eq_left he]
     exact hv.injective he.choose_spec
   have hk : Tendsto k atTop atTop := by
     apply tendsto_atTop.mpr
     intro j
     filter_upwards [eventually_ge_atTop (max j (v j + 1))] with n hn
     by_cases he : ∃ i, v i = n
-    · simp only [k, dif_pos he]
+    · simp only [k, dite_eq_left he]
       by_contra hlt
       have hle := hv.monotone (le_of_lt (lt_of_not_ge hlt))
       rw [he.choose_spec] at hle
       have hvn := (le_max_right j (v j + 1)).trans hn
       omega
-    · simpa only [k, dif_neg he] using (le_max_left j (v j + 1)).trans hn
+    · simpa only [k, dite_eq_right he] using (le_max_left j (v j + 1)).trans hn
   have hsub : liminf (fun n => r (k n) n) atTop ≤
       liminf (fun j => r (k (v j)) (v j)) atTop :=
     hv.tendsto_atTop.liminf_le_liminf_comp
@@ -791,7 +791,7 @@ open Filter Asymptotics
 open scoped Topology
 namespace FormalDP
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 4000000 in
 /-- The exponential limit with an arbitrary diverging integer exponent.
 This permits triangular arrays whose row length differs from their index. -/
 theorem complex_one_add_pow_tendsto_of_rowSize

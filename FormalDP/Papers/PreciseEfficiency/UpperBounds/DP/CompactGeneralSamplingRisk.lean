@@ -40,7 +40,7 @@ theorem dpCompactSamplingReadoutCovariance_variation {d p m : ℕ}
   let F : Q × K → ℝ := fun x => dpCompactSamplingReadoutCovariance x.1.val (g x.2.val) W
   have hA : Continuous (fun T : Q => rectangularOperatorMatrix
       (T.val.comp countStateCenteredLinearEmbedding)) :=
-    rectangularOperatorMatrix_continuous.comp (continuous_subtype_val.clm_comp continuous_const)
+    rectangularOperatorMatrix_continuous.comp (continuous_subtypeVal.clm_comp continuous_const)
   have hV : Continuous (fun t : K => categoricalCovariance (g t.val)) := by
     apply continuous_matrix
     intro i j
@@ -48,9 +48,9 @@ theorem dpCompactSamplingReadoutCovariance_variation {d p m : ℕ}
     have hj : Continuous (fun t : K => (g t.val) j) := (PiLp.continuous_apply 2 _ j).comp hg.restrict
     by_cases hij : i = j
     · simpa only [categoricalCovariance, Matrix.sub_apply, Matrix.diagonal,
-        Matrix.vecMulVec, Matrix.of_apply, hij, ite_true, Pi.mul_apply] using hj.sub (hj.mul hj)
+        Matrix.vecMulVec, Matrix.of_apply, hij, ite_true, Pi.mul_apply] using hj.fun_sub (hj.fun_mul hj)
     · simpa only [categoricalCovariance, Matrix.sub_apply, Matrix.diagonal,
-        Matrix.vecMulVec, Matrix.of_apply, hij, ite_false, Pi.mul_apply] using continuous_const.sub (hi.mul hj)
+        Matrix.vecMulVec, Matrix.of_apply, hij, ite_false, Pi.mul_apply] using continuous_const.fun_sub (hi.fun_mul hj)
   have hF : Continuous F := (continuous_const.matrix_mul
     (((hA.comp continuous_fst).matrix_mul (hV.comp continuous_snd)).matrix_mul
       (hA.comp continuous_fst).matrix_transpose)).matrix_trace
@@ -227,7 +227,7 @@ theorem exists_compact_sampling_risk_family
     let P : ProbabilityMeasure X := ⟨μ.withDensity (fun x => M.density θ.val x),
       M.probability ⟨θ.val, hKU θ.property⟩⟩
     have hcoord (i : s) : (closedCategoricalParameterOfLaw
-        ((P.map (hfs i).aemeasurable : ProbabilityMeasure (Option (Fin (ds i)))) :
+        ((P.map (fs i) : ProbabilityMeasure (Option (Fin (ds i)))) :
           Measure (Option (Fin (ds i))))).val = g i θ.val :=
       (M.partitionCoordinates_eq (fs i) (hfs i) ⟨θ.val, hKU θ.property⟩).symm
     let u : ℝ := (n₂ : ℝ)⁻¹
@@ -264,7 +264,7 @@ theorem exists_compact_sampling_risk_family
         rw [ENNReal.ofReal_mul (add_nonneg (mul_nonneg hu hA) hD)]
         rfl
       _ = _ := by
-        rw [lintegral_add_left (measurable_const.add measurable_const),
+        rw [lintegral_add_left (measurable_const.fun_add measurable_const),
           lintegral_const, measure_univ, mul_one, lintegral_const_mul _ hdm]
 
 end FormalDP.C1DensityScoreModel

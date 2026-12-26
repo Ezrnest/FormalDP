@@ -1,7 +1,7 @@
 import FormalDP.Privacy.ApproximateDP
 import FormalDP.Probability.Counts
 import FormalDP.Statistics.Models.BernoulliSample
-import Mathlib.Probability.Distributions.Uniform
+import FormalDP.Probability.UniformPMF
 
 /-! The public random-offset integer quantizer. -/
 
@@ -18,22 +18,22 @@ def shiftedCountReport (k : ℕ) (v : Fin L) : Fin L × ℕ := (v, (k + v.val) /
 def shiftedCountKernel (L : ℕ) (hL : 0 < L) : Kernel ℕ (Fin L × ℕ) :=
   letI : Nonempty (Fin L) := ⟨⟨0, hL⟩⟩
   Kernel.ofFunOfCountable fun k =>
-    (PMF.uniformOfFintype (Fin L)).toMeasure.map (shiftedCountReport k)
+    (uniformOfFintype (Fin L)).toMeasure.map (shiftedCountReport k)
 
 instance shiftedCountKernel_isMarkov (L : ℕ) (hL : 0 < L) :
     IsMarkovKernel (shiftedCountKernel L hL) := by
   letI : Nonempty (Fin L) := ⟨⟨0, hL⟩⟩
   constructor
   intro k
-  change IsProbabilityMeasure ((PMF.uniformOfFintype (Fin L)).toMeasure.map (shiftedCountReport k))
-  exact Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable
+  change IsProbabilityMeasure ((uniformOfFintype (Fin L)).toMeasure.map (shiftedCountReport k))
+  exact (Measure.isProbabilityMeasure_map_iff (measurable_of_countable _).aemeasurable).mpr inferInstance
 
 theorem shiftedCountKernel_apply (L : ℕ) (hL : 0 < L) (k : ℕ) (A : Set (Fin L × ℕ)) :
     shiftedCountKernel L hL k A =
       letI : Nonempty (Fin L) := ⟨⟨0, hL⟩⟩
-      (PMF.uniformOfFintype (Fin L)).toMeasure (shiftedCountReport k ⁻¹' A) := by
+      (uniformOfFintype (Fin L)).toMeasure (shiftedCountReport k ⁻¹' A) := by
   letI : Nonempty (Fin L) := ⟨⟨0, hL⟩⟩
-  change (PMF.uniformOfFintype (Fin L)).toMeasure.map (shiftedCountReport k) A = _
+  change (uniformOfFintype (Fin L)).toMeasure.map (shiftedCountReport k) A = _
   rw [Measure.map_apply (measurable_of_countable _) (Set.to_countable A).measurableSet]
 
 private theorem shiftedCountReport_changes {L : ℕ} (hL : 0 < L) (k : ℕ) (v : Fin L) :
@@ -76,14 +76,14 @@ private theorem shiftedCountKernel_apply_le_add_of_report_agrees_off {L : ℕ} (
     shiftedCountKernel L hL k A ≤ shiftedCountKernel L hL k' A + (L : ℝ≥0∞)⁻¹ := by
   letI : Nonempty (Fin L) := ⟨⟨0, hL⟩⟩
   rw [shiftedCountKernel_apply, shiftedCountKernel_apply]
-  let P := (PMF.uniformOfFintype (Fin L)).toMeasure
+  let P := (uniformOfFintype (Fin L)).toMeasure
   have hs : shiftedCountReport k ⁻¹' A ⊆ shiftedCountReport k' ⁻¹' A ∪ {w} := by
     intro v hv
     by_cases h : v = w
     · exact Or.inr h
     · exact Or.inl (show shiftedCountReport k' v ∈ A from hw v h ▸ hv)
   have hwMass : P {w} = (L : ℝ≥0∞)⁻¹ := by
-    change (PMF.uniformOfFintype (Fin L)).toMeasure {w} = _
+    change (uniformOfFintype (Fin L)).toMeasure {w} = _
     rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
     simp
   calc
@@ -125,7 +125,7 @@ theorem shiftedCountKernel_singleton {L : ℕ} (hL : 0 < L) (k : ℕ) (v : Fin L
         change w = v at hw
         subst w
         simp [shiftedCountReport, h]
-    rw [he, if_pos h, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
+    rw [he, ite_eq_left h, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
     simp
   · have he : shiftedCountReport k ⁻¹' ({(v, b)} : Set (Fin L × ℕ)) = ∅ := by
       apply Set.eq_empty_iff_forall_notMem.mpr
@@ -253,7 +253,7 @@ theorem shiftedBinomialBinMass_cross (n : ℕ) {p q : ℝ} (hp : 0 ≤ p) (hpq :
   rw [Fintype.sum_mul_sum, Fintype.sum_mul_sum]
   refine Finset.sum_le_sum fun k _ => Finset.sum_le_sum fun l _ => ?_
   by_cases hk : (k.val + v.val) / L = b <;> by_cases hl : (l.val + v.val) / L = b' <;>
-    simp only [hk, hl, if_pos, if_false, zero_mul, mul_zero, le_refl]
+    simp only [hk, hl, ite_eq_left, if_false, zero_mul, mul_zero, le_refl]
   have hkl : k.val ≤ l.val := by
     by_contra! hh
     have hquot := Nat.div_le_div_right (c := L) (Nat.add_le_add_right hh.le v.val)
@@ -268,7 +268,7 @@ theorem shiftedBinomialBinMass_pos (n : ℕ) {p : ℝ} (hp : 0 < p) (hp' : p < 1
   rcases h with ⟨k, hk⟩
   unfold shiftedBinomialBinMass
   have hpos : 0 < (if (k.val + v.val) / L = b then bernoulliCountMass n p k else 0) := by
-    rw [if_pos hk]
+    rw [ite_eq_left hk]
     exact bernoulliCountMass_pos n hp hp' k (Nat.le_of_lt_succ k.isLt)
   refine hpos.trans_le (Finset.single_le_sum
     (f := fun j : Fin (n + 1) => if (j.val + v.val) / L = b then bernoulliCountMass n p j else 0)

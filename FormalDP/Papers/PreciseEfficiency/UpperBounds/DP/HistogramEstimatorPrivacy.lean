@@ -331,7 +331,7 @@ theorem isApproxDP_estimatorSequence_constFallback
       else Mechanism.deterministic (fun _ : Dataset X n => c) measurable_const) (ε n) (δ n) := by
   intro n
   by_cases hn : n ∈ T
-  · simpa only [if_pos hn] using hmain n hn
-  · simpa only [if_neg hn] using isApproxDP_deterministic_const c (hε n)
+  · simpa only [ite_eq_left hn] using hmain n hn
+  · simpa only [ite_eq_right hn] using isApproxDP_deterministic_const c (hε n)
 
 end FormalDP

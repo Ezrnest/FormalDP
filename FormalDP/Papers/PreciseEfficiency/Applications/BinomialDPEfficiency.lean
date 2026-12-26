@@ -143,7 +143,7 @@ theorem binomialDPModelWindow_eq_scoreWindow (R σ : ℝ) (hσ : 0 < σ) :
   ext θ
   constructor
   · rintro ⟨h, hh, he⟩
-    simp only [mem_setOf_eq, binomialDPCentral_score_norm] at hh
+    simp only [mem_ofPred_eq, binomialDPCentral_score_norm] at hh
     have hc := congrArg (fun z : E 1 => z 0) he
     change 1/2+σ*(h 0) = θ.val 0 at hc
     change |θ.val 0-1/2| ≤ R*σ
@@ -152,7 +152,7 @@ theorem binomialDPModelWindow_eq_scoreWindow (R σ : ℝ) (hσ : 0 < σ) :
   · intro hθ
     have hθ' : |θ.val 0-1/2| ≤ R*σ := hθ
     refine ⟨scalarE1 ((θ.val 0-1/2)/σ), ?_, ?_⟩
-    · simp only [mem_setOf_eq, binomialDPCentral_score_norm]
+    · simp only [mem_ofPred_eq, binomialDPCentral_score_norm]
       have hc : (scalarE1 ((θ.val 0-1/2)/σ)) 0 = (θ.val 0-1/2)/σ := by
         simp [scalarE1, EuclideanSpace.basisFun_apply]
       rw [hc]
@@ -434,7 +434,7 @@ theorem binomialDPCentral_countDerivative :
   simp only [binomialDPCentral_score, binomialThreeScore, inner_smul_left,
     EuclideanSpace.basisFun_inner, binomialThreeScoreValue,
     binomialThreeCountDerivative_apply, PiLp.smul_apply, smul_eq_mul]
-  fin_cases i <;> norm_num [binomialThreeCell, Set.indicator, Fin.ext_iff] <;> simp <;> ring
+  fin_cases i <;> norm_num [binomialThreeCell, Set.indicator, Fin.ext_iff] <;> (try simp) <;> ring
 
 /-- Restoring the baseline gives exactly the source column
 `(3/4) (-1,-1,1,1)`, in the category order 0,1,2,3. -/
@@ -457,7 +457,7 @@ def binomialDPCountInput (lam : ℝ≥0) (h : E 1) :
     ProbabilityMeasure (CountChannelCentered (Option (Fin 3))) :=
   (countStateLimitLaw (categoricalCountCovarianceFactor binomialThreeCategoricalCenter)
     lam (Real.sqrt (1 + (lam : ℝ))) (binomialThreeCountDerivative h)).map
-      countStateCenteredEmbedding_measurable.aemeasurable
+      countStateCenteredEmbedding
 
 /-- The full Gaussian count experiment is a location family along the
 original model line, in the normalized parameter units of the minimax value. -/

@@ -38,7 +38,7 @@ private theorem shiftedBinomialReportEstimator_embed (f : (∀ i, FeasibleShifte
   unfold shiftedBinomialReportEstimator
   have h : ∃ a, shiftedBinomialFeasibleEmbedding (n := n) (L := L) a = shiftedBinomialFeasibleEmbedding x :=
     ⟨x,rfl⟩
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact congrArg f (shiftedBinomialFeasibleEmbedding.injective (Classical.choose_spec h))
 
 /-- Exact squared risk under the full reported product law agrees with the

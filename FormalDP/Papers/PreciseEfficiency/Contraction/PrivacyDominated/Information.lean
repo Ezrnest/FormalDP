@@ -71,7 +71,7 @@ theorem rnDensityOperator_sum_eq_direction (M : Mechanism X Y n) (s : Score P p)
       2 (M.kernel ∘ₘ iidLaw P n) :=
     (kernelScore (iidScore s n) M.kernel).memLp.inner_const a
   filter_upwards [hd.coeFn_toLp] with y hy
-  change _ = g y * _
+  change _ = g y * hd.toLp _ y
   rw [hy]
   exact mul_comm _ _
 
@@ -146,11 +146,11 @@ def densityDiameterBound (ρ : ℝ) : ℝ :=
 /-- Positive budgets give a strictly positive normalizing scale. -/
 theorem densityDiameterBound_pos {ρ : ℝ} (hρ : 0 < ρ) : 0 < densityDiameterBound ρ := by
   by_cases hρ1 : ρ ≤ 1
-  · rw [densityDiameterBound, if_pos hρ1]
+  · rw [densityDiameterBound, ite_eq_left hρ1]
     have he : 1 < Real.exp (2 * ρ) := Real.one_lt_exp_iff.mpr (by positivity)
     have hr : 0 ≤ (Real.exp 72 + Real.exp 20) * ρ * Real.sqrt ρ := by positivity
     linarith
-  · rw [densityDiameterBound, if_neg hρ1]
+  · rw [densityDiameterBound, ite_eq_right hρ1]
     positivity
 
 /-- The normalization differs from sqrt(2ρ) by a budget-only factor tending to one. -/
@@ -164,7 +164,7 @@ theorem densityDiameterBound_ratio_tendsto :
       (eventually_lt_nhds (show (0 : ℝ) < 1 by norm_num)).filter_mono nhdsWithin_le_nhds]
       with ρ hρ hρ1
     have hp : 0 < ρ := hρ
-    rw [densityDiameterBound, if_pos hρ1.le, barycentric_bound_factorization hp]
+    rw [densityDiameterBound, ite_eq_left hρ1.le, barycentric_bound_factorization hp]
     congr 1
     field_simp
   simpa using ht.congr' he.symm
@@ -177,7 +177,7 @@ theorem fixedRecordDensityL2_norm_sub_sq_le (M : Mechanism X Y n) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) (hM : IsZCDP M ρ) (i : Fin n) (x x' : X) :
     ‖(fixedRecordDensityL2 (P := P) M hρ.le hM i).toFun x -
       (fixedRecordDensityL2 (P := P) M hρ.le hM i).toFun x'‖^2 ≤ densityDiameterBound ρ := by
-  rw [real_l2_norm_sq, densityDiameterBound, if_pos hρ1]
+  rw [real_l2_norm_sq, densityDiameterBound, ite_eq_left hρ1]
   have he := (fixedRecordOutput_actual_energy M P hρ hρ1 hM i x' x).2
   apply le_trans (le_of_eq ?_) he
   apply integral_congr_ae
@@ -242,7 +242,7 @@ theorem fixedRecordDensityL2_norm_sub_sq_le_all (M : Mechanism X Y n) {ρ : ℝ}
       (fixedRecordDensityL2 (P := P) M hρ hM i).toFun x'‖^2 ≤ densityDiameterBound ρ := by
   by_cases hρ1 : ρ ≤ 1
   · exact fixedRecordDensityL2_norm_sub_sq_le_nonneg M hρ hρ1 hM i x x'
-  · rw [densityDiameterBound, if_neg hρ1]
+  · rw [densityDiameterBound, ite_eq_right hρ1]
     exact fixedRecordDensityL2_norm_sub_sq_le_coarse M hρ hM i x x'
 
 /-- Every positive-budget density family admits the same common global normalization. -/

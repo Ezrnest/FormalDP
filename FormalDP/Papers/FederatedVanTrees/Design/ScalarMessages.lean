@@ -39,11 +39,11 @@ theorem release_moments (hD : D^2 = 2 * b) {μ : Measure Bool} [IsProbabilityMea
   apply privateAverage_weighted _ 0 h
   by_cases hp : 0 < N ∧ 0 < β
   · refine Or.inr ⟨hp.1,hp.2,?_⟩
-    rw [weight, if_pos hp, hD]
+    rw [weight, ite_eq_left hp, hD]
     obtain ⟨hn,hb⟩ := hp
     congr 2
     field_simp
-  · exact Or.inl (if_neg hp)
+  · exact Or.inl (ite_eq_right hp)
 
 def combine (u : ι → E p) (w y : ι → ℝ) : E p := ∑ i, (w i * y i) • u i
 

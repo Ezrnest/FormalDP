@@ -45,7 +45,7 @@ theorem scalarLocationRisk_scalarProfileAverage {κ : ℝ} (K : ProfileKernel κ
     scalarLocationRisk (scalarProfileAverage K π hκ hκ1) P t =
       ∫⁻ a, scalarLocationRisk K P (t + a) ∂π := by
   letI : IsProbabilityMeasure (P.map (fun x => t + x)) :=
-    Measure.isProbabilityMeasure_map (by fun_prop)
+    (Measure.isProbabilityMeasure_map_iff (by fun_prop)).mpr inferInstance
   rw [scalarLocationRisk_eq_profileRisk, profileRisk_scalarProfileAverage
     K π hκ hκ1 _ _ (by fun_prop)]
   apply lintegral_congr

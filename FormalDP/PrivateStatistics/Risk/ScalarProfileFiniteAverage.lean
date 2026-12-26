@@ -339,14 +339,12 @@ theorem commonMixture_lintegral_apply
     (x : D) (g : Z → ℝ≥0∞) (hg : Measurable g) :
     ∫⁻ z, g z ∂commonMixtureKernel π K x =
       ∫⁻ i, (∫⁻ z, g z ∂K (i, x)) ∂π := by
-  rw [commonMixtureKernel, Kernel.lintegral_comp]
-  rw [Kernel.lintegral_prod]
-  simp_rw [Kernel.const_apply, Kernel.id_apply]
-  · apply lintegral_congr
-    intro i
-    rw [lintegral_dirac' x]
-    fun_prop
-  all_goals fun_prop
+  have hm := hg.lintegral_kernel (κ := K)
+  rw [commonMixtureKernel, Kernel.lintegral_comp _ _ _ hg, Kernel.lintegral_prod _ _ _ hm,
+    Kernel.const_apply, Kernel.id_apply]
+  apply lintegral_congr
+  intro i
+  exact lintegral_dirac' x (hm.comp (measurable_prodMk_left (x := i)))
 
 theorem finiteTranslationAverage_lintegral
     (K : ProfileKernel κ ℝ ℝ) (a : Fin n → ℝ) (hn : 0 < n)

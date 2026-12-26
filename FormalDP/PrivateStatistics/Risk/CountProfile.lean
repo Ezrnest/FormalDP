@@ -280,7 +280,7 @@ theorem ProfileKernel.boundedLipschitzLift_integral_map_eq
     {Y : Type*} [MeasurableSpace Y]
     (K : ProfileKernel κ X Z) (hκ : 0 ≤ κ) (hκ1 : κ ≤ 1)
     (F : Z →ᵇ ℝ) (T : Y → X) (hT : Measurable T) (P : ProbabilityMeasure Y) :
-    (∫ z, F z ∂(profileKernelOutputProbabilityMeasure K (P.map hT.aemeasurable) : Measure Z)) =
+    (∫ z, F z ∂(profileKernelOutputProbabilityMeasure K (P.map T) : Measure Z)) =
       ∫ y, K.boundedLipschitzLift hκ hκ1 F (T y) ∂(P : Measure Y) := by
   rw [profileKernelOutputProbabilityMeasure_coe, K.boundedLipschitzLift_integral_eq hκ hκ1]
   change (∫ x, K.boundedLipschitzLift hκ hκ1 F x ∂(P : Measure Y).map T) = _
@@ -352,12 +352,12 @@ theorem normalizedCategoricalCount_profileOutputProbabilityMeasure_tendsto
         (normalizedCategoricalCountLaw q n)) atTop
       (𝓝 (profileKernelOutputProbabilityMeasure K
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d)))) := by
   apply profileKernelOutputProbabilityMeasure_tendsto_of_boundedLipschitzTransfer
     K hK (fun n => normalizedCategoricalCountLaw q n)
     (⟨(stdGaussian (E d)).map A,
-      Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+      (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
       ProbabilityMeasure (E d))
   exact normalizedCategoricalCountLaw_tendsto_gaussian q A hA
 
@@ -434,7 +434,7 @@ theorem normalizedCategoricalCount_profileRisk_toReal_tendsto_of_varying_output_
         (normalizedCategoricalCountLaw q n)) atTop
       (𝓝 (profileKernelOutputProbabilityMeasure K_lim
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d)))))
     (F : Z →ᵇ ℝ) (hF : ∀ z, 0 ≤ F z)
     (hFL : ∃ L : NNReal, LipschitzWith L F) :
@@ -444,13 +444,13 @@ theorem normalizedCategoricalCount_profileRisk_toReal_tendsto_of_varying_output_
           (fun z => ENNReal.ofReal (F z))).toReal) atTop
       (𝓝 ((profileRisk K_lim
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d))
         (fun z => ENNReal.ofReal (F z))).toReal)) := by
   exact profileRisk_toReal_tendsto_of_varying_output_weak
     K K_lim (fun n => normalizedCategoricalCountLaw q n)
     (⟨(stdGaussian (E d)).map A,
-      Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+      (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
       ProbabilityMeasure (E d)) hOutput F hF hFL
 
 theorem normalizedCategoricalCount_profileRisk_toReal_tendsto
@@ -468,7 +468,7 @@ theorem normalizedCategoricalCount_profileRisk_toReal_tendsto
           (fun z => ENNReal.ofReal (F z))).toReal) atTop
       (𝓝 ((profileRisk K
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d))
         (fun z => ENNReal.ofReal (F z))).toReal)) := by
   have hCLT := normalizedCategoricalCount_profileOutputProbabilityMeasure_tendsto
@@ -487,15 +487,15 @@ theorem normalizedCategoricalCount_profileRisk_toReal_tendsto
   have hright :
       (profileRisk K
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d))
         (fun z => ENNReal.ofReal (F z))).toReal =
       ∫ z, F z ∂(((⟨(stdGaussian (E d)).map A,
-        Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+        (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
         ProbabilityMeasure (E d)) : Measure (E d)).bind K.kernel) := by
     exact profileRisk_toReal_eq_integral_of_boundedContinuous_nonneg K
       (⟨(stdGaussian (E d)).map A,
-        Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+        (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
         ProbabilityMeasure (E d)) F hF
   rw [hleft, hright]
   exact htest
@@ -773,18 +773,18 @@ theorem normalizedCategoricalCount_profileQuadraticRisk_toReal_tendsto_of_unifor
       (quadraticLoss W θ)) ≠ ∞)
     (hfinite_lim : (profileRisk K
       (⟨(stdGaussian (E d)).map A,
-        Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+        (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
         ProbabilityMeasure (E d))
       (quadraticLoss W θ)) ≠ ∞)
     (hTail : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ,
       |(profileRisk K
           (⟨(stdGaussian (E d)).map A,
-            Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+            (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
             ProbabilityMeasure (E d))
           (quadraticLoss W θ)).toReal -
           (profileRisk K
             (⟨(stdGaussian (E d)).map A,
-              Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+              (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
               ProbabilityMeasure (E d))
             (fun z => min (quadraticLoss W θ z) (k : ℝ≥0∞))).toReal| < ε ∧
       ∀ᶠ n in atTop,
@@ -797,7 +797,7 @@ theorem normalizedCategoricalCount_profileQuadraticRisk_toReal_tendsto_of_unifor
         (quadraticLoss W θ)).toReal) atTop
       (𝓝 ((profileRisk K
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d))
         (quadraticLoss W θ)).toReal)) := by
   have hOutput := normalizedCategoricalCount_profileOutputProbabilityMeasure_tendsto
@@ -805,7 +805,7 @@ theorem normalizedCategoricalCount_profileQuadraticRisk_toReal_tendsto_of_unifor
   exact profileQuadraticRisk_toReal_tendsto_of_output_weak_of_uniform_tail
     K (fun n => normalizedCategoricalCountLaw q n)
     (⟨(stdGaussian (E d)).map A,
-      Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+      (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
       ProbabilityMeasure (E d)) hOutput W θ hW hfinite hfinite_lim hTail
 
 /-! The count specialization with a moving profile kernel leaves its output
@@ -826,7 +826,7 @@ theorem normalizedCategoricalCount_profileQuadraticRisk_toReal_tendsto_of_varyin
         (normalizedCategoricalCountLaw q n)) atTop
       (𝓝 (profileKernelOutputProbabilityMeasure K_lim
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d)))))
     (W : E p →L[ℝ] E p) (θ : E p) (hW : PositiveSemidefinite W)
     (hfinite : ∀ n, (profileRisk (K n)
@@ -834,18 +834,18 @@ theorem normalizedCategoricalCount_profileQuadraticRisk_toReal_tendsto_of_varyin
       (quadraticLoss W θ)) ≠ ∞)
     (hfinite_lim : (profileRisk K_lim
       (⟨(stdGaussian (E d)).map A,
-        Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+        (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
         ProbabilityMeasure (E d))
       (quadraticLoss W θ)) ≠ ∞)
     (hTail : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ,
       |(profileRisk K_lim
           (⟨(stdGaussian (E d)).map A,
-            Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+            (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
             ProbabilityMeasure (E d))
           (quadraticLoss W θ)).toReal -
           (profileRisk K_lim
             (⟨(stdGaussian (E d)).map A,
-              Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+              (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
               ProbabilityMeasure (E d))
             (fun z => min (quadraticLoss W θ z) (k : ℝ≥0∞))).toReal| < ε ∧
       ∀ᶠ n in atTop,
@@ -861,13 +861,13 @@ theorem normalizedCategoricalCount_profileQuadraticRisk_toReal_tendsto_of_varyin
         (quadraticLoss W θ)).toReal) atTop
       (𝓝 ((profileRisk K_lim
         (⟨(stdGaussian (E d)).map A,
-          Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+          (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
           ProbabilityMeasure (E d))
         (quadraticLoss W θ)).toReal)) := by
   exact profileQuadraticRisk_toReal_tendsto_of_varying_output_weak_of_uniform_tail
     K K_lim (fun n => normalizedCategoricalCountLaw q n)
     (⟨(stdGaussian (E d)).map A,
-      Measure.isProbabilityMeasure_map A.measurable.aemeasurable⟩ :
+      (Measure.isProbabilityMeasure_map_iff A.measurable.aemeasurable).mpr inferInstance⟩ :
       ProbabilityMeasure (E d)) hOutput W θ hW hfinite hfinite_lim hTail
 
 

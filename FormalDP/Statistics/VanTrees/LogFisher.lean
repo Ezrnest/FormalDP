@@ -28,7 +28,8 @@ def scoreInformation (μ : Measure Y) (s : Y → E p) : E p →L[ℝ] E p :=
 
 theorem scoreInformation_apply (μ : Measure Y) (s : Y → E p) (i j : Fin p) :
     operatorMatrix p (scoreInformation μ s) i j = ∫ y, s y i * s y j ∂μ := by
-  rw [scoreInformation, (operatorMatrix p).apply_symm_apply]
+  exact congrArg (fun A : Matrix (Fin p) (Fin p) ℝ => A i j)
+    ((operatorMatrix p).apply_symm_apply (fun i j => ∫ y, s y i * s y j ∂μ))
 
 theorem fisher_eq_scoreInformation {μ : Measure Y} (s : Score μ p) {f : Y → E p}
     (h : s.toFun =ᵐ[μ] f) : fisherInformation s = scoreInformation μ f := by

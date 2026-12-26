@@ -175,7 +175,7 @@ theorem canonicalGLM_local_minimax_tendsto
 def canonicalGLMDirectionStatistic (T : Y → ℝ) (κ c : ℝ) (hT : Measurable T) :
     UnitDiameterStatistic (E p × Y) (E p) where
   toFun z := (1/2 : ℝ) • unitDirection (((T z.2-c)/κ) • z.1)
-  measurable_toFun := measurable_const.smul (unitDirection_measurable.comp
+  measurable_toFun := (measurable_const (a := (1/2 : ℝ))).fun_smul (unitDirection_measurable.comp
     (gaussianDesignScoreValue_measurable ((hT.sub_const c).div_const κ)))
   diameter_le z w := by
     have hb (x : E p) : ‖(1/2 : ℝ) • unitDirection x‖ ≤ 1/2 := by

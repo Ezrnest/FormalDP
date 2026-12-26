@@ -22,8 +22,8 @@ private theorem finiteNoise_noiseKernel_eq_additiveNoiseKernel
       (⟨N.law, N.probability⟩ : ProbabilityMeasure (E d)) := by
   apply Kernel.ext
   intro x
-  rw [N.noiseKernel_apply, additiveNoiseKernel_apply]
-  rfl
+  rw [N.noiseKernel_apply]
+  exact (additiveNoiseKernel_apply (⟨N.law, N.probability⟩ : ProbabilityMeasure (E d)) x).symm
 
 private theorem finiteNoise_bind_eq_additiveNoiseBind
     {d : ℕ} (N : FiniteDimensionalCenteredNoise d)
@@ -31,8 +31,8 @@ private theorem finiteNoise_bind_eq_additiveNoiseBind
     (P : Measure (E d)).bind N.noiseKernel =
       (additiveNoiseBindProbabilityMeasure P
         (⟨N.law, N.probability⟩ : ProbabilityMeasure (E d)) : Measure (E d)) := by
-  rw [additiveNoiseBindProbabilityMeasure_coe]
   rw [finiteNoise_noiseKernel_eq_additiveNoiseKernel N]
+  rfl
 
 
 /-- PSD quadratic loss squared is controlled by the operator norm and fourth error moment. -/

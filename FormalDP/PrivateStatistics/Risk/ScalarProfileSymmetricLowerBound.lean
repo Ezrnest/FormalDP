@@ -14,7 +14,7 @@ theorem additiveProfile_noise_noAtoms
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     {κ : ℝ} (K : ProfileKernel κ ℝ ℝ)
     (hK : ∀ x : ℝ, K.kernel x = μ.map (fun z : ℝ => x + z)) :
-    NoAtoms μ := by
+    NullSingletonClass μ := by
   have hcount : Set.Countable {w : ℝ | 0 < μ {w}} := by
     simpa only [id_eq, Set.setOf_eq_eq_singleton] using
       (Measure.countable_meas_level_set_pos (μ := μ) measurable_id)
@@ -40,7 +40,7 @@ theorem additiveProfile_noise_noAtoms
       (ENNReal.continuous_ofReal.comp
         ((dpProfileDelta_continuous κ).comp (continuous_const.dist continuous_id)))
   have hz : z ∈ {w : ℝ | μ {z} ≤ profileDefect κ (dist z w)} :=
-    closure_minimal hbound hclosed (hdense z)
+    closure_minimal (s := {w : ℝ | 0 < μ {w}}ᶜ) (t := {w : ℝ | μ {z} ≤ profileDefect κ (dist z w)}) (fun _ hw => hbound _ hw) hclosed (hdense z)
   apply le_antisymm _ bot_le
   simpa [profileDefect, dpProfileDelta] using hz
 
@@ -59,7 +59,7 @@ theorem Measure.symmetric_absTail_toReal_eq_two
     simpa [hpre] using hsym (Ioi t) measurableSet_Ioi
   have hset : {a : ℝ | t < |a|} = Ioi t ∪ Iio (-t) := by
     ext a
-    simp only [mem_setOf_eq, mem_union, mem_Ioi, mem_Iio]
+    simp only [mem_ofPred_eq, mem_union, mem_Ioi, mem_Iio]
     constructor
     · intro ha
       rcases lt_abs.mp ha with ha | ha
@@ -137,7 +137,7 @@ theorem additiveProfile_secondMoment_lower_bound_of_symmetric_full
       simpa [hpre] using hsym (Ioi t) measurableSet_Ioi
     have hset : {a : ℝ | t < |a|} = Ioi t ∪ Iio (-t) := by
       ext a
-      simp only [mem_setOf_eq, mem_union, mem_Ioi, mem_Iio]
+      simp only [mem_ofPred_eq, mem_union, mem_Ioi, mem_Iio]
       constructor
       · intro ha
         rcases lt_abs.mp ha with ha | ha
@@ -246,7 +246,7 @@ theorem additiveProfile_secondMoment_lower_bound_of_symmetric_full
     have hprod : Measurable (fun t : ℝ =>
         ENNReal.ofReal (2 * t) * ENNReal.ofReal
           (max 0 ((1 / 2 - dpProfileDelta κ t) / Real.exp (κ * t)))) := by
-      apply Measurable.mul
+      apply Measurable.fun_mul
       · exact (measurable_const.mul measurable_id).ennreal_ofReal
       · exact hb.ennreal_ofReal
     rw [← lintegral_const_mul (2 : ℝ≥0∞) hprod]

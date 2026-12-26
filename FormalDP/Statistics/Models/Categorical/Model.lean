@@ -200,7 +200,7 @@ theorem categoricalBaselineMatrix_covariance {d : ℕ} (π : Option (Fin d) → 
       simp only [Matrix.mul_apply, Matrix.transpose_apply, categoricalBaselineMatrix_none,
         neg_mul, one_mul, Finset.sum_neg_distrib, mul_neg, mul_one, neg_neg]
       simp_rw [hcol]
-      rw [← Finset.sum_mul, Matrix.sub_apply, Matrix.diagonal_apply, Matrix.vecMulVec_apply, if_pos rfl, hnone]
+      rw [← Finset.sum_mul, Matrix.sub_apply, Matrix.diagonal_apply, Matrix.vecMulVec_apply, ite_eq_left rfl, hnone]
       ring
 
 
@@ -326,20 +326,20 @@ theorem categoricalWeight_pos (q : CategoricalParameter d) (a : Option (Fin d)) 
 theorem categoricalPrecision_continuous :
     Continuous (fun q : CategoricalParameter d => categoricalPrecision q.val) := by
   unfold categoricalPrecision
-  apply Continuous.add
+  apply Continuous.fun_add
   · apply continuous_matrix
     intro i j
     by_cases hij : i = j
     · subst j
       simp only [Matrix.diagonal_apply_eq]
-      apply Continuous.inv₀
+      apply Continuous.fun_inv₀
       · fun_prop
       · intro q
         exact (q.property.1 i).ne'
     · simp only [Matrix.diagonal_apply_ne _ hij]
       exact continuous_const
-  · apply Continuous.smul _ continuous_const
-    apply Continuous.inv₀
+  · apply Continuous.fun_smul _ continuous_const
+    apply Continuous.fun_inv₀
     · fun_prop
     · intro q
       exact (sub_pos.mpr q.property.2).ne'

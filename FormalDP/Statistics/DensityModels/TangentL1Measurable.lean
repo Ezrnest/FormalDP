@@ -57,7 +57,7 @@ measurable for the σ-algebra inherited from the ambient `L¹` space. -/
 instance instMeasurableConstSMulTangentL1 :
     MeasurableConstSMul ℝ (TangentL1 μ) :=
   ⟨fun c => by
-    have hcoe : Measurable fun x : TangentL1 μ => (x : Lp ℝ 1 μ) := measurable_subtype_coe
+    have hcoe : Measurable fun x : TangentL1 μ => (x : Lp ℝ 1 μ) := measurable_subtypeVal
     have hsmul : Measurable fun x : TangentL1 μ => c • (x : Lp ℝ 1 μ) :=
       (continuous_const_smul c).measurable.comp hcoe
     exact hsmul.subtype_mk (h := fun x => Submodule.smul_mem _ c x.property)⟩

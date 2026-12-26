@@ -569,7 +569,7 @@ def DQMDensityModel.observedVectorScore {U : Set (E p)} (M : DQMDensityModel μ 
     {T : X → Y} (hT : Measurable T) (θ : U) :
     Score ((μ.withDensity (fun x => (M.density θ.val x : ENNReal))).map T) p := by
   letI : IsProbabilityMeasure ((μ.withDensity (fun x => (M.density θ.val x : ENNReal))).map T) :=
-    Measure.isProbabilityMeasure_map hT.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hT.aemeasurable).mpr inferInstance
   exact scoreFromCoordinates
     (fun i => observedDirectionalScore hT (M.sqrtDensityMap θ.val)
       (M.derivative θ (EuclideanSpace.basisFun (Fin p) ℝ i)))
@@ -583,7 +583,7 @@ theorem DQMDensityModel.observedVectorScore_apply {U : Set (E p)} (M : DQMDensit
       observedDirectionalScore hT (M.sqrtDensityMap θ.val)
         (M.derivative θ (EuclideanSpace.basisFun (Fin p) ℝ i)) y := by
   letI : IsProbabilityMeasure ((μ.withDensity (fun x => (M.density θ.val x : ENNReal))).map T) :=
-    Measure.isProbabilityMeasure_map hT.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hT.aemeasurable).mpr inferInstance
   apply scoreFromCoordinates_apply
 
 /-- Each reconstructed score coordinate recovers the output derivative in its basis direction. -/

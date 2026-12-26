@@ -90,7 +90,7 @@ theorem kernelScore_fisher_linearResidual (s : Score P p) (K : Kernel X Y)
       B.comp ((secondMoment f hf).comp B.adjoint) -
       B.comp ((secondMoment
         (fun z => (P ⊗ₘ K)[F | (inferInstance : MeasurableSpace Y).comap Prod.snd] z - F z)
-        (hF.condExp.sub hF)).comp B.adjoint) := by
+        ((hF.condExp (by norm_num)).sub hF)).comp B.adjoint) := by
   let F := fun z : X × Y => f z.1
   have hpres : MeasurePreserving (Prod.fst : X × Y → X) (P ⊗ₘ K) P :=
     ⟨measurable_fst, Measure.fst_compProd P K⟩
@@ -102,9 +102,9 @@ theorem kernelScore_fisher_linearResidual (s : Score P p) (K : Kernel X Y)
     selfAdjoint_eq_of_quadratic_eq (fisherInformation_selfAdjoint _)
       (fisherInformation_selfAdjoint _) (kernelScore_fisher_quadratic s K)
   have hc := secondMoment_congr_ae
-    ((jointScore s K).memLp.condExp (m := (inferInstance : MeasurableSpace Y).comap Prod.snd))
+    ((jointScore s K).memLp.condExp (m := (inferInstance : MeasurableSpace Y).comap Prod.snd) (by norm_num))
     ((hF.continuousLinearMap_comp B).condExp
-      (m := (inferInstance : MeasurableSpace Y).comap Prod.snd))
+      (m := (inferInstance : MeasurableSpace Y).comap Prod.snd) (by norm_num))
     (condExp_congr_ae (m := (inferInstance : MeasurableSpace Y).comap Prod.snd) hsJ)
   rw [ho, ← secondMoment_score]
   change secondMoment

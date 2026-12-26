@@ -89,7 +89,7 @@ class DependenciesTest(unittest.TestCase):
         self.rev = "a" * 40
         self.checkout = self.root / ".lake/packages/mathlib"
         self.checkout.mkdir(parents=True)
-        self.toolchain = "leanprover/lean4:v4.31.0\n"
+        self.toolchain = "leanprover/lean4:v4.37.1\n"
         (self.root / "lean-toolchain").write_text(self.toolchain)
         (self.checkout / "lean-toolchain").write_text(self.toolchain)
         self.config = (f'[[require]]\nname="mathlib"\n'

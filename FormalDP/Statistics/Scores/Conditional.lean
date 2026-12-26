@@ -29,7 +29,7 @@ variable {X : Type*} {m m₁ m₂ m₀ : MeasurableSpace X} {μ : Measure X}
 def conditionalScore (s : Score μ p) (hm : m ≤ m₀) :
     Score μ p where
   toFun := μ[s.toFun | m]
-  memLp := s.memLp.condExp
+  memLp := s.memLp.condExp (by norm_num)
   centered := (integral_condExp hm).trans s.centered
 
 theorem conditionalScore_stronglyMeasurable (s : Score μ p)
@@ -126,7 +126,7 @@ theorem observedScore_fisher_quadratic (s : Score μ p)
       ⟪h, fisherInformation (conditionalScore s hT.comap_le) h⟫ := by
   rw [fisherInformation_quadratic, fisherInformation_quadratic,
     integral_map hT.aemeasurable
-      (((observedScore_stronglyMeasurable s hT).inner stronglyMeasurable_const).pow 2).aestronglyMeasurable]
+      (((observedScore_stronglyMeasurable s hT).inner (𝕜 := ℝ) (stronglyMeasurable_const (b := h))).fun_pow 2).aestronglyMeasurable]
   apply integral_congr_ae
   exact Filter.Eventually.of_forall fun x => by
     exact congrArg (fun v : E p => ⟪v, h⟫ ^ 2) (congrFun (observedScore_comp s hT) x)
@@ -372,7 +372,7 @@ namespace FormalDP
 variable {X : Type*} {m : MeasurableSpace X} [mX : MeasurableSpace X] {P : Measure X} [IsProbabilityMeasure P] {p d : ℕ}
 theorem scoreOperator_condExp (s : Score P p) (hm : m ≤ mX)
     (hs : AEStronglyMeasurable[m] s.toFun P) {f : X → E d} (hf : MemLp f 2 P) :
-    scoreOperator s (P[f | m]) hf.condExp = scoreOperator s f hf := by
+    scoreOperator s (P[f | m]) (hf.condExp (by norm_num)) = scoreOperator s f hf := by
   ext1 h
   simp only [scoreOperator_apply]
   have hpull := condExp_smul_of_aestronglyMeasurable_left (hs.inner_const)

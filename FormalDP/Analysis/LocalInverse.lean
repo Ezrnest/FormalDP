@@ -42,14 +42,14 @@ theorem exists_measurable_compact_real_selection
   have hex (y : Y) : ∃ c : C, (y, c) ∈ R ∧
       ∀ d : C, (y, d) ∈ R → c.val ≤ d.val := by
     obtain ⟨c, hc, hm⟩ := (hclosed y).isCompact.exists_isMinOn
-      (hne y) continuous_subtype_val.continuousOn
+      (hne y) continuous_subtypeVal.continuousOn
     exact ⟨c, hc, fun d hd => hm hd⟩
   choose a ha hmin using hex
   have hm : Measurable (fun y => (a y).val) := by
     apply measurable_of_Iic
     intro r
     have hclosedR : IsClosed (R ∩ {z : Y × C | z.2.val ≤ r}) :=
-      hR.inter (isClosed_le (continuous_subtype_val.comp continuous_snd) continuous_const)
+      hR.inter (isClosed_le (continuous_subtypeVal.comp continuous_snd) continuous_const)
     have hp := isClosedMap_fst_of_compactSpace _ hclosedR
     have he : (fun y => (a y).val) ⁻¹' Iic r =
         Prod.fst '' (R ∩ {z : Y × C | z.2.val ≤ r}) := by
@@ -80,7 +80,7 @@ theorem exists_measurable_compact_selection
   have hsn (y : Y) : ∃ c : cantorSet, (y, c) ∈ S := by
     obtain ⟨k, hk⟩ := hne y
     obtain ⟨c, hc⟩ := hgs k
-    exact ⟨c, by simpa only [S, mem_setOf_eq, hc] using hk⟩
+    exact ⟨c, by simpa only [S, mem_ofPred_eq, hc] using hk⟩
   obtain ⟨a, ha, hmem⟩ := exists_measurable_compact_real_selection isCompact_cantorSet hs hsn
   exact ⟨g ∘ a, hg.measurable.comp ha, hmem⟩
 
@@ -242,8 +242,8 @@ theorem exists_lipschitz_extension {f : E p → E p} {s : Set (E p)} {K : ℝ≥
     (hf : LipschitzOnWith K f s) :
     ∃ (F : E p → E p) (L : ℝ≥0), LipschitzWith L F ∧ Set.EqOn f F s := by
   let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin p => ℝ)
-  obtain ⟨g, hg, he⟩ := (e.lipschitz.comp_lipschitzOnWith hf).extend_pi
-  refine ⟨fun x => e.symm (g x), _, e.symm.lipschitz.comp hg, ?_⟩
+  obtain ⟨g, hg, he⟩ := (e.toContinuousLinearMap.lipschitz.comp_lipschitzOnWith hf).extend_pi
+  refine ⟨fun x => e.symm (g x), _, e.symm.toContinuousLinearMap.lipschitz.comp hg, ?_⟩
   intro x hx
   change f x = e.symm (g x)
   rw [← he hx]
@@ -294,7 +294,7 @@ theorem localInverse_uniform_remainder {g F : E p → E p} {a : E p}
       _ ≤ ‖g θ - g a‖ + ‖z‖ := norm_add_le _ _
       _ < r := by linarith)
   have hbxy := hV (show (g θ + z, g θ) ∈ V ×ˢ V from ⟨hx, hy⟩)
-  simpa only [Set.mem_setOf_eq, hθleft, add_sub_cancel_left] using hbxy
+  simpa only [Set.mem_ofPred_eq, hθleft, add_sub_cancel_left] using hbxy
 
 /-- Global Lipschitz control bounds the remainder on the large-noise event. -/
 theorem localInverse_global_remainder {m : ℕ} {g : E m → E p} {F : E p → E m} {θ : E m}
@@ -401,7 +401,7 @@ theorem readout_properties : LipschitzWith c.lipschitzConstant c.readout ∧
     exact c.inverse_image_subset (c.ball_subset_domain (compactProjection_mem _ _ _ y))
   · intro θ hθ
     change c.inverse (compactProjection _ _ _ (g θ)) = θ
-    rw [compactProjection_eq_self _ _ _ (Metric.ball_subset_closedBall (c.image_inside_ball hθ))]
+    rw [compactProjection_eq_self (isCompact_closedBall c.center c.radius) ⟨c.center, Metric.mem_closedBall_self c.radius_pos.le⟩ (convex_closedBall c.center c.radius) (Metric.ball_subset_closedBall (c.image_inside_ball hθ))]
     exact c.left_inverse θ hθ
 /-- The literal projected inverse has the strict inverse derivative at every
 interior source point; projection is inactive on a neighborhood of the mean. -/
@@ -429,7 +429,7 @@ theorem readout_hasStrictFDerivAt {a : E p} (ha : a ∈ c.source)
   have hr : c.readout =ᶠ[𝓝 (g a)] c.inverse := by
     filter_upwards [Metric.isOpen_ball.mem_nhds (c.image_inside_ball hac)] with y hy
     change c.inverse (compactProjection _ _ _ y) = c.inverse y
-    rw [compactProjection_eq_self _ _ _ (Metric.ball_subset_closedBall hy)]
+    rw [compactProjection_eq_self (isCompact_closedBall c.center c.radius) ⟨c.center, Metric.mem_closedBall_self c.radius_pos.le⟩ (convex_closedBall c.center c.radius) (Metric.ball_subset_closedBall hy)]
   rw [← hBe]
   exact (hi.hasStrictFDerivAt' hB (by norm_num)).congr_of_eventuallyEq hr.symm
 
@@ -766,7 +766,7 @@ theorem exists_projection_radius (hg : ContinuousOn g (closure c.source)) : ∃ 
       by simpa only [dist_eq_norm,add_sub_cancel_left] using hz⟩
   refine ⟨hb,?_⟩
   change c.inverse (compactProjection _ _ _ _) = _
-  rw [compactProjection_eq_self _ _ _ (Metric.ball_subset_closedBall hb)]
+  rw [compactProjection_eq_self (isCompact_closedBall c.center c.radius) ⟨c.center, Metric.mem_closedBall_self c.radius_pos.le⟩ (convex_closedBall c.center c.radius) (Metric.ball_subset_closedBall hb)]
 
 /-- The actual target readout has one Taylor radius valid for every chart center.
 The derivative is evaluated at the moving mean, before projection. -/
@@ -815,7 +815,7 @@ theorem targetReadout_hasFDerivAt {ψ : E p → E m} {θ : E p}
   have he : c.targetReadout ψ =ᶠ[𝓝 (g θ)] ψ ∘ c.inverse := by
     filter_upwards [Metric.isOpen_ball.mem_nhds (c.image_inside_ball hθ)] with y hy
     change ψ (c.inverse (compactProjection _ _ _ y)) = ψ (c.inverse y)
-    rw [compactProjection_eq_self _ _ _ (Metric.ball_subset_closedBall hy)]
+    rw [compactProjection_eq_self (isCompact_closedBall c.center c.radius) ⟨c.center, Metric.mem_closedBall_self c.radius_pos.le⟩ (convex_closedBall c.center c.radius) (Metric.ball_subset_closedBall hy)]
   exact (hψ'.comp (g θ) hD).congr_of_eventuallyEq he
 
 end FormalDP.ClosedBallInverseChart
@@ -836,7 +836,7 @@ theorem compact_linearFamily_lower_bound
   let S : Set (T × E p) := K ×ˢ Metric.sphere 0 1
   have hS : IsCompact S := hK.prod (isCompact_sphere 0 1)
   have hc : ContinuousOn (fun z : T × E p => ‖A z.1 z.2‖) S :=
-    ((hA.comp continuousOn_fst (fun _ hz => hz.1)).clm_apply continuousOn_snd).norm
+    ((hA.comp (s := S) continuousOn_fst (fun _ hz => hz.1)).clm_apply continuousOn_snd).norm
   have hunit {h : E p} (hh : h ≠ 0) : ‖h‖⁻¹ • h ∈ Metric.sphere (0 : E p) 1 := by
     simp only [Metric.mem_sphere, dist_zero_right, norm_smul,
       Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg h)), inv_mul_cancel₀ (norm_ne_zero_iff.mpr hh)]

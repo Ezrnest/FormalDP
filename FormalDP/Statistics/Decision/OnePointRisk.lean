@@ -141,7 +141,7 @@ theorem onePointSquaredLoss_le_liminf
   let F : OnePoint E →ᵇ ℝ≥0 := BoundedContinuousFunction.mkOfCompact
     ⟨fun z => ⟨onePointSquaredLossCap target k z,
       onePointSquaredLossCap_nonneg target (Nat.cast_nonneg k) z⟩,
-      (continuous_onePointSquaredLossCap target k).subtype_mk _⟩
+      (continuous_onePointSquaredLossCap target k).nonnegMk _⟩
   have hcap := ProbabilityMeasure.tendsto_iff_forall_lintegral_tendsto.mp hP F
   have heq (z : OnePoint E) : (F z : ℝ≥0∞) =
       ENNReal.ofReal (onePointSquaredLossCap target k z) := by
@@ -234,8 +234,8 @@ theorem onePointRestore_squaredRisk_le_liminf
         ∂(P n : Measure E)) atTop := by
   have hle := onePointMap_squaredLoss_le_liminf P Q hP target
   have hQ := ne_top_of_le_ne_top hfinite hle
-  refine ⟨onePointSquaredLoss_cemetery_eq_zero Q target hQ, ?_⟩
-  rw [onePointRestore_squaredRisk_eq Q target fallback hQ]
+  refine ⟨onePointSquaredLoss_cemetery_eq_zero (Q : Measure (OnePoint E)) target hQ, ?_⟩
+  rw [onePointRestore_squaredRisk_eq (Q : Measure (OnePoint E)) target fallback hQ]
   exact hle
 
 omit [ProperSpace E] in
@@ -265,7 +265,7 @@ theorem onePointRestore_squaredRisk_le_liminf_of_weak_tendsto
       ∂(Q : Measure (OnePoint E)).map (onePointRestore fallback)) ≤
       liminf (fun n => ∫⁻ x, ENNReal.ofReal (‖x - target‖ ^ 2)
         ∂(P n : Measure E)) atTop :=
-  (onePointRestore_squaredRisk_le Q target fallback).trans
+  (onePointRestore_squaredRisk_le (Q : Measure (OnePoint E)) target fallback).trans
     (onePointMap_squaredLoss_le_liminf P Q hP target)
 
 omit [ProperSpace E] in
@@ -278,7 +278,7 @@ theorem onePointRestore_tendsto_of_cemetery_eq_zero
     (P : ℕ → ProbabilityMeasure E) (Q : ProbabilityMeasure (OnePoint E))
     (hP : Tendsto (fun n => onePointMap (P n)) atTop (𝓝 Q))
     (fallback : E) (hzero : (Q : Measure (OnePoint E)) {OnePoint.infty} = 0) :
-    Tendsto P atTop (𝓝 (Q.map (measurable_onePointRestore fallback).aemeasurable)) := by
+    Tendsto P atTop (𝓝 (Q.map (onePointRestore fallback))) := by
   apply tendsto_of_forall_isOpen_le_liminf'
   intro G hG
   have hGc : IsOpen (((↑) : E → OnePoint E) '' G) := OnePoint.isOpen_image_coe.mpr hG
@@ -291,16 +291,15 @@ theorem onePointRestore_tendsto_of_cemetery_eq_zero
     induction z using OnePoint.rec with
     | infty => exact (hz rfl).elim
     | coe x =>
-      apply propext
       change x ∈ G ↔ ∃ y, y ∈ G ∧ (y : OnePoint E) = (x : OnePoint E)
       constructor
       · intro hx; exact ⟨x, hx, rfl⟩
       · rintro ⟨y, hy, he⟩
         exact (OnePoint.coe_injective he) ▸ hy
-  have hmap : ((Q.map (measurable_onePointRestore fallback).aemeasurable :
+  have hmap : ((Q.map (onePointRestore fallback) :
       ProbabilityMeasure E) : Measure E) G =
       (Q : Measure (OnePoint E)) (((↑) : E → OnePoint E) '' G) := by
-    rw [ProbabilityMeasure.map_apply' _ _ hG.measurableSet]
+    rw [ProbabilityMeasure.map_apply' _ (measurable_onePointRestore fallback).aemeasurable hG.measurableSet]
     exact measure_congr heq
   rw [hmap]
   convert hlim using 1
@@ -395,7 +394,7 @@ theorem movingSquaredRisk_target_perturbation
           ∫⁻ z, ENNReal.ofReal (‖z - s‖ ^ 2) ∂(P : Measure E) +
           ENNReal.ofReal ((1 + ε⁻¹) * δ ^ 2) := by
       rw [lintegral_add_left
-        (measurable_const.mul (measurable_movingSquaredLoss s))]
+        (measurable_const.fun_mul (measurable_movingSquaredLoss s))]
       rw [lintegral_const_mul _ (measurable_movingSquaredLoss s)]
       rw [lintegral_const]
       simp [isProbabilityMeasure_iff.mp inferInstance]
@@ -515,7 +514,7 @@ theorem onePointRestore_squaredRisk_le_liminf_moving_target
     (∫⁻ x, ENNReal.ofReal (‖x - target₀‖ ^ 2)
       ∂(Q : Measure (OnePoint E)).map (onePointRestore fallback)) ≤
       liminf (fun n => movingSquaredRisk (P n) (target n)) atTop := by
-  exact (onePointRestore_squaredRisk_le Q target₀ fallback).trans
+  exact (onePointRestore_squaredRisk_le (Q : Measure (OnePoint E)) target₀ fallback).trans
     (onePointSquaredLoss_le_liminf_moving_target P Q hP target target₀ htarget)
 
 end FormalDP
@@ -532,8 +531,8 @@ homeomorphism. -/
 theorem weighted_onePointMap_map_linearEquiv
     (P : ProbabilityMeasure (E d)) (B : E d ≃L[ℝ] E d)
     (hB : Continuous (OnePoint.map (B : E d → E d))) :
-    onePointMap (P.map B.continuous.measurable.aemeasurable) =
-      (onePointMap P).map hB.measurable.aemeasurable := by
+    onePointMap (P.map (B : E d → E d)) =
+      (onePointMap P).map (OnePoint.map (B : E d → E d)) := by
   apply Subtype.ext
   change Measure.map ((↑) : E d → OnePoint (E d))
       (Measure.map (B : E d → E d) (P : Measure (E d))) =
@@ -549,7 +548,7 @@ theorem weighted_movingSquaredRisk_map_linearEquiv
     (P : ProbabilityMeasure (E d)) (B : E d ≃L[ℝ] E d)
     (W : E d →L[ℝ] E d) (hBquad : ∀ x, ‖B x‖ ^ 2 = ⟪x, W x⟫)
     (target : E d) :
-    movingSquaredRisk (P.map B.continuous.measurable.aemeasurable) (B target) =
+    movingSquaredRisk (P.map (B : E d → E d)) (B target) =
       ∫⁻ z, quadraticLoss W target z ∂(P : Measure (E d)) := by
   unfold movingSquaredRisk quadraticLoss
   change (∫⁻ z, ENNReal.ofReal (‖z - B target‖ ^ 2)
@@ -570,7 +569,7 @@ theorem quadraticLoss_integral_sqrt_target_perturbation
         quadraticLoss W t s ^ (1 / 2 : ℝ) := by
   obtain ⟨B, hB⟩ := positiveDefinite_exists_linearEquiv_norm_sq hW
   have h := movingSquaredRisk_sqrt_target_perturbation
-    (P.map B.continuous.measurable.aemeasurable) (B s) (B t)
+    (P.map (B : E d → E d)) (B s) (B t)
   rw [weighted_movingSquaredRisk_map_linearEquiv P B W hB t,
     weighted_movingSquaredRisk_map_linearEquiv P B W hB s, ← map_sub] at h
   have he : quadraticLoss W t s ^ (1 / 2 : ℝ) = ENNReal.ofReal ‖B (s - t)‖ := by
@@ -617,10 +616,10 @@ theorem weighted_onePointRestore_risk_map_linearEquiv
     (W : E d →L[ℝ] E d) (hBquad : ∀ x, ‖B x‖ ^ 2 = ⟪x, W x⟫)
     (target fallback : E d) :
     (∫⁻ x, ENNReal.ofReal (‖x - B target‖ ^ 2)
-      ∂((Q.map hB.measurable.aemeasurable : ProbabilityMeasure (OnePoint (E d))) :
+      ∂((Q.map (OnePoint.map (B : E d → E d)) : ProbabilityMeasure (OnePoint (E d))) :
         Measure (OnePoint (E d))).map (onePointRestore (B fallback))) =
       ∫⁻ x, quadraticLoss W target x ∂
-        ((Q.map (measurable_onePointRestore fallback).aemeasurable :
+        ((Q.map (onePointRestore fallback) :
           ProbabilityMeasure (E d)) : Measure (E d)) := by
   have hrestore (z : OnePoint (E d)) :
       onePointRestore (B fallback) (OnePoint.map (B : E d → E d) z) =
@@ -675,25 +674,25 @@ theorem onePointMap_cemetery_eq_zero_of_quadraticRisk_liminf_ne_top
     rw [hm] at ht
     exact ht
   have hweak0 : Tendsto
-      (fun n => (onePointMap (P n)).map hB.measurable.aemeasurable)
-      atTop (𝓝 (Q.map hB.measurable.aemeasurable)) :=
+      (fun n => (onePointMap (P n)).map (OnePoint.map (B : E d → E d)))
+      atTop (𝓝 (Q.map (OnePoint.map (B : E d → E d)))) :=
     ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous
       (fun n => onePointMap (P n)) Q hP hB
   have hweak : Tendsto
-      (fun n => onePointMap ((P n).map B.continuous.measurable.aemeasurable))
-      atTop (𝓝 (Q.map hB.measurable.aemeasurable)) := by
+      (fun n => onePointMap ((P n).map (B : E d → E d)))
+      atTop (𝓝 (Q.map (OnePoint.map (B : E d → E d)))) := by
     simpa only [weighted_onePointMap_map_linearEquiv (B := B) (hB := hB)] using hweak0
   have htargetB : Tendsto (fun n => B (target n)) atTop (𝓝 (B target₀)) := by
     exact B.continuous.continuousAt.tendsto.comp htarget
   have hLSC := onePointSquaredLoss_le_liminf_moving_target
-    (fun n => (P n).map B.continuous.measurable.aemeasurable)
-    (Q.map hB.measurable.aemeasurable) hweak
+    (fun n => (P n).map (B : E d → E d))
+    (Q.map (OnePoint.map (B : E d → E d))) hweak
     (fun n => B (target n)) (B target₀) htargetB
   simp only [weighted_movingSquaredRisk_map_linearEquiv _ B W hBquad] at hLSC
   have hz := onePointSquaredLoss_cemetery_eq_zero
-    (Q.map hB.measurable.aemeasurable) (B target₀)
+    (Q.map (OnePoint.map (B : E d → E d)) : Measure (OnePoint (E d))) (B target₀)
     (ne_top_of_le_ne_top hfinite hLSC)
-  rw [ProbabilityMeasure.map_apply' _ _ (measurableSet_singleton _)] at hz
+  rw [ProbabilityMeasure.map_apply' _ hB.measurable.aemeasurable (measurableSet_singleton _)] at hz
   have hpre : (OnePoint.map (B : E d → E d)) ⁻¹' {OnePoint.infty} =
       ({OnePoint.infty} : Set (OnePoint (E d))) := by
     ext z
@@ -724,24 +723,24 @@ theorem onePointRestore_quadraticRisk_le_liminf_moving_target
     rw [hm] at ht
     exact ht
   have hweak0 : Tendsto
-      (fun n => (onePointMap (P n)).map hB.measurable.aemeasurable)
-      atTop (𝓝 (Q.map hB.measurable.aemeasurable)) :=
+      (fun n => (onePointMap (P n)).map (OnePoint.map (B : E d → E d)))
+      atTop (𝓝 (Q.map (OnePoint.map (B : E d → E d)))) :=
     ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous
       (fun n => onePointMap (P n)) Q hP hB
   have hweak : Tendsto
-      (fun n => onePointMap ((P n).map B.continuous.measurable.aemeasurable))
-      atTop (𝓝 (Q.map hB.measurable.aemeasurable)) := by
+      (fun n => onePointMap ((P n).map (B : E d → E d)))
+      atTop (𝓝 (Q.map (OnePoint.map (B : E d → E d)))) := by
     simpa only [weighted_onePointMap_map_linearEquiv (B := B) (hB := hB)] using hweak0
   have htargetB : Tendsto (fun n => B (target n)) atTop (𝓝 (B target₀)) := by
     exact B.continuous.continuousAt.tendsto.comp htarget
   have hLSC := onePointRestore_squaredRisk_le_liminf_moving_target
-    (fun n => (P n).map B.continuous.measurable.aemeasurable)
-    (Q.map hB.measurable.aemeasurable) hweak
+    (fun n => (P n).map (B : E d → E d))
+    (Q.map (OnePoint.map (B : E d → E d))) hweak
     (fun n => B (target n)) (B target₀) (B fallback) htargetB
   have hleft := weighted_onePointRestore_risk_map_linearEquiv
     Q B hB W hBquad target₀ fallback
   have hright : ∀ n,
-      movingSquaredRisk ((P n).map B.continuous.measurable.aemeasurable)
+      movingSquaredRisk ((P n).map (B : E d → E d))
           (B (target n)) =
         ∫⁻ x, quadraticLoss W (target n) x ∂(P n : Measure (E d)) := by
     intro n
@@ -752,11 +751,11 @@ theorem onePointRestore_quadraticRisk_le_liminf_moving_target
         ((Q : Measure (OnePoint (E d))).map
           (onePointRestore fallback))) =
       ∫⁻ x, ENNReal.ofReal (‖x - B target₀‖ ^ 2) ∂
-        (((Q.map hB.measurable.aemeasurable : ProbabilityMeasure (OnePoint (E d))) :
+        (((Q.map (OnePoint.map (B : E d → E d)) : ProbabilityMeasure (OnePoint (E d))) :
           Measure (OnePoint (E d))).map (onePointRestore (B fallback))) :=
       hleft.symm
     _ ≤ liminf (fun n => movingSquaredRisk
-        ((P n).map B.continuous.measurable.aemeasurable) (B (target n))) atTop := hLSC
+        ((P n).map (B : E d → E d)) (B (target n))) atTop := hLSC
     _ = liminf (fun n => ∫⁻ x, quadraticLoss W (target n) x
         ∂(P n : Measure (E d))) atTop := by
       apply liminf_congr

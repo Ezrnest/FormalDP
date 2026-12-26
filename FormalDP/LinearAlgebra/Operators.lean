@@ -257,7 +257,7 @@ theorem operatorMatrix_posDef_iff (J : E p →L[ℝ] E p) :
 theorem positiveSemidefinite_quadratic_zero_iff {J : E p →L[ℝ] E p}
     (hJ : PositiveSemidefinite J) (h : E p) : ⟪h, J h⟫ = 0 ↔ J h = 0 := by
   have heq := ((operatorMatrix_posSemidef_iff J).mpr hJ).dotProduct_mulVec_zero_iff
-    (WithLp.ofLp h)
+    (x := WithLp.ofLp h)
   rw [operatorMatrix_quadratic, operatorMatrix_mulVec] at heq
   simpa only [WithLp.ofLp_eq_zero] using heq
 

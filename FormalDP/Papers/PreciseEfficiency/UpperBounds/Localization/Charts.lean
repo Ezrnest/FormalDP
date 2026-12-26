@@ -180,7 +180,7 @@ theorem exists_uniform_projection_radius : ∃ δ > 0,
     simpa only [dist_eq_norm, add_sub_cancel_left] using hz
   refine ⟨hb, ?_⟩
   change c.geometry.inverse (compactProjection _ _ _ _) = _
-  rw [compactProjection_eq_self _ _ _ (Metric.ball_subset_closedBall hb)]
+  rw [compactProjection_eq_self (isCompact_closedBall c.geometry.center c.geometry.radius) ⟨c.geometry.center, Metric.mem_closedBall_self c.geometry.radius_pos.le⟩ (convex_closedBall c.geometry.center c.geometry.radius) (Metric.ball_subset_closedBall hb)]
 
 /-- At every source-closure point, the C¹ inverse has exactly the inverse score
 matrix as derivative. Right inversion on the image neighborhood handles boundary
@@ -227,7 +227,7 @@ theorem readout_hasFDerivAt (θ : U) (hθ : θ.val ∈ closure c.geometry.source
   have he : c.geometry.inverse =ᶠ[𝓝 (M.statisticMeanMap c.statistic θ.val)] c.geometry.readout := by
     filter_upwards [Metric.isOpen_ball.mem_nhds (c.geometry.image_inside_ball hθ)] with y hy
     change c.geometry.inverse y = c.geometry.inverse (compactProjection _ _ _ y)
-    rw [compactProjection_eq_self _ _ _ (Metric.ball_subset_closedBall hy)]
+    rw [compactProjection_eq_self (isCompact_closedBall c.geometry.center c.geometry.radius) ⟨c.geometry.center, Metric.mem_closedBall_self c.geometry.radius_pos.le⟩ (convex_closedBall c.geometry.center c.geometry.radius) (Metric.ball_subset_closedBall hy)]
   exact (c.inverse_hasFDerivAt θ hθ).congr_of_eventuallyEq he.symm
 
 /-- The displayed real supremum in `eq:unified-compact-chart-bound`. The chart
@@ -280,9 +280,9 @@ def chartEligible (V : Set (E p)) (R : ℝ) (t : K) : Prop :=
 theorem isClosed_chartEligible (V : Set (E p)) (R : ℝ) :
     IsClosed {t : K | chartEligible V R t} := by
   unfold chartEligible
-  simp only [setOf_forall]
+  simp only [ofPred_forall]
   exact isClosed_iInter fun θ => isClosed_le continuous_const
-    (continuous_const.dist continuous_subtype_val)
+    (continuous_const.dist continuous_subtypeVal)
 
 /-- A measurable least eligible index; the eligibility sets may overlap. -/
 theorem exists_measurable_first_chart (V : Fin J → Set (E p)) (R : ℝ)
@@ -460,7 +460,7 @@ theorem exists_private_localization_of_identifier
   obtain ⟨f, hf, hmin⟩ := exists_measurable_closest_mean
     (fun θ : K => ∫ x, Φ.toFun x ∂P θ.val) hc.restrict
   let F : E d → E p := fun y => (f y).val
-  have hF : Measurable F := measurable_subtype_coe.comp hf
+  have hF : Measurable F := measurable_subtypeVal.comp hf
   have hFK (y) : F y ∈ K := (f y).property
   have hopt (y) (θ) (hθ : θ ∈ K) :
       dist y (∫ x, Φ.toFun x ∂P (F y)) ≤ dist y (∫ x, Φ.toFun x ∂P θ) := hmin y ⟨θ, hθ⟩

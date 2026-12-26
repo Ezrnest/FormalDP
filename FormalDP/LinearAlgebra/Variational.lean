@@ -291,7 +291,7 @@ theorem positiveSemidefinite_isClosed :
   have ha : IsClosed {J : E p →L[ℝ] E p | J.adjoint = J} :=
     isClosed_eq ContinuousLinearMap.adjoint.continuous continuous_id
   have hq : IsClosed {J : E p →L[ℝ] E p | ∀ h, 0 ≤ ⟪h, J h⟫} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     apply isClosed_iInter
     intro h
     exact isClosed_le continuous_const (continuous_const.inner (by fun_prop))
@@ -304,7 +304,7 @@ theorem matrix_posSemidef_isClosed :
   have heq : {J : Matrix (Fin p) (Fin p) ℝ | J.PosSemidef} =
       (operatorMatrix p).symm ⁻¹' {A | PositiveSemidefinite A} := by
     ext J
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, ← operatorMatrix_posSemidef_iff,
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, ← operatorMatrix_posSemidef_iff,
       ContinuousLinearEquiv.apply_symm_apply]
   rw [heq]
   exact hc

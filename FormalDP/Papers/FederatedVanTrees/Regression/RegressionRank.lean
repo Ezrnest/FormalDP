@@ -43,15 +43,15 @@ private theorem regSeed_map (θ : E p) :
     fun_prop
   let A (i : ι) (z : Dataset Row (n i)) : Dataset Row (n i) := fun j => regLine θ (z j)
   have hA (i : ι) : Measurable (A i) :=
-    measurable_pi_lambda _ fun j => hl.comp (measurable_pi_apply j)
+    Measurable.of_eval fun j => hl.comp (measurable_pi_apply j)
   haveI hp (i : ι) : IsProbabilityMeasure ((Measure.pi (Q i)).map (A i)) :=
-    Measure.isProbabilityMeasure_map (hA i).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (hA i).aemeasurable).mpr inferInstance
   refine (Measure.pi_map_pi (μ := fun i => Measure.pi (Q i)) (f := A)
     (fun i => (hA i).aemeasurable)).trans ?_
   apply congrArg Measure.pi
   funext i
   haveI hp' (j : Fin (n i)) : IsProbabilityMeasure ((Q i j).map (regLine θ)) :=
-    Measure.isProbabilityMeasure_map hl.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hl.aemeasurable).mpr inferInstance
   refine (Measure.pi_map_pi (μ := Q i) (f := fun _ => regLine θ)
     (fun _ => hl.aemeasurable)).trans ?_
   exact congrArg Measure.pi (funext fun j => (gaussianRegressionLaw_eq_map (hσ i) (P i j) θ).symm)
@@ -162,7 +162,7 @@ theorem double_dimension {N : ℕ} (hN : 3 ≤ N) :
     homogeneous (2*N) 1 (2*N) 1 N 1 = 6 := by
   have h : (3:ℝ) ≤ N := by exact_mod_cast hN
   have hn : (0:ℝ) < N := by linarith
-  rw [homogeneous,if_pos ⟨by decide,by omega,one_pos⟩]
+  rw [homogeneous,ite_eq_left ⟨by decide,by omega,one_pos⟩]
   push_cast
   rw [show 1 * (2 * (N:ℝ) / (1 * N) + (2 * N)^2 / (1 * 1 * (N:ℝ)^2)) = 6 by
     field_simp; ring]

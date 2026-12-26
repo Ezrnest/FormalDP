@@ -58,7 +58,7 @@ theorem exists_common_actual_tangent_profile_kernel_along
                 M₀.localLineLaw_isProbability h
                   (dpTau n (ε n) (δ n))⁻¹⟩)
             (fun n => (M n).postprocess (f n) (hf n)) h (v (u n))) atTop
-          (𝓝 (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), inferInstance⟩ :
+          (𝓝 (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), K.markov.isProbabilityMeasure _⟩ :
             ProbabilityMeasure Z))) := by
   let τ : ℕ → ℝ := fun n => dpTau n (ε n) (δ n)
   let Mc : ∀ n, Mechanism X Z n := fun n =>
@@ -162,7 +162,7 @@ theorem exists_common_actual_tangent_profile_kernel_along
       rw [← hcoord d]
       have hlim := M₀.probabilityTV_tangentLaw_scaled_tendsto_coordinate_dist
         h (g d) (B d) τ (hB d) (hbound d) (hg d) (hgi d) (hmean d) hτ
-      simpa [P, Q, τ, CentralL1DensityModel.localLineLaw, CentralL1DensityModel.centerLaw, hcoord d] using hlim
+      exact hlim
     have hlim := probabilityTV_iid_postprocessed_output_limsup_le_profileOmega
       (P h) (Q d) M f hf hM hε hδ hτ hκ hκ0 hκ1 hdlim
     simpa [ν, μD, Mc, actualIidOutputLaw] using hlim
@@ -226,7 +226,7 @@ theorem exists_common_actual_tangent_profile_kernel_onePoint_along
                 M₀.localLineLaw_isProbability h
                   (dpTau n (ε n) (δ n))⁻¹⟩)
             M h (v (u n)))) atTop
-          (𝓝 (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), inferInstance⟩ :
+          (𝓝 (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), K.markov.isProbabilityMeasure _⟩ :
             ProbabilityMeasure (OnePoint (Fin d → ℝ))))) := by
   let m : MetricSpace (OnePoint (Fin d → ℝ)) :=
     TopologicalSpace.metrizableSpaceMetric (OnePoint (Fin d → ℝ))
@@ -333,7 +333,7 @@ theorem exists_common_actual_tangent_profile_kernel_along_of_centralL1
                 M₀.localLineLaw_isProbability h
                   (dpTau n (ε n) (δ n))⁻¹⟩)
             (fun n => (M n).postprocess (f n) (hf n)) h (v (u n))) atTop
-          (𝓝 (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), inferInstance⟩ :
+          (𝓝 (⟨K.kernel (M₀.scoreHalfTangentCoordinate h), K.markov.isProbabilityMeasure _⟩ :
             ProbabilityMeasure Z)) := by
   obtain ⟨D, hD, hDense, hrep⟩ :=
     exists_countable_dense_actual_half_centered (μ := M₀.centerLaw)

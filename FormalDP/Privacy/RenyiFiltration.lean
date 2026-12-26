@@ -99,8 +99,8 @@ theorem absCont_of_renyiMoment_maps {C : ℝ≥0∞} (hC : C ≠ ∞)
     (ENNReal.rpow_ne_top_of_nonneg (one_div_nonneg.mpr ha.le) hC) hr
   intro i s hs
   obtain ⟨t,ht,rfl⟩ := MeasurableSpace.measurableSet_comap.mp hs
-  haveI : IsProbabilityMeasure (P.map (f i)) := Measure.isProbabilityMeasure_map (hf i).aemeasurable
-  haveI : IsProbabilityMeasure (Q.map (f i)) := Measure.isProbabilityMeasure_map (hf i).aemeasurable
+  haveI : IsProbabilityMeasure (P.map (f i)) := inferInstance
+  haveI : IsProbabilityMeasure (Q.map (f i)) := inferInstance
   rw [← Measure.map_apply (hf i) ht, ← Measure.map_apply (hf i) ht]
   exact renyiMoment_event_le a _ _ hC (h i) t
 
@@ -127,8 +127,8 @@ theorem renyiMoment_eq_iSup_maps :
     have hc : Measurable (Q[g | F i]) := stronglyMeasurable_condExp.measurable.mono (F.le i) le_rfl
     exact (hc.pow_const (a : ℝ)).ennreal_ofReal
   have hb (i : ℕ) : ∫⁻ x, u i x ∂Q ≤ C := by
-    haveI : IsProbabilityMeasure (P.map (f i)) := Measure.isProbabilityMeasure_map (hf i).aemeasurable
-    haveI : IsProbabilityMeasure (Q.map (f i)) := Measure.isProbabilityMeasure_map (hf i).aemeasurable
+    haveI : IsProbabilityMeasure (P.map (f i)) := inferInstance
+    haveI : IsProbabilityMeasure (Q.map (f i)) := inferInstance
     apply le_trans _ (hU i)
     rw [renyiMoment_of_ac _ _ _ (hac.map (hf i)), lintegral_rnDeriv_rpow_eq,
       lintegral_map (by fun_prop) (hf i)]
@@ -149,8 +149,8 @@ theorem renyiMoment_eq_iSup_maps :
 theorem renyiDivergence_le_iff_maps (b : ℝ) :
     renyiDivergence a P Q ≤ (b : EReal) ↔
       ∀ i, renyiDivergence a (P.map (f i)) (Q.map (f i)) ≤ (b : EReal) := by
-  haveI (i : ℕ) : IsProbabilityMeasure (P.map (f i)) := Measure.isProbabilityMeasure_map (hf i).aemeasurable
-  haveI (i : ℕ) : IsProbabilityMeasure (Q.map (f i)) := Measure.isProbabilityMeasure_map (hf i).aemeasurable
+  haveI (i : ℕ) : IsProbabilityMeasure (P.map (f i)) := inferInstance
+  haveI (i : ℕ) : IsProbabilityMeasure (Q.map (f i)) := inferInstance
   simp_rw [renyiDivergence_le_iff_moment]
   rw [renyiMoment_eq_iSup_maps a P Q f hf hmono hgen, iSup_le_iff]
 
@@ -159,8 +159,8 @@ theorem renyiDivergence_eq_iSup_maps :
     renyiDivergence a P Q = ⨆ i, renyiDivergence a (P.map (f i)) (Q.map (f i)) := by
   let g := fun i => renyiDivergence a (P.map (f i)) (Q.map (f i))
   refine le_antisymm ?_ (iSup_le fun i => renyiDivergence_map_le a P Q (f i) (hf i))
-  haveI : IsProbabilityMeasure (P.map (f 0)) := Measure.isProbabilityMeasure_map (hf 0).aemeasurable
-  haveI : IsProbabilityMeasure (Q.map (f 0)) := Measure.isProbabilityMeasure_map (hf 0).aemeasurable
+  haveI : IsProbabilityMeasure (P.map (f 0)) := inferInstance
+  haveI : IsProbabilityMeasure (Q.map (f 0)) := inferInstance
   have hn : (0 : EReal) ≤ ⨆ i, g i :=
     (renyiDivergence_nonneg a _ _).trans (le_iSup g 0)
   change _ ≤ ⨆ i, g i

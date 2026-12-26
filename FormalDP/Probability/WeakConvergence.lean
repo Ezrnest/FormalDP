@@ -181,11 +181,10 @@ omit [OpensMeasurableSpace H] in
 /-- The triangle inequality permits a moving Gaussian target in diagonal limits. -/
 theorem boundedLipschitzDist_triangle (P Q R : ProbabilityMeasure H) :
     boundedLipschitzDist P R ≤ boundedLipschitzDist P Q + boundedLipschitzDist Q R := by
-  apply ciSup_le
-  intro f
-  exact (abs_sub_le (∫ x, f.val x ∂P) (∫ x, f.val x ∂Q) (∫ x, f.val x ∂R)).trans
-    (add_le_add (unitBoundedLipschitz_integral_le_dist P Q f)
-      (unitBoundedLipschitz_integral_le_dist Q R f))
+  have triangle {a b c s t : ℝ} (ha : |a - b| ≤ s) (hb : |b - c| ≤ t) : |a - c| ≤ s + t :=
+    (abs_sub_le a b c).trans (add_le_add ha hb)
+  exact ciSup_le fun f => triangle (unitBoundedLipschitz_integral_le_dist P Q f)
+    (unitBoundedLipschitz_integral_le_dist Q R f)
 
 omit [OpensMeasurableSpace H] in
 theorem boundedLipschitzDist_comm (P Q : ProbabilityMeasure H) :
@@ -264,29 +263,30 @@ theorem probabilityLaw_tendsto_of_meanSquare
     (f g : ℕ → Ω → H) (hf : ∀ n, Measurable (f n)) (hg : ∀ n, Measurable (g n))
     (hd : ∀ n, MemLp (fun x => f n x - g n x) 2 (ν n))
     (P : ProbabilityMeasure H)
-    (hlim : Tendsto (β := ProbabilityMeasure H) (fun n => (⟨(ν n).map (g n), Measure.isProbabilityMeasure_map (hg n).aemeasurable⟩ :
+    (hlim : Tendsto (β := ProbabilityMeasure H) (fun n => (⟨(ν n).map (g n), inferInstance⟩ :
       ProbabilityMeasure H)) atTop (𝓝 P))
     (hrem : Tendsto (fun n => ∫ x, ‖f n x - g n x‖^2 ∂ν n) atTop (𝓝 0)) :
-    Tendsto (β := ProbabilityMeasure H) (fun n => (⟨(ν n).map (f n), Measure.isProbabilityMeasure_map (hf n).aemeasurable⟩ :
+    Tendsto (β := ProbabilityMeasure H) (fun n => (⟨(ν n).map (f n), inferInstance⟩ :
       ProbabilityMeasure H)) atTop (𝓝 P) := by
-  apply tendsto_iff_forall_lipschitz_integral_tendsto.mpr
+  let law (k : ℕ → Ω → H) (n : ℕ) : ProbabilityMeasure H := ⟨(ν n).map (k n), inferInstance⟩
+  refine (tendsto_iff_forall_lipschitz_integral_tendsto (μs := law f) (μ := P)).mpr ?_
   intro F hbounded hlip
   obtain ⟨L, hL⟩ := hlip
   let G : H →ᵇ ℝ := { toFun := F, continuous_toFun := hL.continuous, map_bounded' := hbounded }
-  have ht := tendsto_iff_forall_lipschitz_integral_tendsto.mp hlim F hbounded ⟨L, hL⟩
-  change Tendsto (fun n => ∫ x, F x ∂(ν n).map (f n)) atTop (𝓝 (∫ x, F x ∂P))
-  change Tendsto (fun n => ∫ x, F x ∂(ν n).map (g n)) atTop (𝓝 (∫ x, F x ∂P)) at ht
-  have herr : Tendsto (fun n => (∫ x, F (f n x) ∂ν n) - (∫ x, F (g n x) ∂ν n)) atTop (𝓝 0) := by
-    apply squeeze_zero_norm
-    · intro n
-      exact lipschitz_integral_sub_le_meanSquare (ν n) (f n) (g n) (hf n) (hg n) (hd n) G hL
-    · simpa using hrem.sqrt.const_mul (L : ℝ)
-  have he (n : ℕ) : (∫ x, F x ∂(ν n).map (g n)) = ∫ x, F (g n x) ∂ν n :=
-    integral_map (hg n).aemeasurable hL.continuous.aestronglyMeasurable
-  have he' (n : ℕ) : (∫ x, F x ∂(ν n).map (f n)) = ∫ x, F (f n x) ∂ν n :=
-    integral_map (hf n).aemeasurable hL.continuous.aestronglyMeasurable
-  simp only [he] at ht
-  simpa only [he', sub_add_cancel, zero_add] using herr.add ht
+  have ht := (tendsto_iff_forall_lipschitz_integral_tendsto (μs := law g) (μ := P)).mp
+    hlim F hbounded ⟨L, hL⟩
+  have stable {u v : ℕ → ℝ} {a : ℝ} (hv : Tendsto v atTop (𝓝 a))
+      (hdiff : Tendsto (fun n => u n - v n) atTop (𝓝 0)) : Tendsto u atTop (𝓝 a) := by
+    simpa only [sub_add_cancel, zero_add] using hdiff.add hv
+  refine stable ht ?_
+  have hmap (k : ℕ → Ω → H) (hk : ∀ n, Measurable (k n)) (n : ℕ) :
+      (∫ x, F x ∂(law k n)) = ∫ x, F (k n x) ∂ν n :=
+    integral_map (hk n).aemeasurable hL.continuous.aestronglyMeasurable
+  have hb := hrem.sqrt.const_mul (L : ℝ)
+  rw [Real.sqrt_zero, mul_zero] at hb
+  refine squeeze_zero_norm (fun n => ?_) hb
+  rw [hmap f hf n, hmap g hg n]
+  exact lipschitz_integral_sub_le_meanSquare (ν n) (f n) (g n) (hf n) (hg n) (hd n) G hL
 end FormalDP
 end
 

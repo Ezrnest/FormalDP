@@ -51,11 +51,11 @@ theorem binomialDPQueryBound_eq_optimal {lam v : ℝ} (hl : 0 ≤ lam) (hv : 0 <
   have hden : 1+lam ≠ 0 := by positivity
   dsimp only
   by_cases h : lam ≤ 8*v
-  · rw [binomialDPOptimalQueryScale_low hl hv h, binomialDPQueryBound, if_pos h]
+  · rw [binomialDPOptimalQueryScale_low hl hv h, binomialDPQueryBound, ite_eq_left h]
     field_simp
     ring
   · rw [binomialDPOptimalQueryScale_high hl hv (le_of_not_ge h),
-      binomialDPQueryBound, if_neg h]
+      binomialDPQueryBound, ite_eq_right h]
     have h1 : lam+4*v ≠ 0 := by positivity
     have h2 : 2*lam+8*v ≠ 0 := by positivity
     field_simp
@@ -74,7 +74,7 @@ theorem binomialDPQueryBound_le {lam v a m d : ℝ}
     nlinarith [sq_abs a]
   have hda' := mul_le_mul_of_nonneg_left hda hv.le
   by_cases hlv : lam ≤ 8*v
-  · rw [binomialDPQueryBound, if_pos hlv]
+  · rw [binomialDPQueryBound, ite_eq_left hlv]
     have he : (lam+4*v)/(9*(1+lam)) = ((lam+4*v)/9)/(1+lam) := by rw [div_div]
     rw [he]
     apply (div_le_div_iff_of_pos_right hden).mpr
@@ -87,7 +87,7 @@ theorem binomialDPQueryBound_le {lam v a m d : ℝ}
     · have hsq := mul_nonneg (by positivity : 0 ≤ lam+4*v) (sq_nonneg (a-1/3))
       have hlin := mul_nonneg (sub_nonneg.mpr hlv) (by linarith : 0 ≤ a-1/3)
       nlinarith
-  · rw [binomialDPQueryBound, if_neg hlv]
+  · rw [binomialDPQueryBound, ite_eq_right hlv]
     have hp : 0 < lam+4*v := by positivity
     have he : lam*(lam+16*v)/(12*(lam+4*v)*(1+lam)) =
         (lam*(lam+16*v)/(12*(lam+4*v)))/(1+lam) := by rw [div_div]
@@ -274,7 +274,7 @@ theorem binomialDPRawMechanism_fallback (a : ℝ) (ha : a ∈ Icc (1/3 : ℝ) (1
   apply Kernel.ext
   intro S
   unfold binomialDPRawMechanism dpFiniteBudgetAffineMeanMechanism dpFiniteBudgetMeanMechanism
-  rw [if_pos hz, Mechanism.postprocess_apply, Mechanism.deterministic_apply]
+  rw [ite_eq_left hz, Mechanism.postprocess_apply, Mechanism.deterministic_apply]
   simp [Mechanism.deterministic_apply]
 
 theorem binomialDPMechanism_fallback (a : ℝ) (ha : a ∈ Icc (1/3 : ℝ) (1/2))
@@ -351,7 +351,7 @@ theorem binomialDPQueryBound_high_gaps {lam v : ℝ} (hv : 0 < v) (h : 8*v < lam
   have hl : 0 < lam := by linarith
   have h1 : lam+4*v ≠ 0 := by positivity
   have h2 : 1+lam ≠ 0 := by positivity
-  rw [binomialDPQueryBound, if_neg (not_le.mpr h)]
+  rw [binomialDPQueryBound, ite_eq_right (not_le.mpr h)]
   constructor <;> field_simp <;> ring
 
 theorem binomialDPQueryBound_strict_improvement {lam v : ℝ} (hv : 0 < v) (h : 8*v < lam) :
@@ -366,7 +366,7 @@ theorem binomialDPQueryBound_strict_improvement {lam v : ℝ} (hv : 0 < v) (h : 
 
 theorem binomialDPQueryBound_zero {v : ℝ} (hv : 0 < v) :
     binomialDPQueryBound 0 v = 4*v/9 := by
-  rw [binomialDPQueryBound, if_pos (by positivity)]
+  rw [binomialDPQueryBound, ite_eq_left (by positivity)]
   ring
 
 /-- The fully specified source estimator chooses its query only from the

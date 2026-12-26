@@ -58,8 +58,8 @@ theorem gaussianRegressionRoot_measurable (σ : ℝ) (θ : E p) :
 
 theorem gaussianRegressionDensity_measurable (σ : ℝ) (θ : E p) :
     Measurable (gaussianRegressionDensity σ θ) := by
-  change Measurable (fun z : E p × E 1 => (⟨gaussianLocationPDF (linearRegressionPredictor z.1 θ) σ z.2, _⟩ : ℝ≥0))
-  apply Measurable.subtype_mk
+  apply measurable_coe_nnreal_real_iff.mp
+  change Measurable (fun z : E p × E 1 => gaussianLocationPDF (linearRegressionPredictor z.1 θ) σ z.2)
   unfold gaussianLocationPDF
   simp only [Fin.prod_univ_one, linearRegressionPredictor_apply]
   unfold gaussianPDFReal

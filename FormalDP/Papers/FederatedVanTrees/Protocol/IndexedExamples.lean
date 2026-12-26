@@ -171,7 +171,7 @@ theorem ordered_zcdp [DecidableEq ι] {T : ℕ} (who : Fin T → ι) (cost : Fin
   refine P.roundwise_zcdp T b ?_
   intro t ht i x
   filter_upwards [h ⟨t,ht⟩ x] with g hg
-  rw [show b t i = _ from dif_pos ht]
+  rw [show b t i = _ from dite_eq_left ht]
   split
   next hi => subst i; exact hg.1
   next hi =>

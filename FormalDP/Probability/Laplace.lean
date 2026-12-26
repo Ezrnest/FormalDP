@@ -310,7 +310,7 @@ theorem standardLaplaceLaw_Ioi_zero : standardLaplaceLaw (Set.Ioi 0) = ENNReal.o
   rw [hi]
   norm_num
 
-instance standardLaplaceLaw_noAtoms : NoAtoms standardLaplaceLaw := by
+instance standardLaplaceLaw_noAtoms : NullSingletonClass standardLaplaceLaw := by
   unfold standardLaplaceLaw
   infer_instance
 
@@ -323,7 +323,7 @@ theorem standardLaplaceLaw_Ici (t : ℝ) :
     standardLaplaceLaw (Set.Ici t) = ENNReal.ofReal
       (if 0 ≤ t then Real.exp (-t) / 2 else 1 - Real.exp t / 2) := by
   by_cases ht : 0 ≤ t
-  · rw [if_pos ht, ← measure_congr (Ioi_ae_eq_Ici (μ := standardLaplaceLaw) (a := t)),
+  · rw [ite_eq_left ht, ← measure_congr (Ioi_ae_eq_Ici (μ := standardLaplaceLaw) (a := t)),
       standardLaplaceLaw, withDensity_apply _ measurableSet_Ioi,
       ← ofReal_integral_eq_lintegral_ofReal standardLaplacePDF_integrable.restrict
         (Eventually.of_forall (fun x => by unfold standardLaplacePDF; positivity))]
@@ -349,7 +349,7 @@ theorem standardLaplaceLaw_Ici (t : ℝ) :
       rw [he, integral_div, ← integral_Iic_eq_integral_Iio]
       have hi := integral_exp_mul_Iic (a := 1) (by norm_num) t
       simpa using congrArg (fun z : ℝ => z / 2) hi
-    rw [if_neg ht, ← Set.compl_Iio, measure_compl measurableSet_Iio (measure_ne_top _ _),
+    rw [ite_eq_right ht, ← Set.compl_Iio, measure_compl measurableSet_Iio (measure_ne_top _ _),
       measure_univ, hl, ← ENNReal.ofReal_one,
       ← ENNReal.ofReal_sub 1 (by positivity : 0 ≤ Real.exp t / 2)]
 
@@ -358,8 +358,9 @@ theorem standardLaplaceLaw_Ici (t : ℝ) :
 def laplaceLocationLaw (θ b : ℝ) : Measure ℝ :=
   standardLaplaceLaw.map (fun z => θ+b*z)
 
-instance laplaceLocationLaw_probability (θ b : ℝ) : IsProbabilityMeasure (laplaceLocationLaw θ b) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+instance laplaceLocationLaw_probability (θ b : ℝ) : IsProbabilityMeasure (laplaceLocationLaw θ b) := by
+  unfold laplaceLocationLaw
+  infer_instance
 
 /-- Survival of a positive-scale Laplace law, with the original location units. -/
 theorem laplaceLocationLaw_Ici (θ t : ℝ) {b : ℝ} (hb : 0 < b) :

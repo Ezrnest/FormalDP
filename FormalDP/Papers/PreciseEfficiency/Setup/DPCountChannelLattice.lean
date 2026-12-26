@@ -168,11 +168,11 @@ def submodule : Submodule ℝ (CountChannelVector X) where
   add_mem' := by
     intro x y hx hy
     change ∑ a, (x a + y a) = 0
-    rw [Finset.sum_add_distrib, hx, hy, add_zero]
+    erw [Finset.sum_add_distrib, hx, hy, add_zero]
   smul_mem' := by
     intro c x hx
     change ∑ a, c * x a = 0
-    rw [← Finset.mul_sum, hx, mul_zero]
+    erw [← Finset.mul_sum, hx, mul_zero]
 
 instance instNormedAddCommGroup : NormedAddCommGroup (CountChannelCentered X) :=
   inferInstanceAs (NormedAddCommGroup (submodule (X := X)))
@@ -356,8 +356,8 @@ theorem exists_datasetCountProfile_of_sum_equiv (e : X ≃ Fin (m + 1)) {n : ℕ
     rw [datasetCounts_eq_sum, datasetCounts_eq_sum]
     exact Finset.sum_congr rfl (fun i _ => by
       by_cases h : countRepresentative cp' i = e a
-      · rw [if_pos h, if_pos ((Equiv.symm_apply_eq e).mpr h)]
-      · rw [if_neg h, if_neg (fun hc => h ((Equiv.symm_apply_eq e).mp hc))])
+      · rw [ite_eq_left h, ite_eq_left ((Equiv.symm_apply_eq e).mpr h)]
+      · rw [ite_eq_right h, ite_eq_right (fun hc => h ((Equiv.symm_apply_eq e).mp hc))])
   rw [hkey, countRepresentative_counts cp']
   have hpt := congrFun hcp' (e a)
   rw [hpt, Equiv.symm_apply_apply]
@@ -438,7 +438,7 @@ def countChannelStateLaw [MeasurableSpace X] [MeasurableSingletonClass X]
     (P : ProbabilityMeasure X) (γ : ℕ → ℝ) (π₀ : X → ℝ)
     (hπ1 : ∑ a, π₀ a = 1) (n : ℕ) : ProbabilityMeasure (CountChannelCentered X) :=
   ⟨(iidCountLaw (P : Measure X) n).map (countChannelLatticePoint γ π₀ hπ1 (n := n)),
-    Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable⟩
+    (Measure.isProbabilityMeasure_map_iff (measurable_of_countable _).aemeasurable).mpr inferInstance⟩
 
 /-- The count profile whose lattice point is the given `x ∈ Λ_n`; this is the
 inverse of `countChannelLatticePoint` on the lattice. -/
@@ -464,7 +464,7 @@ theorem sum_countChannelTarget (γ : ℕ → ℝ) (π₀ : X → ℝ) (hπ1 : �
     ∑ a, countChannelTarget γ π₀ n x a = 1 := by
   have hx : (∑ a : X, x.1 a) = 0 := x.2
   simp only [countChannelTarget]
-  rw [Finset.sum_add_distrib, ← Finset.sum_div, hπ1, hx, zero_div, add_zero]
+  erw [Finset.sum_add_distrib, ← Finset.sum_div, hπ1, hx, zero_div, add_zero]
 
 theorem countChannelTarget_zero (γ : ℕ → ℝ) (π₀ : X → ℝ) (n : ℕ) (a : X) :
     countChannelTarget γ π₀ n (0 : CountChannelCentered X) a = π₀ a := by
@@ -531,7 +531,7 @@ theorem countChannelShadow_val (e : X ≃ Fin (m + 1)) (γ : ℕ → ℝ) (π₀
   show centeredCountVector (γ n) π₀ (countChannelShadowProfile e γ π₀ hπ0 hπ1 n x) a = _
   rw [show countChannelShadowProfile e γ π₀ hπ0 hπ1 n x
         = countChannelRoundedProfile e γ π₀ hπ1 n x h from by
-      unfold countChannelShadowProfile; rw [dif_pos h]]
+      unfold countChannelShadowProfile; rw [dite_eq_left h]]
   unfold centeredCountVector
   rw [countChannelRoundedProfile_val]
 
@@ -757,7 +757,7 @@ theorem countChannelLatticeIndex_spec (e : X ≃ Fin (m + 1)) (γ : ℕ → ℝ)
     (hx : x ∈ countChannelLattice γ π₀ hπ1 n) :
     countChannelLatticePoint γ π₀ hπ1 (countChannelLatticeIndex e γ π₀ hπ0 hπ1 n x) = x := by
   unfold countChannelLatticeIndex
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   exact countChannelLatticeProfile_spec γ π₀ hπ1 n x hx
 
 /-- The abstract stage-`n` kernel of step 2b at the concrete count readout:

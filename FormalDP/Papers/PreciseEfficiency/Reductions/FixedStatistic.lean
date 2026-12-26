@@ -540,13 +540,13 @@ theorem exists_conditioned (e : EllipsoidInfluence s) :
   have hTm : StronglyMeasurable[m] T :=
     (show @Measurable X (E p) m inferInstance T from measurable_iff_comap_le.mpr le_rfl).stronglyMeasurable
   have hsm : AEStronglyMeasurable[m] s.toFun μ := hTm.aestronglyMeasurable.congr ht.symm
-  have hLp : MemLp (g ∘ T) 2 μ := MemLp.ae_eq he.symm e.memLp.condExp
+  have hLp : MemLp (g ∘ T) 2 μ := MemLp.ae_eq he.symm (e.memLp.condExp (by norm_num))
   have hmean : ∫ x, (g ∘ T) x ∂μ = 0 := by
     simp only [Function.comp_apply]
     rw [integral_congr_ae he, integral_condExp hm, e.centered]
   have hcal : scoreOperator s (g ∘ T) hLp = ContinuousLinearMap.id ℝ (E p) := by
     calc
-      _ = scoreOperator s (μ[e.toFun | m]) e.memLp.condExp := by
+      _ = scoreOperator s (μ[e.toFun | m]) (e.memLp.condExp (by norm_num)) := by
         ext1 h
         apply integral_congr_ae
         filter_upwards [he] with x hx

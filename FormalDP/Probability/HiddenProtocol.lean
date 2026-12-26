@@ -61,12 +61,12 @@ theorem previous_extend {t : ℕ} (h : Hist t) (y : Y) : previous (extend h y) =
 
 theorem measurable_previous {t : ℕ} :
     Measurable (previous (G := G) (Y := Y) (t := t)) :=
-  measurable_fst.prodMk (measurable_pi_lambda _ fun j =>
+  measurable_fst.prodMk (Measurable.of_eval fun j =>
     (measurable_pi_apply j.castSucc).comp measurable_snd)
 
 theorem measurable_extend {t : ℕ} :
     Measurable (Function.uncurry (extend (G := G) (Y := Y) (t := t))) := by
-  refine (measurable_fst.comp measurable_fst).prodMk (measurable_pi_lambda _ ?_)
+  refine (measurable_fst.comp measurable_fst).prodMk (Measurable.of_eval ?_)
   refine Fin.lastCases ?_ (fun i => ?_)
   · simpa [extend, Function.uncurry] using
       (measurable_snd : Measurable (Prod.snd : (Hist t) × Y → Y))
@@ -154,7 +154,7 @@ theorem measurable_live (T : ℕ) (x : Data) (t : ℕ) :
   have hh := (P.compiled T).measurable_history (Prod.fst : G × (ι → Tape T) → G)
     (fun i z => (x i,z.2 i)) measurable_fst
     (fun i => measurable_const.prodMk ((measurable_pi_apply i).comp measurable_snd)) t
-  exact hh.prodMk (measurable_pi_lambda _ fun i =>
+  exact hh.prodMk (Measurable.of_eval fun i =>
     (P.measurable_replay T i t).comp
       (hh.prodMk (measurable_const.prodMk ((measurable_pi_apply i).comp measurable_snd))))
 
@@ -190,7 +190,7 @@ theorem live_succ (T : ℕ) (x : Data) (t : ℕ) (ht : t < T) (z : G × (ι → 
   let v := RandomTape.draw (P.transition t i) (s.1,x i,s.2 i) (z.2 i (slot T t))
   have hg : (P.live T x (t+1) z).1 = extend s.1 v.1 := by
     change extend s.1 (if t < T then v.1 else P.null) = _
-    rw [if_pos ht]
+    rw [ite_eq_left ht]
   change P.live T x (t+1) z = accept s i v
   apply Prod.ext hg
   funext j
@@ -199,9 +199,9 @@ theorem live_succ (T : ℕ) (x : Data) (t : ℕ) (ht : t < T) (z : G × (ι → 
   rw [hg, replay, previous_extend]
   by_cases hj : j = i
   · subst j
-    rw [if_pos (show P.sender t s.1 = i from rfl), Function.update_self]
+    rw [ite_eq_left (show P.sender t s.1 = i from rfl), Function.update_self]
     rfl
-  · rw [if_neg (show P.sender t s.1 ≠ j from Ne.symm hj), Function.update_of_ne hj]
+  · rw [ite_eq_right (show P.sender t s.1 ≠ j from Ne.symm hj), Function.update_of_ne hj]
     rfl
 
 omit [Fintype ι] in

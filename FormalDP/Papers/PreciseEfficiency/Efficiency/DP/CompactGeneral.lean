@@ -112,7 +112,7 @@ theorem exists_compact_twoStage_risk_bound_with_family
     hcharts ⟨R, hR.le⟩ ξ hξ
   let Vs : s → Set K := fun i => Subtype.val ⁻¹' V i.val
   have hVs (i : s) : MeasurableSet (Vs i) :=
-    (hV i.val).1.measurableSet.preimage measurable_subtype_coe
+    (hV i.val).1.measurableSet.preimage measurable_subtypeVal
   have hcovers (t : K) : ∃ i : s, t ∈ Vs i := by
     obtain ⟨i, hi, ht⟩ := hcover t.val t.property
     exact ⟨⟨i, hi⟩, ht⟩
@@ -122,7 +122,7 @@ theorem exists_compact_twoStage_risk_bound_with_family
   have hρ : 0 < ρ := mul_pos hc (by linarith)
   have hqc (i : s) : ContinuousOn (fun t : K => q i.val t.val) (Vs i) := by
     rw [continuousOn_iff_continuous_restrict]
-    exact (((hq i.val).continuousOn.comp continuous_subtype_val.continuousOn
+    exact (((hq i.val).continuousOn.comp continuous_subtypeVal.continuousOn
       (fun t ht => ht)).restrict).subtype_mk (fun t => (q i.val t.val.val).property)
   obtain ⟨r, hr, hrEq⟩ := dpCompact_measurable_partition_centers
     (fun i : s => d i.val) Vs hVs (fun i (t : K) => q i.val t.val) hqc
@@ -180,7 +180,7 @@ theorem exists_compact_twoStage_risk_bound_with_family
   have hgood (t : K) (ht : dist t.val θ.val ≤ σ n * R / B) :
       profileRisk (dpCompactProjectedKernel (Ls (j t)) W ρ)
         (countChannelCompletedLaw
-          (ProbabilityMeasure.map (⟨P θ.val, inferInstance⟩ : ProbabilityMeasure X) (hfs (j t)).aemeasurable)
+          (ProbabilityMeasure.map (⟨P θ.val, inferInstance⟩ : ProbabilityMeasure X) (fs (j t)))
           (r (j t) t) (dpCalibratedEta κ (ε n) (δ n)) (b n) a lam)
         (fun z => quadraticLoss W (ψ θ.val) (ψ t.val + (σ n * β) • z)) ≤ g t := by
     let h := (σ n)⁻¹ • (θ.val - t.val)
@@ -201,7 +201,7 @@ theorem exists_compact_twoStage_risk_bound_with_family
     change categoricalLaw (q (j t).val (t.val + σ n • h)) =
       (P (t.val + σ n • h)).map (f (j t).val) at hcell0
     rw [heq] at hcell0
-    have hcell : ProbabilityMeasure.map (⟨P θ.val, inferInstance⟩ : ProbabilityMeasure X) (hfs (j t)).aemeasurable =
+    have hcell : ProbabilityMeasure.map (⟨P θ.val, inferInstance⟩ : ProbabilityMeasure X) (fs (j t)) =
         (⟨categoricalLaw (q (j t).val θ.val), inferInstance⟩ : ProbabilityMeasure _) := by
       apply Subtype.ext
       exact hcell0.symm
@@ -212,7 +212,7 @@ theorem exists_compact_twoStage_risk_bound_with_family
     unfold dpCompactCompletedCountSample at hi
     change profileRisk _ ((countStateCompletedLaw (q (j t).val (t.val + σ n • h))
       (q (j t).val t.val) (dpCalibratedEta κ (ε n) (δ n)) (b n) a lam).map
-        countStateCenteredEmbedding_measurable.aemeasurable :
+        countStateCenteredEmbedding :
         Measure (CountChannelCentered (Option (Fin (d (j t).val)))))
       (fun z => quadraticLoss W (ψ (t.val + σ n • h)) (ψ t.val + (σ n * β) • z)) ≤ _ at hi
     rw [heq] at hi
@@ -953,7 +953,7 @@ theorem exists_compact_finite_efficiency
   have hψd (θ : U) (hθ : θ.val ∈ K) : HasFDerivAt ψ (fderiv ℝ ψ θ.val) θ.val :=
     ((hψ.contDiffAt (M.open_domain.mem_nhds (hKU hθ))).differentiableAt (by norm_num)).hasFDerivAt
   have hCsub : ContinuousOn (fun θ : U => C θ.val) {θ : U | θ.val ∈ K} :=
-    hC.comp continuous_subtype_val.continuousOn (fun θ hθ => hθ)
+    hC.comp continuous_subtypeVal.continuousOn (fun θ hθ => hθ)
   have hlamENN : Tendsto (fun n => ENNReal.ofReal (dpLambda n (ε n) (δ n)))
       atTop (𝓝 (lam : ℝ≥0∞)) := by
     simpa only [Function.comp_def, ENNReal.ofReal_coe_nnreal] using

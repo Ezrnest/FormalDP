@@ -70,7 +70,7 @@ theorem lintegral_pi_update {ν : Fin n → Measure X} [∀ i, IsProbabilityMeas
       ∫⁻ y, (∫⁻ z, g (Function.update y i₀ z) ∂ρ) ∂(Measure.pi ν) := by
   classical
   have hmeas : Measurable (fun z : Dataset X n × X => Function.update z.1 i₀ z.2) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     by_cases hj : j = i₀
     · subst hj

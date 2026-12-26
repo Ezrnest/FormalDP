@@ -35,7 +35,7 @@ structure AllocationData (Θ ι : Type*) [MeasurableSpace Θ] (p : ℕ) where
 
 namespace AllocationData
 scoped instance matrixContinuousENorm : ContinuousENorm (Matrix (Fin p) (Fin p) ℝ) :=
-  SeminormedAddGroup.toContinuousENorm
+  SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm
 
 variable (D : AllocationData Θ ι p)
 
@@ -143,7 +143,7 @@ private theorem pack_measurable {B : Alloc} (hb : B ∈ D.feasible) :
     StronglyMeasurable (pack B) := by
   apply (PiLp.continuous_toLp 2 _).comp_stronglyMeasurable
   apply Measurable.stronglyMeasurable
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro k
   have hc : Continuous (fun A : Mat => A k.2.1 k.2.2) :=
     (continuous_apply k.2.2).comp (continuous_apply k.2.1)

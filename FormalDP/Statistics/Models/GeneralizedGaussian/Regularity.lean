@@ -284,7 +284,7 @@ theorem generalizedGaussianSqrtPDF_memLp (hp : 0 < p) {b α : ℝ}
     (hb : 0 < b) (ha : 0 < α) (θ : E p) :
     MemLp (fun x => Real.sqrt (generalizedGaussianPDF p b α (x-θ))) 2 volume := by
   apply (memLp_two_iff_integrable_sq (((generalizedGaussianPDF_continuous p b ha).comp
-    (continuous_id.sub continuous_const)).sqrt.measurable.aestronglyMeasurable)).mpr
+    (continuous_id.fun_sub continuous_const)).sqrt.measurable.aestronglyMeasurable)).mpr
   simpa only [Function.comp_def, id_eq, Real.sq_sqrt (generalizedGaussianPDF_pos hp hb ha _).le] using
     (generalizedGaussianPDF_integrable hp hb ha).comp_sub_right θ
 
@@ -450,7 +450,7 @@ def generalizedGaussianDQM (hp : 0 < p) {b α : ℝ}
   density := generalizedGaussianDensity hp hb ha
   measurable_density θ := by
     apply Measurable.aemeasurable
-    apply Measurable.subtype_mk
+    apply measurable_coe_nnreal_real_iff.mp
     exact (generalizedGaussianPDF_continuous p b ha).measurable.comp (measurable_id.sub measurable_const)
   probability θ := by rw [generalizedGaussianDensity_law hp hb ha θ.val]; exact generalizedGaussianLocationLaw_probability hp hb ha θ.val
   score θ := generalizedGaussianDensityScore hp hb ha hF θ.val

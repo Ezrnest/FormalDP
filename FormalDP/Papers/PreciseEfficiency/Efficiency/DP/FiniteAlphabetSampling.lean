@@ -31,7 +31,7 @@ theorem categoricalCentralSubmodelDQM_scoreMap_norm
       (M.score_integrable.integrable (by norm_num)) M.score_centered h‖ =
       ‖countStateCenteredEmbedding (B h)‖ := by
   intro M
-  rw [dpAmbientScoreMap_norm]
+  erw [dpAmbientScoreMap_norm]
   change (∫ a, |⟪(categoricalCentralSubmodelDQM q hU θ₀ hθ₀ B hq).score.toFun a, h⟫|
     ∂categoricalLaw (q θ₀)) / 2 = _
   rw [categoricalCentralSubmodelDQM_score_halfNorm]
@@ -268,7 +268,7 @@ theorem exists_finiteAlphabet_sampling_projected_efficiency
   let R := fun n => if n₀ ≤ n then r n else 0
   have heq : R =ᶠ[atTop] r := by
     filter_upwards [eventually_ge_atTop n₀] with n hn
-    simp only [R, if_pos hn]
+    simp only [R, ite_eq_left hn]
   refine ⟨R, (fun n => ρ (k n)), ?_, (fun n => hρ (k n)), hr.congr' heq.symm,
     ?_, hN, ?_, ?_, ?_⟩
   · intro n
@@ -279,11 +279,11 @@ theorem exists_finiteAlphabet_sampling_projected_efficiency
     rw [hn]
   · intro n
     by_cases hn : n₀ ≤ n
-    · simpa only [R, if_pos hn, r, H, A, ContinuousLinearMap.comp_apply,
+    · simpa only [R, ite_eq_left hn, r, H, A, ContinuousLinearMap.comp_apply,
         countStateCenteredLinearEmbedding_apply] using hn₀ n hn
     · rintro θ ⟨h, hh, rfl⟩
       change ‖A h‖ ≤ R n at hh
-      simp only [R, if_neg hn] at hh
+      simp only [R, ite_eq_right hn] at hh
       have hz : A h = 0 := norm_eq_zero.mp (le_antisymm hh (norm_nonneg _))
       have hh0 : h = 0 := hA (hz.trans A.map_zero.symm)
       simpa only [hh0, smul_zero, add_zero] using hθ₀
@@ -344,7 +344,7 @@ theorem exists_finiteAlphabet_sampling_projected_efficiency_of_localLaw
     apply Eventually.of_forall
     intro n
     dsimp only
-    congr 1
+    apply congrArg (ENNReal.ofReal ((dpSigmaSq n (ε n) (δ n))⁻¹) * ·)
     unfold worstCaseQuadraticRisk
     apply iSup_congr
     intro θ
@@ -355,7 +355,7 @@ theorem exists_finiteAlphabet_sampling_projected_efficiency_of_localLaw
     apply Eventually.of_forall
     intro n
     dsimp only
-    congr 1
+    apply congrArg (ENNReal.ofReal ((dpSigmaSq n (ε n) (δ n))⁻¹) * ·)
     symm
     apply approxDPMinimaxRisk_congr_law
     intro θ hθ

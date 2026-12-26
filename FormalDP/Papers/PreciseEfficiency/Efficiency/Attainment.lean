@@ -65,7 +65,7 @@ theorem unifiedLocal_estimatorRisk_tendsto_of_upper (θ₀ : U)
         Real.sqrt (commonVarianceScale (n : ℝ) ((n : ℝ)^2 * ρ n)) • u}) (by
           rintro θ ⟨u, hu, rfl⟩
           exact hn u hu)
-    simpa only [id_eq, Set.mem_setOf_eq] using he
+    simpa only [id_eq, Set.mem_ofPred_eq] using he
 
 
 /-- One actual sequence attains the exact unified efficiency constant. Every

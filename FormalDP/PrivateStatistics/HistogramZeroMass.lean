@@ -33,7 +33,7 @@ theorem exists_option_categoricalParameter_map_eq
     (hpos : ∀ a, P (f ⁻¹' {a}) ≠ 0) :
     ∃ q : CategoricalParameter d, P.map f = categoricalLaw q := by
   letI : IsProbabilityMeasure (P.map f) :=
-    Measure.isProbabilityMeasure_map hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   have hcoords : categoricalCoordinates (P.map f) ∈ openCategoricalSimplex d := by
     apply categoricalCoordinates_mem
     intro a
@@ -113,10 +113,10 @@ theorem Mechanism.iidOutputLaw_mergeNullCells
   let hg : Measurable (mergeNullCells (P := P) f c₀) :=
     mergeNullCells_measurable (P := P) f c₀ hf
   letI : IsProbabilityMeasure (P.map f) :=
-    Measure.isProbabilityMeasure_map hf.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure
       (P.map (mergeNullCells (P := P) f c₀)) :=
-    Measure.isProbabilityMeasure_map hg.aemeasurable
+    (Measure.isProbabilityMeasure_map_iff hg.aemeasurable).mpr inferInstance
   unfold iidOutputLaw
   calc
     M.kernel ∘ₘ iidLaw (P.map (mergeNullCells (P := P) f c₀)) n =

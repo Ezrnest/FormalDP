@@ -191,7 +191,7 @@ theorem exists_compactTargetMinimax_tendsto_max
     intro θ hθ
     have hd := ((hψ.continuousOn_fderiv_of_isOpen hN (by norm_num)) θ.val
       (hKN hθ)).continuousAt (hN.mem_nhds (hKN hθ))
-    exact hd.comp (f := Subtype.val) continuous_subtype_val.continuousAt
+    exact hd.comp (f := Subtype.val) continuous_subtypeVal.continuousAt
   obtain ⟨hc, a, ha, b, hbK, ha0, hbounds⟩ := M.targetEfficiencyConstant_compact_bounds hC1 hpre hnpre
     (fun θ : U => fderiv ℝ ψ θ.val) hcD (fun θ hθ => hD θ.val hθ) hL hβ hI (fun _ => hF)
   have hfin (θ : U) (hθ : θ.val ∈ K) :=

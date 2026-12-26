@@ -467,7 +467,7 @@ theorem exists_bounded_identifier
       IsOpen O ∧ θ ∈ O ∧ InjOn (f i) O := by
     obtain ⟨Φ, O, ho, hθ, _, _, hi⟩ := M.exists_locally_identifying_statistic hC1
       ⟨θ.val, hKU θ.property⟩ (hI ⟨θ.val, hKU θ.property⟩ θ.property)
-    refine ⟨⟨p, Φ⟩, Subtype.val ⁻¹' O, ho.preimage continuous_subtype_val, hθ, ?_⟩
+    refine ⟨⟨p, Φ⟩, Subtype.val ⁻¹' O, ho.preimage continuous_subtypeVal, hθ, ?_⟩
     intro x hx y hy he
     exact Subtype.ext (hi hx hy he)
   have hs (θ η : K) (hne : θ ≠ η) : ∃ i : ι, f i θ ≠ f i η := by
@@ -533,7 +533,7 @@ theorem exists_private_preliminary_estimator
   obtain ⟨a, ha, hmin⟩ := exists_measurable_closest_mean
     (fun θ : K => M.statisticMeanMap Φ θ.val) ((hc.continuousOn.mono hKU).restrict)
   let F : E d → E p := fun y => (a y).val
-  have hF : Measurable F := measurable_subtype_coe.comp ha
+  have hF : Measurable F := measurable_subtypeVal.comp ha
   have hFK (y) : F y ∈ K := (a y).property
   have hopt (y) (θ) (hθ : θ ∈ K) :
       dist y (M.statisticMeanMap Φ (F y)) ≤ dist y (M.statisticMeanMap Φ θ) :=

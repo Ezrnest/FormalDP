@@ -89,7 +89,7 @@ theorem measurable_during (t k : ℕ) :
     Measurable (fun z : Stage t × Pick => during L z.1 k z.2) := by
   refine ((L.measurable_blockPrefix t k).comp (show Measurable (fun z : Stage t × Pick =>
     (z.1.1,(fun i => (z.2 i).1),L.blank)) by fun_prop)).prodMk
-    (measurable_pi_lambda _ fun i => ?_)
+    (Measurable.of_eval fun i => ?_)
   split_ifs <;> fun_prop
 
 section
@@ -163,7 +163,7 @@ theorem local_law (x : Data) {t : ℕ} (s : Stage t) (i : ι) (r : Pick) :
       P.localEmission L t (L.offset t + k) i := by
     change (if (L.offset t + k) % L.width < L.size then
       P.localEmission L ((L.offset t + k) / L.width) _ i else P.publicEmission L _ _ i) = _
-    rw [L.mod_slot _ _ (Nat.lt_succ_of_lt hk), if_pos hk, L.div_slot _ _ (Nat.lt_succ_of_lt hk)]
+    rw [L.mod_slot _ _ (Nat.lt_succ_of_lt hk), ite_eq_left hk, L.div_slot _ _ (Nat.lt_succ_of_lt hk)]
   let emit := fun y : M × H i => ((y.1,L.blank),y.2)
   have he : Measurable emit := by unfold emit; fun_prop
   have ha : Measurable (accept (during L s k r) i) :=
@@ -192,7 +192,7 @@ theorem public_law (x : Data) {t : ℕ} (s : Stage t) (r : Pick) :
       P.publicEmission L t (L.offset t + L.size) i := by
     change (if (L.offset t + L.size) % L.width < L.size then P.localEmission L _ _ i
       else P.publicEmission L ((L.offset t + L.size) / L.width) _ i) = _
-    rw [L.mod_slot _ _ (Nat.lt_succ_self _), if_neg (lt_irrefl _), L.div_slot _ _ (Nat.lt_succ_self _)]
+    rw [L.mod_slot _ _ (Nat.lt_succ_self _), ite_eq_right (lt_irrefl _), L.div_slot _ _ (Nat.lt_succ_self _)]
   let z := during L s L.size r
   let emit := fun a : A => ((L.null,a),z.2 i)
   have he : Measurable emit := by unfold emit; fun_prop

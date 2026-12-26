@@ -323,7 +323,7 @@ theorem binaryObservation_law (B : X → Bool) (hB : Measurable B)
     (hq : μ {x | B x = true} = ENNReal.ofReal q.val) :
     μ.map B = ProbabilityTheory.bernoulliMeasure true false
       ⟨q.val, q.property.1.le, q.property.2.le⟩ := by
-  letI : IsProbabilityMeasure (μ.map B) := Measure.isProbabilityMeasure_map hB.aemeasurable
+  letI : IsProbabilityMeasure (μ.map B) := (Measure.isProbabilityMeasure_map_iff hB.aemeasurable).mpr inferInstance
   have ht : (μ.map B) {true} =
       ProbabilityTheory.bernoulliMeasure true false ⟨q.val, q.property.1.le, q.property.2.le⟩ {true} := by
     rw [Measure.map_apply hB (measurableSet_singleton true)]

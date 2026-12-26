@@ -62,7 +62,7 @@ theorem HasCostCoupling.records (ρ : ι → ℝ)
   refine HasCostCoupling.pi ?_ fun i =>
     (HasCostCoupling.pi (fun _ => measurable_mismatch) (h i)).scale (Real.sqrt_nonneg (ρ i))
   intro i
-  apply measurable_const.mul
+  apply measurable_const.fun_mul
   refine Finset.measurable_fun_sum _ fun j _ => ?_
   exact measurable_mismatch.comp (((measurable_pi_apply j).comp measurable_fst).prodMk
     ((measurable_pi_apply j).comp measurable_snd))

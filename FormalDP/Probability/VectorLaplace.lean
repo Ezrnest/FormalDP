@@ -30,8 +30,9 @@ def vectorLaplaceLaw {m : ℕ} (b : Fin m → ℝ) : Measure (E m) :=
   (Measure.pi (fun i => laplaceLocationLaw 0 (b i))).map (WithLp.toLp 2)
 
 instance vectorLaplaceLaw_probability {m : ℕ} (b : Fin m → ℝ) :
-    IsProbabilityMeasure (vectorLaplaceLaw b) :=
-  Measure.isProbabilityMeasure_map (by fun_prop)
+    IsProbabilityMeasure (vectorLaplaceLaw b) := by
+  unfold vectorLaplaceLaw
+  infer_instance
 
 theorem vectorLaplaceLaw_memLp_two {m : ℕ} (b : Fin m → ℝ) :
     MemLp (fun z : E m => z) 2 (vectorLaplaceLaw b) := by
@@ -160,7 +161,7 @@ instance vectorLaplaceLocationKernel_isMarkov {T : Type*} [MeasurableSpace T] {m
   apply Kernel.IsMarkovKernel.map
   exact (ha.comp measurable_fst).add
     ((PiLp.continuous_toLp 2 (fun _ : Fin m => ℝ)).measurable.comp
-      (measurable_pi_lambda _ (fun i =>
+      (Measurable.of_eval (fun i =>
         ((measurable_pi_apply i).comp (hb.comp measurable_fst)).mul
           ((measurable_pi_apply i).comp measurable_snd))))
 
@@ -171,7 +172,7 @@ theorem vectorLaplaceLocationKernel_apply {T : Type*} [MeasurableSpace T] {m : �
       a tz.1 + WithLp.toLp 2 (fun i => b tz.1 i * tz.2 i)) :=
     (ha.comp measurable_fst).add
       ((PiLp.continuous_toLp 2 (fun _ : Fin m => ℝ)).measurable.comp
-        (measurable_pi_lambda _ (fun i =>
+        (Measurable.of_eval (fun i =>
           ((measurable_pi_apply i).comp (hb.comp measurable_fst)).mul
             ((measurable_pi_apply i).comp measurable_snd))))
   rw [vectorLaplaceLocationKernel, Kernel.map_apply _ hm, Kernel.prod_apply,

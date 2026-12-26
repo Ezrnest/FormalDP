@@ -48,6 +48,10 @@ variable [Fintype ι]
 variable (ν : ∀ i, Measure (D i)) [∀ i, IsProbabilityMeasure (ν i)]
 variable [∀ i, StandardBorelSpace (D i)] [∀ t i, StandardBorelSpace (H t i)]
     [∀ t i, StandardBorelSpace (M t i)]
+local instance dataBeliefs_atRecord_markov (i : ι) :
+    IsMarkovKernel (atRecord (fun t => P.dataBeliefs ν t i)) :=
+  ⟨fun r => inferInstanceAs (IsProbabilityMeasure (P.dataBeliefs ν r.1 i r.2))⟩
+
 variable (K : Kernel (Family D) (IndexedPath G (IndexedBatch M A))) [IsMarkovKernel K]
     (he : ∀ t, ∀ᵐ x ∂Measure.pi ν, (K x).map (IndexedHistory.take t) = P.publicAt x t)
 include he
@@ -117,7 +121,7 @@ theorem conditional_stopped :
   rw [← hm]
   apply condDistrib_ae_eq_of_measure_eq_compProd
     (κ := independentKernel (fun i => atRecord (fun t => P.dataBeliefs ν t i)))
-    Prod.snd measurable_fst.aemeasurable
+    measurable_snd.aemeasurable measurable_fst.aemeasurable
   rw [hm]
   exact P.stopped_disintegration ν K he S ht
 

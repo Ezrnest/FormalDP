@@ -85,10 +85,9 @@ theorem stdGaussian_map_affine (b : E p) (s : ℝ) :
   change (coordinateGaussian (0 : E p) 1).map
     ((fun x : E p => b+x) ∘ (fun z : E p => s • z)) = _
   rw [← Measure.map_map (by fun_prop) (by fun_prop), coordinateGaussian_map_smul]
-  simp only [smul_zero, mul_one]
-  convert! (coordinateGaussian_map_add (0 : E p) b ⟨s^2, sq_nonneg s⟩) using 1 <;>
-    simp [add_comm]
-  congr 2
+  rw [smul_zero, mul_one, show (fun x : E p => b + x) = (fun x => x + b) from funext (add_comm b),
+    coordinateGaussian_map_add, zero_add]
+  rfl
 
 /-- Scaled directional reconstruction has the full isotropic covariance. -/
 theorem gaussianDirectionalReadout_affine (u b : E p) (hu : ‖u‖ = 1) (m s : ℝ) :
@@ -114,7 +113,7 @@ theorem coordinateGaussian_map_pair (m : E 2) (v : ℝ≥0) :
   exact (measurePreserving_piFinTwo (fun i => gaussianReal (m i) v)).map_eq
 
 /-- Atomless real probability laws have a continuous distribution function. -/
-theorem continuous_cdf_of_noAtoms (P : Measure ℝ) [IsProbabilityMeasure P] [NoAtoms P] :
+theorem continuous_cdf_of_noAtoms (P : Measure ℝ) [IsProbabilityMeasure P] [NullSingletonClass P] :
     Continuous (cdf P) := by
   apply continuous_iff_continuousAt.mpr
   intro x
@@ -128,7 +127,7 @@ theorem continuous_cdf_of_noAtoms (P : Measure ℝ) [IsProbabilityMeasure P] [No
 /-- Every interior significance level is realized by a standard Gaussian tail. -/
 theorem exists_standardGaussian_tail (a : ℝ≥0∞) (ha : 0 < a) (ha1 : a < 1) :
     ∃ c : ℝ, gaussianReal 0 1 (Set.Ioi c) = a := by
-  letI := noAtoms_gaussianReal (μ := 0) (by norm_num : (1 : ℝ≥0) ≠ 0)
+  letI := nullSingletonClass_gaussianReal (μ := 0) (by norm_num : (1 : ℝ≥0) ≠ 0)
   have haf : a ≠ ⊤ := ne_top_of_lt ha1
   have har : 0 < a.toReal := ENNReal.toReal_pos ha.ne' haf
   have har1 : a.toReal < 1 := by exact_mod_cast (ENNReal.toReal_lt_toReal haf ENNReal.one_ne_top).mpr ha1

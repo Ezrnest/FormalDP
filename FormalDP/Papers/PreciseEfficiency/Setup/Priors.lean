@@ -340,7 +340,7 @@ theorem compactC1_gradient_energy_integrable (f : E p → ℝ)
     (InnerProductSpace.toDual ℝ (E p)).symm.continuous.comp (hf.continuous_fderiv (by norm_num))
   have hgs : HasCompactSupport (gradient f) :=
     (hs.fderiv ℝ).comp_left (g := (InnerProductSpace.toDual ℝ (E p)).symm) (map_zero _)
-  exact (hg.norm.pow 2).integrable_of_hasCompactSupport
+  exact (hg.norm.fun_pow 2).integrable_of_hasCompactSupport
     (hgs.comp_left (g := fun x : E p => ‖x‖^2) (by simp))
 
 /-- Squaring a compact C1 bump gives finite actual Fisher energy without boundary assumptions. -/
@@ -352,17 +352,17 @@ theorem squaredPriorDensity_finiteEnergy (f : E p → ℝ) (k : ℝ≥0)
   have hg : Continuous (gradient (fun x => (squaredPriorDensity f k x : ℝ))) :=
     (InnerProductSpace.toDual ℝ (E p)).symm.continuous.comp (hq.continuous_fderiv (by norm_num))
   apply ((compactC1_gradient_energy_integrable f hf hs).const_mul (4 * (k : ℝ))).mono'
-    ((hg.norm.pow 2).measurable.div hq.continuous.measurable).aestronglyMeasurable
+    ((hg.norm.fun_pow 2).measurable.div hq.continuous.measurable).aestronglyMeasurable
   filter_upwards [] with θ
-  rw [Real.norm_of_nonneg (div_nonneg (sq_nonneg _) (squaredPriorDensity f k θ).coe_nonneg)]
+  rw [Pi.div_apply, Real.norm_of_nonneg (div_nonneg (sq_nonneg _) (squaredPriorDensity f k θ).coe_nonneg)]
   exact squaredPriorDensity_energy_le f k hf θ
 
 /-- A nonzero compact continuous bump has a finite strictly positive squared mass. -/
 theorem compactBump_squared_mass_pos (f : E p → ℝ) (hf : Continuous f)
     (hs : HasCompactSupport f) (θ : E p) (hθ : f θ ≠ 0) :
     0 < ∫ x, (f x)^2 := by
-  exact integral_pos_of_integrable_nonneg_nonzero (hf.pow 2)
-    ((hf.pow 2).integrable_of_hasCompactSupport
+  exact integral_pos_of_integrable_nonneg_nonzero (hf.fun_pow 2)
+    ((hf.fun_pow 2).integrable_of_hasCompactSupport
       (hs.comp_left (g := fun x : ℝ => x^2) (by simp)))
     (fun _ => sq_nonneg _) (pow_ne_zero 2 hθ)
 
@@ -376,7 +376,7 @@ theorem normalizedBumpDensity_probability (f : E p → ℝ) (hf : Continuous f)
     IsProbabilityMeasure (volume.withDensity (fun x => (normalizedBumpDensity f x : ℝ≥0∞))) := by
   have hm := compactBump_squared_mass_pos f hf hs θ hθ
   have hi : Integrable (fun x => (f x)^2) volume :=
-    (hf.pow 2).integrable_of_hasCompactSupport (hs.comp_left (g := fun x : ℝ => x^2) (by simp))
+    (hf.fun_pow 2).integrable_of_hasCompactSupport (hs.comp_left (g := fun x : ℝ => x^2) (by simp))
   have hk : (Real.toNNReal (∫ x, (f x)^2)⁻¹ : ℝ) = (∫ x, (f x)^2)⁻¹ := by
     rw [Real.coe_toNNReal _ (inv_nonneg.mpr hm.le)]
   constructor

@@ -99,7 +99,7 @@ theorem projected_site_score (i : ι) (s : Score (ν i) p) :
 including when either the score or the contribution vanishes. -/
 theorem projected_site_information (i : ι) (s : Score (ν i) p) :
     secondMoment (R[(P.siteInputScore ν i s).toFun | F])
-      (P.siteInputScore ν i s).memLp.condExp =
+      ((P.siteInputScore ν i s).memLp.condExp (by norm_num)) =
       fisherInformation (kernelScore s (P.averagedSiteMechanism ν i).kernel) := by
   let K := (P.averagedSiteMechanism ν i).kernel
   have h : MeasurePreserving P.fullTranscript R (K ∘ₘ ν i) :=

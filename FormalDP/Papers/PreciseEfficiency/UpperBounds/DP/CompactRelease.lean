@@ -65,9 +65,9 @@ theorem dpCompactCountQuery_measurable (q : T → CategoricalParameter d)
       countStateCenteredEmbedding (countStateVector (q st.2) η n st.1)) := by
   apply countStateCenteredEmbedding_measurable.comp
   unfold countStateVector
-  exact measurable_const.smul
-    (((measurable_of_countable categoricalCountVector).comp measurable_fst).sub
-      (measurable_const.smul (measurable_subtype_coe.comp (hq.comp measurable_snd))))
+  exact (measurable_const (a := η)).fun_smul
+    (((measurable_of_countable categoricalCountVector).comp measurable_fst).fun_sub
+      ((measurable_const (a := (n : ℝ))).fun_smul (measurable_subtypeVal.comp (hq.comp measurable_snd))))
 
 /-- Conditional on the pilot, add independent noise to the calibrated count
 input and apply its selected profile kernel. The center and the noise law may
@@ -184,7 +184,7 @@ theorem dpCompactGaussianCountRelease_apply
       ∫⁻ z, (L (j t)).kernel
         (countStateCenteredEmbedding (countStateVector (q t) η n S) + z) B
         ∂((countStateLimitLaw (categoricalCountCovarianceFactor (q t)) v 1 0).map
-          countStateCenteredEmbedding_measurable.aemeasurable : Measure _) := by
+          countStateCenteredEmbedding : Measure _) := by
   rw [dpCompactGaussianCountRelease, dpCompactCountRelease_apply _ _ _ _ _ _ _ _ _ _ hB,
     Kernel.comap_apply, countStateGaussianKernel_apply]
 
@@ -201,7 +201,7 @@ theorem dpCompactGaussianCountRelease_iidLaw_of_probability
       (countChannelCompletedLaw r (q t) η n a lam : Measure _).bind (L (j t)).kernel := by
   let N : ProbabilityMeasure (CountChannelCentered (Option (Fin d))) :=
     (countStateLimitLaw (categoricalCountCovarianceFactor (q t)) ((1 - a) * lam) 1 0).map
-      countStateCenteredEmbedding_measurable.aemeasurable
+      countStateCenteredEmbedding
   let P := countChannelStateLaw r (fun _ => η) (categoricalWeight (q t).val)
     (categoricalWeight_sum (q t).val) n
   apply Measure.ext
@@ -244,7 +244,7 @@ theorem dpCompactGaussianCountRelease_iidLaw
         (mechanismAtHistory (dpCompactGaussianCountRelease q hq L j hj
           ((1 - a) * lam) hv η n) t).kernel =
       (((countStateCompletedLaw r (q t) η n a lam).map
-        countStateCenteredEmbedding_measurable.aemeasurable : ProbabilityMeasure _)
+        countStateCenteredEmbedding : ProbabilityMeasure _)
           : Measure _).bind (L (j t)).kernel := by
   have h := dpCompactGaussianCountRelease_iidLaw_of_probability q hq L j hj a lam hv η n
     ⟨categoricalLaw r, inferInstance⟩ t
@@ -262,7 +262,7 @@ theorem dpCompactGaussianCountRelease_mechanismRisk
     mechanismRisk (mechanismAtHistory (dpCompactGaussianCountRelease q hq L j hj
         ((1 - a) * lam) hv η n) t) (iidLaw (categoricalLaw r) n) loss =
       profileRisk (L (j t)) ((countStateCompletedLaw r (q t) η n a lam).map
-        countStateCenteredEmbedding_measurable.aemeasurable) loss := by
+        countStateCenteredEmbedding) loss := by
   rw [profileRisk_eq_bind _ _ _ hloss,
     ← dpCompactGaussianCountRelease_iidLaw q hq L j hj a lam hv η n r t,
     Measure.lintegral_bind (mechanismAtHistory _ t).kernel.aemeasurable hloss.aemeasurable]
@@ -279,7 +279,7 @@ def dpCompactTwoStageEstimator {n₁ n₂ : ℕ}
     Mechanism (Option (Fin d)) (E m) (n₁ + n₂) :=
   (adaptiveBlockMechanism M
     (dpCompactGaussianCountRelease q hq L j hj v hv η n₂)).postprocess
-      (fun z => ψ z.1 + c • z.2) ((hψ.comp measurable_fst).add (measurable_const.smul measurable_snd))
+      (fun z => ψ z.1 + c • z.2) ((hψ.comp measurable_fst).fun_add ((measurable_const (a := c)).fun_smul measurable_snd))
 
 theorem dpCompactTwoStageEstimator_isApproxDP {n₁ n₂ : ℕ}
     (M : Mechanism (Option (Fin d)) T n₁)
@@ -310,10 +310,10 @@ theorem dpCompactTwoStageEstimator_mechanismRisk {n₁ n₂ : ℕ}
     mechanismRisk (dpCompactTwoStageEstimator (n₂ := n₂) M q hq L j hj
       ((1 - a) * lam) hv η c ψ hψ) (iidLaw (categoricalLaw r) (n₁ + n₂)) loss =
       ∫⁻ t, profileRisk (L (j t)) ((countStateCompletedLaw r (q t) η n₂ a lam).map
-        countStateCenteredEmbedding_measurable.aemeasurable)
+        countStateCenteredEmbedding)
         (fun z => loss (ψ t + c • z)) ∂iidOutputLaw M (categoricalLaw r) := by
   have hread : Measurable (fun z : T × E m => ψ z.1 + c • z.2) :=
-    (hψ.comp measurable_fst).add (measurable_const.smul measurable_snd)
+    (hψ.comp measurable_fst).fun_add ((measurable_const (a := c)).fun_smul measurable_snd)
   have he (N : Mechanism (Option (Fin d)) (E m) (n₁ + n₂)) :
       mechanismRisk N (iidLaw (categoricalLaw r) (n₁ + n₂)) loss =
         ∫⁻ y, loss y ∂iidOutputLaw N (categoricalLaw r) := by
@@ -326,7 +326,7 @@ theorem dpCompactTwoStageEstimator_mechanismRisk {n₁ n₂ : ℕ}
   apply lintegral_congr
   intro t
   have ht : Measurable (fun z => loss (ψ t + c • z)) :=
-    hloss.comp (measurable_const.add (measurable_const.smul measurable_id))
+    hloss.comp ((measurable_const (a := ψ t)).fun_add ((measurable_const (a := c)).fun_smul measurable_id))
   rw [iidOutputLaw, Measure.lintegral_bind (mechanismAtHistory _ t).kernel.aemeasurable ht.aemeasurable]
   exact dpCompactGaussianCountRelease_mechanismRisk q hq L j hj a lam hv η n₂ r t _ ht
 

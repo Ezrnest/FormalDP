@@ -148,6 +148,7 @@ private theorem countFisherDensity_bound (K : Kernel (Fin (n + 1)) Y)
           (div_le_div_of_nonneg_left (sq_nonneg _) hden hglo)
       _ = _ := by field_simp
 
+set_option maxHeartbeats 500000 in
 /-- On the interior probability range, the Fisher information of every
 fixed count channel varies continuously with the Bernoulli parameter. -/
 theorem continuousAt_bernoulliCountOutputFisher (K : Kernel (Fin (n + 1)) Y)
@@ -162,10 +163,12 @@ theorem continuousAt_bernoulliCountOutputFisher (K : Kernel (Fin (n + 1)) Y)
   let B (y : Y) := (((n : ℝ) / η^2)^2 / η^n) * r y
   let h (u : ℝ) (y : Y) := (bernoulliCountMixtureDerivative K u y)^2 /
     bernoulliCountMixtureDensity K u y
-  have hM (u : ℝ) : Measurable (h u) :=
-    ((((measurable_count_derivative_pair K).comp
-      (measurable_const.prodMk measurable_id)).pow_const 2)).div
-      ((measurable_count_density_pair K).comp (measurable_const.prodMk measurable_id))
+  have hM (u : ℝ) : Measurable (h u) := by
+    have hd : Measurable (bernoulliCountMixtureDerivative K u) :=
+      Measurable.of_uncurry_left (f := bernoulliCountMixtureDerivative K) (measurable_count_derivative_pair K)
+    have hg : Measurable (bernoulliCountMixtureDensity K u) :=
+      Measurable.of_uncurry_left (f := bernoulliCountMixtureDensity K) (measurable_count_density_pair K)
+    exact (hd.pow_const 2).div hg
   have hI : Integrable B (bernoulliCountOutputReference K) :=
     (integrable_finsetSum _ (fun k _ => integrable_bernoulliCountOutputDensity K k)).const_mul _
   refine continuousAt_of_dominated (bound := B)
@@ -195,7 +198,7 @@ theorem continuousAt_bernoulliCountOutputFisher (K : Kernel (Fin (n + 1)) Y)
         have hD : Continuous D := by
           apply continuous_finsetSum
           intro k _
-          exact ((hmass k).mul (by fun_prop)).mul continuous_const
+          exact ((hmass k).fun_mul (by fun_prop)).fun_mul continuous_const
         have hrepr : (fun u => bernoulliCountMixtureDerivative K u y) =
             (fun u : ℝ => D u / (u*(1-u))) := by
           funext u
@@ -206,8 +209,8 @@ theorem continuousAt_bernoulliCountOutputFisher (K : Kernel (Fin (n + 1)) Y)
           ring
         have hd : ContinuousAt (fun u => bernoulliCountMixtureDerivative K u y) p := by
           rw [hrepr]
-          exact hD.continuousAt.div (by fun_prop) (mul_pos hp (sub_pos.mpr hp')).ne'
-        exact (hd.pow 2).div (hasDerivAt_bernoulliCountMixtureDensity K hp hp' y).continuousAt hpos.ne'
+          exact hD.continuousAt.div₀ (by fun_prop) (mul_pos hp (sub_pos.mpr hp')).ne'
+        exact (hd.fun_pow 2).div₀ (hasDerivAt_bernoulliCountMixtureDensity K hp hp' y).continuousAt hpos.ne'
 
 set_option maxHeartbeats 1000000 in
 /-- A uniform Fisher bound on the segment controls the squared Hellinger
@@ -288,17 +291,18 @@ theorem hellingerSq_le_countOutputFisher_segment (K : Kernel (Fin (n + 1)) Y) [I
       · have hry := lt_of_le_of_ne (hr0 y) (Ne.symm hy)
         have hgpos (u : ℝ) (hu : u ∈ Icc p.val q.val) :=
           (mul_pos (pow_pos hη n) hry).trans_le (hglo u hu y)
-        apply ContinuousOn.div
+        unfold a
+        apply ContinuousOn.div₀
         · unfold d bernoulliCountMixtureDerivative bernoulliCountMass
           apply continuousOn_finsetSum
           intro k _
           have hcoef : Continuous (fun u : ℝ => (n.choose k : ℝ) * u^k.val * (1-u)^(n-k.val)) := by
             fun_prop
-          refine ((hcoef.continuousOn.mul ((by fun_prop : Continuous (fun u : ℝ => (k.val : ℝ) - n*u)).continuousOn.div
-            (by fun_prop : Continuous (fun u : ℝ => u*(1-u))).continuousOn ?_))).mul continuousOn_const
+          refine ((hcoef.continuousOn.fun_mul ((by fun_prop : Continuous (fun u : ℝ => (k.val : ℝ) - n*u)).continuousOn.div₀
+            (by fun_prop : Continuous (fun u : ℝ => u*(1-u))).continuousOn ?_))).fun_mul continuousOn_const
           intro u hu
           exact (mul_pos (hη.trans_le (hseg hu).1) (hη.trans_le (hseg hu).2)).ne'
-        · refine continuousOn_const.mul (Real.continuous_sqrt.comp_continuousOn
+        · refine continuousOn_const.fun_mul (Real.continuous_sqrt.comp_continuousOn
             (fun u hu => ?_))
           exact (hasDerivAt_bernoulliCountMixtureDensity K (hη.trans_le (hseg hu).1)
             (by linarith [(hseg hu).2]) y).continuousAt.continuousWithinAt
@@ -310,12 +314,14 @@ theorem hellingerSq_le_countOutputFisher_segment (K : Kernel (Fin (n + 1)) Y) [I
         ContinuousOn (fun u => a u y) (uIcc p.val q.val)).intervalIntegrable)
     rw [intervalIntegral.integral_of_le hpq] at hFTC
     have hMem : MemLp (fun u => a u y) 2 ν := by
-      have hmeas : Measurable (fun u => a u y) :=
-        (((measurable_count_derivative_pair K).div (measurable_const.mul
-          (Real.continuous_sqrt.measurable.comp (measurable_count_density_pair K)))).comp
-          (measurable_id.prodMk (measurable_const (a := y))))
+      have hmeas : Measurable (fun u => a u y) := by
+        have hd : Measurable (fun u => d u y) :=
+          Measurable.of_uncurry_right (f := bernoulliCountMixtureDerivative K) (measurable_count_derivative_pair K)
+        have hg : Measurable (fun u => g u y) :=
+          Measurable.of_uncurry_right (f := bernoulliCountMixtureDensity K) (measurable_count_density_pair K)
+        exact hd.div ((measurable_const (a := (2 : ℝ))).fun_mul hg.sqrt)
       apply (memLp_two_iff_integrable_sq hmeas.aestronglyMeasurable).mpr
-      have hi := (by simpa only [uIcc_of_le hpq] using hc.pow 2 :
+      have hi := (by simpa only [uIcc_of_le hpq] using hc.fun_pow 2 :
         ContinuousOn (fun u => a u y ^ 2) (uIcc p.val q.val)).intervalIntegrable (μ := volume)
       simpa only [ν, uIoc_of_le hpq, IntegrableOn] using hi.1
     rw [← hFTC]
@@ -331,9 +337,9 @@ theorem hellingerSq_le_countOutputFisher_segment (K : Kernel (Fin (n + 1)) Y) [I
   have hQ : Q = μ.withDensity (fun y => ENNReal.ofReal (g q.val y)) :=
     bernoulliCountOutputLaw_withDensity K q
   letI : IsProbabilityMeasure ((bernoulliSampleLaw n p).map bernoulliPositiveCount) :=
-    Measure.isProbabilityMeasure_map (measurable_of_finite _).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (measurable_of_finite _).aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure ((bernoulliSampleLaw n q).map bernoulliPositiveCount) :=
-    Measure.isProbabilityMeasure_map (measurable_of_finite _).aemeasurable
+    (Measure.isProbabilityMeasure_map_iff (measurable_of_finite _).aemeasurable).mpr inferInstance
   letI : IsProbabilityMeasure P := by unfold P; infer_instance
   letI : IsProbabilityMeasure Q := by unfold Q; infer_instance
   have hpac : P ≪ μ := by rw [hP]; exact withDensity_absolutelyContinuous μ _

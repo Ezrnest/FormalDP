@@ -49,9 +49,9 @@ private theorem categoricalContrast_variance_continuous (c : Option (Fin d) → 
   simp_rw [categoricalContrast_variance, categoricalContrast_affine]
   apply continuous_finsetSum _ (fun j _ => ?_)
   have hw : Continuous (fun q : CategoricalParameter d => categoricalWeight q.val j) :=
-    (categoricalWeight_contDiff j 1).continuous.comp continuous_subtype_val
+    (categoricalWeight_contDiff j 1).continuous.comp continuous_subtypeVal
   exact hw.mul ((continuous_const.sub (continuous_const.add
-    ((categoricalContrastDerivative c).continuous.comp continuous_subtype_val))).pow 2)
+    ((categoricalContrastDerivative c).continuous.comp continuous_subtypeVal))).pow 2)
 
 /-- Common variance-scale limit, with a genuine infinite sampling endpoint. -/
 def dpCategoricalContrastEfficiencyConstant (c : Option (Fin d) → ℝ)
@@ -527,7 +527,7 @@ theorem dpCategoricalContrastCountValue_eq
   let N := (standardGaussianProfileNoise d).mapLinearNoise
     (Real.sqrt (l : ℝ) • categoricalCountCovarianceFactor q₀)
   let P : ProbabilityMeasure G :=
-    (centeredNoiseProbabilityMeasure N).map countStateCenteredEmbedding_measurable.aemeasurable
+    (centeredNoiseProbabilityMeasure N).map countStateCenteredEmbedding
   have hP : (P : Measure G) = N.law.map countStateCenteredEmbedding := rfl
   letI : IsGaussian (P : Measure G) := by
     rw [hP]

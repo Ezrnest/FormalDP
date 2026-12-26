@@ -295,7 +295,7 @@ def dpTruncatedLaplaceNormalizedLaw (ε δ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) 
     ProbabilityMeasure ℝ :=
   (truncatedLaplaceProbabilityMeasure ε (dpTruncatedLaplaceRadius ε δ) hε
     (dpTruncatedLaplaceRadius_pos hε hδ)).map
-      (f := fun x => dpGamma ε δ * x) (by fun_prop)
+      (fun x => dpGamma ε δ * x)
 
 @[simp] theorem dpTruncatedLaplaceNormalizedLaw_coe
     (ε δ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) :
@@ -399,7 +399,7 @@ theorem truncatedLaplaceProfileNoise_law_eq_scalarE1
     (κ L : ℝ) (hκ : 0 < κ) (hL : 0 < L) :
     (truncatedLaplaceProfileNoise κ L hκ hL).law =
       ((truncatedLaplaceProbabilityMeasure κ L hκ hL).map
-        scalarE1_measurable.aemeasurable : Measure (E 1)) := by
+        scalarE1 : Measure (E 1)) := by
   change Measure.map (fun x : ℝ => euclideanCoordinateEquiv 1 (fun _ => x))
       (truncatedLaplaceLaw κ L) = Measure.map scalarE1 (truncatedLaplaceLaw κ L)
   congr 1
@@ -410,7 +410,7 @@ theorem laplaceRateProfileNoise_law_eq_scalarE1
     (κ : ℝ) (hκ : 0 < κ) :
     (laplaceRateProfileNoise κ hκ).law =
       ((laplaceRateProbabilityMeasure κ hκ).map
-        scalarE1_measurable.aemeasurable : Measure (E 1)) := by
+        scalarE1 : Measure (E 1)) := by
   change Measure.map (fun x : ℝ => euclideanCoordinateEquiv 1 (fun _ => x))
       (laplaceLocationLaw 0 κ⁻¹) = Measure.map scalarE1
         (laplaceLocationLaw 0 κ⁻¹)
@@ -424,9 +424,9 @@ private theorem centeredNoiseProbabilityMeasure_tendsto_of_scalar
     (N₀ : FiniteDimensionalCenteredNoise 1)
     (hP : Tendsto P atTop (𝓝 P₀))
     (hN : ∀ n, (N n).law =
-      ((P n).map scalarE1_measurable.aemeasurable : Measure (E 1)))
+      ((P n).map scalarE1 : Measure (E 1)))
     (hN₀ : N₀.law =
-      (P₀.map scalarE1_measurable.aemeasurable : Measure (E 1))) :
+      (P₀.map scalarE1 : Measure (E 1))) :
     Tendsto (fun n => centeredNoiseProbabilityMeasure (N n)) atTop
       (𝓝 (centeredNoiseProbabilityMeasure N₀)) := by
   have hscalar : Continuous scalarE1 := by
@@ -435,7 +435,7 @@ private theorem centeredNoiseProbabilityMeasure_tendsto_of_scalar
   have hmap := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous
     P P₀ hP hscalar
   have htarget : centeredNoiseProbabilityMeasure N₀ =
-      P₀.map scalarE1_measurable.aemeasurable := by
+      P₀.map scalarE1 := by
     apply Subtype.ext
     exact hN₀
   rw [htarget]
@@ -448,7 +448,7 @@ private theorem centeredNoiseProbabilityMeasure_tendsto_of_scalar
     (ε δ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) :
     (dpTruncatedLaplaceNormalizedNoise ε δ hε hδ).law =
       ((dpTruncatedLaplaceNormalizedLaw ε δ hε hδ).map
-        scalarE1_measurable.aemeasurable : Measure (E 1)) := by
+        scalarE1 : Measure (E 1)) := by
   rw [dpTruncatedLaplaceNormalizedNoise, FiniteDimensionalCenteredNoise.scaledNoise_law,
     FiniteDimensionalCenteredNoise.scaledLaw,
     truncatedLaplaceProfileNoise]
@@ -578,7 +578,7 @@ theorem dpTruncatedLaplaceNormalizedNoise_tendsto
 theorem uniformProfileNoise_law_eq_scalarE1 :
     uniformProfileNoise.law =
       ((uniformRadiusProbabilityMeasure (1 / 2) (by norm_num)).map
-        scalarE1_measurable.aemeasurable : Measure (E 1)) := by
+        scalarE1 : Measure (E 1)) := by
   change Measure.map (fun x : ℝ => euclideanCoordinateEquiv 1 (fun _ => x))
       uniformHalfLaw =
     Measure.map scalarE1 (uniformLocationLaw 0 (2 * (1 / 2 : ℝ)))
@@ -686,12 +686,12 @@ theorem dpTruncatedLaplaceLimitNoise_fourthMoment_ne_top
     (κ : ℝ) (hκ : 0 ≤ κ) (hκ1 : κ ≤ 1) :
     (dpTruncatedLaplaceLimitNoise κ hκ hκ1).fourthMoment ≠ ∞ := by
   by_cases h0 : κ = 0
-  · simp only [dpTruncatedLaplaceLimitNoise, dif_pos h0]
+  · simp only [dpTruncatedLaplaceLimitNoise, dite_eq_left h0]
     exact uniformProfileNoise_lintegral_norm_four_ne_top
   by_cases h1 : κ = 1
-  · simp only [dpTruncatedLaplaceLimitNoise, dif_neg h0, dif_pos h1]
+  · simp only [dpTruncatedLaplaceLimitNoise, dite_eq_right h0, dite_eq_left h1]
     exact laplaceRateProfileNoise_lintegral_norm_four_ne_top 1 (by norm_num)
-  simp only [dpTruncatedLaplaceLimitNoise, dif_neg h0, dif_neg h1]
+  simp only [dpTruncatedLaplaceLimitNoise, dite_eq_right h0, dite_eq_right h1]
   exact truncatedLaplaceProfileNoise_lintegral_norm_four_ne_top _ _
 
 section

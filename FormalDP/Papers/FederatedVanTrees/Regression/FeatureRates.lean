@@ -248,7 +248,7 @@ def targetSet (p : ℕ) : Fin q ⊕ κ → Finset (Fin p)
   | .inr _ => ∅
 
 variable {Z} {m : κ → ℕ} (ν : (i : κ) → Fin (m i) → Measure (Z i))
-    [∀ i j, IsProbabilityMeasure (ν i j)] (N : ℕ)
+    [hν : ∀ i j, IsProbabilityMeasure (ν i j)] (N : ℕ)
 
 def targetLaw (θ : E p) : (i : Fin q ⊕ κ) →
     Measure (Dataset (TargetX Z p i) (Sum.elim (fun _ => N) m i))
@@ -258,12 +258,14 @@ def targetLaw (θ : E p) : (i : Fin q ⊕ κ) →
 def targetSample (p : ℕ) : FederatedSample (cube p (1/2)) (TargetX (q := q) Z p)
     (Sum.elim (fun _ => N) m)
   | .inl _, _ => experiment Finset.univ
-  | .inr i, j => (ancillary (p := p) (ν i j)).model
+  | .inr i, j =>
+    letI : IsProbabilityMeasure (ν i j) := hν i j
+    (ancillary (p := p) (X := Z i) (ν i j)).model
 
 def targetSites (p : ℕ) (Z : κ → Type) [∀ i, MeasurableSpace (Z i)] [∀ i, Nonempty (Z i)] :
     (i : Fin q ⊕ κ) → Site (targetSet p i) (TargetX Z p i)
   | .inl _ => signs Finset.univ
-  | .inr i => ancillary (Measure.dirac (Classical.arbitrary (Z i)))
+  | .inr i => ancillary (X := Z i) (Measure.dirac (Classical.arbitrary (Z i)))
 
 theorem targetSample_law :
     (targetSample (q := q) ν N p).law = targetLaw (p := p) ν N := by
@@ -286,7 +288,9 @@ theorem target_info (θ : E p) (hθ : θ ∈ cube p (1/2)) (i : Fin q ⊕ κ) :
   intro j _
   cases i with
   | inl _ => exact fisher_bound Finset.univ θ hθ
-  | inr i => exact (ancillary (ν i j)).bound θ hθ
+  | inr i =>
+    letI : IsProbabilityMeasure (ν i j) := hν i j
+    exact (ancillary (X := Z i) (ν i j)).bound θ hθ
 
 section Joint
 variable (ξ : (i : κ) → Measure (Dataset (Z i) (m i))) [∀ i, IsProbabilityMeasure (ξ i)] (N : ℕ)
@@ -359,8 +363,7 @@ theorem targetJoint_lower (hp : 0 < p) {β C : ℝ} (hβ : 0 ≤ β) (hC : β �
   let δ : (i : κ) → Fin (m i) → Measure (Z i) := fun i j => Measure.dirac (x (.inr i) j)
   haveI : ∀ i j, IsProbabilityMeasure (δ i j) := by
     intro i j
-    unfold δ
-    infer_instance
+    exact inferInstanceAs (IsProbabilityMeasure (Measure.dirac (x (.inr i) j : Z i)))
   have he (θ : E p) : (fun i : Fin q ⊕ κ =>
       if i.isLeft then targetJointLaw ξ N θ i else Measure.dirac (x i)) =
       (targetSample δ N p).law θ := by
@@ -402,8 +405,8 @@ theorem targetJoint_achieves {d : ℕ} (L : E p →L[ℝ] E d)
     (targetJointLaw ξ N θ i).map (fun x j => f i (x j))
   haveI : ∀ θ i, IsProbabilityMeasure (R θ i) := by
     intro θ i
-    apply Measure.isProbabilityMeasure_map
-    exact (measurable_pi_lambda _ fun j =>
+    refine (Measure.isProbabilityMeasure_map_iff ?_).mpr inferInstance
+    exact (Measurable.of_eval fun j =>
       (ignoreAncillary_measurable Z p i).comp (measurable_pi_apply j)).aemeasurable
   have he (θ : E p) (_ : θ ∈ cube p (1/2)) (i : Fin q ⊕ κ) (hi : (S i).Nonempty) :
       R θ i = (sample S M n').law θ i := by

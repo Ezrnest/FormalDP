@@ -40,7 +40,7 @@ theorem of_maps {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabili
     HasCostCoupling P Q c b := by
   let h := fun z => (f z,g z)
   have hh : Measurable h := hf.measurable.prodMk hg.measurable
-  refine ⟨μ.map h, Measure.isProbabilityMeasure_map hh.aemeasurable, ?_, ?_, ?_, ?_⟩
+  refine ⟨μ.map h, inferInstance, ?_, ?_, ?_, ?_⟩
   · rw [Measure.map_map measurable_fst hh]
     exact hf.map_eq
   · rw [Measure.map_map measurable_snd hh]
@@ -82,11 +82,11 @@ theorem pi {ι : Type*} [Fintype ι] {U : ι → Type*} [∀ i, MeasurableSpace 
   choose R hR hf hg hi he using h
   letI : ∀ i, IsProbabilityMeasure (R i) := hR
   have ha : MeasurePreserving (fun z i => (z i).1) (Measure.pi R) (Measure.pi P) := by
-    refine ⟨measurable_pi_lambda _ fun i => (measurable_pi_apply i).fst,?_⟩
+    refine ⟨Measurable.of_eval fun i => (measurable_pi_apply i).fst,?_⟩
     rw [Measure.pi_map_pi (μ := R) (f := fun _ => Prod.fst) (fun _ => measurable_fst.aemeasurable)]
     exact congrArg Measure.pi (funext hf)
   have hb : MeasurePreserving (fun z i => (z i).2) (Measure.pi R) (Measure.pi Q) := by
-    refine ⟨measurable_pi_lambda _ fun i => (measurable_pi_apply i).snd,?_⟩
+    refine ⟨Measurable.of_eval fun i => (measurable_pi_apply i).snd,?_⟩
     rw [Measure.pi_map_pi (μ := R) (f := fun _ => Prod.snd) (fun _ => measurable_snd.aemeasurable)]
     exact congrArg Measure.pi (funext hg)
   have hd : Measurable (Function.uncurry (fun x y : ∀ i, U i => ∑ i, c i (x i) (y i))) := by

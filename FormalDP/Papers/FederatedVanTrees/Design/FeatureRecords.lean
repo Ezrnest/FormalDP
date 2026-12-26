@@ -41,7 +41,7 @@ theorem diameter : DiameterLE (value S) (2 * Real.sqrt S.card) := by
       _ = ∑ j : Fin p, if j ∈ S then (1 : ℝ) else 0 := by
         refine Finset.sum_congr rfl fun j _ => ?_
         by_cases hj : j ∈ S
-        · simp only [value, WithLp.ofLp_toLp, dif_pos hj, if_pos hj]
+        · simp only [value, WithLp.ofLp_toLp, dite_eq_left hj, ite_eq_left hj]
           rw [← sq_abs, SignExperiment.abs_value, one_pow]
         · simp [value,hj]
       _ ≤ _ := by simp
@@ -56,7 +56,7 @@ theorem coordinate_moments (θ : E p) (hθ : θ ∈ cube p (1/2)) (j : Fin p) (h
     · rw [variance_eq_integral (measurable_of_countable _).aemeasurable,
         SignExperiment.mean (hθ j), SignExperiment.variance (hθ j)]
       exact sub_le_self _ (sq_nonneg _)
-  simp only [value, WithLp.ofLp_toLp, dif_pos hj]
+  simp only [value, WithLp.ofLp_toLp, dite_eq_left hj]
   exact h.comp (measurePreserving_eval (fun k : S => SignExperiment.law (θ k)) ⟨j,hj⟩)
 
 def axis (j : Fin p) := EuclideanSpace.basisFun (Fin p) ℝ j
