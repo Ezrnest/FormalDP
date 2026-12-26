@@ -1,4 +1,4 @@
-import FormalDP.Statistics.Decision.Risk
+import FormalDP.Probability.Kernels
 
 /-!
 # Unbounded targets from finitely many possible observations

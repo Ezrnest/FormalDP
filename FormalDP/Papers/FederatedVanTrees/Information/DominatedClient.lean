@@ -1,6 +1,6 @@
 import FormalDP.Probability.PosteriorExpectation
 import FormalDP.Statistics.Scores.Pullback
-import FormalDP.Papers.FederatedVanTrees.Information.MatrixClient
+import FormalDP.PrivateStatistics.MatrixClient
 import FormalDP.Statistics.DensityModels.DominatedFamily
 
 /-!

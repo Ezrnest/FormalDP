@@ -1,3 +1,4 @@
+import FormalDP.Statistics.Decision.Minimax
 import FormalDP.PrivateStatistics.Risk.ScalarProfileLocation
 import FormalDP.PrivateStatistics.ScalarProfileTightness
 import FormalDP.PrivateStatistics.Risk.ScalarProfileMixtureLimit
@@ -12,7 +13,7 @@ namespace FormalDP
 
 /-- Minimax risk over all scalar profile kernels in the location experiment. -/
 def scalarLocationMinimaxRisk (κ : ℝ) (P : ProbabilityMeasure ℝ) : ℝ≥0∞ :=
-  ⨅ K : ProfileKernel κ ℝ ℝ, ⨆ t : ℝ, K.scalarLocationRisk (P : Measure ℝ) t
+  Minimax.value (fun K : ProfileKernel κ ℝ ℝ => K.scalarLocationRisk (P : Measure ℝ))
 
 /-- The canonical additive channel has constant sharp location risk. -/
 theorem exists_scalarLocationRisk_attaining_additive {κ : ℝ}
@@ -126,15 +127,36 @@ theorem scalarLocationMinimaxRisk_attained {κ : ℝ}
 `a * u + X`, where `X` has law `P`. -/
 def scalarScaledLocationMinimaxRisk
     (κ : ℝ) (P : ProbabilityMeasure ℝ) (a : ℝ) : ℝ≥0∞ :=
-  ⨅ K : ProfileKernel κ ℝ ℝ,
-    ⨆ u : ℝ, ProfileKernel.scalarScaledLocationRisk K (P : Measure ℝ) a u
+  Minimax.value (fun K : ProfileKernel κ ℝ ℝ => K.scalarScaledLocationRisk (P : Measure ℝ) a)
 
 theorem scalarScaledLocationMinimaxRisk_le
     {κ : ℝ} (P : ProbabilityMeasure ℝ) (a : ℝ)
     (K : ProfileKernel κ ℝ ℝ) :
     scalarScaledLocationMinimaxRisk κ P a ≤
       ⨆ u : ℝ, ProfileKernel.scalarScaledLocationRisk K (P : Measure ℝ) a u :=
-  iInf_le _ K
+  Minimax.value_le _ K
+
+/-- Rescaling the action transports the minimax value for any input law.
+Neither attainment nor a moment assumption is needed for this comparison. -/
+theorem scalarScaledLocationMinimaxRisk_eq_inv_mul {κ : ℝ}
+    (P : ProbabilityMeasure ℝ) (a : ℝ) (ha : a ≠ 0) :
+    scalarScaledLocationMinimaxRisk κ P a =
+      (ENNReal.ofReal (a ^ 2))⁻¹ * scalarLocationMinimaxRisk κ P := by
+  have hq : ENNReal.ofReal (a ^ 2) ≠ 0 := (ENNReal.ofReal_pos.mpr (sq_pos_of_ne_zero ha)).ne'
+  unfold scalarScaledLocationMinimaxRisk scalarLocationMinimaxRisk
+  apply le_antisymm
+  · rw [← ENNReal.mul_le_mul_iff_right hq ENNReal.ofReal_ne_top,
+      ENNReal.mul_inv_cancel_left hq ENNReal.ofReal_ne_top]
+    refine Minimax.mul_compare _ _ _ (fun K => K.postprocess (fun z => z / a) (by fun_prop)) ?_
+    intro K u
+    refine ⟨a * u, ?_⟩
+    rw [ProfileKernel.scalarScaledLocationRisk_postprocess_div _ _ _ _ ha,
+      ENNReal.mul_inv_cancel_left hq ENNReal.ofReal_ne_top]
+  · refine Minimax.mul_compare _ _ _ (fun K => K.postprocess (fun z => a * z) (by fun_prop)) ?_
+    intro K t
+    refine ⟨t / a, ?_⟩
+    rw [ENNReal.inv_mul_le_iff hq ENNReal.ofReal_ne_top,
+      ← ProfileKernel.scalarLocationRisk_postprocess_mul, show a * (t / a) = t by field_simp]
 
 /- Scaling the action gives a normalized minimax identity for every centered
 finite-second-moment input law satisfying the local small-ball condition. -/
@@ -148,43 +170,7 @@ theorem scalarScaledLocationMinimaxRisk_eq
       (ENNReal.ofReal (a ^ 2))⁻¹ *
         (probabilityMeasureRealSecondMoment P +
           ENNReal.ofReal (scalarProfileMoment κ)) := by
-  let c : ℝ≥0∞ := probabilityMeasureRealSecondMoment P +
-    ENNReal.ofReal (scalarProfileMoment κ)
-  let q : ℝ≥0∞ := ENNReal.ofReal (a ^ 2)
-  have hq0 : q ≠ 0 := by
-    dsimp [q]
-    exact (ENNReal.ofReal_pos.mpr (sq_pos_of_ne_zero ha)).ne'
-  have hqtop : q ≠ ∞ := by
-    dsimp [q]
-    exact ENNReal.ofReal_ne_top
-  obtain ⟨A, hA, hArisk⟩ :=
-    exists_scalarLocationRisk_attaining_additive P hκ hκ1 hP2 hPmean
-  have hupper : scalarScaledLocationMinimaxRisk κ P a ≤ q⁻¹ * c := by
-    refine (iInf_le_of_le
-      (A.kernel.postprocess (fun z => z / a) (by fun_prop)) ?_)
-    apply iSup_le
-    intro u
-    rw [ProfileKernel.scalarScaledLocationRisk_postprocess_div
-      A.kernel (P : Measure ℝ) a u ha, hArisk]
-  have hlower : q⁻¹ * c ≤ scalarScaledLocationMinimaxRisk κ P a := by
-    apply le_iInf
-    intro K
-    have hK := scalarLocationRisk_lower_bound P hκ hκ1 hP2 hPmean hPball
-      (K.postprocess (fun z => a * z) (by fun_prop))
-    have hscale := ProfileKernel.scalarLocationRisk_postprocess_mul_iSup K
-      (P : Measure ℝ) a ha
-    have hprod : c ≤ q *
-        (⨆ u : ℝ, ProfileKernel.scalarScaledLocationRisk K (P : Measure ℝ) a u) := by
-      dsimp [c, q]
-      rw [← hscale]
-      exact hK
-    calc
-      q⁻¹ * c ≤ q⁻¹ *
-          (q * (⨆ u : ℝ, ProfileKernel.scalarScaledLocationRisk K
-            (P : Measure ℝ) a u)) := mul_le_mul_right hprod q⁻¹
-      _ = ⨆ u : ℝ, ProfileKernel.scalarScaledLocationRisk K (P : Measure ℝ) a u := by
-        rw [← mul_assoc, ENNReal.inv_mul_cancel hq0 hqtop, one_mul]
-  dsimp [q, c] at hupper hlower ⊢
-  exact le_antisymm hupper hlower
+  rw [scalarScaledLocationMinimaxRisk_eq_inv_mul P a ha,
+    scalarLocationMinimaxRisk_eq P hκ hκ1 hP2 hPmean hPball]
 
 end FormalDP

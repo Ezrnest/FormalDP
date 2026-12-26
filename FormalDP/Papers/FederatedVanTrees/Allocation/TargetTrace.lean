@@ -18,19 +18,6 @@ variable {q : ℕ}
 local notation "Trial" => Matrix (Fin p) (Fin q) ℝ
 local notation "Target" => Matrix (Fin q) (Fin p) ℝ
 
-/-- A one-parameter family of trials gives a trace ratio lower bound. -/
-theorem inverseTrace_ray {M : Mat} (hM : M.PosDef) (L : Target) (X : Trial)
-    {c : ℝ} (hc : 0 < c) (hu : traceQuadratic M X ≤ c) :
-    Matrix.trace (L * X) ^ 2 / c ≤ Matrix.trace (L * M⁻¹ * Lᵀ) := by
-  let a := Matrix.trace (L * X) / c
-  apply le_trans _ (traceReward_le L hM (a • X))
-  have he : traceQuadratic M (a • X) = a ^ 2 * traceQuadratic M X := by
-    simp [traceQuadratic, Matrix.transpose_smul, Matrix.trace_smul, pow_two, mul_assoc]
-  rw [traceReward, he, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
-  calc
-    _ = 2 * (a * Matrix.trace (L * X)) - a ^ 2 * c := by unfold a; field_simp; ring
-    _ ≤ _ := sub_le_sub_left (mul_le_mul_of_nonneg_left hu (sq_nonneg _)) _
-
 namespace AllocationData
 variable (D : AllocationData Θ ι p)
 

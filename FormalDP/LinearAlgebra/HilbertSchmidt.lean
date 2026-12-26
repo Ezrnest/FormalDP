@@ -175,26 +175,22 @@ theorem norm_basis_image_le_hilbertSchmidtNorm (A : E p →L[ℝ] E d) (i : Fin 
   rw [hilbertSchmidtNorm_eq_columns]
   exact PiLp.norm_apply_le (hilbertSchmidtColumns A) i
 
-/-- A finite-dimensional comparison suffices to transfer HS boundedness to the operator topology. -/
-theorem opNorm_le_dim_mul_hilbertSchmidtNorm (A : E p →L[ℝ] E d) :
-    ‖A‖ ≤ (p : ℝ) * hilbertSchmidtNorm A := by
-  apply A.opNorm_le_bound (mul_nonneg (Nat.cast_nonneg _) (hilbertSchmidtNorm_nonneg _))
+/-- Parseval applied to the adjoint gives a dimension-free comparison,
+including for operators into an infinite-dimensional Hilbert space. -/
+theorem opNorm_le_hilbertSchmidtNorm {p : ℕ} {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] (A : E p →L[ℝ] H) :
+    ‖A‖ ≤ hilbertSchmidtNorm A := by
+  rw [← ContinuousLinearMap.adjoint.norm_map A]
+  apply A.adjoint.opNorm_le_bound (hilbertSchmidtNorm_nonneg A)
   intro x
-  have hx := (EuclideanSpace.basisFun (Fin p) ℝ).sum_repr x
-  calc
-    ‖A x‖ = ‖∑ i, (EuclideanSpace.basisFun (Fin p) ℝ).repr x i •
-        A (EuclideanSpace.basisFun (Fin p) ℝ i)‖ := by
-      simpa only [map_sum, map_smul] using congrArg norm (congrArg A hx).symm
-    _ ≤ ∑ i : Fin p, ‖x‖ * hilbertSchmidtNorm A := by
-      apply (norm_sum_le _ _).trans
-      apply Finset.sum_le_sum
-      intro i _
-      rw [norm_smul]
-      have hi : ‖(EuclideanSpace.basisFun (Fin p) ℝ).repr x i‖ ≤ ‖x‖ := by
-        simpa using PiLp.norm_apply_le ((EuclideanSpace.basisFun (Fin p) ℝ).repr x) i
-      exact mul_le_mul hi (norm_basis_image_le_hilbertSchmidtNorm A i)
-        (norm_nonneg _) (norm_nonneg _)
-    _ = (p : ℝ) * hilbertSchmidtNorm A * ‖x‖ := by simp; ring
+  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (hilbertSchmidtNorm_nonneg A) (norm_nonneg x))).mp
+  rw [← (EuclideanSpace.basisFun (Fin p) ℝ).sum_sq_norm_inner_right (A.adjoint x),
+    mul_pow, hilbertSchmidtNorm_sq, Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro i _
+  rw [A.adjoint_inner_right, ← mul_pow]
+  exact pow_le_pow_left₀ (norm_nonneg _) (norm_inner_le_norm _ _) _
+
 end FormalDP
 end
 

@@ -29,8 +29,8 @@ theorem IsZCDP.worstCaseQuadraticRisk_eq_top_of_unbounded (K : EstimatorKernel X
   have hc : 0 < c.toReal := ENNReal.toReal_pos (ne_of_gt (groupTestingLowerBound_pos n ρ)) hct
   have hRR : R + R ≠ ⊤ := ENNReal.add_ne_top.mpr ⟨hfinite, hfinite⟩
   obtain ⟨a, ha, b, hb, hd⟩ := hdiam (4 * (R + R).toReal / c.toReal)
-  letI := hP a ha
-  letI := hP b hb
+  let _ := hP a ha
+  let _ := hP b hb
   have hl := hK.iidQuadraticRisk_pair_lower K hρ P target W hW a b
   have haR : iidQuadraticRisk P target K W a ≤ R := le_iSup_of_le ⟨a, ha⟩ le_rfl
   have hbR : iidQuadraticRisk P target K W b ≤ R := le_iSup_of_le ⟨b, hb⟩ le_rfl
@@ -47,10 +47,8 @@ theorem privateMinimaxRisk_eq_top_of_unbounded (P : Θ → Measure X) (target : 
     (hdiam : ∀ B : ℝ, ∃ a ∈ T, ∃ b ∈ T,
       B < ⟪target a - target b, W (target a - target b)⟫) :
     privateMinimaxRisk P target n ρ W T = ⊤ := by
-  apply top_unique
-  apply le_iInf
-  intro K
-  rw [K.property.worstCaseQuadraticRisk_eq_top_of_unbounded K.val hρ P target W hW T hP hdiam]
+  refine top_unique ((le_privateMinimaxRisk_iff P target n ρ W T ⊤).mpr fun K hK => ?_)
+  exact (hK.worstCaseQuadraticRisk_eq_top_of_unbounded K hρ P target W hW T hP hdiam).ge
 end FormalDP
 namespace FormalDP
 open MeasureTheory

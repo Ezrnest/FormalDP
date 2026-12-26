@@ -1,3 +1,4 @@
+import FormalDP.LinearAlgebra.InformationTrace
 import FormalDP.Papers.PreciseEfficiency.LowerBounds.Information.Average
 
 /-!
@@ -42,67 +43,6 @@ theorem localOuterInformationRegion_convex {T : Type*} [PseudoMetricSpace T]
     (R : T → Set (E p →L[ℝ] E p)) (θ₀ : T) :
     Convex ℝ (localOuterInformationRegion R θ₀) := by
   exact convex_iInter (fun η => (Convex.closure (convex_convexHull ℝ _)))
-
-/-! A finite-dimensional trace bound controls the operator norm.  The
-matrix norm used by `operatorMatrix` is the entrywise supremum norm, so the
-constant below is the norm of the inverse coordinate map.  Keeping this
-constant explicit avoids identifying the two norms and is enough for the
-compactness input in the local outer argument. -/
-
-lemma matrix_abs_entry_le_trace_of_posSemidef
-    {n : Type*} [Fintype n] [DecidableEq n]
-    {M : Matrix n n ℝ} (hM : M.PosSemidef) {i j : n} :
-    |M i j| ≤ M.trace := by
-  have hi : 0 ≤ M i i := hM.diag_nonneg
-  have hj : 0 ≤ M j j := hM.diag_nonneg
-  have htr_i : M i i ≤ M.trace := by
-    rw [Matrix.trace]
-    exact Finset.single_le_sum (f := fun k => M k k)
-      (fun k _ => hM.diag_nonneg) (Finset.mem_univ i)
-  have htr_j : M j j ≤ M.trace := by
-    rw [Matrix.trace]
-    exact Finset.single_le_sum (f := fun k => M k k)
-      (fun k _ => hM.diag_nonneg) (Finset.mem_univ j)
-  by_cases hij : i = j
-  · subst j
-    rw [abs_of_nonneg hi]
-    exact htr_i
-  · have hplus := hM.dotProduct_mulVec_nonneg (Pi.single i 1 + Pi.single j 1)
-    have hminus := hM.dotProduct_mulVec_nonneg (Pi.single i 1 - Pi.single j 1)
-    simp [Matrix.mulVec] at hplus hminus
-    have hsym : M j i = M i j := by
-      simpa using congrFun (congrFun hM.isHermitian.eq i) j
-    rw [hsym] at hplus hminus
-    rw [abs_le]
-    constructor <;> nlinarith
-
-lemma matrix_norm_le_trace_of_posSemidef
-    {n : Type*} [Fintype n] [DecidableEq n]
-    {M : Matrix n n ℝ} (hM : M.PosSemidef) :
-    ‖M‖ ≤ M.trace := by
-  rw [Matrix.norm_le_iff hM.trace_nonneg]
-  intro i j
-  simpa only [Real.norm_eq_abs] using
-    matrix_abs_entry_le_trace_of_posSemidef hM (i := i) (j := j)
-
-lemma finite_dimensional_operator_norm_le_trace
-    (J : E p →L[ℝ] E p) (hJ : PositiveSemidefinite J) :
-    ‖J‖ ≤ (operatorMatrix p).symm.toContinuousLinearMap.opNorm *
-      Matrix.trace (operatorMatrix p J) := by
-  have hM : (operatorMatrix p J).PosSemidef :=
-    (operatorMatrix_posSemidef_iff J).mpr hJ
-  have hnorm : ‖operatorMatrix p J‖ ≤ Matrix.trace (operatorMatrix p J) :=
-    matrix_norm_le_trace_of_posSemidef hM
-  calc
-    ‖J‖ = ‖(operatorMatrix p).symm (operatorMatrix p J)‖ := by
-      rw [(operatorMatrix p).symm_apply_apply J]
-    _ ≤ (operatorMatrix p).symm.toContinuousLinearMap.opNorm *
-        ‖operatorMatrix p J‖ :=
-      (operatorMatrix p).symm.toContinuousLinearMap.le_opNorm _
-    _ ≤ (operatorMatrix p).symm.toContinuousLinearMap.opNorm *
-        Matrix.trace (operatorMatrix p J) :=
-      mul_le_mul_of_nonneg_left hnorm
-        (ContinuousLinearMap.opNorm_nonneg _)
 
 /-- Every local outer point lies in a common operator-norm ball when the
 region family has a common bound on one positive parameter ball. -/
@@ -159,14 +99,11 @@ theorem localOuterInformationRegion_subset_closedBall_of_local_trace_bound
       PositiveSemidefinite J)
     (htrace : ∀ θ, dist θ θ₀ ≤ r → ∀ J ∈ R θ,
       Matrix.trace (operatorMatrix p J) ≤ Γ) :
-    localOuterInformationRegion R θ₀ ⊆ Metric.closedBall 0
-      ((operatorMatrix p).symm.toContinuousLinearMap.opNorm * Γ) := by
+    localOuterInformationRegion R θ₀ ⊆ Metric.closedBall 0 Γ := by
   apply localOuterInformationRegion_subset_closedBall_of_local_norm_bound
     (p := p) R θ₀ hr
   intro θ hθ J hJ
-  have hJnorm := finite_dimensional_operator_norm_le_trace J (hPSD θ hθ J hJ)
-  exact hJnorm.trans (mul_le_mul_of_nonneg_left (htrace θ hθ J hJ)
-    (ContinuousLinearMap.opNorm_nonneg _))
+  exact (finite_dimensional_operator_norm_le_trace J (hPSD θ hθ J hJ)).trans (htrace θ hθ J hJ)
 
 /-- A local trace envelope directly supplies the compactness required by the
 local-outer risk limit.  The finite-dimensional PSD hypotheses remain
@@ -183,9 +120,7 @@ theorem localOuterInformationRegion_isCompact_of_local_trace_bound
   apply localOuterInformationRegion_isCompact_of_local_norm_bound
     (p := p) R θ₀ hr
   intro θ hθ J hJ
-  have hJnorm := finite_dimensional_operator_norm_le_trace J (hPSD θ hθ J hJ)
-  exact hJnorm.trans (mul_le_mul_of_nonneg_left (htrace θ hθ J hJ)
-    (ContinuousLinearMap.opNorm_nonneg _))
+  exact (finite_dimensional_operator_norm_le_trace J (hPSD θ hθ J hJ)).trans (htrace θ hθ J hJ)
 
 /-! Positive semidefiniteness is preserved by the closure and convex-hull
 operations in the definition of the local outer region.  The radius used
@@ -294,10 +229,9 @@ theorem localOuterInformationRegion_matching_of_local_trace_bound
     ∀ ε > 0, ∃ δ > 0, ∀ θ, dist θ θ₀ ≤ δ → ∀ J ∈ R θ,
       ∃ K ∈ localOuterInformationRegion R θ₀, hilbertSchmidtNorm (J-K) < ε := by
   apply localOuterInformationRegion_matching_of_local_norm_bound R θ₀ hr
-    (C := (operatorMatrix p).symm.toContinuousLinearMap.opNorm * Γ)
+    (C := Γ)
   intro θ hθ J hJ
-  exact (finite_dimensional_operator_norm_le_trace J (hPSD θ hθ J hJ)).trans
-    (mul_le_mul_of_nonneg_left (htrace θ hθ J hJ) (ContinuousLinearMap.opNorm_nonneg _))
+  exact (finite_dimensional_operator_norm_le_trace J (hPSD θ hθ J hJ)).trans (htrace θ hθ J hJ)
 
 /-- Actual prior averages approach the local outer region under a local trace
 bound and concentration of the prior. Integrability is derived internally. -/

@@ -1,3 +1,5 @@
+import FormalDP.Statistics.Diameter.Region
+import FormalDP.Statistics.Diameter.FisherBounds
 import FormalDP.Statistics.DQM.Basic
 import FormalDP.Statistics.DQM.Central
 import FormalDP.Statistics.DQM.Comparison.Central
@@ -9,6 +11,10 @@ import FormalDP.Statistics.DQM.Experiments.PointwiseBridge
 import FormalDP.Statistics.DQM.Markov
 import FormalDP.Statistics.DQM.ObservedScore
 import FormalDP.Statistics.DQM.ReferenceMeasure
+import FormalDP.Statistics.Decision.Minimax
+import FormalDP.Statistics.Decision.MinimaxApproximation
+import FormalDP.Statistics.Decision.MinimaxBayes
+import FormalDP.Statistics.Decision.QuadraticRisk
 import FormalDP.Statistics.Decision.Risk
 import FormalDP.Statistics.DensityModels.Differentiation
 import FormalDP.Statistics.DensityModels.Score
@@ -37,6 +43,7 @@ import FormalDP.Statistics.Models.Categorical.Regularity
 import FormalDP.Statistics.Models.Categorical.Contrasts
 import FormalDP.Statistics.MomentMaps
 import FormalDP.Statistics.Scores.Basic
+import FormalDP.Statistics.Scores.Product
 import FormalDP.Statistics.Scores.Conditional
 import FormalDP.Statistics.Scores.Independent
 import FormalDP.Statistics.Scores.Covariance
@@ -127,6 +134,7 @@ import FormalDP.Statistics.Scores.ProductProjection
 import FormalDP.Statistics.VanTrees.TestIntegration
 import FormalDP.Statistics.VanTrees.TestRisk
 import FormalDP.Statistics.VanTrees.TestChannel
+import FormalDP.Statistics.VanTrees.ChannelTrace
 import FormalDP.Statistics.VanTrees.BoundaryRisk
 import FormalDP.Statistics.VanTrees.CompactDomain
 import FormalDP.Statistics.VanTrees.LogFisher
@@ -139,6 +147,7 @@ import FormalDP.Statistics.Decision.TwoPoint
 import FormalDP.Statistics.Models.LocalizedSignals
 import FormalDP.Statistics.Scores.PosteriorInformation
 import FormalDP.Statistics.DensityModels.DominatedSite
+import FormalDP.Statistics.DensityModels.SiteExperiment
 import FormalDP.Statistics.DensityModels.SiteEncoding
 import FormalDP.Statistics.DensityModels.SamplingDensity
 import FormalDP.Statistics.DensityModels.ObservationDensity
@@ -173,3 +182,5 @@ import FormalDP.Statistics.Models.ScalarObservation
 import FormalDP.Statistics.Models.SobolevFrequency
 import FormalDP.Statistics.Models.SobolevVector
 import FormalDP.Statistics.Models.SubgaussianCurve
+import FormalDP.Statistics.Decision.BinaryTesting
+import FormalDP.Statistics.DensityModels.FiniteMixture

@@ -1,7 +1,7 @@
 import FormalDP.Papers.PreciseEfficiency.Geometry.Directional
 import FormalDP.Probability.ConditionalMoments
 import FormalDP.Papers.PreciseEfficiency.Geometry.Optimization
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.Region
+import FormalDP.Statistics.Diameter.Region
 import FormalDP.Papers.PreciseEfficiency.Geometry.Unified.Representation
 
 /-! # Reductions / Scalar / Information -/

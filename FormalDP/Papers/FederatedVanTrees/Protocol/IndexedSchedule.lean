@@ -1,3 +1,4 @@
+import FormalDP.Privacy.PathwiseComposition
 import FormalDP.Papers.FederatedVanTrees.Protocol.IndexedExamples
 import FormalDP.PrivateStatistics.DirectTranscript
 
@@ -109,22 +110,19 @@ theorem adaptive_zcdp (T : ℕ)
   have he := P.initial_eq x y
   have hbase : renyiDivergence a (P.stateLaw x 0) (P.stateLaw y 0) ≤ ((0 : ℝ) : EReal) := by
     simp [he,renyiDivergence_self]
-  have hrev : P.stateLaw y 0 ≪ P.stateLaw x 0 := by rw [he]
   have hl (d : Data) (t : ℕ) (_ : t < T) :
       P.stateLaw d (t+1) = (P.stateLaw d t).bind (P.stepKernel d t) := by
     rw [stateLaw, funext (P.stepKernel_apply d t)]
   refine (renyiDivergence_map_le a (P.stateLaw x T) (P.stateLaw y T) _ measurable_fst).trans ?_
   have hb := renyiDivergence_pathwise_le a T (P.stateLaw x) (P.stateLaw y)
-    (P.stepKernel x) (P.stepKernel y) (hl x) (hl y) 0 ((a : ℝ) * ρ i) hbase hrev
+    (P.stepKernel x) (P.stepKernel y) (hl x) (hl y) 0 ((a : ℝ) * ρ i) hbase
     (fun t s => (a : ℝ) * spent cost i t s.1)
     (fun t s => (a : ℝ) * cost t i s.1) (fun s => by simp [spent])
   rw [zero_add] at hb
   refine hb ?_ ?_
   · intro t ht
     filter_upwards [ae_of_ae_map measurable_fst.aemeasurable (h t ht i x)] with s hs
-    have hback := P.step_divergence_le t i y x s _ hi.symm (fun j hj => (hxy j hj).symm) hs a
-    refine ⟨((renyiDivergence_le_iff_ac_integral a _ _ _).mp hback).1,
-      P.step_divergence_le t i x y s _ hi hxy hs a, ?_⟩
+    refine ⟨P.step_divergence_le t i x y s _ hi hxy hs a, ?_⟩
     rw [P.stepKernel_apply]
     filter_upwards [P.previous_step x t s] with z hz
     rw [spent, hz, mul_add]

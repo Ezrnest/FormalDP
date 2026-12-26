@@ -1,3 +1,4 @@
+import FormalDP.Statistics.Decision.Minimax
 import FormalDP.Statistics.Decision.TwoPoint
 import FormalDP.PrivateStatistics.ProtocolHorizon
 
@@ -132,10 +133,10 @@ theorem federatedMinimaxRisk_submodel
     {ψ : Θ → Y} {φ : Ξ → W} (f : W → Y) (hf : Measurable f)
     (h : ∀ θ ∈ U, ∃ ξ ∈ V, μ θ = ν ξ ∧ ∀ w, ‖f w - ψ θ‖ ≤ ‖w - φ ξ‖) :
     federatedMinimaxRisk n ρ U μ ψ ≤ federatedMinimaxRisk n ρ V ν φ := by
-  refine le_iInf fun P => iInf_le_of_le (P.map f hf) ?_
-  refine iSup₂_le fun θ hθ => ?_
+  refine Minimax.compareOn _ _ (fun P => P.map f hf) ?_
+  intro P θ hθ
   obtain ⟨ξ, hξ, hμ, hl⟩ := h θ hθ
-  refine le_iSup₂_of_le ξ hξ ?_
+  refine ⟨ξ, hξ, ?_⟩
   rw [hμ]
   apply lintegral_mono
   intro g
@@ -161,9 +162,9 @@ theorem federatedMinimaxRisk_le_const (hρ : ∀ i, 0 ≤ ρ i) {U : Set Θ}
     [∀ θ i, IsProbabilityMeasure (μ θ i)] {ψ : Θ → Y} (y : Y)
     {C : ℝ} (h : ∀ θ ∈ U, ‖y - ψ θ‖^2 ≤ C) :
     federatedMinimaxRisk n ρ U μ ψ ≤ ENNReal.ofReal C := by
-  refine iInf_le_of_le (InteractiveEstimator.constant n hρ y) (iSup₂_le fun θ hθ => ?_)
-  rw [InteractiveEstimator.constant_risk]
-  exact ENNReal.ofReal_le_ofReal (h θ hθ)
+  refine Minimax.valueOn_le _ (InteractiveEstimator.constant n hρ y) fun θ hθ => ?_
+  exact (InteractiveEstimator.constant_risk hρ (μ θ) y (ψ θ)).trans_le
+    (ENNReal.ofReal_le_ofReal (h θ hθ))
 
 /-- Two indistinguishable parameter values cost at least one quarter of
 their squared separation. This needs neither integrability of the readout

@@ -1,6 +1,6 @@
 import FormalDP.LinearAlgebra.InformationAllocation
 import FormalDP.PrivateStatistics.FederatedScores
-import FormalDP.Papers.FederatedVanTrees.Information.MatrixClient
+import FormalDP.PrivateStatistics.MatrixClient
 
 /-!
 # Heterogeneous federated information contraction

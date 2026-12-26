@@ -10,6 +10,7 @@ import FormalDP.LinearAlgebra.Variational
 import FormalDP.LinearAlgebra.SchurLoss
 import FormalDP.LinearAlgebra.RegularizedGram
 import FormalDP.LinearAlgebra.RegularizedOperator
+import FormalDP.LinearAlgebra.InformationTrace
 import FormalDP.LinearAlgebra.InformationAllocation
 import FormalDP.LinearAlgebra.MeasurableAllocation
 import FormalDP.LinearAlgebra.KyFan

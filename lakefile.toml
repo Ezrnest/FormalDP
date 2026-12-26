@@ -1,5 +1,5 @@
 name = "FormalDP"
-version = "0.1.0"
+version = "0.2.0"
 # Keep the library and its audit on the same full-import semantics.
 allowNonModules = true
 defaultTargets = ["FormalDP", "FormalDPAudit"]

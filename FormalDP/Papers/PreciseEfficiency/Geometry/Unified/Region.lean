@@ -1,7 +1,7 @@
 import FormalDP.Statistics.Scores.Covariance
 import FormalDP.Papers.PreciseEfficiency.Geometry.MatrixInformation
 import Mathlib.Probability.Moments.Variance
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.Region
+import FormalDP.Statistics.Diameter.Region
 import FormalDP.LinearAlgebra.Variational
 import FormalDP.LinearAlgebra.InverseLoss
 import FormalDP.Statistics.Scores.Truncation

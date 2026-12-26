@@ -1,7 +1,8 @@
-import FormalDP.Privacy.Composition
+import FormalDP.Privacy.AdaptiveRecords
 import FormalDP.Privacy.GDP.Basic
 import FormalDP.Privacy.GDP.Gaussian
 import FormalDP.Probability.TestingComposition
+import Mathlib.Probability.Kernel.Composition.RadonNikodym
 
 /-!
 # Adaptive testing comparisons
@@ -26,7 +27,7 @@ theorem lintegral_rnDeriv_adaptive_sub_le
     [IsProbabilityMeasure P₀] [IsProbabilityMeasure Q₀]
     [IsProbabilityMeasure R₀] [IsProbabilityMeasure S₀]
     (K L : Kernel X Y) [IsMarkovKernel K] [IsMarkovKernel L]
-    (hPQ : P ≪ Q) (hQP : Q ≪ P) (hQ₀P₀ : Q₀ ≪ P₀) (hS₀R₀ : S₀ ≪ R₀)
+    (hQP : Q ≪ P) (hQ₀P₀ : Q₀ ≪ P₀) (hS₀R₀ : S₀ ≪ R₀)
     (hLK : ∀ x, L x ≪ K x)
     (hbase : ∀ a : ℝ≥0∞, a ≤ 1 → testTradeoff P₀ Q₀ a ≤ testTradeoff P Q a)
     (hstage : ∀ x, ∀ a : ℝ≥0∞, a ≤ 1 → testTradeoff R₀ S₀ a ≤ testTradeoff (K x) (L x) a)
@@ -36,7 +37,7 @@ theorem lintegral_rnDeriv_adaptive_sub_le
   have he : (∫⁻ z, (Q ⊗ₘ L).rnDeriv (P ⊗ₘ K) z - t ∂(P ⊗ₘ K)) =
       ∫⁻ z, Q.rnDeriv P z.1 * L.rnDeriv K z.1 z.2 - t ∂(P ⊗ₘ K) := by
     apply lintegral_congr_ae
-    filter_upwards [rnDeriv_adaptive_joint Q P hPQ L K hLK] with z hz
+    filter_upwards [rnDeriv_measure_compProd Q P L K] with z hz
     rw [hz]
   rw [he]
   apply lintegral_adaptive_mul_sub_le P P₀ R₀ K (Q.rnDeriv P)
@@ -60,12 +61,10 @@ theorem rnDeriv_product_eq {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     [MeasurableSpace.CountableOrCountablyGenerated X Y]
     (P Q : Measure X) (R S : Measure Y)
     [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
-    [IsProbabilityMeasure R] [IsProbabilityMeasure S]
-    (hPQ : P ≪ Q) (hSR : S ≪ R) :
+    [IsProbabilityMeasure R] [IsProbabilityMeasure S] :
     (Q.prod S).rnDeriv (P.prod R) =ᵐ[P.prod R]
       fun z => Q.rnDeriv P z.1 * S.rnDeriv R z.2 := by
-  have hh := rnDeriv_adaptive_joint Q P hPQ (Kernel.const X S) (Kernel.const X R)
-    (fun _ => hSR)
+  have hh := rnDeriv_measure_compProd Q P (Kernel.const X S) (Kernel.const X R)
   simp only [Measure.compProd_const] at hh
   have he : ∀ᵐ z ∂P.prod R, (Kernel.const X S).rnDeriv (Kernel.const X R) z.1 z.2 =
       S.rnDeriv R z.2 := by
@@ -87,7 +86,7 @@ theorem gaussianReference_product_sub_le (μ ν : ℝ) (t : ℝ≥0∞) (ht : t 
     (gaussianReal_absolutelyContinuous a (by norm_num : (1 : ℝ≥0) ≠ 0)).trans
       (gaussianReal_absolutelyContinuous' b (by norm_num : (1 : ℝ≥0) ≠ 0))
   have he := rnDeriv_product_eq (gaussianReal 0 1) (gaussianReal μ 1)
-    (gaussianReal 0 1) (gaussianReal ν 1) (hac 0 μ) (hac ν 0)
+    (gaussianReal 0 1) (gaussianReal ν 1)
   have hh := lintegral_rnDeriv_sub_le_of_tradeoff_le
     ((gaussianReal 0 1).prod (gaussianReal 0 1))
     ((gaussianReal μ 1).prod (gaussianReal ν 1))
@@ -115,7 +114,7 @@ theorem adaptiveMechanism_lintegral_rnDeriv_sub_le
     (gaussianReal 0 1) (gaussianReal ν 1)
     (A.comap (fun z => (S,z)) (by fun_prop))
     (A.comap (fun z => (T,z)) (by fun_prop))
-    (hM.absolutelyContinuous M S T hST) (hM.absolutelyContinuous M T S hST.symm)
+    (hM.absolutelyContinuous M T S hST.symm)
   · exact (gaussianReal_absolutelyContinuous μ (by norm_num : (1 : ℝ≥0) ≠ 0)).trans
       (gaussianReal_absolutelyContinuous' 0 (by norm_num : (1 : ℝ≥0) ≠ 0))
   · exact (gaussianReal_absolutelyContinuous ν (by norm_num : (1 : ℝ≥0) ≠ 0)).trans

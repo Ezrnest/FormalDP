@@ -11,7 +11,7 @@ import FormalDP.LinearAlgebra.Operators
 import Mathlib.LinearAlgebra.Isomorphisms
 
 /-!
-# Papers / PreciseEfficiency / Geometry / Diameter / Region
+# Statistics / Diameter / Region
 
 Direct sums realize convex combinations of Gram matrices under a diameter constraint.
 -/
@@ -511,7 +511,7 @@ section
 
 /-! The contraction factorization step needed for `prop:dc-info-prop` (iii).
 This module includes square-root representation and generating-set downward closure.
-The passage to the closed region is proved in `Papers.PreciseEfficiency.Geometry.Diameter.Region`. -/
+The passage to the closed region is proved in `Statistics.Diameter.Region`. -/
 noncomputable section
 namespace FormalDP
 variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]

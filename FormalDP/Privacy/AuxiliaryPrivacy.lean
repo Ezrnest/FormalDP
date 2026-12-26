@@ -1,5 +1,7 @@
-import FormalDP.PrivateStatistics.RecordTranscript
-import FormalDP.Privacy.PathwiseComposition
+import FormalDP.Privacy.RecordPrivacy
+import FormalDP.Privacy.AdaptiveRecords
+import FormalDP.Privacy.RenyiComposition
+import FormalDP.Probability.IndependentRecords
 
 /-!
 # Sample privacy with auxiliary inputs
@@ -17,20 +19,6 @@ section Sample
 variable {m : ℕ} {D : Fin m → Type*} [∀ j, MeasurableSpace (D j)]
     {X H W : Type*} [MeasurableSpace X] [MeasurableSpace H] [MeasurableSpace W]
     {b : ℝ}
-
-omit [∀ j, MeasurableSpace (D j)] in
-theorem RecordAdjacent.symm {x y : ∀ j, D j} (h : RecordAdjacent x y) :
-    RecordAdjacent y x := by
-  obtain ⟨j,hj,he⟩ := h
-  exact ⟨j,Ne.symm hj,fun k hk => (he k hk).symm⟩
-
-/-- One ordered replacement of one record, allowing its type to depend on its index. -/
-def IsSampleZCDP (K : Kernel (∀ j, D j) W) (b : ℝ) : Prop :=
-  ∀ x y, RecordAdjacent x y → ∀ a : RenyiOrder,
-    renyiDivergence a (K x) (K y) ≤ ((a : ℝ) * b : ℝ)
-
-theorem isSampleZCDP_iff (M : Mechanism X W m) :
-    IsSampleZCDP (D := fun _ : Fin m => X) M.kernel b ↔ IsZCDP M b := Iff.rfl
 
 /-- `def:zcdp` (II.1). All auxiliary inputs are covered, including those
 outside the support of any chosen history law. -/
@@ -57,8 +45,8 @@ theorem isSampleZCDP_retain (μ : Measure H) [IsProbabilityMeasure μ]
   intro x y hxy a
   rw [he, he]
   have hb : renyiDivergence a μ μ ≤ ((0 : ℝ) : EReal) := by simp [renyiDivergence_self]
-  simpa only [zero_add] using renyiDivergence_joint_ae_le a μ μ
-    Measure.AbsolutelyContinuous.rfl (K.comap (fun r => (x,r)) (by fun_prop))
+  simpa only [zero_add] using renyiDivergence_adaptive_ae_le a μ μ
+    (K.comap (fun r => (x,r)) (by fun_prop))
     (K.comap (fun r => (y,r)) (by fun_prop)) 0 ((a : ℝ) * b) hb
     (h.mono fun _ hr => hr x y hxy a)
 
@@ -77,15 +65,9 @@ theorem IsAuxiliaryZCDP.average (h : IsAuxiliaryZCDP K b)
 end Sample
 
 section Federation
-variable {ι W : Type*} [MeasurableSpace W] {n : ι → ℕ} {ρ σ : ι → ℝ}
+variable {ι W : Type*} [MeasurableSpace W] {n : ι → ℕ} {ρ : ι → ℝ}
     {D : (i : ι) → Fin (n i) → Type*} [∀ i j, MeasurableSpace (D i j)]
     {K : Kernel (RecordData D) W}
-
-theorem IsRecordPrivate.mono (h : IsRecordPrivate K ρ) (hρ : ∀ i, ρ i ≤ σ i) :
-    IsRecordPrivate K σ := by
-  intro i x y hi hxy a
-  exact (h i x y hi hxy a).trans (EReal.coe_le_coe_iff.mpr
-    (mul_le_mul_of_nonneg_left (hρ i) (zero_le_one.trans a.property.le)))
 
 variable [DecidableEq ι]
 
@@ -118,5 +100,16 @@ theorem IsRecordPrivate.site_private [IsMarkovKernel K] (h : IsRecordPrivate K �
   (h.auxiliary i).average μ
 
 end Federation
+
+variable {Y : Type*} [MeasurableSpace Y] {n : ℕ}
+
+/-- After fixing any auxiliary input the heterogeneous single-client
+information theorem applies, even at histories of probability zero. -/
+theorem IsAuxiliaryZCDP.product {D : Fin n → Type*} [∀ i, MeasurableSpace (D i)]
+    {H : Type*} [MeasurableSpace H] {K : Kernel (((i : Fin n) → D i) × H) Y} {ρ : ℝ}
+    (h : IsAuxiliaryZCDP K ρ) (r : H) :
+    IsProductZCDP (D := D) (K.comap (fun d => (d,r)) (by fun_prop)) ρ :=
+  isProductZCDP_iff_sample.mpr (h r)
+
 end FormalDP
 end

@@ -1,5 +1,5 @@
 import FormalDP.Privacy.ApproximateDP
-import FormalDP.Privacy.Composition
+import FormalDP.Privacy.AdaptiveRecords
 import Mathlib.Probability.Kernel.Composition.Prod
 
 /-!

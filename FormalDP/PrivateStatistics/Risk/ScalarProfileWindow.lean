@@ -48,9 +48,8 @@ lemma scalarLocationRisk_average_le_of_window
 
 def scalarLocationWindowMinimaxRisk
     (κ : ℝ) (P : ProbabilityMeasure ℝ) (R : ℕ) : ℝ≥0∞ :=
-  ⨅ K : ProfileKernel κ ℝ ℝ,
-    ⨆ t : ℝ, ⨆ (_ : t ∈ Set.Icc (-(R : ℝ)) R),
-      K.scalarLocationRisk (P : Measure ℝ) t
+  Minimax.valueOn (fun K : ProfileKernel κ ℝ ℝ => K.scalarLocationRisk (P : Measure ℝ))
+    (Set.Icc (-(R : ℝ)) R)
 
 theorem scalarLocationWindowMinimaxRisk_iSup_eq
     {κ : ℝ} (P : ProbabilityMeasure ℝ) (hκ : 0 ≤ κ) (hκ1 : κ ≤ 1)
@@ -60,24 +59,11 @@ theorem scalarLocationWindowMinimaxRisk_iSup_eq
       0 < (P : Measure ℝ) {x : ℝ | |x| ≤ r}) :
     (⨆ R : ℕ, scalarLocationWindowMinimaxRisk κ P R) =
       scalarLocationMinimaxRisk κ P := by
-  apply le_antisymm
-  · apply iSup_le
-    intro R
-    rw [scalarLocationWindowMinimaxRisk]
-    apply le_iInf
-    intro K
-    calc
-      (⨅ K' : ProfileKernel κ ℝ ℝ,
-          ⨆ t : ℝ, ⨆ (_ : t ∈ Set.Icc (-(R : ℝ)) R),
-            scalarLocationRisk K' (P : Measure ℝ) t) ≤
-          ⨆ t : ℝ, ⨆ (_ : t ∈ Set.Icc (-(R : ℝ)) R),
-            scalarLocationRisk K (P : Measure ℝ) t := iInf_le _ K
-      _ ≤ ⨆ t : ℝ, scalarLocationRisk K (P : Measure ℝ) t := by
-        apply iSup_le
-        intro t
-        apply iSup_le
-        intro ht
-        exact le_iSup (scalarLocationRisk K (P : Measure ℝ)) t
+  have hS : (⨆ R : ℕ, scalarLocationWindowMinimaxRisk κ P R) ≤ scalarLocationMinimaxRisk κ P := by
+    refine iSup_le fun R => ?_
+    rw [scalarLocationWindowMinimaxRisk, Minimax.valueOn_eq, scalarLocationMinimaxRisk]
+    exact Minimax.compare _ _ id fun _ t => ⟨t.val, le_rfl⟩
+  refine le_antisymm hS ?_
   · let V : ℝ≥0∞ := scalarLocationMinimaxRisk κ P
     have hVeq : V = probabilityMeasureRealSecondMoment P +
         ENNReal.ofReal (scalarProfileMoment κ) :=
@@ -85,24 +71,6 @@ theorem scalarLocationWindowMinimaxRisk_iSup_eq
     have hVfinite : V ≠ ∞ := by
       rw [hVeq]
       exact ENNReal.add_ne_top.mpr ⟨hP2, ENNReal.ofReal_ne_top⟩
-    have hS : (⨆ R : ℕ, scalarLocationWindowMinimaxRisk κ P R) ≤ V := by
-      apply iSup_le
-      intro R
-      rw [scalarLocationWindowMinimaxRisk]
-      apply le_iInf
-      intro K
-      calc
-        (⨅ K' : ProfileKernel κ ℝ ℝ,
-            ⨆ t : ℝ, ⨆ (_ : t ∈ Set.Icc (-(R : ℝ)) R),
-              scalarLocationRisk K' (P : Measure ℝ) t) ≤
-            ⨆ t : ℝ, ⨆ (_ : t ∈ Set.Icc (-(R : ℝ)) R),
-              scalarLocationRisk K (P : Measure ℝ) t := iInf_le _ K
-        _ ≤ ⨆ t : ℝ, scalarLocationRisk K (P : Measure ℝ) t := by
-          apply iSup_le
-          intro t
-          apply iSup_le
-          intro ht
-          exact le_iSup (scalarLocationRisk K (P : Measure ℝ)) t
     have hε : ∀ e : NNReal, 0 < e → V ≤
         (⨆ R : ℕ, scalarLocationWindowMinimaxRisk κ P R) + (e : ℝ≥0∞) := by
       intro e he
@@ -128,17 +96,8 @@ theorem scalarLocationWindowMinimaxRisk_iSup_eq
         positivity
       have hwindow (n : ℕ) (t : ℝ)
           (ht : t ∈ Set.Icc (-((R n : ℕ) : ℝ)) (R n : ℕ)) :
-          scalarLocationRisk (K n) (P : Measure ℝ) t ≤ C := by
-        have hle1 : scalarLocationRisk (K n) (P : Measure ℝ) t ≤
-            ⨆ (_ : t ∈ Set.Icc (-((R n : ℕ) : ℝ)) (R n : ℕ)),
-              scalarLocationRisk (K n) (P : Measure ℝ) t :=
-          le_iSup (fun (_ : t ∈ Set.Icc (-((R n : ℕ) : ℝ)) (R n : ℕ)) =>
-            scalarLocationRisk (K n) (P : Measure ℝ) t) ht
-        have hle2 := le_iSup (fun s : ℝ =>
-            ⨆ (_ : s ∈ Set.Icc (-((R n : ℕ) : ℝ)) (R n : ℕ)),
-              scalarLocationRisk (K n) (P : Measure ℝ) s) t
-        have hle := hle1.trans (hle2.trans (le_of_lt (hK n)))
-        exact hle
+          scalarLocationRisk (K n) (P : Measure ℝ) t ≤ C :=
+        iSup₂_le_iff.mp (hK n).le t ht
       let H : ℕ → ProfileKernel κ ℝ ℝ := fun n =>
         scalarFolnerAverage (K n) (T n) hκ hκ1
       have hzero (n : ℕ) : scalarLocationRisk (H n) (P : Measure ℝ) 0 ≤ C := by
@@ -248,9 +207,8 @@ theorem gaussianLocationWindowMinimaxRisk_iSup_eq
 /-- Finite windows for observation `a*u + X` and target `u`. -/
 def scalarScaledLocationWindowMinimaxRisk
     (κ : ℝ) (P : ProbabilityMeasure ℝ) (a : ℝ) (R : ℕ) : ℝ≥0∞ :=
-  ⨅ K : ProfileKernel κ ℝ ℝ,
-    ⨆ u : ℝ, ⨆ (_ : u ∈ Set.Icc (-(R : ℝ)) R),
-      K.scalarScaledLocationRisk (P : Measure ℝ) a u
+  Minimax.valueOn (fun K : ProfileKernel κ ℝ ℝ => K.scalarScaledLocationRisk (P : Measure ℝ) a)
+    (Set.Icc (-(R : ℝ)) R)
 
 /-- Scaling actions and using cofinal windows preserves the full-location
 minimax value after exhausting all finite normalized windows. -/
@@ -262,56 +220,26 @@ theorem scalarScaledLocationWindowMinimaxRisk_iSup_eq
     (hPball : ∀ r : ℝ, 0 < r → 0 < (P : Measure ℝ) {x : ℝ | |x| ≤ r}) :
     (⨆ R : ℕ, scalarScaledLocationWindowMinimaxRisk κ P a R) =
       scalarScaledLocationMinimaxRisk κ P a := by
-  let q : ℝ≥0∞ := ENNReal.ofReal (a ^ 2)
-  have hq0 : q ≠ 0 := (ENNReal.ofReal_pos.mpr (sq_pos_of_ne_zero ha)).ne'
-  have hqtop : q ≠ ∞ := ENNReal.ofReal_ne_top
   apply le_antisymm
-  · apply iSup_le
-    intro R
-    apply le_iInf
-    intro K
-    refine (iInf_le_of_le K ?_)
-    apply iSup_le
-    intro u
-    apply iSup_le
-    intro hu
-    exact le_iSup _ u
-  · rw [scalarScaledLocationMinimaxRisk_eq P a ha hκ hκ1 hP2 hPmean hPball]
-    rw [← scalarLocationMinimaxRisk_eq P hκ hκ1 hP2 hPmean hPball,
-      ← scalarLocationWindowMinimaxRisk_iSup_eq P hκ hκ1 hP2 hPmean hPball]
-    change q⁻¹ * (⨆ R : ℕ, scalarLocationWindowMinimaxRisk κ P R) ≤ _
-    rw [ENNReal.mul_iSup]
-    apply iSup_le
-    intro R
+  · refine iSup_le fun R => ?_
+    rw [scalarScaledLocationWindowMinimaxRisk, Minimax.valueOn_eq, scalarScaledLocationMinimaxRisk]
+    exact Minimax.compare _ _ id fun _ u => ⟨u.val, le_rfl⟩
+  · rw [scalarScaledLocationMinimaxRisk_eq_inv_mul P a ha,
+      ← scalarLocationWindowMinimaxRisk_iSup_eq P hκ hκ1 hP2 hPmean hPball, ENNReal.mul_iSup]
+    refine iSup_le fun R => ?_
     obtain ⟨N, hN⟩ := exists_nat_ge ((R : ℝ) / |a|)
-    have hcompare : scalarLocationWindowMinimaxRisk κ P R ≤
-        q * scalarScaledLocationWindowMinimaxRisk κ P a N := by
-      rw [scalarScaledLocationWindowMinimaxRisk, ENNReal.mul_iInf_of_ne hq0 hqtop]
-      apply le_iInf
-      intro K
-      refine (iInf_le_of_le (K.postprocess (fun z => a * z) (by fun_prop)) ?_)
-      rw [ENNReal.mul_iSup]
-      apply iSup_le
-      intro t
-      apply iSup_le
-      intro ht
-      have hu : t / a ∈ Set.Icc (-(N : ℝ)) N := by
-        have hnorm : |t / a| ≤ (N : ℝ) := by
-          rw [abs_div]
-          exact (div_le_div_of_nonneg_right (abs_le.mpr ht) (abs_nonneg a)).trans hN
-        exact abs_le.mp hnorm
-      have heq : a * (t / a) = t := by field_simp
-      apply le_iSup_of_le (t / a)
-      rw [ENNReal.mul_iSup]
-      apply le_iSup_of_le hu
-      rw [← scalarLocationRisk_postprocess_mul, heq]
-    calc
-      q⁻¹ * scalarLocationWindowMinimaxRisk κ P R ≤
-          q⁻¹ * (q * scalarScaledLocationWindowMinimaxRisk κ P a N) :=
-        mul_le_mul_right hcompare _
-      _ = scalarScaledLocationWindowMinimaxRisk κ P a N := by
-        rw [← mul_assoc, ENNReal.inv_mul_cancel hq0 hqtop, one_mul]
-      _ ≤ ⨆ R : ℕ, scalarScaledLocationWindowMinimaxRisk κ P a R := le_iSup _ N
+    refine le_iSup_of_le N ?_
+    rw [scalarLocationWindowMinimaxRisk, scalarScaledLocationWindowMinimaxRisk,
+      Minimax.valueOn_eq, Minimax.valueOn_eq]
+    refine Minimax.mul_compare _ _ _ (fun K => K.postprocess (fun z => a * z) (by fun_prop)) ?_
+    intro K t
+    have hu : t.val / a ∈ Set.Icc (-(N : ℝ)) N := by
+      rw [Set.mem_Icc, ← abs_le, abs_div]
+      exact (div_le_div_of_nonneg_right (abs_le.mpr t.property) (abs_nonneg a)).trans hN
+    refine ⟨⟨t.val / a, hu⟩, ?_⟩
+    have hq : ENNReal.ofReal (a ^ 2) ≠ 0 := (ENNReal.ofReal_pos.mpr (sq_pos_of_ne_zero ha)).ne'
+    rw [ENNReal.inv_mul_le_iff hq ENNReal.ofReal_ne_top,
+      ← scalarLocationRisk_postprocess_mul, show a * (t.val / a) = t.val by field_simp]
 
 /-- The normalized Gaussian window constant, including zero sampling variance. -/
 theorem gaussianScaledWindowMinimaxRisk_iSup_eq
@@ -405,11 +333,9 @@ theorem scalarScaledLocationWindowMinimaxRisk_le_of_compactified_output
       liminf (fun n => ∫⁻ z, ENNReal.ofReal (‖z - (fun _ : Fin 1 => h)‖ ^ 2)
         ∂(μ h n : Measure (Fin 1 → ℝ))) atTop ≤ C) :
     ProfileKernel.scalarScaledLocationWindowMinimaxRisk κ P a R ≤ C := by
-  apply iInf_le_of_le (K.postprocess onePointScalarReadout measurable_onePointScalarReadout)
-  apply iSup_le
-  intro h
-  apply iSup_le
-  intro hh
+  unfold ProfileKernel.scalarScaledLocationWindowMinimaxRisk
+  refine Minimax.valueOn_le _ (K.postprocess onePointScalarReadout measurable_onePointScalarReadout) ?_
+  intro h hh
   exact (scalarScaledLocationRisk_le_liminf_of_compactified_output
     K P a h (μ h) (hμ h hh)).trans (hbound h hh)
 

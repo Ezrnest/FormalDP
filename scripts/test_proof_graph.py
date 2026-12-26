@@ -23,7 +23,9 @@ class LedgerTests(unittest.TestCase):
     def test_code_topics_and_shared_van_trees(self):
         for module, group, scope in (
             ("FormalDP.Papers.FiniteSample.CentralScalar", "FiniteSample", "finite"),
-            ("FormalDP.Papers.FederatedVanTrees.Information.SingleClient", "VanTrees", "vantrees"),
+            ("FormalDP.Papers.FederatedVanTrees.Information.DominatedClient", "VanTrees", "vantrees"),
+            ("FormalDP.PrivateStatistics.SingleClient", "PrivateStatistics", "shared"),
+            ("FormalDP.PrivateStatistics.MatrixClient", "PrivateStatistics", "shared"),
             ("FormalDP.Statistics.VanTrees.Functional", "Statistics", "shared"),
         ):
             self.assertEqual((topic(module), regime(module)), (group, scope))
@@ -122,6 +124,18 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(paper_edges(rows, nodes), [])
 
 
+def dependency_closure(root, edges):
+    """Follow compiled imports or declaration dependencies, stopping at external names."""
+    seen = set()
+    pending = [root]
+    while pending:
+        name = pending.pop()
+        if name not in seen:
+            seen.add(name)
+            pending.extend(edges.get(name, ()))
+    return seen
+
+
 class SnapshotTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -135,6 +149,7 @@ class SnapshotTests(unittest.TestCase):
                 n[field] = [data["symbols"][i] for i in n[field]]
         cls.data = data
         cls.nodes = {n["id"]: n for n in data["nodes"]}
+        cls.imports = {m["id"]: m["imports"] for m in data["modules"]}
 
     def test_all_audited_theorems_are_present(self):
         self.assertTrue(source_theorems() <= self.nodes.keys())
@@ -168,6 +183,123 @@ class SnapshotTests(unittest.TestCase):
         for n in self.nodes.values():
             self.assertTrue(set(n["deps"]) <= known, n["id"])
             self.assertEqual(set(n["deps"]), (set(n["typeDeps"]) | set(n["valueDeps"])) - {n["id"]})
+
+    def test_lightweight_imports_in_compiled_graph(self):
+        for module in ("FormalDP.Privacy.AdaptiveRecords", "FormalDP.Privacy.ApproximateDPComposition"):
+            with self.subTest(module=module):
+                self.assertIn(module, self.imports)
+                self.assertFalse({"FormalDP.Privacy.Renyi", "FormalDP.Privacy.ZCDP"}
+                                 & dependency_closure(module, self.imports))
+        for module in ("FormalDP.PrivateStatistics.SingleClient", "FormalDP.PrivateStatistics.MatrixClient",
+                       "FormalDP.PrivateStatistics.RecordTesting", "FormalDP.PrivateStatistics.SingleSiteVanTrees"):
+            with self.subTest(module=module):
+                self.assertIn(module, self.imports)
+                self.assertFalse({"FormalDP.PrivateStatistics.RecordTranscript",
+                                  "FormalDP.PrivateStatistics.FederatedProtocol",
+                                  "FormalDP.Probability.LocalPosterior"} & dependency_closure(module, self.imports))
+
+    def test_minimax_comparison_has_no_model_or_privacy_prerequisites(self):
+        decision = "FormalDP.Statistics.Decision."
+        private = "FormalDP.PrivateStatistics."
+        for suffix in ("Minimax", "MinimaxBayes", "MinimaxApproximation"):
+            module = decision + suffix
+            with self.subTest(module=module):
+                self.assertIn(module, self.imports)
+                closure = dependency_closure(module, self.imports)
+                self.assertFalse({m for m in closure if m.startswith("FormalDP.")}
+                                 - {module, decision + "Minimax"})
+        constrained = private + "Risk.ConstrainedMinimax"
+        imports = dependency_closure(constrained, self.imports)
+        self.assertTrue({decision + "QuadraticRisk", decision + "Minimax",
+                         "FormalDP.Probability.RecordMap"} <= imports)
+        self.assertFalse({m for m in imports if m.startswith((
+            "FormalDP.Privacy.", "FormalDP.Statistics.DQM.", "FormalDP.Papers.",
+            private + "Federated", private + "Mechanisms."))})
+        for suffix in ("Risk.Minimax", "Risk.TVModulus", "FederatedMinimax"):
+            with self.subTest(module=suffix):
+                self.assertNotIn(decision + "Risk", dependency_closure(private + suffix, self.imports))
+
+    def test_minimax_routes_share_the_compiled_proofs(self):
+        proof = {name: node["valueDeps"] for name, node in self.nodes.items()}
+        routes = {
+            "Minimax.mul_compare": (
+                "privateMinimaxRisk_embedding_le", "approxDPMinimaxRisk_embedding_le",
+                "gdpMinimaxRisk_embedding_le", "scalarScaledLocationMinimaxRisk_eq_inv_mul",
+                "ProfileKernel.scalarScaledLocationWindowMinimaxRisk_iSup_eq"),
+            "Minimax.compareOn": (
+                "federatedMinimaxRisk_submodel", "publicMinimaxRisk_preprocess",
+                "federatedMinimaxRisk_preprocess", "federatedMinimaxRisk_le_pure"),
+            "Minimax.valueOn_le_of_le": (
+                "federatedMinimaxRisk_le_indexed", "federatedMinimaxRisk_le_stopped"),
+            "Minimax.le_mul_value_add": (
+                "privateMinimaxRisk_target_perturbation", "vectorSignMinimaxRisk_resampled_le"),
+            "Minimax.le_liminf_of_bayes_sequences": (
+                "privateMinimax_liminf_of_bayes_sequences", "approxDPMinimax_liminf_of_bayes_sequences"),
+            "constrainedMinimaxRisk_antitone_feasible": (
+                "privateMinimaxRisk_le_pureDPMinimaxRisk", "privateMinimaxRisk_le_gdpMinimaxRisk",
+                "approxDPMinimaxRisk_le_privateMinimaxRisk"),
+            "AtMostOneChange.mapRecords": (
+                "Mechanism.mapRecords_isZCDP", "Mechanism.mapRecords_isGDP",
+                "Mechanism.mapRecords_isApproxDP"),
+            "adaptiveBlockMechanism_iid_lintegral": ("selectedSplit_iid_lintegral",),
+        }
+        for shared, targets in routes.items():
+            for target in targets:
+                with self.subTest(target=target, shared=shared):
+                    self.assertIn("FormalDP." + target, proof)
+                    self.assertIn("FormalDP." + shared,
+                                  dependency_closure("FormalDP." + target, proof))
+
+    def test_single_site_trace_is_independent_of_federated_van_trees(self):
+        module = "FormalDP.PrivateStatistics.SingleSiteVanTrees"
+        self.assertIn(module, self.imports)
+        imported = dependency_closure(module, self.imports)
+        self.assertFalse({m for m in imported if m.startswith("FormalDP.Papers.")})
+        deps = {name: node["deps"] for name, node in self.nodes.items()}
+        for theorem in ("private_trace", "private_trace_mechanism"):
+            name = "FormalDP.DominatedSite." + theorem
+            with self.subTest(theorem=name):
+                self.assertEqual(self.nodes[name]["module"], module)
+                self.assertNotIn("FormalDP.RecordSample.heterogeneousVanTrees", dependency_closure(name, deps))
+
+    def test_iid_van_trees_combines_the_two_contractions_before_integration(self):
+        base = "FormalDP.PrivateStatistics."
+        ordinary = dependency_closure(base + "SingleSiteVanTrees", self.imports)
+        diameter = dependency_closure(base + "Diameter.VanTrees", self.imports)
+        self.assertNotIn(base + "Diameter.Information", ordinary)
+        self.assertIn(base + "Diameter.Information", diameter)
+        self.assertFalse({m for m in diameter if m.startswith(("FormalDP.Papers.", base + "Federated"))})
+        self.assertFalse({base + "RecordTranscript", "FormalDP.Probability.LocalPosterior"} & diameter)
+        proof = {name: node["valueDeps"] for name, node in self.nodes.items()}
+        iid = dependency_closure("FormalDP.DominatedFamily.private_iid_trace", proof)
+        site = dependency_closure("FormalDP.DominatedSite.private_trace", proof)
+        precise = dependency_closure("FormalDP.DQMDensityModel.exists_privateIIDOutput_information", proof)
+        for name in ("singleClient_matrix_zcdp_information", "RegularExperiment.readout_trace_bound",
+                     "BayesScoreIdentity.channel_trace_bound"):
+            self.assertIn("FormalDP." + name, iid & site)
+        for name in ("privateFisher_exists_generator", "likelihoodRatio_pair_energy_le"):
+            self.assertIn("FormalDP." + name, iid & precise)
+        self.assertIn("FormalDP.privateFisher_trace_le_envelope", iid)
+        self.assertIn("FormalDP.traceInformationEnvelope_le_quarter_fisher", iid)
+
+    def test_psd_trace_controls_local_geometry_and_both_prior_integrability_bridges(self):
+        proof = {name: node["valueDeps"] for name, node in self.nodes.items()}
+        bound = "FormalDP.finite_dimensional_operator_norm_le_trace"
+        self.assertEqual(self.nodes[bound]["module"], "FormalDP.LinearAlgebra.InformationTrace")
+        for name in ("localOuterInformationRegion_subset_closedBall_of_local_trace_bound",
+                     "DominatedSite.fisher_integrable_iff_trace",
+                     "DominatedFamily.fisher_integrable_iff_trace"):
+            with self.subTest(name=name):
+                path = dependency_closure("FormalDP." + name, proof)
+                self.assertIn(bound, path)
+                self.assertIn("FormalDP.opNorm_le_hilbertSchmidtNorm", path)
+
+    def test_profile_limits_use_the_shared_fiberwise_theorem(self):
+        for name in ("translationAverageOutputProbabilityMeasure_tendsto",
+                     "scalarFolnerOutputProbabilityMeasure_tendsto"):
+            with self.subTest(name=name):
+                proof = self.nodes["FormalDP.ProfileKernel." + name]
+                self.assertIn("FormalDP.kernelOutputProbabilityMeasure_tendsto_of_fiberwise", proof["valueDeps"])
 
     def test_compiled_proof_body_and_type_are_both_extracted(self):
         n = self.nodes["FormalDP.isApproxDP_mono"]

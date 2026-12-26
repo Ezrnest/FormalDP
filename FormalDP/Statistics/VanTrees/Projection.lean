@@ -7,7 +7,7 @@ import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Topology.UniformSpace.HeineCantor
 import FormalDP.LinearAlgebra.Factorization
 import FormalDP.Statistics.VanTrees.Moments
-import FormalDP.Statistics.Decision.Risk
+import FormalDP.Statistics.Decision.QuadraticRisk
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 
 /-!

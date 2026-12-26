@@ -1,6 +1,6 @@
 import FormalDP.Probability.MatrixMoments
 import Mathlib.Analysis.Matrix.Normed
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.Region
+import FormalDP.Statistics.Diameter.Region
 import FormalDP.LinearAlgebra.Variational
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.Topology.Maps.Proper.Basic

@@ -1,3 +1,4 @@
+import FormalDP.LinearAlgebra.InformationAllocation
 import FormalDP.Papers.FederatedVanTrees.Allocation.TargetTrace
 import FormalDP.Papers.FederatedVanTrees.Information.Homogeneous
 
@@ -15,32 +16,6 @@ namespace FormalDP
 open scoped AllocationData
 variable {p : ℕ} {ι Θ : Type*}
 local notation "Mat" => Matrix (Fin p) (Fin p) ℝ
-
-def clientTraceCap (J : Mat) (t : ℝ) :=
-  min (t * ‖(operatorMatrix p).symm J‖) J.trace
-
-theorem raw_opNorm_bound {J : Mat} (hJ : J.PosSemidef) :
-    (‖(operatorMatrix p).symm J‖ • (1 : Mat) - J).PosSemidef := by
-  let L := (operatorMatrix p).symm J
-  have he : operatorMatrix p L = J := (operatorMatrix p).apply_symm_apply _
-  have hL : PositiveSemidefinite L := (operatorMatrix_posSemidef_iff L).mp (he.symm ▸ hJ)
-  have h := (loewnerLE_iff_matrix _ _).mp (loewnerLE_add_id_of_norm_sub_le 0 L (by simp)
-    hL.1 (show ‖L - 0‖ ≤ ‖L‖ by simp))
-  rw [zero_add, map_smul, he,
-    show operatorMatrix p (ContinuousLinearMap.id ℝ (E p)) = 1 from LinearMap.toMatrix_id _] at h
-  exact h
-
-theorem clientTraceCap_bound {J A : Mat} {t : ℝ} (hJ : J.PosSemidef)
-    (hA : A.PosSemidef) (hu : (J - A).PosSemidef)
-    (ht : Matrix.trace (rangeInverse hJ.isHermitian * A) ≤ t) :
-    A.trace ≤ clientTraceCap J t := by
-  refine le_min ?_ (by simpa only [Matrix.trace_sub, sub_nonneg] using hu.trace_nonneg)
-  obtain ⟨B,hB,_,hb,he⟩ := (informationAllocation_iff hJ t).mp ⟨hA,hu,ht⟩
-  have h := trace_mul_mono_right hB (raw_opNorm_bound hJ)
-  rw [Matrix.mul_smul, Matrix.mul_one, Matrix.trace_smul, smul_eq_mul] at h
-  rw [← he, Matrix.trace_mul_cycle, CFC.sqrt_mul_sqrt_self _ hJ.nonneg, Matrix.trace_mul_comm,
-    mul_comm t]
-  exact h.trans (mul_le_mul_of_nonneg_left hb (norm_nonneg _))
 
 def heterogeneousTraceBudget [Fintype ι] (n : ι → ℕ) (ρ : ι → ℝ) (J : ι → Mat) :=
   ∑ i, clientTraceCap (J i) ((Real.exp (2 * ρ i) - 1) * (n i : ℝ))
@@ -120,7 +95,7 @@ theorem trace_lower (h : D.J₀.PosDef) :
       federatedMatrixValue D.prior D.J₀ D.J D.psd D.n D.ρ := by
   rcases Nat.eq_zero_or_pos p with hp | hp
   · simp [hp]
-  letI : Nonempty (Fin p) := ⟨⟨0,hp⟩⟩
+  have : Nonempty (Fin p) := ⟨⟨0, hp⟩⟩
   have ht := add_pos_of_nonneg_of_pos
     (integral_nonneg (μ := D.prior) (D.traceBudget_nonneg)) h.trace_pos
   refine le_iInf fun B => le_iInf fun hb => ?_

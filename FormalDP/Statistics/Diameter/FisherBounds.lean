@@ -1,10 +1,10 @@
 import FormalDP.Statistics.Scores.Basic
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.Region
+import FormalDP.Statistics.Diameter.Region
 import FormalDP.LinearAlgebra.Operators
 import FormalDP.LinearAlgebra.HilbertSchmidt
 
 /-!
-# Papers / PreciseEfficiency / Geometry / Diameter / FisherBounds
+# Statistics / Diameter / FisherBounds
 
 Fisher information bounds the information attainable under a diameter constraint.
 -/

@@ -1,4 +1,4 @@
-import FormalDP.PrivateStatistics.RecordTranscript
+import FormalDP.Privacy.RecordPrivacy
 import FormalDP.Privacy.GroupPrivacy
 
 /-!
@@ -12,7 +12,6 @@ of the number of records that can change.
 
 noncomputable section
 open MeasureTheory ProbabilityTheory
-open scoped ENNReal NNReal RealInnerProductSpace
 namespace FormalDP
 variable {ι W : Type*} [MeasurableSpace W] {n : ι → ℕ} {ρ : ι → ℝ}
     {D : (i : ι) → Fin (n i) → Type*} [∀ i j, MeasurableSpace (D i j)]

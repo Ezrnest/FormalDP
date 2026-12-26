@@ -1,6 +1,6 @@
-import FormalDP.PrivateStatistics.ClientPrivacy
+import FormalDP.Privacy.ClientPrivacy
 import FormalDP.Papers.FederatedVanTrees.Protocol.OneRound
-import FormalDP.Privacy.AdaptiveRecords
+import FormalDP.Privacy.RenyiProduct
 
 /-!
 # Sharpness of the privacy unit comparison after Definition II.2

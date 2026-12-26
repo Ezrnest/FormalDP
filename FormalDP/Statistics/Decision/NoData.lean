@@ -1,3 +1,4 @@
+import FormalDP.Statistics.Decision.Minimax
 import FormalDP.Probability.BoundedStatistics
 import Mathlib.Probability.Kernel.Composition.MeasureComp
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
@@ -47,7 +48,7 @@ variable [NormedAddCommGroup Y]
 /-- Squared radius of the target set, expressed without an existence
 assumption on minimizers or a finiteness assumption on the set. -/
 def noDataRisk (S : Set T) (ψ : T → Y) : ℝ≥0∞ :=
-  ⨅ y : Y, ⨆ t ∈ S, ENNReal.ofReal (‖y - ψ t‖^2)
+  Minimax.valueOn (fun y : Y => fun t => ENNReal.ofReal (‖y - ψ t‖^2)) S
 
 theorem noDataRisk_const (S : Set T) (ψ : T → Y) (y : Y) :
     noDataRisk S ψ ≤ ⨆ t ∈ S, ENNReal.ofReal (‖y - ψ t‖^2) := iInf_le _ y
@@ -104,7 +105,7 @@ theorem noDataRisk_le_of_coupling (P : Θ → Measure X) (U : Set Θ) (φ : Θ �
         ∀ᵐ ω ∂Q, ∀ᶠ m in atTop, g m ω = f ω)
     (K : Kernel X Z) [IsMarkovKernel K] {δ : Z → Y} (hδ : Measurable δ) :
     noDataRisk S ψ ≤ ⨆ θ ∈ U, ∫⁻ z, ENNReal.ofReal (‖δ z - φ θ‖^2) ∂(P θ).bind K := by
-  haveI : IsProbabilityMeasure (Q.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
+  have : IsProbabilityMeasure (Q.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   refine (noDataRisk_const S ψ (∫ z, δ z ∂(Q.map f).bind K)).trans (iSup₂_le fun t ht => ?_)
   obtain ⟨θ,g,hθ,he⟩ := h t ht
   refine (constant_mean_le_loss _ hδ _).trans ((coupled_limit_loss Q hf
@@ -127,9 +128,9 @@ theorem noDataRisk_le_of_overlap (P : Θ → Measure X) (U : Set Θ) (φ : Θ �
   · rw [show Q Set.univ = 0 from ha,zero_mul]; exact zero_le
   have ht : a ≠ ∞ := measure_ne_top _ _
   let ν := a⁻¹ • Q.bind K
-  haveI : IsProbabilityMeasure ν := by
+  have : IsProbabilityMeasure ν := by
     constructor
-    rw [show ν = a⁻¹ • Q.bind K from rfl, Measure.smul_apply,smul_eq_mul,
+    rw [show ν = a⁻¹ • Q.bind K from rfl, smul_apply,smul_eq_mul,
       Measure.bind_apply MeasurableSet.univ K.aemeasurable]
     simp only [measure_univ,lintegral_const,one_mul]
     exact ENNReal.inv_mul_cancel ha ht

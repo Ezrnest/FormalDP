@@ -1,7 +1,7 @@
 import FormalDP.Privacy.ZCDP
-import FormalDP.Statistics.Decision.Risk
+import FormalDP.PrivateStatistics.Risk.ConstrainedMinimax
 import FormalDP.LinearAlgebra.Factorization
-import FormalDP.PrivateStatistics.Mechanisms.GaussianRelease
+import FormalDP.Privacy.RecordMap
 import FormalDP.Probability.IID
 import FormalDP.Privacy.Composition
 import FormalDP.Privacy.ApproximateDPComposition
@@ -283,71 +283,50 @@ open scoped ENNReal
 namespace FormalDP
 variable {X Θ : Type*} [MeasurableSpace X] {n p : ℕ}
 
-/-- The estimator is chosen before the true parameter ranges over the local set. -/
-def worstCaseQuadraticRisk (P : Θ → Measure X) (target : Θ → E p)
-    (K : EstimatorKernel X n p) (W : E p →L[ℝ] E p) (T : Set Θ) : ℝ≥0∞ :=
-  ⨆ θ : T, iidQuadraticRisk P target K W θ.val
-
 /-- All globally private estimator kernels, with no dependence on the true parameter.
 The restriction T applies only to risk, not to the privacy condition. -/
 def privateMinimaxRisk (P : Θ → Measure X) (target : Θ → E p)
     (n : ℕ) (ρ : ℝ) (W : E p →L[ℝ] E p) (T : Set Θ) : ℝ≥0∞ :=
-  ⨅ K : {K : EstimatorKernel X n p // IsZCDP K ρ},
-    worstCaseQuadraticRisk P target K.val W T
+  constrainedMinimaxRisk P target n (fun K => IsZCDP K ρ) W T
+
+/-- The original zCDP minimax functional is the constrained functional with
+the zCDP candidate predicate. -/
+theorem privateMinimaxRisk_eq_constrainedMinimaxRisk
+    (P : Θ → Measure X) (target : Θ → E p)
+    (n : ℕ) (ρ : ℝ) (W : E p →L[ℝ] E p) (T : Set Θ) :
+    privateMinimaxRisk P target n ρ W T =
+      constrainedMinimaxRisk P target n (fun K => IsZCDP K ρ) W T := rfl
 
 /-- Only the observation laws on the risk set affect minimax risk; privacy remains global. -/
 theorem privateMinimaxRisk_congr_law {P Q : Θ → Measure X} (target : Θ → E p)
     (n : ℕ) (ρ : ℝ) (W : E p →L[ℝ] E p) (T : Set Θ) (h : Set.EqOn P Q T) :
-    privateMinimaxRisk P target n ρ W T = privateMinimaxRisk Q target n ρ W T := by
-  unfold privateMinimaxRisk worstCaseQuadraticRisk
-  apply iInf_congr
-  intro K
-  apply iSup_congr
-  intro θ
-  unfold iidQuadraticRisk
-  rw [h θ.property]
-
-theorem le_worstCaseQuadraticRisk (P : Θ → Measure X) (target : Θ → E p)
-    (K : EstimatorKernel X n p) (W : E p →L[ℝ] E p) (T : Set Θ)
-    (θ : Θ) (hθ : θ ∈ T) :
-    iidQuadraticRisk P target K W θ ≤ worstCaseQuadraticRisk P target K W T :=
-  le_iSup (fun θ : T => iidQuadraticRisk P target K W θ.val) ⟨θ, hθ⟩
+    privateMinimaxRisk P target n ρ W T = privateMinimaxRisk Q target n ρ W T :=
+  constrainedMinimaxRisk_congr_law target n (fun K => IsZCDP K ρ) W T h
 
 theorem privateMinimaxRisk_le (P : Θ → Measure X) (target : Θ → E p)
     (K : EstimatorKernel X n p) {ρ : ℝ} (hK : IsZCDP K ρ)
     (W : E p →L[ℝ] E p) (T : Set Θ) :
     privateMinimaxRisk P target n ρ W T ≤ worstCaseQuadraticRisk P target K W T :=
-  iInf_le (fun K : {K : EstimatorKernel X n p // IsZCDP K ρ} =>
-    worstCaseQuadraticRisk P target K.val W T) ⟨K, hK⟩
+  constrainedMinimaxRisk_le P target n (fun K => IsZCDP K ρ) K hK W T
 
 /-- The lower-bound quantifier must cover every private kernel before taking an infimum. -/
 theorem le_privateMinimaxRisk_iff (P : Θ → Measure X) (target : Θ → E p)
     (n : ℕ) (ρ : ℝ) (W : E p →L[ℝ] E p) (T : Set Θ) (c : ℝ≥0∞) :
     c ≤ privateMinimaxRisk P target n ρ W T ↔
-      ∀ K : EstimatorKernel X n p, IsZCDP K ρ → c ≤ worstCaseQuadraticRisk P target K W T := by
-  simp only [privateMinimaxRisk, le_iInf_iff, Subtype.forall]
-
-theorem worstCaseQuadraticRisk_mono_set (P : Θ → Measure X) (target : Θ → E p)
-    (K : EstimatorKernel X n p) (W : E p →L[ℝ] E p) {S T : Set Θ} (hST : S ⊆ T) :
-    worstCaseQuadraticRisk P target K W S ≤ worstCaseQuadraticRisk P target K W T := by
-  apply iSup_le
-  intro θ
-  exact le_worstCaseQuadraticRisk P target K W T θ.val (hST θ.property)
+      ∀ K : EstimatorKernel X n p, IsZCDP K ρ → c ≤ worstCaseQuadraticRisk P target K W T :=
+  le_constrainedMinimaxRisk_iff P target n (fun K => IsZCDP K ρ) W T c
 
 theorem privateMinimaxRisk_mono_set (P : Θ → Measure X) (target : Θ → E p)
     (n : ℕ) (ρ : ℝ) (W : E p →L[ℝ] E p) {S T : Set Θ} (hST : S ⊆ T) :
-    privateMinimaxRisk P target n ρ W S ≤ privateMinimaxRisk P target n ρ W T := by
-  apply iInf_mono
-  intro K
-  exact worstCaseQuadraticRisk_mono_set P target K.val W hST
+    privateMinimaxRisk P target n ρ W S ≤ privateMinimaxRisk P target n ρ W T :=
+  constrainedMinimaxRisk_mono_set P target n (fun K => IsZCDP K ρ) W hST
 
 /-- A larger budget enlarges the feasible mechanism class and cannot increase minimax risk. -/
 theorem privateMinimaxRisk_antitone_budget (P : Θ → Measure X) (target : Θ → E p)
     (n : ℕ) {ρ σ : ℝ} (hρσ : ρ ≤ σ) (W : E p →L[ℝ] E p) (T : Set Θ) :
-    privateMinimaxRisk P target n σ W T ≤ privateMinimaxRisk P target n ρ W T := by
-  apply le_iInf
-  intro K
-  exact privateMinimaxRisk_le P target K.val (isZCDP_mono K.val K.property hρσ) W T
+    privateMinimaxRisk P target n σ W T ≤ privateMinimaxRisk P target n ρ W T :=
+  constrainedMinimaxRisk_antitone_feasible P target n
+    (fun K hK => isZCDP_mono K hK hρσ) W T
 
 /-- Constant estimators ensure the feasible set is nonempty at every nonnegative budget. -/
 theorem isZCDP_constant_estimator (n : ℕ) (z : E p) (ρ : ℝ) (hρ : 0 ≤ ρ) :
@@ -371,7 +350,7 @@ theorem privateMinimaxRisk_lt_iff (P : Θ → Measure X) (target : Θ → E p)
     (n : ℕ) (ρ : ℝ) (W : E p →L[ℝ] E p) (T : Set Θ) (c : ℝ≥0∞) :
     privateMinimaxRisk P target n ρ W T < c ↔
       ∃ K : EstimatorKernel X n p, IsZCDP K ρ ∧ worstCaseQuadraticRisk P target K W T < c := by
-  simp only [privateMinimaxRisk, iInf_lt_iff, Subtype.exists, exists_prop]
+  simp only [privateMinimaxRisk, constrainedMinimaxRisk, Minimax.value, worstCaseQuadraticRisk, iInf_lt_iff, Subtype.exists, exists_prop]
 
 theorem privateMinimaxRisk_empty (P : Θ → Measure X) (target : Θ → E p)
     (n : ℕ) (ρ : ℝ) (hρ : 0 ≤ ρ) (W : E p →L[ℝ] E p) :
@@ -385,36 +364,15 @@ theorem privateMinimaxRisk_empty (P : Θ → Measure X) (target : Θ → E p)
 
 theorem privateMinimaxRisk_mono_weight (P : Θ → Measure X) (target : Θ → E p)
     (n : ℕ) (ρ : ℝ) {W V : E p →L[ℝ] E p} (hWV : LoewnerLE W V) (T : Set Θ) :
-    privateMinimaxRisk P target n ρ W T ≤ privateMinimaxRisk P target n ρ V T := by
-  apply iInf_mono
-  intro K
-  apply iSup_mono
-  intro θ
-  exact quadraticRisk_mono K.val _ hWV (target θ.val)
-/-- Restricting the parameter representation to a domain containing the entire
-risk window preserves the actual supremum. -/
-theorem worstCaseQuadraticRisk_subtype (P : Θ → Measure X) (target : Θ → E p)
-    (K : EstimatorKernel X n p) (W : E p →L[ℝ] E p) {U T : Set Θ} (hT : T ⊆ U) :
-    worstCaseQuadraticRisk (fun t : U => P t.val) (fun t : U => target t.val)
-      K W {t : U | t.val ∈ T} = worstCaseQuadraticRisk P target K W T := by
-  apply le_antisymm
-  · apply iSup_le
-    intro t
-    exact le_worstCaseQuadraticRisk P target K W T t.val.val t.property
-  · apply iSup_le
-    intro t
-    exact le_worstCaseQuadraticRisk (fun t : U => P t.val) (fun t : U => target t.val)
-      K W {t : U | t.val ∈ T} ⟨t.val, hT t.property⟩ t.property
+    privateMinimaxRisk P target n ρ W T ≤ privateMinimaxRisk P target n ρ V T :=
+  Minimax.compare_same _ _ id fun K θ => quadraticRisk_mono K.val _ hWV (target θ.val)
 
 /-- The private estimator class is unchanged by restricting only the risk parameters. -/
 theorem privateMinimaxRisk_subtype (P : Θ → Measure X) (target : Θ → E p)
     (n : ℕ) (ρ : ℝ) (W : E p →L[ℝ] E p) {U T : Set Θ} (hT : T ⊆ U) :
     privateMinimaxRisk (fun t : U => P t.val) (fun t : U => target t.val)
-      n ρ W {t : U | t.val ∈ T} = privateMinimaxRisk P target n ρ W T := by
-  unfold privateMinimaxRisk
-  congr 1
-  funext K
-  exact worstCaseQuadraticRisk_subtype P target K.val W hT
+      n ρ W {t : U | t.val ∈ T} = privateMinimaxRisk P target n ρ W T :=
+  constrainedMinimaxRisk_subtype P target n (fun K => IsZCDP K ρ) W hT
 end FormalDP
 end
 
@@ -430,23 +388,6 @@ open scoped ENNReal
 namespace FormalDP
 variable {X Y Θ Ξ : Type*} [MeasurableSpace X] [MeasurableSpace Y] {n p d : ℕ}
 
-/-- Pointwise loss domination survives record embedding and output processing. -/
-theorem quadraticRisk_mapRecords_postprocess_le
-    (K : EstimatorKernel X n p) (Q : Measure Y) [IsProbabilityMeasure Q]
-    (f : Y → X) (hf : Measurable f) (F : E p → E d) (hF : Measurable F)
-    (W : E d →L[ℝ] E d) (V : E p →L[ℝ] E p) (θ : E d) (η : E p) (c : ℝ≥0∞)
-    (hloss : ∀ z, c * quadraticLoss W θ (F z) ≤ quadraticLoss V η z) :
-    c * quadraticRisk ((K.mapRecords f hf).postprocess F hF) (iidLaw Q n) W θ ≤
-      quadraticRisk K (iidLaw (Q.map f) n) V η := by
-  rw [quadraticRisk_postprocess, mechanismRisk_iidOutputLaw _ _ (fun z => quadraticLoss W θ (F z))
-    ((measurable_quadraticLoss W θ).comp hF)]
-  rw [quadraticRisk, mechanismRisk_iidOutputLaw K (Q.map f) (quadraticLoss V η)
-    (measurable_quadraticLoss V η)]
-  change c * (∫⁻ z, quadraticLoss W θ (F z) ∂((K.mapRecords f hf).kernel ∘ₘ iidLaw Q n)) ≤ _
-  rw [K.mapRecords_iidLaw Q f hf, ← lintegral_const_mul c (show Measurable (fun z => quadraticLoss W θ (F z)) from
-      (measurable_quadraticLoss W θ).comp hF)]
-  exact lintegral_mono hloss
-
 /-- A submodel lower bound transports to the whole parameter class. The chosen
 mechanism never depends on the true parameter and all privacy budgets are unchanged. -/
 theorem privateMinimaxRisk_embedding_le
@@ -460,19 +401,10 @@ theorem privateMinimaxRisk_embedding_le
     (c : ℝ≥0∞) (hloss : ∀ ξ ∈ S, ∀ z,
       c * quadraticLoss W (localTarget ξ) (F z) ≤ quadraticLoss V (target (e ξ)) z)
     (n : ℕ) {ρ : ℝ} (hρ : 0 ≤ ρ) :
-    c * privateMinimaxRisk Q localTarget n ρ W S ≤ privateMinimaxRisk P target n ρ V T := by
-  apply le_iInf
-  intro K
-  let N := (K.val.mapRecords f hf).postprocess F hF
-  have hN : IsZCDP N ρ := (K.val.mapRecords_isZCDP f hf hρ K.property).postprocess _ F hF
-  apply (mul_le_mul_right (privateMinimaxRisk_le Q localTarget N hN W S) c).trans
-  rw [worstCaseQuadraticRisk, ENNReal.mul_iSup]
-  apply iSup_le
-  intro ξ
-  have hr := quadraticRisk_mapRecords_postprocess_le K.val (Q ξ.val) f hf F hF W V
-    (localTarget ξ.val) (target (e ξ.val)) c (hloss ξ.val ξ.property)
-  rw [hlaw] at hr
-  exact hr.trans (le_worstCaseQuadraticRisk P target K.val V T (e ξ.val) (hset ξ.val ξ.property))
+    c * privateMinimaxRisk Q localTarget n ρ W S ≤ privateMinimaxRisk P target n ρ V T :=
+  constrainedMinimaxRisk_embedding_le P Q target localTarget e f hf hlaw F hF W V S T hset
+    c hloss n (fun K => IsZCDP K ρ) (fun K => IsZCDP K ρ)
+    (fun K hK => (K.mapRecords_isZCDP f hf hρ hK).postprocess _ F hF)
 
 end FormalDP
 end
@@ -489,28 +421,13 @@ open scoped ENNReal
 namespace FormalDP
 variable {X Θ Z : Type*} [MeasurableSpace X] [MeasurableSpace Z] {n p : ℕ}
 
-/-- Worst risk for a mechanism followed by one measurable, parameter-independent estimator. -/
-def mechanismWorstCaseRisk (P : Θ → Measure X) (target : Θ → E p)
-    (M : Mechanism X Z n) (a : Z → E p) (W : E p →L[ℝ] E p) (T : Set Θ) : ℝ≥0∞ :=
-  ⨆ θ : T, mechanismRisk M (iidLaw (P θ.val) n) (fun z => quadraticLoss W (target θ.val) (a z))
-
-theorem worstCaseQuadraticRisk_postprocess (P : Θ → Measure X) (target : Θ → E p)
-    (M : Mechanism X Z n) (a : Z → E p) (ha : Measurable a)
-    (W : E p →L[ℝ] E p) (T : Set Θ) :
-    worstCaseQuadraticRisk P target (M.postprocess a ha) W T =
-      mechanismWorstCaseRisk P target M a W T := by
-  unfold worstCaseQuadraticRisk mechanismWorstCaseRisk iidQuadraticRisk
-  congr 1
-  funext θ
-  exact quadraticRisk_postprocess M a ha _ W _
-
 /-- Every admissible mechanism and readout bounds the estimator-kernel minimax value. -/
 theorem privateMinimaxRisk_le_mechanism (P : Θ → Measure X) (target : Θ → E p)
     (M : Mechanism X Z n) {ρ : ℝ} (hM : IsZCDP M ρ) (a : Z → E p) (ha : Measurable a)
     (W : E p →L[ℝ] E p) (T : Set Θ) :
-    privateMinimaxRisk P target n ρ W T ≤ mechanismWorstCaseRisk P target M a W T := by
-  rw [← worstCaseQuadraticRisk_postprocess P target M a ha W T]
-  exact privateMinimaxRisk_le P target _ (hM.postprocess M a ha) W T
+    privateMinimaxRisk P target n ρ W T ≤ mechanismWorstCaseRisk P target M a W T :=
+  constrainedMinimaxRisk_le_mechanism P target (fun K => IsZCDP K ρ) M a ha
+    (hM.postprocess M a ha) W T
 
 /-- A minimax lower bound applies to every output type and measurable readout. -/
 theorem mechanismWorstCaseRisk_lower_bound (P : Θ → Measure X) (target : Θ → E p)
@@ -520,27 +437,15 @@ theorem mechanismWorstCaseRisk_lower_bound (P : Θ → Measure X) (target : Θ �
     c ≤ mechanismWorstCaseRisk P target M a W T :=
   hc.trans (privateMinimaxRisk_le_mechanism P target M hM a ha W T)
 
-/-- Identity readout recovers the reverse representation without extra privacy hypotheses. -/
-theorem mechanismWorstCaseRisk_id (P : Θ → Measure X) (target : Θ → E p)
-    (K : EstimatorKernel X n p) (W : E p →L[ℝ] E p) (T : Set Θ) :
-    mechanismWorstCaseRisk P target K id W T = worstCaseQuadraticRisk P target K W T := rfl
-
 /-- Optimizing over Euclidean-output mechanisms and all measurable readouts gives exactly
 the estimator-kernel minimax value. Arbitrary output types are covered by the comparison above. -/
 theorem privateMinimaxRisk_eq_readout_inf (P : Θ → Measure X) (target : Θ → E p)
     (n : ℕ) (ρ : ℝ) (W : E p →L[ℝ] E p) (T : Set Θ) :
     privateMinimaxRisk P target n ρ W T =
       ⨅ M : {M : EstimatorKernel X n p // IsZCDP M ρ},
-        ⨅ a : {a : E p → E p // Measurable a}, mechanismWorstCaseRisk P target M.val a.val W T := by
-  apply le_antisymm
-  · apply le_iInf
-    intro M
-    apply le_iInf
-    intro a
-    exact privateMinimaxRisk_le_mechanism P target M.val M.property a.val a.property W T
-  · apply le_iInf
-    intro K
-    exact (iInf_le_of_le K (iInf_le_of_le ⟨id, measurable_id⟩ le_rfl))
+        ⨅ a : {a : E p → E p // Measurable a}, mechanismWorstCaseRisk P target M.val a.val W T :=
+  constrainedMinimaxRisk_eq_readout_inf P target n (fun K => IsZCDP K ρ)
+    (fun K a hK ha => hK.postprocess K a ha) W T
 end FormalDP
 end
 
@@ -614,39 +519,14 @@ theorem selectedSplit_iid_lintegral {n m : ℕ}
       (adaptiveMechanism (M₀.restrictRecords (Fin.castAddEmb m))
         (selectedMechanismKernel (fun i => (M i).restrictRecords (Fin.natAddEmb n)) j hj)) P) =
       ∫⁻ t, (∫⁻ y, loss (t, y) ∂iidOutputLaw (M (j t)) P) ∂iidOutputLaw M₀ P := by
-  let g := fun q : Dataset X m × Z => ∫⁻ y, loss (q.2, y) ∂(M (j q.2)).kernel q.1
-  have hg : Measurable g := by
-    have hh : Measurable (fun q : (Dataset X m × Z) × Y => loss (q.1.2, q.2)) := by fun_prop
-    exact hh.lintegral_kernel_prod_right' (κ := selectedMechanismKernel M j hj)
-  let f := fun S₁ : Dataset X n => fun S₂ : Dataset X m => ∫⁻ t, g (S₂, t) ∂M₀.kernel S₁
-  have hf : Measurable (Function.uncurry f) := by
-    have hh : Measurable (fun q : (Dataset X n × Dataset X m) × Z => g (q.1.2, q.2)) := by fun_prop
-    exact hh.lintegral_kernel_prod_right' (κ := M₀.kernel.comap Prod.fst measurable_fst)
-  have hmean : Measurable (fun t => ∫⁻ S₂, g (S₂, t) ∂iidLaw P m) := by
-    have hh : Measurable (Function.uncurry (fun t S₂ => g (S₂, t))) :=
-      hg.comp measurable_swap
-    exact hh.lintegral_prod_right
-  calc
-    _ = ∫⁻ S, f (S ∘ Fin.castAddEmb m) (S ∘ Fin.natAddEmb n) ∂iidLaw P (n + m) := by
-      rw [iidOutputLaw, Measure.lintegral_bind (by fun_prop) hloss.aemeasurable]
-      apply lintegral_congr
-      intro S
-      rw [adaptiveMechanism_apply, Measure.lintegral_compProd hloss]
-      simp only [Mechanism.restrictRecords, Kernel.comap_apply, selectedMechanismKernel, f, g]
-      rfl
-    _ = ∫⁻ S₁, (∫⁻ S₂, f S₁ S₂ ∂iidLaw P m) ∂iidLaw P n :=
-      iidLaw_split_lintegral P n m f hf
-    _ = ∫⁻ S₁, (∫⁻ t, (∫⁻ S₂, g (S₂, t) ∂iidLaw P m) ∂M₀.kernel S₁) ∂iidLaw P n := by
-      apply lintegral_congr
-      intro S₁
-      exact lintegral_lintegral_swap hg.aemeasurable
-    _ = ∫⁻ t, (∫⁻ S₂, g (S₂, t) ∂iidLaw P m) ∂iidOutputLaw M₀ P := by
-      exact (Measure.lintegral_bind M₀.kernel.aemeasurable hmean.aemeasurable).symm
-    _ = _ := by
-      apply lintegral_congr
-      intro t
-      exact (Measure.lintegral_bind (M (j t)).kernel.aemeasurable
-        (hloss.comp (measurable_const.prodMk measurable_id)).aemeasurable).symm
+  have he : (adaptiveMechanism (M₀.restrictRecords (Fin.castAddEmb m))
+      (selectedMechanismKernel (fun i => (M i).restrictRecords (Fin.natAddEmb n)) j hj)).kernel =
+      (adaptiveBlockMechanism M₀ (selectedMechanismKernel M j hj)).kernel := by
+    ext S B hB
+    rw [adaptiveMechanism_apply, Measure.compProd_apply hB, adaptiveBlockMechanism_apply _ _ _ hB]
+    rfl
+  simpa only [iidOutputLaw, he, selectedMechanismKernel_atHistory] using
+    adaptiveBlockMechanism_iid_lintegral M₀ (selectedMechanismKernel M j hj) P loss hloss
 end FormalDP
 end
 
@@ -662,55 +542,8 @@ open MeasureTheory Filter
 open scoped Topology ENNReal
 namespace FormalDP
 
-/-- A lower bound valid for every choice sequence is exactly a lower bound on the liminf
-of the pointwise infima. Nonempty classes are essential; minimizers need not exist. -/
-theorem le_liminf_iInf_iff_forall_sequences {I : ℕ → Type*} [∀ n, Nonempty (I n)]
-    (f : ∀ n, I n → ℝ≥0∞) (C : ℝ≥0∞) :
-    C ≤ liminf (fun n => ⨅ i, f n i) atTop ↔
-      ∀ a : ∀ n, I n, C ≤ liminf (fun n => f n (a n)) atTop := by
-  classical
-  constructor
-  · intro h a
-    exact h.trans (liminf_le_liminf (Eventually.of_forall fun n => iInf_le (f n) (a n)))
-  · intro h
-    by_contra hn
-    obtain ⟨b, hb, hbC⟩ := exists_between (lt_of_not_ge hn)
-    have hf : ∃ᶠ n in atTop, (⨅ i, f n i) < b := frequently_lt_of_liminf_lt (by isBoundedDefault) hb
-    have hchoice : ∀ n, ∃ i : I n, ((⨅ j, f n j) < b → f n i < b) := by
-      intro n
-      by_cases hn : (⨅ j, f n j) < b
-      · obtain ⟨i, hi⟩ := iInf_lt_iff.mp hn
-        exact ⟨i, fun _ => hi⟩
-      · exact ⟨Classical.choice (inferInstance : Nonempty (I n)), fun hh => (hn hh).elim⟩
-    choose a ha using hchoice
-    have hfa : ∃ᶠ n in atTop, f n (a n) ≤ b := hf.mono fun n hn => (ha n hn).le
-    exact (not_le_of_gt hbC) ((h a).trans (liminf_le_of_frequently_le' hfa))
-
-/-- Finite nonnegative scaling commutes with the mechanism infimum, also at scale zero. -/
-theorem ofReal_mul_iInf {I : Type*} [Nonempty I] (c : ℝ) (f : I → ℝ≥0∞) :
-    ENNReal.ofReal c * (⨅ i, f i) = ⨅ i, ENNReal.ofReal c * f i :=
-  ENNReal.mul_iInf (fun h => (ENNReal.ofReal_ne_top h).elim)
-
-/-- Probability mass on a local set makes the Bayes risk no larger than its local supremum. -/
-theorem lintegral_le_local_iSup {Θ : Type*} [MeasurableSpace Θ] {π : Measure Θ}
-    [IsProbabilityMeasure π] (r : Θ → ℝ≥0∞) {T : Set Θ} (hT : ∀ᵐ θ ∂π, θ ∈ T) :
-    (∫⁻ θ, r θ ∂π) ≤ ⨆ θ : T, r θ.val := by
-  calc
-    _ ≤ ∫⁻ _ : Θ, (⨆ θ : T, r θ.val) ∂π := by
-      apply lintegral_mono_ae
-      filter_upwards [hT] with θ hθ
-      exact le_iSup (fun t : T => r t.val) ⟨θ, hθ⟩
-    _ = _ := by simp
-
 section PrivateRisk
 variable {X Θ : Type*} [MeasurableSpace X] [MeasurableSpace Θ] {p : ℕ}
-
-/-- The Bayes risk under the actual iid experiment is bounded by the defined local worst risk. -/
-theorem bayesRisk_le_worstCaseQuadraticRisk (P : Θ → Measure X) (target : Θ → E p)
-    {n : ℕ} (K : EstimatorKernel X n p) (W : E p →L[ℝ] E p)
-    {π : Measure Θ} [IsProbabilityMeasure π] {T : Set Θ} (hT : ∀ᵐ θ ∂π, θ ∈ T) :
-    (∫⁻ θ, iidQuadraticRisk P target K W θ ∂π) ≤ worstCaseQuadraticRisk P target K W T :=
-  lintegral_le_local_iSup _ hT
 
 /-- Private classes are inhabited at every nonnegative budget, including zero samples and dimensions. -/
 theorem privateEstimatorClass_nonempty (X : Type*) [MeasurableSpace X]
@@ -728,10 +561,11 @@ theorem privateMinimax_liminf_iff_sequences (P : Θ → Measure X) (target : Θ 
       ∀ K : ∀ n, {K : EstimatorKernel X n p // IsZCDP K (ρ n)},
         C ≤ liminf (fun n => ENNReal.ofReal (a n) *
           worstCaseQuadraticRisk P target (K n).val W (T n)) atTop := by
-  letI (n : ℕ) : Nonempty {K : EstimatorKernel X n p // IsZCDP K (ρ n)} :=
+  let _ (n : ℕ) : Nonempty {K : EstimatorKernel X n p // IsZCDP K (ρ n)} :=
     privateEstimatorClass_nonempty X n p (ρ n) (hρ n)
-  simp_rw [privateMinimaxRisk, ofReal_mul_iInf]
-  exact le_liminf_iInf_iff_forall_sequences _ C
+  exact Minimax.le_liminf_iff_sequences
+    (fun n (K : {K : EstimatorKernel X n p // IsZCDP K (ρ n)}) (θ : T n) =>
+      iidQuadraticRisk P target K.val W θ.val) a C
 
 /-- A universal sequence Bayes bound gives the local minimax liminf bound after eventual
 prior support is established. No maximizer or minimizer is selected. -/
@@ -743,12 +577,13 @@ theorem privateMinimax_liminf_of_bayes_sequences (P : Θ → Measure X) (target 
       C ≤ liminf (fun n => ENNReal.ofReal (a n) *
         ∫⁻ θ, iidQuadraticRisk P target (K n).val W θ ∂π n) atTop) :
     C ≤ liminf (fun n => ENNReal.ofReal (a n) * privateMinimaxRisk P target n (ρ n) W (T n)) atTop := by
-  apply (privateMinimax_liminf_iff_sequences P target ρ hρ W T a C).mpr
-  intro K
-  apply (hBayes K).trans
-  apply liminf_le_liminf _ (by isBoundedDefault) (by isBoundedDefault)
-  filter_upwards [hT] with n hn
-  exact mul_le_mul' le_rfl (bayesRisk_le_worstCaseQuadraticRisk P target (K n).val W hn)
+  let _ (n : ℕ) : Nonempty {K : EstimatorKernel X n p // IsZCDP K (ρ n)} :=
+    privateEstimatorClass_nonempty X n p (ρ n) (hρ n)
+  have h := Minimax.le_liminf_of_bayes_sequences
+    (fun n (K : {K : EstimatorKernel X n p // IsZCDP K (ρ n)}) => iidQuadraticRisk P target K.val W)
+    T a π (fun _ => id) hT C hBayes
+  simp_rw [Minimax.valueOn_eq] at h
+  exact h
 
 omit [MeasurableSpace Θ] in
 /-- A minimax liminf bound applies to every sequence of mechanisms and readouts, even when
@@ -793,18 +628,6 @@ open MeasureTheory Filter
 open scoped Topology ENNReal
 namespace FormalDP
 variable {X Θ : Type*} [MeasurableSpace X] {p n : ℕ}
-theorem worstCaseQuadraticRisk_add_le (P : Θ → Measure X) (target : Θ → E p)
-    (K : EstimatorKernel X n p) (W V : E p →L[ℝ] E p)
-    (hW : PositiveSemidefinite W) (hV : PositiveSemidefinite V) (T : Set Θ) :
-    worstCaseQuadraticRisk P target K (W + V) T ≤
-      worstCaseQuadraticRisk P target K W T + worstCaseQuadraticRisk P target K V T := by
-  apply iSup_le
-  intro θ
-  change quadraticRisk K _ (W + V) _ ≤ _
-  rw [quadraticRisk_add K _ W V hW hV]
-  exact add_le_add (le_iSup (fun θ : T => iidQuadraticRisk P target K W θ.val) θ)
-    (le_iSup (fun θ : T => iidQuadraticRisk P target K V θ.val) θ)
-
 /-- Two attained risk limits bound the limiting minimax constant for the sum
 weight. Scales, windows and mechanisms are all shared. -/
 theorem minimax_limit_le_add_of_common_risk_limits (P : Θ → Measure X) (target : Θ → E p)
@@ -822,22 +645,9 @@ theorem minimax_limit_le_add_of_common_risk_limits (P : Θ → Measure X) (targe
   intro n
   have hm : privateMinimaxRisk P target n (ρ n) (W + V) (T n) ≤
       worstCaseQuadraticRisk P target (K n) (W + V) (T n) :=
-    iInf_le (fun M : {M : EstimatorKernel X n p // IsZCDP M (ρ n)} =>
-      worstCaseQuadraticRisk P target M.val (W + V) (T n)) ⟨K n, hK n⟩
+    privateMinimaxRisk_le P target (K n) (hK n) (W + V) (T n)
   simpa only [mul_add] using mul_le_mul_right
     (hm.trans (worstCaseQuadraticRisk_add_le P target (K n) W V hW hV (T n))) (a n)
-
-
-/-- An exact parameter reduction preserves every estimator's extended risk.
-Only the risk set is reparametrized; the original dataset space is unchanged. -/
-theorem worstCaseQuadraticRisk_image_reparam
-    {X Θ Ξ : Type*} [MeasurableSpace X] {n d : ℕ}
-    (P : Ξ → Measure X) (target : Ξ → E d) (f : Θ → Ξ)
-    (K : EstimatorKernel X n d) (W : E d →L[ℝ] E d) (T : Set Θ) :
-    worstCaseQuadraticRisk (P ∘ f) (target ∘ f) K W T =
-      worstCaseQuadraticRisk P target K W (f '' T) := by
-  simp only [worstCaseQuadraticRisk, iSup_subtype, iSup_image,
-    iidQuadraticRisk, Function.comp_apply]
 
 /-- The zCDP class and the same estimator kernels are preserved by an exact
 parameter reduction, including singular targets and infinite risks. -/
@@ -846,9 +656,7 @@ theorem privateMinimaxRisk_image_reparam
     (P : Ξ → Measure X) (target : Ξ → E d) (f : Θ → Ξ)
     (n : ℕ) (ρ : ℝ) (W : E d →L[ℝ] E d) (T : Set Θ) :
     privateMinimaxRisk (P ∘ f) (target ∘ f) n ρ W T =
-      privateMinimaxRisk P target n ρ W (f '' T) := by
-  unfold privateMinimaxRisk
-  simp_rw [worstCaseQuadraticRisk_image_reparam]
-
+      privateMinimaxRisk P target n ρ W (f '' T) :=
+  constrainedMinimaxRisk_image_reparam P target f n (fun K => IsZCDP K ρ) W T
 
 end FormalDP

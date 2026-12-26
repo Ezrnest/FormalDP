@@ -8,10 +8,15 @@ from check_formalization import lean_code
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARIES = {"Analysis", "LinearAlgebra", "Probability", "Statistics", "Privacy", "PrivateStatistics"}
 FOUNDATIONS = {"Analysis", "LinearAlgebra", "Probability"}
-ENTRYPOINTS = {
-    "FormalDP", *(f"FormalDP.{name}" for name in LIBRARIES),
-    "FormalDP.Papers.PreciseEfficiency", "FormalDP.Papers.FiniteSample", "FormalDP.Papers.FederatedVanTrees",
+PAPERS = {"Papers.PreciseEfficiency", "Papers.FiniteSample", "Papers.FederatedVanTrees"}
+ALLOWED_LAYERS = {
+    **{name: FOUNDATIONS for name in FOUNDATIONS},
+    "Statistics": FOUNDATIONS | {"Statistics"},
+    "Privacy": FOUNDATIONS | {"Privacy"},
+    "PrivateStatistics": LIBRARIES,
+    **{name: LIBRARIES | {name} for name in PAPERS},
 }
+ENTRYPOINTS = {"FormalDP", *(f"FormalDP.{name}" for name in ALLOWED_LAYERS)}
 PAPER = "FormalDP.Papers.PreciseEfficiency."
 PAPER_DEPENDENCIES = {
     "Setup": {"Setup", "Geometry"},
@@ -46,13 +51,27 @@ def check_paper_dependency(name: str, dependency: str) -> None:
         raise ValueError(f"Paper dependency crosses responsibility boundary: {name} -> {dependency}")
 
 
-def check() -> None:
+def layer_of(name: str) -> str:
+    parts = name.split(".")
+    if parts[0] != "FormalDP" or len(parts) < 2:
+        raise ValueError(f"Unclassified source root: {name}")
+    layer = ".".join(parts[1:3]) if parts[1] == "Papers" else parts[1]
+    if layer not in ALLOWED_LAYERS:
+        raise ValueError(f"Unclassified source module: {name}")
+    return layer
+
+
+def source_imports() -> dict[str, set[str]]:
     paths = [*ROOT.glob("*.lean"), *(ROOT / "FormalDP").rglob("*.lean")]
     modules = {str(p.relative_to(ROOT).with_suffix("")).replace("/", "."): p for p in paths}
-    imports = {
-        name: set(re.findall(r"(?m)^import (FormalDP(?:\.[\w.]+)?|FormalDPAudit)\s*$", lean_code(path.read_text())))
-        for name, path in modules.items()
-    }
+    header = re.compile(r"(?m)^[ \t]*(?:(?:public|meta)\s+)*import\s+(?:all\s+)?"
+                        r"(FormalDP(?:\.[\w']+)*|FormalDPAudit)[ \t]*$")
+    return {name: set(header.findall(lean_code(path.read_text()))) for name, path in modules.items()}
+
+
+def check_imports(imports: dict[str, set[str]]) -> None:
+    """Check project-local imports, whether read from source or compiled modules."""
+    modules = imports.keys()
     for name, dependencies in imports.items():
         for dependency in dependencies:
             if dependency not in modules:
@@ -61,26 +80,15 @@ def check() -> None:
             raise ValueError(f"Mathematical entrypoint imports audit commands: {name}")
         if name in ENTRYPOINTS or name.startswith("FormalDP.Audit.") or name == "FormalDPAudit":
             continue
-        if "." not in name:
-            raise ValueError(f"Unclassified source root: {name}")
-        layer = name.split(".")[1]
-        if layer not in LIBRARIES | {"Papers"}:
-            raise ValueError(f"Unclassified source module: {name}")
+        layer = layer_of(name)
         for dependency in dependencies:
             check_paper_dependency(name, dependency)
             if dependency in ENTRYPOINTS:
                 raise ValueError(f"Internal module imports an umbrella: {name} -> {dependency}")
-            target = dependency.split(".")[1] if "." in dependency else dependency
-            if target == "Audit" or dependency == "FormalDPAudit":
+            if dependency.startswith("FormalDP.Audit.") or dependency == "FormalDPAudit":
                 raise ValueError(f"Library imports audit commands: {name} -> {dependency}")
-            if layer != "Papers" and target == "Papers":
-                raise ValueError(f"Shared library imports the paper: {name} -> {dependency}")
-            if layer in FOUNDATIONS and target not in FOUNDATIONS:
-                raise ValueError(f"Foundation imports an applied layer: {name} -> {dependency}")
-            if layer in {"Statistics", "Privacy"} and target == "PrivateStatistics":
-                raise ValueError(f"Basic theory imports the private-statistics bridge: {name} -> {dependency}")
-            if layer == "Privacy" and target == "Statistics":
-                raise ValueError(f"Privacy theory imports statistical regularity: {name} -> {dependency}")
+            if layer_of(dependency) not in ALLOWED_LAYERS[layer]:
+                raise ValueError(f"Import crosses layer boundary: {name} -> {dependency}")
 
     completed, active = set(), set()
 
@@ -111,15 +119,26 @@ def check() -> None:
                 collect(dependency)
 
         collect(entry)
+        if entry != "FormalDP":
+            allowed = ALLOWED_LAYERS[layer_of(entry)]
+            for target in sorted(reachable):
+                if target == "FormalDP" or layer_of(target) not in allowed:
+                    raise ValueError(f"Entrypoint reaches forbidden layer: {entry} -> {target}")
         expected = {
             name for name in modules
             if name.startswith(entry + ".") and not name.startswith("FormalDP.Audit.")
         }
         if expected - reachable:
             raise ValueError(f"Unexported modules in {entry}: {sorted(expected - reachable)}")
-    if imports["FormalDPAudit"] != {"FormalDP.Audit.All"} or imports["FormalDP.Audit.All"] != {"FormalDP"}:
+    if imports.get("FormalDPAudit") != {"FormalDP.Audit.All"} or imports.get("FormalDP.Audit.All") != {"FormalDP"}:
         raise ValueError("Audit must have its own entrypoint above the complete library")
-    print(f"Architecture valid: {len(modules)} modules; shared libraries and paper topic boundaries valid.")
+
+
+def check() -> dict[str, set[str]]:
+    imports = source_imports()
+    check_imports(imports)
+    print(f"Architecture valid: {len(imports)} modules; shared libraries and paper topic boundaries valid.")
+    return imports
 
 
 if __name__ == "__main__":

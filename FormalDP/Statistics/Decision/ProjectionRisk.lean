@@ -1,4 +1,4 @@
-import FormalDP.Statistics.Decision.Risk
+import FormalDP.Statistics.Decision.QuadraticRisk
 import FormalDP.Analysis.LocalInverse
 import FormalDP.LinearAlgebra.Factorization
 

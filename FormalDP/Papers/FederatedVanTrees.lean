@@ -8,8 +8,6 @@ import FormalDP.Papers.FederatedVanTrees.Protocol.StoppedSchedule
 import FormalDP.Papers.FederatedVanTrees.Protocol.OneRound
 import FormalDP.Papers.FederatedVanTrees.Protocol.CountTranscript
 import FormalDP.Papers.FederatedVanTrees.Protocol.PrivateRecovery
-import FormalDP.Papers.FederatedVanTrees.Information.SingleClient
-import FormalDP.Papers.FederatedVanTrees.Information.MatrixClient
 import FormalDP.Papers.FederatedVanTrees.Information.Homogeneous
 import FormalDP.Papers.FederatedVanTrees.Information.Heterogeneous
 import FormalDP.Papers.FederatedVanTrees.Information.DominatedClient
@@ -146,3 +144,5 @@ import FormalDP.Papers.FederatedVanTrees.Functional.SparseRate
 import FormalDP.Papers.FederatedVanTrees.Functional.IndependentGap
 import FormalDP.Papers.FederatedVanTrees.Functional.SmoothIndependent
 import FormalDP.Papers.FederatedVanTrees.Functional.ZeroVariation
+import FormalDP.Papers.FederatedVanTrees.Records.SingleSite
+import FormalDP.Papers.FederatedVanTrees.Likelihood.SingleSite

@@ -107,12 +107,7 @@ theorem vectorSignMinimaxRisk_resampled_le [NeZero m] (hm : 2 ≤ m)
       (δ / (Real.exp ε - 1) * a) ≤
       2 * vectorSignMinimaxRisk d n ε δ + 2 * ENNReal.ofReal ((d : ℝ) / m) := by
   dsimp only
-  conv_rhs =>
-    rw [vectorSignMinimaxRisk, vectorMeanMinimaxRisk, approxDPMinimaxRisk,
-      ENNReal.mul_iInf_of_ne (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤),
-      ENNReal.iInf_add]
-  apply le_iInf
-  intro Q
+  refine Minimax.le_mul_value_add (by norm_num) (by norm_num) fun Q => ?_
   let M := Q.val
   let W := worstCaseQuadraticRisk (fun p : ProbabilityMeasure (VectorSignRecord d) => (p : Measure _))
       (fun p => ∫ x, vectorSignRecordValue x ∂(p : Measure _)) M

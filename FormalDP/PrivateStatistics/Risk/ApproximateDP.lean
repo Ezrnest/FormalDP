@@ -2,6 +2,7 @@ import FormalDP.PrivateStatistics.Risk.Minimax
 import FormalDP.PrivateStatistics.Risk.ConstrainedMinimax
 import FormalDP.Privacy.ApproximateDP
 import FormalDP.Probability.WeakConvergence
+import FormalDP.Privacy.RelationZCDP
 
 /-!
 # Minimax risk under central approximate differential privacy
@@ -47,21 +48,15 @@ theorem nonempty_approxDPMinimaxClass (X : Type*) [MeasurableSpace X]
 the event-wise `(ε, δ)` constraint on every adjacent record pair. -/
 def approxDPMinimaxRisk (P : Θ → Measure X) (target : Θ → E p)
     (n : ℕ) (ε δ : ℝ) (W : E p →L[ℝ] E p) (T : Set Θ) : ℝ≥0∞ :=
-  ⨅ K : {K : EstimatorKernel X n p // IsApproxDP K ε δ},
-    worstCaseQuadraticRisk P target K.val W T
+  constrainedMinimaxRisk P target n (fun K => IsApproxDP K ε δ) W T
 
 /-- Only laws on the risk set affect the approximate-DP minimax value;
 the privacy constraint still ranges over every adjacent dataset pair. -/
 theorem approxDPMinimaxRisk_congr_law {P Q : Θ → Measure X} (target : Θ → E p)
     (n : ℕ) (ε δ : ℝ) (W : E p →L[ℝ] E p) (T : Set Θ) (h : Set.EqOn P Q T) :
     approxDPMinimaxRisk P target n ε δ W T =
-      approxDPMinimaxRisk Q target n ε δ W T := by
-  unfold approxDPMinimaxRisk worstCaseQuadraticRisk
-  apply iInf_congr
-  intro K
-  apply iSup_congr
-  intro θ
-  simp only [iidQuadraticRisk, h θ.property]
+      approxDPMinimaxRisk Q target n ε δ W T :=
+  constrainedMinimaxRisk_congr_law target n (fun K => IsApproxDP K ε δ) W T h
 
 /-- The approximate-DP minimax functional is the constrained risk functional
 with the global event-wise `(ε, δ)` candidate predicate. -/
@@ -83,53 +78,43 @@ theorem approxDPMinimaxRisk_eq_readout_inf
     approxDPMinimaxRisk P target n ε δ W T =
       ⨅ M : {M : EstimatorKernel X n p // IsApproxDP M ε δ},
         ⨅ a : {a : E p → E p // Measurable a},
-          mechanismWorstCaseRisk P target M.val a.val W T := by
-  apply constrainedMinimaxRisk_eq_readout_inf P target n
-    (fun K => IsApproxDP K ε δ) ?_ W T
-  intro K a hK ha
-  exact hK.postprocess K a ha
+          mechanismWorstCaseRisk P target M.val a.val W T :=
+  constrainedMinimaxRisk_eq_readout_inf P target n (fun K => IsApproxDP K ε δ)
+    (fun K a hK ha => hK.postprocess K a ha) W T
 
 theorem approxDPMinimaxRisk_le (P : Θ → Measure X) (target : Θ → E p)
     (K : EstimatorKernel X n p) {ε δ : ℝ} (hK : IsApproxDP K ε δ)
     (W : E p →L[ℝ] E p) (T : Set Θ) :
     approxDPMinimaxRisk P target n ε δ W T ≤
       worstCaseQuadraticRisk P target K W T :=
-  iInf_le_of_le ⟨K, hK⟩ le_rfl
+  constrainedMinimaxRisk_le P target n (fun K => IsApproxDP K ε δ) K hK W T
 
 theorem le_approxDPMinimaxRisk_iff (P : Θ → Measure X) (target : Θ → E p)
     (n : ℕ) (ε δ : ℝ) (W : E p →L[ℝ] E p) (T : Set Θ) (c : ℝ≥0∞) :
     c ≤ approxDPMinimaxRisk P target n ε δ W T ↔
       ∀ K : EstimatorKernel X n p, IsApproxDP K ε δ →
-        c ≤ worstCaseQuadraticRisk P target K W T := by
-  simp only [approxDPMinimaxRisk, le_iInf_iff, Subtype.forall]
+        c ≤ worstCaseQuadraticRisk P target K W T :=
+  le_constrainedMinimaxRisk_iff P target n (fun K => IsApproxDP K ε δ) W T c
 
 theorem approxDPMinimaxRisk_mono_set (P : Θ → Measure X) (target : Θ → E p)
     (n : ℕ) (ε δ : ℝ) (W : E p →L[ℝ] E p) {S T : Set Θ} (hST : S ⊆ T) :
     approxDPMinimaxRisk P target n ε δ W S ≤
-      approxDPMinimaxRisk P target n ε δ W T := by
-  apply iInf_mono
-  intro K
-  exact worstCaseQuadraticRisk_mono_set P target K.val W hST
+      approxDPMinimaxRisk P target n ε δ W T :=
+  constrainedMinimaxRisk_mono_set P target n (fun K => IsApproxDP K ε δ) W hST
 
 /-! Precomposing the parameterization can only reduce the displayed minimax
 risk.  The privacy class is unchanged: only the laws, targets, and risk set
 are pulled back along `f`.  This is the generic comparison used to lift a
 local tangent line lower bound to the original parameter domain. -/
 theorem approxDPMinimaxRisk_precomp_le
-    {Θ' : Type*} [MeasurableSpace Θ']
+    {Θ' : Type*}
     (P : Θ → Measure X) (target : Θ → E p)
     (f : Θ' → Θ) (n : ℕ) (ε δ : ℝ) (W : E p →L[ℝ] E p)
     (T : Set Θ) :
     approxDPMinimaxRisk (fun θ' => P (f θ')) (fun θ' => target (f θ'))
         n ε δ W {θ' | f θ' ∈ T} ≤
-      approxDPMinimaxRisk P target n ε δ W T := by
-  unfold approxDPMinimaxRisk
-  apply iInf_mono
-  intro K
-  apply iSup_le
-  intro θ'
-  exact le_worstCaseQuadraticRisk P target K.val W T
-    (f θ'.val) θ'.property
+      approxDPMinimaxRisk P target n ε δ W T :=
+  Minimax.compare _ _ id fun _ θ => ⟨⟨f θ.val, θ.property⟩, le_rfl⟩
 
 /-! Weak convergence gives the lower-semicontinuity direction needed for
 unbounded quadratic risks.  The conclusion is stated in `ℝ≥0∞`, so an
@@ -161,20 +146,35 @@ theorem approxDPMinimaxRisk_antitone_budget
     {ε ε' δ δ' : ℝ} (hε : ε ≤ ε') (hδ : δ ≤ δ')
     (W : E p →L[ℝ] E p) (T : Set Θ) :
     approxDPMinimaxRisk P target n ε' δ' W T ≤
-      approxDPMinimaxRisk P target n ε δ W T := by
-  apply le_iInf
-  intro K
-  exact approxDPMinimaxRisk_le P target K.val
-    (isApproxDP_mono K.val K.property hε hδ) W T
+      approxDPMinimaxRisk P target n ε δ W T :=
+  constrainedMinimaxRisk_antitone_feasible P target n
+    (fun K hK => isApproxDP_mono K hK hε hδ) W T
+
+/-- Every pure DP estimator is feasible at the converted zCDP budget. -/
+theorem privateMinimaxRisk_le_pureDPMinimaxRisk
+    (P : Θ → Measure X) (target : Θ → E p) (n : ℕ) {ε : ℝ} (hε : 0 ≤ ε)
+    (W : E p →L[ℝ] E p) (T : Set Θ) :
+    privateMinimaxRisk P target n (ε ^ 2 / 2) W T ≤ approxDPMinimaxRisk P target n ε 0 W T :=
+  constrainedMinimaxRisk_antitone_feasible P target n
+    (fun K hK => IsApproxDP.toZCDP_of_zero_defect K hK hε) W T
+
+/-- The zCDP conversion gives a comparison at every positive defect below one. -/
+theorem approxDPMinimaxRisk_le_privateMinimaxRisk
+    (P : Θ → Measure X) (target : Θ → E p) (n : ℕ) {ρ δ : ℝ} (hρ : 0 ≤ ρ)
+    (hδ : δ ∈ Set.Ioo (0 : ℝ) 1) (W : E p →L[ℝ] E p) (T : Set Θ) :
+    approxDPMinimaxRisk P target n (ρ + 2 * Real.sqrt (ρ * Real.log (1 / δ))) δ W T ≤
+      privateMinimaxRisk P target n ρ W T :=
+  constrainedMinimaxRisk_antitone_feasible P target n
+    (fun _ hK => IsZCDP.toApproxDP hK hρ hδ) W T
 
 theorem approxDPMinimaxRisk_le_mechanism
     (P : Θ → Measure X) (target : Θ → E p)
     (M : Mechanism X Z n) {ε δ : ℝ} (hM : IsApproxDP M ε δ)
     (a : Z → E p) (ha : Measurable a) (W : E p →L[ℝ] E p) (T : Set Θ) :
     approxDPMinimaxRisk P target n ε δ W T ≤
-      mechanismWorstCaseRisk P target M a W T := by
-  rw [← worstCaseQuadraticRisk_postprocess P target M a ha W T]
-  exact approxDPMinimaxRisk_le P target _ (hM.postprocess M a ha) W T
+      mechanismWorstCaseRisk P target M a W T :=
+  constrainedMinimaxRisk_le_mechanism P target (fun K => IsApproxDP K ε δ) M a ha
+    (hM.postprocess M a ha) W T
 
 /-! The outer asymptotic quantifiers for the approximate-DP class.  These
 lemmas are the exact DP analogue of the zCDP minimax bridges: the mechanism
@@ -195,10 +195,11 @@ theorem approxDPMinimax_liminf_iff_sequences
       ∀ K : ∀ n, {K : EstimatorKernel X n p // IsApproxDP K (ε n) (δ n)},
         C ≤ liminf (fun n => ENNReal.ofReal (a n) *
           worstCaseQuadraticRisk P target (K n).val W (T n)) atTop := by
-  letI (n : ℕ) : Nonempty {K : EstimatorKernel X n p // IsApproxDP K (ε n) (δ n)} :=
+  let _ (n : ℕ) : Nonempty {K : EstimatorKernel X n p // IsApproxDP K (ε n) (δ n)} :=
     nonempty_approxDPMinimaxClass X n p (hε n) (hδ n)
-  simp_rw [approxDPMinimaxRisk, ofReal_mul_iInf]
-  exact le_liminf_iInf_iff_forall_sequences _ C
+  exact Minimax.le_liminf_iff_sequences
+    (fun n (K : {K : EstimatorKernel X n p // IsApproxDP K (ε n) (δ n)}) (θ : T n) =>
+      iidQuadraticRisk P target K.val W θ.val) a C
 
 /-- A uniform Bayes lower bound for every sequence of approximate-DP kernels
 implies the corresponding local minimax liminf lower bound.  The prior may
@@ -214,13 +215,13 @@ theorem approxDPMinimax_liminf_of_bayes_sequences
         ∫⁻ θ, iidQuadraticRisk P target (K n).val W θ ∂π n) atTop) :
     C ≤ liminf (fun n => ENNReal.ofReal (a n) *
       approxDPMinimaxRisk P target n (ε n) (δ n) W (T n)) atTop := by
-  apply (approxDPMinimax_liminf_iff_sequences P target ε δ hε hδ W T a C).mpr
-  intro K
-  apply (hBayes K).trans
-  apply liminf_le_liminf _ (by isBoundedDefault) (by isBoundedDefault)
-  filter_upwards [hT] with n hn
-  exact mul_le_mul' le_rfl (bayesRisk_le_worstCaseQuadraticRisk P target
-    (K n).val W hn)
+  let _ (n : ℕ) : Nonempty {K : EstimatorKernel X n p // IsApproxDP K (ε n) (δ n)} :=
+    nonempty_approxDPMinimaxClass X n p (hε n) (hδ n)
+  have h := Minimax.le_liminf_of_bayes_sequences
+    (fun n (K : {K : EstimatorKernel X n p // IsApproxDP K (ε n) (δ n)}) => iidQuadraticRisk P target K.val W)
+    T a π (fun _ => id) hT C hBayes
+  simp_rw [Minimax.valueOn_eq] at h
+  exact h
 
 /-- Any concrete approximate-DP mechanism/readout sequence inherits a valid
 minimax liminf lower bound, even when the output measurable space varies with
@@ -310,20 +311,10 @@ theorem approxDPMinimaxRisk_embedding_le
       c * quadraticLoss W (localTarget ξ) (F z) ≤ quadraticLoss V (target (e ξ)) z)
     (n : ℕ) {ε δ : ℝ} (hε : 0 ≤ ε) (hδ : 0 ≤ δ) :
     c * approxDPMinimaxRisk Q localTarget n ε δ W S ≤
-      approxDPMinimaxRisk P target n ε δ V T := by
-  apply le_iInf
-  intro K
-  let N := (K.val.mapRecords f hf).postprocess F hF
-  have hN : IsApproxDP N ε δ :=
-    (K.val.mapRecords_isApproxDP f hf hε hδ K.property).postprocess _ F hF
-  apply (mul_le_mul_right (approxDPMinimaxRisk_le Q localTarget N hN W S) c).trans
-  rw [worstCaseQuadraticRisk, ENNReal.mul_iSup]
-  apply iSup_le
-  intro ξ
-  have hr := quadraticRisk_mapRecords_postprocess_le K.val (Q ξ.val) f hf F hF W V
-    (localTarget ξ.val) (target (e ξ.val)) c (hloss ξ.val ξ.property)
-  rw [hlaw] at hr
-  exact hr.trans (le_worstCaseQuadraticRisk P target K.val V T (e ξ.val) (hset ξ.val ξ.property))
+      approxDPMinimaxRisk P target n ε δ V T :=
+  constrainedMinimaxRisk_embedding_le P Q target localTarget e f hf hlaw F hF W V S T hset
+    c hloss n (fun K => IsApproxDP K ε δ) (fun K => IsApproxDP K ε δ)
+    (fun K hK => (K.mapRecords_isApproxDP f hf hε hδ hK).postprocess _ F hF)
 
 /-- A measurable bijection of the full record space preserves the entire
 approximate-DP minimax class and its extended quadratic risk. -/
@@ -357,12 +348,8 @@ approximate-DP mechanism class and its minimax risk. -/
 theorem approxDPMinimaxRisk_subtype (P : Θ → Measure X) (ψ : Θ → E d)
     (n : ℕ) (ε δ : ℝ) (W : E d →L[ℝ] E d) {U K : Set Θ} (hK : K ⊆ U) :
     approxDPMinimaxRisk (fun t : U => P t.val) (fun t : U => ψ t.val)
-      n ε δ W {t : U | t.val ∈ K} = approxDPMinimaxRisk P ψ n ε δ W K := by
-  unfold approxDPMinimaxRisk
-  apply iInf_congr
-  intro Q
-  exact worstCaseQuadraticRisk_subtype P ψ Q.val W hK
-
+      n ε δ W {t : U | t.val ∈ K} = approxDPMinimaxRisk P ψ n ε δ W K :=
+  constrainedMinimaxRisk_subtype P ψ n (fun K => IsApproxDP K ε δ) W hK
 
 /-- When the original model and target descend, quotienting preserves the
 full finite-sample DP minimax risk for the original budget. -/
@@ -371,9 +358,8 @@ theorem approxDPMinimaxRisk_image_reparam
     (P : Ξ → Measure X) (target : Ξ → E d) (f : Θ → Ξ)
     (n : ℕ) (ε δ : ℝ) (W : E d →L[ℝ] E d) (T : Set Θ) :
     approxDPMinimaxRisk (P ∘ f) (target ∘ f) n ε δ W T =
-      approxDPMinimaxRisk P target n ε δ W (f '' T) := by
-  unfold approxDPMinimaxRisk
-  simp_rw [worstCaseQuadraticRisk_image_reparam]
+      approxDPMinimaxRisk P target n ε δ W (f '' T) :=
+  constrainedMinimaxRisk_image_reparam P target f n (fun K => IsApproxDP K ε δ) W T
 
 /-- Surjective reduction identifies any quotient window with its full preimage. -/
 theorem approxDPMinimaxRisk_surjective_reparam

@@ -1,5 +1,5 @@
 import FormalDP.PrivateStatistics.FederatedScores
-import FormalDP.Papers.FederatedVanTrees.Information.SingleClient
+import FormalDP.PrivateStatistics.MatrixClient
 import FormalDP.Papers.FederatedVanTrees.Information.Trace
 
 /-!

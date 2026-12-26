@@ -1,4 +1,4 @@
-import FormalDP.Statistics.Decision.Risk
+import FormalDP.Probability.Kernels
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
@@ -53,7 +53,7 @@ theorem exponential_sum (ha : 0 < a) (x : E p) :
   rw [← Fintype.prod_sum f]
   refine (Finset.prod_le_prod₀ (fun i _ => Finset.sum_nonneg fun _ _ => (Real.exp_pos _).le)
     (fun i _ => coordinate ha (x i))).trans_eq ?_
-  rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin,mul_pow,← Real.exp_nat_mul]
+  rw [Finset.prod_const,Finset.card_univ,Fintype.card_fin,mul_pow,← Real.exp_natCast_mul]
   congr 2
   ring
 

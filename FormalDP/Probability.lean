@@ -1,3 +1,4 @@
+import FormalDP.Probability.RecordMap
 import FormalDP.Probability.BoundedStatistics
 import FormalDP.Probability.ConditionalMoments
 import FormalDP.Probability.ConditionalRoot
@@ -108,3 +109,5 @@ import FormalDP.Probability.IndexedStop
 import FormalDP.Probability.CouplingCost
 import FormalDP.Probability.SubgaussianMaximum
 import FormalDP.Probability.PsiTwo
+import FormalDP.Probability.KernelKL
+import FormalDP.Probability.BinaryTesting

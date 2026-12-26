@@ -1,4 +1,4 @@
-import FormalDP.Papers.PreciseEfficiency.Contraction.PrivacyDominated.Information
+import FormalDP.PrivateStatistics.Diameter.Information
 import FormalDP.LinearAlgebra.Operators
 import FormalDP.Statistics.Scores.Conditional
 import FormalDP.Statistics.Scores.Transport.ConditionalScore
@@ -126,66 +126,6 @@ theorem privateFisher_conditional_sub_norm_le (M : Mechanism X Y n) (s : Score P
   apply mul_le_mul_of_nonneg_left _ (mul_nonneg (Nat.cast_nonneg _) (densityDiameterBound_pos hρ).le)
   linarith
 
-end FormalDP
-end
-
-end
-
-section
-
-/-! Zero-budget Fisher endpoint and nonnegative-budget region representation. -/
-noncomputable section
-open MeasureTheory ProbabilityTheory
-open scoped RealInnerProductSpace
-namespace FormalDP
-variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
-  [MeasurableSpace.CountablyGenerated Y] {P : Measure X} [IsProbabilityMeasure P] {p n : ℕ}
-
-/-- A zero-budget record operator vanishes because its density statistic is constant. -/
-theorem privateRecordScoreOperator_zeroBudget (M : Mechanism X Y n) (s : Score P p)
-    (hM : IsZCDP M 0) (i : Fin n) :
-    privateRecordScoreOperator M s (by norm_num) hM i = 0 := by
-  obtain ⟨x₀⟩ := nonempty_of_isProbabilityMeasure P
-  apply ContinuousLinearMap.ext
-  intro a
-  change (∫ x, ⟪s.toFun x, a⟫ •
-    (fixedRecordDensityL2 (P := P) M (by norm_num) hM i).toFun x ∂P) = 0
-  simp_rw [fixedRecordDensityL2_eq_zeroBudget M hM i _ x₀]
-  rw [integral_smul_const, score_mean_inner, zero_smul]
-
-/-- Zero privacy budget yields exactly zero released Fisher information. -/
-theorem privateFisher_zeroBudget (M : Mechanism X Y n) (s : Score P p)
-    (hM : IsZCDP M 0) :
-    fisherInformation (kernelScore (iidScore s n) M.kernel) = 0 := by
-  rw [← scoreDirectionOperator_gram, ← privateRecordScoreOperator_sum M s (by norm_num) hM]
-  simp_rw [privateRecordScoreOperator_zeroBudget M s hM]
-  simp
-
-/-- The common-factor representation covers the full nonnegative-budget range. -/
-theorem privateFisher_diameterInformationRegion_nonneg (M : Mechanism X Y n) (s : Score P p)
-    {ρ : ℝ} (hρ : 0 ≤ ρ) (hM : IsZCDP M ρ) :
-    ∃ J ∈ diameterInformationRegion s,
-      fisherInformation (kernelScore (iidScore s n) M.kernel) =
-        (2 * ρ * (n : ℝ)^2 * privacyContractionFactor ρ ^ 2) • J := by
-  rcases eq_or_lt_of_le hρ with he | hp
-  · subst ρ
-    refine ⟨0, subset_closure (zero_mem_diameterInformationGenerators s), ?_⟩
-    rw [privateFisher_zeroBudget M s hM]
-    exact (smul_zero (A := E p →L[ℝ] E p)
-      (2 * (0 : ℝ) * (n : ℝ)^2 * privacyContractionFactor 0 ^ 2)).symm
-  · exact privateFisher_diameterInformationRegion M s hp hM
-/-- Both trace bounds also include the zero-budget endpoint. -/
-theorem privateFisher_trace_contraction_nonneg (M : Mechanism X Y n) (s : Score P p)
-    {ρ : ℝ} (hρ : 0 ≤ ρ) (hM : IsZCDP M ρ) :
-    (Matrix.trace (operatorMatrix p (fisherInformation (kernelScore (iidScore s n) M.kernel))) ≤
-      (2 * ρ * (n : ℝ)^2 * privacyContractionFactor ρ ^ 2) * traceInformationEnvelope s) ∧
-    (Matrix.trace (operatorMatrix p (fisherInformation (kernelScore (iidScore s n) M.kernel))) ≤
-      (ρ * (n : ℝ)^2 * privacyContractionFactor ρ ^ 2 / 2) *
-        Matrix.trace (operatorMatrix p (fisherInformation s))) := by
-  rcases eq_or_lt_of_le hρ with he | hp
-  · subst ρ
-    simp [privateFisher_zeroBudget M s hM]
-  · exact privateFisher_trace_contraction M s hp hM
 end FormalDP
 end
 

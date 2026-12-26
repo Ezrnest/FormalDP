@@ -1,3 +1,4 @@
+import FormalDP.Statistics.Decision.Minimax
 import FormalDP.PrivateStatistics.FederatedMinimax
 
 /-!
@@ -141,8 +142,8 @@ theorem federatedMinimaxRisk_preprocess {U : Set Θ} {ψ : Θ → Y}
     [∀ θ i, IsProbabilityMeasure (μ θ i)]
     (h : ∀ θ ∈ U, ∀ i, (μ θ i).map (datasetMap f i) = ν θ i) :
     federatedMinimaxRisk n ρ U μ ψ ≤ federatedMinimaxRisk n ρ U ν ψ := by
-  refine le_iInf fun P => iInf_le_of_le (P.preprocess f hf hρ) ?_
-  refine iSup₂_le fun θ hθ => le_iSup₂_of_le θ hθ ?_
+  refine Minimax.compareOn_same _ _ (fun P => P.preprocess f hf hρ) ?_
+  intro P θ hθ
   rw [InteractiveEstimator.preprocess_risk, funext (h θ hθ)]
 
 include hf hρ in

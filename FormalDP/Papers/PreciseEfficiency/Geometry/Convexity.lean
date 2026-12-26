@@ -4,7 +4,7 @@ import FormalDP.Papers.PreciseEfficiency.Geometry.MatrixInformation
 import Mathlib.Analysis.SpecificLimits.Basic
 import FormalDP.Probability.BoundedStatistics
 import FormalDP.LinearAlgebra.Factorization
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.Region
+import FormalDP.Statistics.Diameter.Region
 
 /-!
 # Papers / PreciseEfficiency / Geometry / Convexity

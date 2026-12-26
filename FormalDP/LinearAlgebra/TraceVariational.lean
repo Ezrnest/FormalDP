@@ -171,5 +171,27 @@ theorem inverseTrace_variational (h : M.PosDef) :
   simpa only [traceReward,traceQuadratic,Matrix.transpose_one,Matrix.one_mul,Matrix.mul_one]
     using traceReward_iSup (1 : Matrix (Fin p) (Fin p) ℝ) h
 
+/-- A one-parameter family of trials gives a trace ratio lower bound. -/
+theorem inverseTrace_ray {M : Matrix (Fin p) (Fin p) ℝ} (hM : M.PosDef) (L : Matrix (Fin q) (Fin p) ℝ) (X : Trial)
+    {c : ℝ} (hc : 0 < c) (hu : traceQuadratic M X ≤ c) :
+    Matrix.trace (L * X) ^ 2 / c ≤ Matrix.trace (L * M⁻¹ * Lᵀ) := by
+  let a := Matrix.trace (L * X) / c
+  apply le_trans _ (traceReward_le L hM (a • X))
+  have he : traceQuadratic M (a • X) = a ^ 2 * traceQuadratic M X := by
+    simp [traceQuadratic, Matrix.transpose_smul, Matrix.trace_smul, pow_two, mul_assoc]
+  rw [traceReward, he, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
+  calc
+    _ = 2 * (a * Matrix.trace (L * X)) - a ^ 2 * c := by unfold a; field_simp; ring
+    _ ≤ _ := sub_le_sub_left (mul_le_mul_of_nonneg_left hu (sq_nonneg _)) _
+
+/-- The trace Cauchy–Schwarz bound from the identity test matrix. -/
+theorem dim_sq_div_trace_le_trace_inv {S : Matrix (Fin p) (Fin p) ℝ} (hS : S.PosDef) :
+    (p : ℝ)^2 / S.trace ≤ S⁻¹.trace := by
+  by_cases hp : p = 0
+  · subst p
+    simp
+  have : Nonempty (Fin p) := ⟨⟨0, Nat.pos_of_ne_zero hp⟩⟩
+  simpa using inverseTrace_ray hS (1 : Matrix (Fin p) (Fin p) ℝ) 1 hS.trace_pos (by simp [traceQuadratic])
+
 end FormalDP
 end

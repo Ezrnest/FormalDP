@@ -1,3 +1,4 @@
+import FormalDP.Privacy.RecordPrivacy
 import FormalDP.PrivateStatistics.TranscriptPrivacy
 import FormalDP.Probability.LocalPosterior
 import FormalDP.Probability.MeasurableEncoding
@@ -16,59 +17,12 @@ open MeasureTheory ProbabilityTheory
 open scoped ENNReal
 namespace FormalDP
 
-/-- The entire data tuple in the heterogeneous model. -/
-abbrev RecordData {ι : Type*} {n : ι → ℕ} (D : (i : ι) → Fin (n i) → Type*) :=
-  (i : ι) → (j : Fin (n i)) → D i j
-
-def RecordAdjacent {m : ℕ} {A : Fin m → Type*} (x y : ∀ j, A j) : Prop :=
-  ∃ j, x j ≠ y j ∧ ∀ k, k ≠ j → x k = y k
-
 variable {ι W : Type*} [MeasurableSpace W] {n : ι → ℕ} {ρ : ι → ℝ}
     {D Y : (i : ι) → Fin (n i) → Type*}
     [∀ i j, MeasurableSpace (D i j)] [∀ i j, MeasurableSpace (Y i j)]
     {X : ι → Type*} [∀ i, MeasurableSpace (X i)]
 
-/-- The actual ordered-pair Rényi inequalities in Definition II.2. -/
-def IsRecordPrivate (K : Kernel (RecordData D) W) (ρ : ι → ℝ) : Prop :=
-  ∀ i (x y : RecordData D), RecordAdjacent (x i) (y i) → (∀ j, j ≠ i → x j = y j) →
-    ∀ a : RenyiOrder, renyiDivergence a (K x) (K y) ≤ ((a : ℝ) * ρ i : ℝ)
-
-def mapRecords (f : ∀ i j, Y i j → D i j) (x : RecordData Y) : RecordData D :=
-  fun i j => f i j (x i j)
-
-theorem measurable_mapRecords {f : ∀ i j, Y i j → D i j} (hf : ∀ i j, Measurable (f i j)) :
-    Measurable (mapRecords f) :=
-  Measurable.of_eval fun i => Measurable.of_eval fun j =>
-    (hf i j).comp ((measurable_pi_apply j).comp (measurable_pi_apply i))
-
 variable {K : Kernel (RecordData D) W} [IsMarkovKernel K]
-
-/-- Local maps may collapse the differing pair to equal records.
-Reflexivity uses precisely the nonnegative-budget hypothesis. -/
-theorem IsRecordPrivate.preprocess (h : IsRecordPrivate K ρ) (hρ : ∀ i, 0 ≤ ρ i)
-    (f : ∀ i j, Y i j → D i j) (hf : ∀ i j, Measurable (f i j)) :
-    IsRecordPrivate (K.comap (mapRecords f) (measurable_mapRecords hf)) ρ := by
-  intro i x y hxy hrest a
-  obtain ⟨j,_,he⟩ := hxy
-  have hh (l) (hl : l ≠ i) : mapRecords f x l = mapRecords f y l := by
-    funext k
-    simp only [mapRecords, hrest l hl]
-  rw [Kernel.comap_apply,Kernel.comap_apply]
-  by_cases hx : f i j (x i j) = f i j (y i j)
-  · have eq : mapRecords f x = mapRecords f y := by
-      funext l
-      by_cases hl : l = i
-      · subst l
-        funext k
-        by_cases hk : k = j
-        · subst k
-          exact hx
-        · simp only [mapRecords, he k hk]
-      · exact hh l hl
-    rw [eq,renyiDivergence_self]
-    exact EReal.coe_nonneg.mpr (mul_nonneg (le_of_lt (lt_trans zero_lt_one a.property)) (hρ i))
-  exact h i _ _ ⟨j,hx,fun k hk => congrArg (f i k) (he k hk)⟩ hh a
-
 variable [Fintype ι]
 
 structure IsRecordTranscript (K : Kernel (RecordData D) W) [IsMarkovKernel K] (ρ : ι → ℝ) : Prop where

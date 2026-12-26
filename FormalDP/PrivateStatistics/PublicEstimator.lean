@@ -1,3 +1,4 @@
+import FormalDP.Statistics.Decision.Minimax
 import FormalDP.PrivateStatistics.DirectTranscript
 
 /-!
@@ -139,9 +140,9 @@ theorem publicMinimaxRisk_preprocess (hρ : ∀ i, 0 ≤ ρ i)
     (hm : ∀ θ ∈ U, ∀ i, IsProbabilityMeasure (μ θ i))
     (he : ∀ θ ∈ U, ∀ i, (μ θ i).map (PublicEstimator.localRead f i) = ν θ i) :
     publicMinimaxRisk ρ U μ ψ ≤ publicMinimaxRisk ρ U ν ψ := by
-  refine le_iInf fun P => iInf_le_of_le (P.preprocess f hf hρ) ?_
-  refine iSup₂_le fun θ hθ => le_iSup₂_of_le θ hθ ?_
-  letI : ∀ i, IsProbabilityMeasure (μ θ i) := hm θ hθ
+  refine Minimax.compareOn_same _ _ (fun P => P.preprocess f hf hρ) ?_
+  intro P θ hθ
+  let : ∀ i, IsProbabilityMeasure (μ θ i) := hm θ hθ
   rw [P.preprocess_risk, funext (he θ hθ)]
 
 /-- Record encodings preserve the entire minimax criterion. The laws
@@ -160,7 +161,7 @@ theorem publicMinimaxRisk_encode (hρ : ∀ i, 0 ≤ ρ i)
   refine publicMinimaxRisk_preprocess hρ U ν μ ψ (fun i j => (e i j).decode)
     (fun i j => (e i j).measurable_decode) ?_ ?_
   · intro θ hθ i
-    letI := hm θ hθ i
+    let := hm θ hθ i
     rw [← he θ hθ i]
     exact (Measure.isProbabilityMeasure_map_iff (MeasurableEncoding.pi (e i)).measurable_encode.aemeasurable).mpr inferInstance
   · intro θ hθ i

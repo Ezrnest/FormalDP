@@ -1,5 +1,5 @@
 import FormalDP.Privacy.ApproximateDPUniform
-import FormalDP.Statistics.Decision.Risk
+import FormalDP.Statistics.Decision.QuadraticRisk
 
 /-!
 # PrivateStatistics / Risk / ApproximateDPUniform

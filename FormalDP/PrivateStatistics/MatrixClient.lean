@@ -1,6 +1,6 @@
-import FormalDP.LinearAlgebra.GeneralizedInverse
+import FormalDP.LinearAlgebra.InformationAllocation
 import FormalDP.Statistics.Scores.Independent
-import FormalDP.Papers.FederatedVanTrees.Information.SingleClient
+import FormalDP.PrivateStatistics.SingleClient
 
 /-!
 # Single-client matrix contraction
@@ -14,6 +14,8 @@ noncomputable section
 open MeasureTheory ProbabilityTheory
 open scoped RealInnerProductSpace
 namespace FormalDP
+
+section Independent
 
 variable {ι Y : Type*} [Fintype ι] [MeasurableSpace Y]
     {D : ι → Type*} [∀ i, MeasurableSpace (D i)] {p : ℕ}
@@ -127,6 +129,45 @@ theorem singleClient_matrix_zcdp_information :
   apply (operatorMatrix p).injective
   rw [operatorMatrix_comp, operatorMatrix_comp, he]
   exact rangeInverse_mul_self_mul_rangeInverse hJ.isHermitian
+
+/-- The projected trace is bounded by the raw trace and by the privacy
+budget times the raw operator norm, for arbitrary independent records. -/
+theorem singleClient_trace_zcdp_information :
+    let S := independentScore ν s
+    Matrix.trace (operatorMatrix p (fisherInformation (kernelScore S K))) ≤
+      min (Matrix.trace (operatorMatrix p (fisherInformation S)))
+        ((Real.exp (2 * ρ) - 1) * (Fintype.card ι : ℝ) * ‖fisherInformation S‖) := by
+  intro S
+  obtain ⟨hA, hu, ht⟩ := singleClient_matrix_zcdp_information ν s K hρ hK
+  have hJ := (operatorMatrix_posSemidef_iff _).mpr (fisherInformation_positiveSemidefinite S)
+  simpa only [clientTraceCap, ContinuousLinearEquiv.symm_apply_apply, min_comm] using
+    clientTraceCap_bound hJ hA hu ht
+
+end Independent
+
+variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    {P : Measure X} [IsProbabilityMeasure P] {p n : ℕ}
+
+/-- Joint privacy and data-processing bound for one client. -/
+theorem singleClient_zcdp_information_min (M : Mechanism X Y n) (s : Score P p)
+    {ρ : ℝ} (hρ : 0 ≤ ρ) (hM : IsZCDP M ρ) :
+    Matrix.trace (operatorMatrix p (fisherInformation (kernelScore (iidScore s n) M.kernel))) ≤
+      min ((Real.exp (2 * ρ) - 1) * (n : ℝ) ^ 2 * ‖fisherInformation s‖)
+        ((n : ℝ) * Matrix.trace (operatorMatrix p (fisherInformation s))) := by
+  have hs : fisherInformation (independentScore (fun _ : Fin n => P) (fun _ => s)) =
+      (n : ℝ) • fisherInformation s := iidScore_fisher s n
+  simpa only [hs, Fintype.card_fin, map_smul, Matrix.trace_smul, smul_eq_mul, norm_smul,
+    Real.norm_natCast, min_comm, sq, mul_assoc] using!
+    singleClient_trace_zcdp_information (fun _ : Fin n => P) (fun _ => s) M.kernel hρ
+      hM.toProductZCDP
+
+/-- `lem:single-client-zcdp-information`. The bound holds also for zero budget,
+zero records and singular one-sample Fisher information. -/
+theorem singleClient_zcdp_information (M : Mechanism X Y n) (s : Score P p)
+    {ρ : ℝ} (hρ : 0 ≤ ρ) (hM : IsZCDP M ρ) :
+    Matrix.trace (operatorMatrix p (fisherInformation (kernelScore (iidScore s n) M.kernel))) ≤
+      (Real.exp (2 * ρ) - 1) * (n : ℝ) ^ 2 * ‖fisherInformation s‖ := by
+  exact (le_min_iff.mp (singleClient_zcdp_information_min M s hρ hM)).1
 
 end FormalDP
 end

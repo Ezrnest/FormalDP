@@ -1,5 +1,5 @@
 import FormalDP.Papers.PreciseEfficiency.Geometry.Unified.Representation
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.Region
+import FormalDP.Statistics.Diameter.Region
 import FormalDP.Statistics.Scores.Truncation
 
 /-!

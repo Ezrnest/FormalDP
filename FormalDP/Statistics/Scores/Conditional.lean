@@ -1,11 +1,9 @@
 import FormalDP.Probability.ConditionalMoments
-import FormalDP.Statistics.Scores.Basic
+import FormalDP.Statistics.Scores.Product
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import Mathlib.Analysis.Convex.Mul
 import Mathlib.MeasureTheory.Function.FactorsThrough
 import Mathlib.Probability.Kernel.Composition.MeasureComp
-import FormalDP.Probability.IID
-import Mathlib.Probability.Moments.Variance
 
 /-!
 # Statistics / Scores / Conditional
@@ -290,60 +288,6 @@ open scoped RealInnerProductSpace
 namespace FormalDP
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
   {μ : Measure X} [IsProbabilityMeasure μ] {p : ℕ}
-
-/-- The centered L² sum of the individual scores, including an empty sample. -/
-def iidScore (s : Score μ p) (n : ℕ) : Score (iidLaw μ n) p where
-  toFun := fun S => ∑ i, s.toFun (S i)
-  memLp := memLp_finsetSum _ fun i _ =>
-    s.memLp.comp_measurePreserving (measurePreserving_eval (fun _ : Fin n => μ) i)
-  centered := by
-    have hint (i : Fin n) : Integrable (fun S : Dataset X n => s.toFun (S i)) (iidLaw μ n) :=
-      (s.memLp.comp_measurePreserving
-        (measurePreserving_eval (fun _ : Fin n => μ) i)).integrable (by norm_num)
-    rw [integral_finsetSum _ (fun i _ => hint i)]
-    have hi (i : Fin n) : (∫ S, s.toFun (S i) ∂iidLaw μ n) = 0 := by
-      have hmap := integral_map (μ := iidLaw μ n) (measurable_pi_apply i).aemeasurable
-        (by rw [iidLaw_coordinate]; exact s.memLp.aestronglyMeasurable)
-      rw [iidLaw_coordinate] at hmap
-      exact hmap.symm.trans s.centered
-    simp_rw [hi, Finset.sum_const_zero]
-
-theorem iidScore_inner (s : Score μ p) (n : ℕ) (h : E p) (S : Dataset X n) :
-    ⟪(iidScore s n).toFun S, h⟫ = ∑ i, ⟪s.toFun (S i), h⟫ := by
-  simp [iidScore, sum_inner]
-
-/-- Independence gives exact sample-size scaling, without positive-definiteness assumptions. -/
-theorem iidScore_fisher_quadratic (s : Score μ p) (n : ℕ) (h : E p) :
-    ⟪h, fisherInformation (iidScore s n) h⟫ =
-      (n : ℝ) * ⟪h, fisherInformation s h⟫ := by
-  have hv := variance_sum_pi (μ := fun _ : Fin n => μ)
-    (X := fun _ x => ⟪s.toFun x, h⟫) (fun _ => s.memLp.inner_const h)
-  have heq : (∑ i : Fin n, fun S : Dataset X n => ⟪s.toFun (S i), h⟫) =
-      (fun S => ⟪(iidScore s n).toFun S, h⟫) := by
-    funext S
-    simp only [Finset.sum_apply, iidScore_inner]
-  rw [heq] at hv
-  change Var[(fun S => ⟪(iidScore s n).toFun S, h⟫); iidLaw μ n] = _ at hv
-  rw [variance_of_integral_eq_zero
-    ((iidScore s n).memLp.inner_const h).aestronglyMeasurable.aemeasurable
-    (score_mean_inner (iidScore s n) h)] at hv
-  simp_rw [variance_of_integral_eq_zero (s.memLp.inner_const h).aestronglyMeasurable.aemeasurable
-    (score_mean_inner s h)] at hv
-  rw [fisherInformation_quadratic, fisherInformation_quadratic]
-  simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] using hv
-
-/-- The complete Fisher operator scales by the sample size. -/
-theorem iidScore_fisher (s : Score μ p) (n : ℕ) :
-    fisherInformation (iidScore s n) = (n : ℝ) • fisherInformation s := by
-  apply selfAdjoint_eq_of_quadratic_eq (fisherInformation_selfAdjoint _)
-    (by simp [fisherInformation_selfAdjoint])
-  intro h
-  simpa only [smul_apply, inner_smul_right] using
-    iidScore_fisher_quadratic s n h
-
-theorem iidScore_zero (s : Score μ p) : (iidScore s 0).toFun = 0 := by
-  funext S
-  simp [iidScore]
 
 /-- The sum-score conditional representation for an arbitrary randomized sample release. -/
 theorem iidKernelScore_comp_snd (s : Score μ p) (n : ℕ)

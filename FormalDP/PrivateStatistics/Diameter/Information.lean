@@ -1,17 +1,18 @@
+import FormalDP.Privacy.MixtureDensity.PairEnergy
 import FormalDP.Statistics.Scores.Transport.RecordOperator
-import FormalDP.Papers.PreciseEfficiency.Contraction.PrivacyDominated.Barycentric
+import FormalDP.PrivateStatistics.Diameter.Barycentric
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import FormalDP.Statistics.Scores.Conditional
 import FormalDP.Statistics.Scores.Transport.ConditionalScore
 import FormalDP.Privacy.MixtureDensity.Density
 import FormalDP.Statistics.Scores.Moments.SecondMoment
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.FisherBounds
+import FormalDP.Statistics.Diameter.FisherBounds
 import FormalDP.Probability.BoundedStatistics
 import FormalDP.Statistics.Scores.Basic
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.Region
+import FormalDP.Statistics.Diameter.Region
 
 /-!
-# Papers / PreciseEfficiency / Contraction / PrivacyDominated / Information
+# PrivateStatistics / Diameter / Information
 
 Likelihood ratios of fixed-record outputs define operators that bound private Fisher information.
 -/
@@ -137,21 +138,26 @@ open MeasureTheory ProbabilityTheory Filter
 open scoped Topology
 namespace FormalDP
 
-/-- The family-independent finite-budget squared diameter certificate. -/
+/-- Use the sharper of the small-budget asymptotic certificate and a
+four-comparison bound valid at every budget. Both are squared diameters. -/
 def densityDiameterBound (ρ : ℝ) : ℝ :=
-  if ρ ≤ 1 then
-    Real.exp (2 * ρ) - 1 + (Real.exp 72 + Real.exp 20) * ρ * Real.sqrt ρ
-  else 4 * Real.exp (2 * ρ)
+  let κ := Real.exp (2 * ρ) - 1
+  if ρ ≤ 1 then min (κ + (Real.exp 72 + Real.exp 20) * ρ * Real.sqrt ρ) (5 / 2 * κ)
+  else 5 / 2 * κ
 
-/-- Positive budgets give a strictly positive normalizing scale. -/
+theorem densityDiameterBound_le (ρ : ℝ) :
+    densityDiameterBound ρ ≤ 5 / 2 * (Real.exp (2 * ρ) - 1) := by
+  unfold densityDiameterBound
+  split_ifs
+  · exact min_le_right _ _
+  · exact le_rfl
+
 theorem densityDiameterBound_pos {ρ : ℝ} (hρ : 0 < ρ) : 0 < densityDiameterBound ρ := by
-  by_cases hρ1 : ρ ≤ 1
-  · rw [densityDiameterBound, ite_eq_left hρ1]
-    have he : 1 < Real.exp (2 * ρ) := Real.one_lt_exp_iff.mpr (by positivity)
-    have hr : 0 ≤ (Real.exp 72 + Real.exp 20) * ρ * Real.sqrt ρ := by positivity
-    linarith
-  · rw [densityDiameterBound, ite_eq_right hρ1]
-    positivity
+  have he : 0 < Real.exp (2 * ρ) - 1 := sub_pos.mpr (Real.one_lt_exp_iff.mpr (by positivity))
+  unfold densityDiameterBound
+  split_ifs
+  · exact lt_min (by positivity) (by positivity)
+  · positivity
 
 /-- The normalization differs from sqrt(2ρ) by a budget-only factor tending to one. -/
 theorem densityDiameterBound_ratio_tendsto :
@@ -161,10 +167,15 @@ theorem densityDiameterBound_ratio_tendsto :
   have he : (fun ρ : ℝ => Real.sqrt (densityDiameterBound ρ / (2 * ρ))) =ᶠ[𝓝[>] 0]
       (fun ρ => Real.sqrt (1 + barycentricRemainder ρ)) := by
     filter_upwards [self_mem_nhdsWithin,
-      (eventually_lt_nhds (show (0 : ℝ) < 1 by norm_num)).filter_mono nhdsWithin_le_nhds]
-      with ρ hρ hρ1
+      (eventually_lt_nhds (show (0 : ℝ) < 1 by norm_num)).filter_mono nhdsWithin_le_nhds,
+      barycentricRemainder_tendsto.eventually (gt_mem_nhds (show (0 : ℝ) < 1 by norm_num))]
+      with ρ hρ hρ1 hr
     have hp : 0 < ρ := hρ
-    rw [densityDiameterBound, ite_eq_left hρ1.le, barycentric_bound_factorization hp]
+    have hκ : 2 * ρ ≤ Real.exp (2 * ρ) - 1 := by linarith [Real.add_one_le_exp (2 * ρ)]
+    have hsmall : 2 * ρ * (1 + barycentricRemainder ρ) ≤ 5 / 2 * (Real.exp (2 * ρ) - 1) := by
+      change barycentricRemainder ρ < 1 at hr
+      nlinarith
+    simp only [densityDiameterBound, ite_eq_left hρ1.le, barycentric_bound_factorization hp, min_eq_left hsmall]
     congr 1
     field_simp
   simpa using ht.congr' he.symm
@@ -172,21 +183,46 @@ theorem densityDiameterBound_ratio_tendsto :
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
   [MeasurableSpace.CountablyGenerated Y] {P : Measure X} [IsProbabilityMeasure P] {n : ℕ}
 
+
+private theorem fixedRecordDensityL2_pair_energy (M : Mechanism X Y n) {ρ : ℝ}
+    (hρ : 0 ≤ ρ) (hM : IsZCDP M ρ) (i : Fin n) (x x' : X) :
+    ‖(fixedRecordDensityL2 (P := P) M hρ hM i).toFun x -
+      (fixedRecordDensityL2 (P := P) M hρ hM i).toFun x'‖^2 =
+        ∫ y, (likelihoodRatio (fixedRecordOutput M i (iidLaw P n) x) (M.kernel ∘ₘ iidLaw P n) y -
+          likelihoodRatio (fixedRecordOutput M i (iidLaw P n) x') (M.kernel ∘ₘ iidLaw P n) y)^2
+          ∂M.kernel ∘ₘ iidLaw P n := by
+  rw [real_l2_norm_sq]
+  apply integral_congr_ae
+  filter_upwards [Lp.coeFn_sub
+    ((fixedRecordDensityL2 (P := P) M hρ hM i).toFun x)
+    ((fixedRecordDensityL2 (P := P) M hρ hM i).toFun x'),
+    (fixedRecordDensityL2 (P := P) M hρ hM i).represents x,
+    (fixedRecordDensityL2 (P := P) M hρ hM i).represents x'] with y hy hx hx'
+  simp only [hy, Pi.sub_apply, hx, hx', likelihoodRatio]
+
+/-- A global bound from both directions of the pairwise comparison and the
+two comparisons to the actual output law. -/
+theorem fixedRecordDensityL2_pair_bound (M : Mechanism X Y n) {ρ : ℝ}
+    (hρ : 0 ≤ ρ) (hM : IsZCDP M ρ) (i : Fin n) (x x' : X) :
+    ‖(fixedRecordDensityL2 (P := P) M hρ hM i).toFun x -
+      (fixedRecordDensityL2 (P := P) M hρ hM i).toFun x'‖^2 ≤
+        5 / 2 * (Real.exp (2 * ρ) - 1) := by
+  rw [fixedRecordDensityL2_pair_energy]
+  exact likelihoodRatio_pair_energy_le _ _ _
+    (fixedRecordOutput_renyi M hρ hM i (iidLaw P n) renyiOrderTwo x x')
+    (fixedRecordOutput_renyi M hρ hM i (iidLaw P n) renyiOrderTwo x' x)
+    (fixedRecordOutput_renyi_two_le_output M hρ hM i x)
+    (fixedRecordOutput_renyi_two_le_output M hρ hM i x')
+
 /-- Norm differences use the actual L² equivalence classes, uniformly over all input pairs. -/
 theorem fixedRecordDensityL2_norm_sub_sq_le (M : Mechanism X Y n) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) (hM : IsZCDP M ρ) (i : Fin n) (x x' : X) :
     ‖(fixedRecordDensityL2 (P := P) M hρ.le hM i).toFun x -
       (fixedRecordDensityL2 (P := P) M hρ.le hM i).toFun x'‖^2 ≤ densityDiameterBound ρ := by
-  rw [real_l2_norm_sq, densityDiameterBound, ite_eq_left hρ1]
-  have he := (fixedRecordOutput_actual_energy M P hρ hρ1 hM i x' x).2
-  apply le_trans (le_of_eq ?_) he
-  apply integral_congr_ae
-  filter_upwards [Lp.coeFn_sub
-    ((fixedRecordDensityL2 (P := P) M hρ.le hM i).toFun x)
-    ((fixedRecordDensityL2 (P := P) M hρ.le hM i).toFun x'),
-    (fixedRecordDensityL2 (P := P) M hρ.le hM i).represents x,
-    (fixedRecordDensityL2 (P := P) M hρ.le hM i).represents x'] with y hy hx hx'
-  simp only [hy, Pi.sub_apply, hx, hx', likelihoodRatio]
+  simp only [densityDiameterBound, ite_eq_left hρ1]
+  refine le_min ?_ (fixedRecordDensityL2_pair_bound M hρ.le hM i x x')
+  rw [fixedRecordDensityL2_pair_energy]
+  exact (fixedRecordOutput_actual_energy M P hρ hρ1 hM i x' x).2
 
 /-- Pointwise diameter bound, including inputs with zero marginal probability. -/
 theorem fixedRecordDensityL2_diameter_le (M : Mechanism X Y n) {ρ : ℝ}
@@ -221,19 +257,6 @@ theorem fixedRecordDensityL2_norm_sub_sq_le_nonneg (M : Mechanism X Y n) {ρ : �
     rw [fixedRecordDensityL2_eq_zeroBudget M hM i x x']
     simp [densityDiameterBound]
   · exact fixedRecordDensityL2_norm_sub_sq_le M hp hρ1 hM i x x'
-/-- A coarse global bound follows from the individual second moments at every budget. -/
-theorem fixedRecordDensityL2_norm_sub_sq_le_coarse (M : Mechanism X Y n) {ρ : ℝ}
-    (hρ : 0 ≤ ρ) (hM : IsZCDP M ρ) (i : Fin n) (x x' : X) :
-    ‖(fixedRecordDensityL2 (P := P) M hρ hM i).toFun x -
-      (fixedRecordDensityL2 (P := P) M hρ hM i).toFun x'‖^2 ≤ 4 * Real.exp (2 * ρ) := by
-  let u := (fixedRecordDensityL2 (P := P) M hρ hM i).toFun x
-  let v := (fixedRecordDensityL2 (P := P) M hρ hM i).toFun x'
-  have hu : ‖u‖^2 ≤ Real.exp (2 * ρ) := fixedRecordDensityL2_norm_sq_le M hρ hM i x
-  have hv : ‖v‖^2 ≤ Real.exp (2 * ρ) := fixedRecordDensityL2_norm_sq_le M hρ hM i x'
-  have ht := pow_le_pow_left₀ (norm_nonneg (u - v)) (norm_sub_le u v) 2
-  have hs := sq_nonneg (‖u‖ - ‖v‖)
-  change ‖u - v‖^2 ≤ _
-  nlinarith
 
 /-- The piecewise certificate controls every nonnegative budget, including zero. -/
 theorem fixedRecordDensityL2_norm_sub_sq_le_all (M : Mechanism X Y n) {ρ : ℝ}
@@ -242,8 +265,8 @@ theorem fixedRecordDensityL2_norm_sub_sq_le_all (M : Mechanism X Y n) {ρ : ℝ}
       (fixedRecordDensityL2 (P := P) M hρ hM i).toFun x'‖^2 ≤ densityDiameterBound ρ := by
   by_cases hρ1 : ρ ≤ 1
   · exact fixedRecordDensityL2_norm_sub_sq_le_nonneg M hρ hρ1 hM i x x'
-  · rw [densityDiameterBound, ite_eq_right hρ1]
-    exact fixedRecordDensityL2_norm_sub_sq_le_coarse M hρ hM i x x'
+  · simp only [densityDiameterBound, ite_eq_right hρ1]
+    exact fixedRecordDensityL2_pair_bound M hρ hM i x x'
 
 /-- Every positive-budget density family admits the same common global normalization. -/
 theorem fixedRecordDensityL2_diameter_le_all (M : Mechanism X Y n) {ρ : ℝ}
@@ -517,6 +540,66 @@ theorem privateFisher_trace_contraction (M : Mechanism X Y n) (s : Score P p)
           Matrix.trace (operatorMatrix p (fisherInformation s)) :=
         privateFisher_trace_le_fisher M s hρ hM
       _ = _ := by rw [he]; ring
+end FormalDP
+end
+
+end
+
+section
+
+/-! Zero-budget Fisher endpoint and nonnegative-budget region representation. -/
+noncomputable section
+open MeasureTheory ProbabilityTheory
+open scoped RealInnerProductSpace
+namespace FormalDP
+variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+  [MeasurableSpace.CountablyGenerated Y] {P : Measure X} [IsProbabilityMeasure P] {p n : ℕ}
+
+/-- A zero-budget record operator vanishes because its density statistic is constant. -/
+theorem privateRecordScoreOperator_zeroBudget (M : Mechanism X Y n) (s : Score P p)
+    (hM : IsZCDP M 0) (i : Fin n) :
+    privateRecordScoreOperator M s (by norm_num) hM i = 0 := by
+  obtain ⟨x₀⟩ := nonempty_of_isProbabilityMeasure P
+  apply ContinuousLinearMap.ext
+  intro a
+  change (∫ x, ⟪s.toFun x, a⟫ •
+    (fixedRecordDensityL2 (P := P) M (by norm_num) hM i).toFun x ∂P) = 0
+  simp_rw [fixedRecordDensityL2_eq_zeroBudget M hM i _ x₀]
+  rw [integral_smul_const, score_mean_inner, zero_smul]
+
+/-- Zero privacy budget yields exactly zero released Fisher information. -/
+theorem privateFisher_zeroBudget (M : Mechanism X Y n) (s : Score P p)
+    (hM : IsZCDP M 0) :
+    fisherInformation (kernelScore (iidScore s n) M.kernel) = 0 := by
+  rw [← scoreDirectionOperator_gram, ← privateRecordScoreOperator_sum M s (by norm_num) hM]
+  simp_rw [privateRecordScoreOperator_zeroBudget M s hM]
+  simp
+
+/-- The common-factor representation covers the full nonnegative-budget range. -/
+theorem privateFisher_diameterInformationRegion_nonneg (M : Mechanism X Y n) (s : Score P p)
+    {ρ : ℝ} (hρ : 0 ≤ ρ) (hM : IsZCDP M ρ) :
+    ∃ J ∈ diameterInformationRegion s,
+      fisherInformation (kernelScore (iidScore s n) M.kernel) =
+        (2 * ρ * (n : ℝ)^2 * privacyContractionFactor ρ ^ 2) • J := by
+  rcases eq_or_lt_of_le hρ with he | hp
+  · subst ρ
+    refine ⟨0, subset_closure (zero_mem_diameterInformationGenerators s), ?_⟩
+    rw [privateFisher_zeroBudget M s hM]
+    exact (smul_zero (A := E p →L[ℝ] E p)
+      (2 * (0 : ℝ) * (n : ℝ)^2 * privacyContractionFactor 0 ^ 2)).symm
+  · exact privateFisher_diameterInformationRegion M s hp hM
+/-- Both trace bounds also include the zero-budget endpoint. -/
+theorem privateFisher_trace_contraction_nonneg (M : Mechanism X Y n) (s : Score P p)
+    {ρ : ℝ} (hρ : 0 ≤ ρ) (hM : IsZCDP M ρ) :
+    (Matrix.trace (operatorMatrix p (fisherInformation (kernelScore (iidScore s n) M.kernel))) ≤
+      (2 * ρ * (n : ℝ)^2 * privacyContractionFactor ρ ^ 2) * traceInformationEnvelope s) ∧
+    (Matrix.trace (operatorMatrix p (fisherInformation (kernelScore (iidScore s n) M.kernel))) ≤
+      (ρ * (n : ℝ)^2 * privacyContractionFactor ρ ^ 2 / 2) *
+        Matrix.trace (operatorMatrix p (fisherInformation s))) := by
+  rcases eq_or_lt_of_le hρ with he | hp
+  · subst ρ
+    simp [privateFisher_zeroBudget M s hM]
+  · exact privateFisher_trace_contraction M s hp hM
 end FormalDP
 end
 

@@ -1,5 +1,4 @@
 import FormalDP.Privacy.RecordContraction
-import FormalDP.Privacy.Composition
 import FormalDP.Probability.TotalVariation
 import FormalDP.Statistics.DensityModels.MixedKernelTV
 import Mathlib.Probability.Distributions.Bernoulli

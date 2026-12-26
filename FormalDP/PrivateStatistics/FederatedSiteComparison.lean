@@ -1,5 +1,5 @@
 import FormalDP.Probability.IndependentRecords
-import FormalDP.Privacy.Composition
+import FormalDP.Privacy.RenyiComposition
 import FormalDP.PrivateStatistics.FederatedProtocol
 import FormalDP.PrivateStatistics.BernoulliHellinger
 

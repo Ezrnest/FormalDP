@@ -1,3 +1,4 @@
+import Mathlib.MeasureTheory.Function.FactorsThrough
 import FormalDP.Probability.RoundExecution
 import FormalDP.PrivateStatistics.HiddenFederation
 
@@ -181,7 +182,7 @@ theorem posteriorLaw_pi [∀ i, StandardBorelSpace (X i)] (T : ℕ) :
     ∀ᵐ g ∂(Measure.pi ν).bind (P.publicKernel T),
       condDistrib (fun z : Sample T => z.1) (P.observe T) R g =
       Measure.pi (fun i => condDistrib (fun z : Sample T => z.1 i) (P.observe T) R g) := by
-  letI : ∀ i, Nonempty (Dataset (X i) (n i)) := fun i => nonempty_of_isProbabilityMeasure (ν i)
+  let _ : ∀ i, Nonempty (Dataset (X i) (n i)) := fun i => nonempty_of_isProbabilityMeasure (ν i)
   rw [P.observe_law]
   apply PublicTranscript.PosteriorFactors.condDistrib_pi (X := fun z : Sample T => z.1)
     _ (P.measurable_observe T) measurable_fst

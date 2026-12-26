@@ -4,13 +4,13 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Topology.MetricSpace.HausdorffDistance
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.Region
+import FormalDP.Statistics.Diameter.Region
 import FormalDP.Statistics.DensityModels.Score
 import Mathlib.Topology.Maps.Proper.Basic
 import FormalDP.LinearAlgebra.HilbertSchmidt
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.Topology.MetricSpace.Sequences
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.FisherBounds
+import FormalDP.Statistics.Diameter.FisherBounds
 import FormalDP.Papers.PreciseEfficiency.Geometry.MatrixInformation
 import FormalDP.Papers.PreciseEfficiency.Geometry.Unified.Region
 import FormalDP.Statistics.DensityModels.Differentiation
@@ -163,13 +163,11 @@ theorem isCompact_hilbertSchmidt_matching (S : Set (E p →L[ℝ] E p))
   apply Metric.isCompact_of_isClosed_isBounded (isClosed_hilbertSchmidt_matching S hS ε)
   obtain ⟨C, hC⟩ := hS.isBounded.exists_norm_le
   apply isBounded_iff_forall_norm_le.mpr
-  refine ⟨(p : ℝ) * ε + C, ?_⟩
+  refine ⟨ε + C, ?_⟩
   rintro J ⟨K, hK, hJK⟩
   calc
     ‖J‖ ≤ ‖J - K‖ + ‖K‖ := norm_le_norm_sub_add _ _
-    _ ≤ (p : ℝ) * ε + C := add_le_add
-      ((opNorm_le_dim_mul_hilbertSchmidtNorm _).trans
-        (mul_le_mul_of_nonneg_left hJK (Nat.cast_nonneg _))) (hC K hK)
+    _ ≤ ε + C := add_le_add ((opNorm_le_hilbertSchmidtNorm _).trans hJK) (hC K hK)
 
 /-- Integration preserves the full HS matching radius around a compact convex region. -/
 theorem integral_hilbertSchmidt_matching {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω}

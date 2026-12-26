@@ -1,4 +1,6 @@
 import FormalDP.Privacy.RenyiTesting
+import FormalDP.PrivateStatistics.RecordTesting
+import FormalDP.Statistics.Decision.BinaryTesting
 import FormalDP.PrivateStatistics.FederatedMinimax
 
 /-!
@@ -22,8 +24,6 @@ variable {ι : Type*} [Fintype ι] [Nonempty ι] [DecidableEq ι] [MeasurableSpa
 namespace InteractiveEstimator
 variable (P : InteractiveEstimator X n ρ Y)
 
-local notation "Output" => RoundHorizon.Output P.G (Batch ι P.M P.A) P.rounds
-
 omit [NormedAddCommGroup Y] [BorelSpace Y] in
 private theorem release_private : ∀ i (x y : (i : ι) → Dataset (X i) (n i)), Adjacent (x i) (y i) →
     (∀ j, j ≠ i → x j = y j) → ∀ a : RenyiOrder,
@@ -31,37 +31,34 @@ private theorem release_private : ∀ i (x y : (i : ι) → Dataset (X i) (n i))
         (P.protocol.releaseKernel P.rounds y) ≤ ((a : ℝ) * ρ i : ℝ) := by
     simpa only [RoundProtocol.releaseKernel_apply, RoundProtocol.IsPrivate] using P.privacy
 
-/-- Two-point testing for the original interactive transcript. The
-samples within one site need not be independent. -/
+/-- The mean of the two squared risks, for the original transcript and readout.
+Dependence between records of the same site is unrestricted. -/
+theorem risk_pair_exp (hρ : ∀ i, 0 ≤ ρ i)
+    (μ ν : (i : ι) → Measure (Dataset (X i) (n i)))
+    [∀ i, IsProbabilityMeasure (μ i)] [∀ i, IsProbabilityMeasure (ν i)] (u v : Y) :
+    ENNReal.ofReal (‖u - v‖^2 / 4 * Real.exp (-((∑ i, n i * Real.sqrt (ρ i))^2))) ≤
+      (1 / 2 : ℝ≥0∞) * (P.risk μ u + P.risk ν v) := by
+  let K := P.protocol.releaseKernel P.rounds
+  have hp : IsRecordPrivate (D := fun i (_ : Fin (n i)) => X i) K ρ := P.release_private
+  have hkl := hp.klDiv_bind_le K hρ (Measure.pi μ) (Measure.pi ν)
+  simpa only [InteractiveEstimator.risk, K, dist_eq_norm, div_mul_eq_mul_div] using
+    BinaryTesting.paired_squared_dist (sq_nonneg _) hkl P.read P.measurable u v
+
+/-- The earlier testing bound for the sum of the two risks. -/
 theorem risk_pair (hρ : ∀ i, 0 ≤ ρ i)
     (μ ν : (i : ι) → Measure (Dataset (X i) (n i)))
     [∀ i, IsProbabilityMeasure (μ i)] [∀ i, IsProbabilityMeasure (ν i)] (u v : Y) :
     ENNReal.ofReal (‖u - v‖^2 / 4) * testingMass (∑ i, n i * Real.sqrt (ρ i)) ≤
       P.risk μ u + P.risk ν v := by
-  let K := P.protocol.releaseKernel P.rounds
-  let s : Set Output := {g | ‖P.read g - u‖ ≤ ‖P.read g - v‖}
-  have hs : MeasurableSet s := measurableSet_le
-    (P.measurable.sub_const u).norm (P.measurable.sub_const v).norm
-  have hl := federated_testing_lower K hρ P.release_private (Measure.pi μ) (Measure.pi ν) hs
-  have htri (g : Output) : ‖u - v‖ ≤ ‖P.read g - u‖ + ‖P.read g - v‖ := by
-    simpa only [dist_eq_norm,norm_sub_rev u (P.read g)] using dist_triangle u (P.read g) v
-  have hm (y : Y) : Measurable (fun g => ENNReal.ofReal (‖P.read g - y‖^2)) :=
-    ((P.measurable.sub_const y).norm.pow_const 2).ennreal_ofReal
-  refine (mul_le_mul_right hl _).trans ?_
-  rw [mul_add,add_comm]
-  apply add_le_add
-  · refine (mul_le_mul_right (measure_mono ?_) _).trans (mul_meas_ge_le_lintegral (hm u) _)
-    intro g hg
-    have hh : ‖P.read g - v‖ ≤ ‖P.read g - u‖ := le_of_not_ge hg
-    apply ENNReal.ofReal_le_ofReal
-    have h := (htri g).trans (add_le_add le_rfl hh)
-    nlinarith [pow_le_pow_left₀ (norm_nonneg _) h 2]
-  · refine (mul_le_mul_right (measure_mono ?_) _).trans (mul_meas_ge_le_lintegral (hm v) _)
-    intro g hg
-    have hh : ‖P.read g - u‖ ≤ ‖P.read g - v‖ := hg
-    apply ENNReal.ofReal_le_ofReal
-    have h := (htri g).trans (add_le_add hh le_rfl)
-    nlinarith [pow_le_pow_left₀ (norm_nonneg _) h 2]
+  let D := ∑ i, n i * Real.sqrt (ρ i)
+  have hd : 0 ≤ D := by unfold D; positivity
+  have ht : testingMass D ≤ ENNReal.ofReal (Real.exp (-(D^2))) := by
+    rw [testingMass]
+    exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr
+      (neg_le_neg (pow_le_pow_left₀ hd (le_add_of_nonneg_left (Real.sqrt_nonneg _)) 2)))
+  refine (mul_le_mul_right ht _).trans ?_
+  rw [← ENNReal.ofReal_mul (by positivity)]
+  exact (P.risk_pair_exp hρ μ ν u v).trans ((mul_le_mul_left (show (1 / 2 : ℝ≥0∞) ≤ 1 by norm_num) _).trans_eq (one_mul _))
 
 omit [NormedAddCommGroup Y] [BorelSpace Y] in
 /-- Fixed data that agree at the nonempty sites of positive budget
@@ -142,6 +139,18 @@ end InteractiveEstimator
 variable (n : ι → ℕ) {U : Set Θ} {μ : Θ → (i : ι) → Measure (Dataset (X i) (n i))}
     (ψ : Θ → Y) (hρ : ∀ i, 0 ≤ ρ i)
 include hρ
+
+/-- Direct two-point risk bound with the full sample and budget vector. -/
+theorem federatedMinimaxRisk_testing_exp {θ ξ : Θ} (hθ : θ ∈ U) (hξ : ξ ∈ U)
+    [∀ i, IsProbabilityMeasure (μ θ i)] [∀ i, IsProbabilityMeasure (μ ξ i)] :
+    ENNReal.ofReal (‖ψ θ - ψ ξ‖^2 / 4 * Real.exp (-((∑ i, n i * Real.sqrt (ρ i))^2))) ≤
+      federatedMinimaxRisk n ρ U μ ψ := by
+  refine le_iInf fun P => ?_
+  let B := ⨆ t ∈ U, P.risk (μ t) (ψ t)
+  have h₁ : P.risk (μ θ) (ψ θ) ≤ B := le_iSup₂_of_le θ hθ le_rfl
+  have h₂ : P.risk (μ ξ) (ψ ξ) ≤ B := le_iSup₂_of_le ξ hξ le_rfl
+  refine (P.risk_pair_exp hρ _ _ _ _).trans ((mul_le_mul_right (add_le_add h₁ h₂) _).trans_eq ?_)
+  rw [← two_mul, ← mul_assoc, ENNReal.div_mul_cancel (by norm_num) (by norm_num), one_mul]
 
 theorem federatedMinimaxRisk_testing {θ ξ : Θ} (hθ : θ ∈ U) (hξ : ξ ∈ U)
     [∀ i, IsProbabilityMeasure (μ θ i)] [∀ i, IsProbabilityMeasure (μ ξ i)] :

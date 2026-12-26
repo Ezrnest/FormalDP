@@ -160,9 +160,15 @@ def cosine (p : ℕ) {a : ℝ} (ha : 0 < a) : CompactPrior (cube p a) where
 theorem cosine_information (p : ℕ) {a : ℝ} (ha : 0 < a) :
     (cosine p ha).information = CosinePrior.information a •
       (1 : Matrix (Fin p) (Fin p) ℝ) := by
-  letI : IsProbabilityMeasure (CosinePrior.prior p a) := CosinePrior.probability p ha
+  let : IsProbabilityMeasure (CosinePrior.prior p a) := CosinePrior.probability p ha
   rw [← fisher]
   exact CosinePrior.fisher p ha
+
+/-- Trace of the product cosine prior on a cube of half-width a. -/
+theorem cosine_trace (p : ℕ) {a : ℝ} (ha : 0 < a) :
+    (cosine p ha).information.trace = Real.pi ^ 2 / a ^ 2 * p := by
+  rw [cosine_information, Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin,
+    smul_eq_mul, CosinePrior.information]
 
 /-- Every positive definite matrix is realized by a product of
 cosine densities in suitable linear coordinates. The domain is

@@ -162,12 +162,7 @@ theorem identity_risk :
     rw [add_comm,show J.trace = _ from Matrix.trace_add _ _]
     exact congrArg (π.information.trace + ·) (tr.integral_comp_comm h.integrable_information)
   rw [he]
-  rcases Nat.eq_zero_or_pos p with hp | hp
-  · simpa only [hp,Nat.cast_zero,zero_pow (by decide : 2 ≠ 0),zero_div] using
-      hJ.inv.posSemidef.trace_nonneg
-  letI : Nonempty (Fin p) := ⟨⟨0,hp⟩⟩
-  simpa using inverseTrace_ray hJ (1 : Matrix (Fin p) (Fin p) ℝ) 1 hJ.trace_pos
-    (by simp [traceQuadratic])
+  exact dim_sq_div_trace_le_trace_inv hJ
 
 /-- B.1 when the entries of the error matrix exist as finite moments. -/
 theorem error_matrix (ψ : E p → E d) (hψ : ContDiffOn ℝ 1 ψ Θ)

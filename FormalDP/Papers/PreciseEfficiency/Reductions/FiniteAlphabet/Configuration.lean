@@ -1,6 +1,6 @@
 import FormalDP.Statistics.Models.Categorical.Model
 import FormalDP.LinearAlgebra.InverseGeometry
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.Region
+import FormalDP.Statistics.Diameter.Region
 import FormalDP.LinearAlgebra.Variational
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import FormalDP.Statistics.Models.Categorical.Regularity

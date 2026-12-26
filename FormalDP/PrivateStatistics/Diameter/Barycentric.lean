@@ -5,13 +5,14 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import FormalDP.Statistics.Scores.Basic
 import FormalDP.Privacy.PrivacyLoss
 import FormalDP.Probability.ConditionalRoot
-import FormalDP.Privacy.Composition
+import FormalDP.Privacy.RenyiComposition
+import FormalDP.Privacy.RecordPrivacy
 import FormalDP.Privacy.MixtureDensity.Density
 import FormalDP.Privacy.MixtureDensity.Moments
 import FormalDP.Probability.IID
 
 /-!
-# Papers / PreciseEfficiency / Contraction / PrivacyDominated / Barycentric
+# PrivateStatistics / Diameter / Barycentric
 
 Density bounds relative to a mixture control the energy of a channel with one record fixed.
 -/
@@ -451,7 +452,7 @@ theorem barycentric_energy_sup_le_joint (D : ∀ s, JointDensity K (K s))
       simpa using h s t renyiOrderTwo
     rw [barycentric_energy_sup_zero K π h0]
     simp
-  · haveI : Nonempty T := nonempty_of_isProbabilityMeasure π
+  · have : Nonempty T := nonempty_of_isProbabilityMeasure π
     apply ciSup_le
     intro st
     rw [← barycentric_bound_factorization hp]
@@ -511,7 +512,7 @@ theorem barycentric_energy_sup_le {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
     (⨆ st : T × T, ∫ x, (likelihoodRatio (K st.2) (K ∘ₘ π) x -
       likelihoodRatio (K st.1) (K ∘ₘ π) x)^2 ∂(K ∘ₘ π)) ≤
       2 * ρ * (1 + barycentricRemainder ρ) := by
-  haveI : Nonempty T := nonempty_of_isProbabilityMeasure π
+  have : Nonempty T := nonempty_of_isProbabilityMeasure π
   exact ciSup_le fun st => barycentric_energy_asymptotic K π hρ hρ1 h st.1 st.2
 
 /-- The small-budget neighborhood is chosen before the kernel and mixing law:
@@ -567,17 +568,8 @@ variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {n : ℕ}
 theorem fixedRecordKernel_renyi (M : Mechanism X Y n) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (hM : IsZCDP M ρ) (i : Fin n) (a : RenyiOrder) (x y : X) (S : Dataset X n) :
     renyiDivergence a (fixedRecordKernel M i (x, S)) (fixedRecordKernel M i (y, S)) ≤
-      ((a : ℝ) * ρ : ℝ) := by
-  change renyiDivergence a (M.kernel (Function.update S i x))
-    (M.kernel (Function.update S i y)) ≤ _
-  by_cases hxy : x = y
-  · rw [hxy, renyiDivergence_self]
-    exact EReal.coe_nonneg.mpr (mul_nonneg (zero_le_one.trans a.property.le) hρ)
-  · apply hM _ _ _ a
-    refine ⟨i, ?_, ?_⟩
-    · simpa using hxy
-    · intro j hj
-      simp only [Function.update_of_ne hj]
+      ((a : ℝ) * ρ : ℝ) :=
+  hM.toProductZCDP.recordContext_renyi hρ i a x y S
 
 /-- Averaging a common background preserves the pairwise zCDP Renyi bounds. -/
 theorem fixedRecordOutput_renyi
@@ -585,8 +577,7 @@ theorem fixedRecordOutput_renyi
     (π : Measure (Dataset X n)) [IsProbabilityMeasure π] (a : RenyiOrder) (x y : X) :
     renyiDivergence a (fixedRecordOutput M i π x) (fixedRecordOutput M i π y) ≤
       ((a : ℝ) * ρ : ℝ) :=
-  averagedKernel_renyi_le (fixedRecordKernel M i) π a ((a : ℝ) * ρ)
-    (fun u v S => fixedRecordKernel_renyi M hρ hM i a u v S) x y
+  hM.toProductZCDP.averagedRecord_renyi hρ i π a x y
 
 /-- The fixed-record output family satisfies the actual barycentric energy bound. -/
 theorem fixedRecordOutput_barycentric [MeasurableSpace.CountablyGenerated Y]

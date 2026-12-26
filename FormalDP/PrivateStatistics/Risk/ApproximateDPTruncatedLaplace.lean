@@ -1,5 +1,5 @@
 import FormalDP.Privacy.ApproximateDPTruncatedLaplace
-import FormalDP.Statistics.Decision.Risk
+import FormalDP.Statistics.Decision.QuadraticRisk
 
 /-!
 # PrivateStatistics / Risk / ApproximateDPTruncatedLaplace
@@ -27,7 +27,7 @@ theorem truncatedLaplaceLocationLaw_squaredError
       ENNReal.ofReal
         ((μ - θ) ^ 2 +
           (∫ x : ℝ, x ^ 2 ∂truncatedLaplaceLaw κ L)) := by
-  letI : IsProbabilityMeasure (truncatedLaplaceLaw κ L) :=
+  let _ : IsProbabilityMeasure (truncatedLaplaceLaw κ L) :=
     truncatedLaplaceLaw_isProbability κ L hκ hL
   let τ : ℝ → ℝ := fun z => μ + z
   have hτ : Measurable τ := by fun_prop

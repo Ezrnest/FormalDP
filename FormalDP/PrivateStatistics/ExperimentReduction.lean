@@ -1,5 +1,5 @@
 import FormalDP.Probability.IID
-import FormalDP.Privacy.Composition
+import FormalDP.Privacy.RenyiComposition
 import FormalDP.Probability.Counts
 import FormalDP.Probability.UniformPMF
 import FormalDP.Statistics.Experiments.Counts

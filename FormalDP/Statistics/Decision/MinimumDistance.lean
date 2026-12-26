@@ -1,4 +1,4 @@
-import FormalDP.Statistics.Decision.Risk
+import FormalDP.Probability.Kernels
 
 /-!
 # Measurable recovery from pairwise error bounds

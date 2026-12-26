@@ -2,12 +2,12 @@ import FormalDP.Probability.IID
 import FormalDP.Probability.Datasets
 import FormalDP.Probability.BoundedStatistics
 import FormalDP.Privacy.ZCDP
-import FormalDP.Privacy.ApproximateDP
+import FormalDP.Privacy.RecordMap
 import FormalDP.Privacy.Gaussian
 import FormalDP.Privacy.GDP.Gaussian
 import FormalDP.Statistics.Scores.Moments.SecondMoment
 import FormalDP.Probability.Gaussian
-import FormalDP.Statistics.Decision.Risk
+import FormalDP.Statistics.Decision.QuadraticRisk
 import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 import Mathlib.Probability.Moments.SubGaussian
 import Mathlib.Probability.Independence.CharacteristicFunction
@@ -16,83 +16,8 @@ import FormalDP.LinearAlgebra.Factorization
 /-!
 # PrivateStatistics / Mechanisms / GaussianRelease
 
-Record transformations and Gaussian noise produce private empirical-mean estimators.
+Gaussian noise produces private empirical-mean estimators.
 -/
-
-
-section
-
-/-! Deterministic recordwise experiment embeddings preserve replacement privacy. -/
-noncomputable section
-open MeasureTheory ProbabilityTheory
-namespace FormalDP
-variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z] {n : ℕ}
-
-/-- Apply one fixed observation map to every record before running the mechanism. -/
-def Mechanism.mapRecords (M : Mechanism X Z n) (f : Y → X) (hf : Measurable f) : Mechanism Y Z n where
-  kernel := M.kernel.comap (fun S i => f (S i)) (by fun_prop)
-  markov := inferInstance
-
-/-- Injectivity is unnecessary: an adjacent pair may map to equal datasets. -/
-theorem Mechanism.mapRecords_isZCDP (M : Mechanism X Z n) (f : Y → X) (hf : Measurable f)
-    {ρ : ℝ} (hρ : 0 ≤ ρ) (hM : IsZCDP M ρ) : IsZCDP (M.mapRecords f hf) ρ := by
-  intro S T hST a
-  change renyiDivergence a (M.kernel (fun i => f (S i))) (M.kernel (fun i => f (T i))) ≤ _
-  apply (isZCDP_iff_atMostOneChange M ρ hρ).mp hM
-  intro i j hi hj
-  apply (atMostOneChange_iff S T).mpr (Or.inr hST)
-  · exact fun h => hi (congrArg f h)
-  · exact fun h => hj (congrArg f h)
-
-/-- Recordwise preprocessing preserves event-wise approximate DP.  Distinct
-record values may collapse under `f`, so the proof uses the reflexive
-`AtMostOneChange` formulation of approximate DP rather than trying to show
-that every mapped adjacent pair is still strictly adjacent. -/
-theorem Mechanism.mapRecords_isApproxDP (M : Mechanism X Z n) (f : Y → X)
-    (hf : Measurable f) {ε δ : ℝ} (hε : 0 ≤ ε) (hδ : 0 ≤ δ)
-    (hM : IsApproxDP M ε δ) :
-    IsApproxDP (M.mapRecords f hf) ε δ := by
-  intro S T hST A hA
-  change M.kernel (fun i => f (S i)) A ≤
-    approxDPFactor ε * M.kernel (fun i => f (T i)) A +
-      approxDPDefect δ
-  have hM' := (isApproxDP_iff_atMostOneChange M hε hδ).mp hM
-  apply hM' _ _ ?_ A hA
-  intro i j hi hj
-  have hi' : S i ≠ T i := fun h => hi (congrArg f h)
-  have hj' : S j ≠ T j := fun h => hj (congrArg f h)
-  exact ((atMostOneChange_iff S T).mpr (Or.inr hST)) i j hi' hj'
-
-/-- Recordwise preprocessing preserves GDP even when distinct records collapse. -/
-theorem Mechanism.mapRecords_isGDP (M : Mechanism X Z n) (f : Y → X) (hf : Measurable f)
-    {μ : ℝ} (hM : IsGDP M μ) : IsGDP (M.mapRecords f hf) μ := by
-  intro S T hST a ha
-  apply (isGDP_iff_atMostOneChange M μ).mp hM _ _ _ a ha
-  intro i j hi hj
-  apply (atMostOneChange_iff S T).mpr (Or.inr hST)
-  · exact fun h => hi (congrArg f h)
-  · exact fun h => hj (congrArg f h)
-
-/-- The actual iid dataset distribution commutes with recordwise pushforward. -/
-theorem iidLaw_mapRecords (P : Measure Y) [IsProbabilityMeasure P] (f : Y → X) (hf : Measurable f) (n : ℕ) :
-    (iidLaw P n).map (fun S i => f (S i)) = iidLaw (P.map f) n := by
-  haveI : IsProbabilityMeasure (P.map f) := (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
-  exact Measure.pi_map_pi (fun _ => hf.aemeasurable)
-
-/-- Exact output law for the embedded experiment, before taking any risk. -/
-theorem Mechanism.mapRecords_iidLaw (M : Mechanism X Z n) (P : Measure Y) [IsProbabilityMeasure P]
-    (f : Y → X) (hf : Measurable f) :
-    (M.mapRecords f hf).kernel ∘ₘ iidLaw P n = M.kernel ∘ₘ iidLaw (P.map f) n := by
-  rw [← iidLaw_mapRecords P f hf n]
-  ext B hB
-  rw [Measure.bind_apply hB (Kernel.aemeasurable _), Measure.bind_apply hB (Kernel.aemeasurable _),
-    lintegral_map (M.kernel.measurable_coe hB) (by fun_prop)]
-  rfl
-
-end FormalDP
-end
-
-end
 
 section
 
@@ -271,7 +196,6 @@ theorem centeredReleaseLaw_second_fourth_moments :
   obtain ⟨G₂, G₄, hG₂, hG₄, hG⟩ := coordinateGaussian_second_fourth_moments (p := p)
   refine ⟨2 * ((p : ℝ) + G₂), 8 * (3 * (p : ℝ) ^ 2 + G₄), by positivity, by positivity, ?_⟩
   intro P hP Φ n hn v
-  letI := hP
   let f := fun S => empiricalMean Φ n S - ∫ x, Φ.toFun x ∂P
   have hi (k : ℕ) : (∫ z, ‖z‖ ^ k ∂centeredReleaseLaw Φ P n v) =
       ∫ z : Dataset X n × E p, ‖f z.1 + z.2‖ ^ k
@@ -621,7 +545,7 @@ theorem charFun_scaled_centeredReleaseLaw {X : Type*} [MeasurableSpace X]
       Complex.exp (- (((c^2 * (v : ℝ)) : ℝ) : ℂ) * (‖t‖ : ℂ)^2 / 2) := by
   have hm : Measurable (empiricalMean Φ n) := empiricalMean_measurable Φ n
   have hf : Measurable (fun S => c • (empiricalMean Φ n S - ∫ x, Φ.toFun x ∂P)) := by fun_prop
-  letI : IsProbabilityMeasure ((iidLaw P n).map
+  have : IsProbabilityMeasure ((iidLaw P n).map
       (fun S => c • (empiricalMean Φ n S - ∫ x, Φ.toFun x ∂P))) :=
     (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance
   rw [scaled_centeredReleaseLaw_eq, charFun_map_add_prod_eq_mul, Pi.mul_apply,

@@ -1,5 +1,5 @@
 import FormalDP.Papers.PreciseEfficiency.Geometry.Stability.EfficiencyConstant
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.Region
+import FormalDP.Statistics.Diameter.Region
 import FormalDP.Statistics.MomentMaps
 import FormalDP.Papers.PreciseEfficiency.Geometry.Stability.UniformContinuity
 import FormalDP.Papers.PreciseEfficiency.UpperBounds.MomentInverse

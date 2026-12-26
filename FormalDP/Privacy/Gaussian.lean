@@ -1,4 +1,4 @@
-import FormalDP.Privacy.Renyi
+import FormalDP.Privacy.RenyiProduct
 import Mathlib.Probability.Distributions.Gaussian.Real
 import FormalDP.Privacy.ZCDP
 import FormalDP.Probability.Gaussian
@@ -140,18 +140,8 @@ variable {X : Type*} [MeasurableSpace X]
 /-- Full finite products, including the empty product and infinite component moments. -/
 theorem renyiMoment_pi (a : RenyiOrder) (n : ℕ) (P Q : Fin n → Measure X)
     [∀ i, IsProbabilityMeasure (P i)] [∀ i, IsProbabilityMeasure (Q i)] :
-    renyiMoment a (Measure.pi P) (Measure.pi Q) = ∏ i, renyiMoment a (P i) (Q i) := by
-  induction n with
-  | zero =>
-    rw [Measure.pi_of_empty P, Measure.pi_of_empty Q]
-    simp [renyiMoment_self]
-  | succ n ih =>
-    let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => X) 0
-    rw [← renyiMoment_measurableEquiv a (Measure.pi P) (Measure.pi Q) e,
-      (measurePreserving_piFinSuccAbove P 0).map_eq,
-      (measurePreserving_piFinSuccAbove Q 0).map_eq,
-      renyiMoment_prod, ih, Fin.prod_univ_succ]
-    rfl
+    renyiMoment a (Measure.pi P) (Measure.pi Q) = ∏ i, renyiMoment a (P i) (Q i) :=
+  renyiMoment_fintype (D := fun _ : Fin n => X) a P Q
 
 /-- Independent coordinates with common positive variance have additive squared-mean costs. -/
 theorem renyiMoment_gaussian_pi (a : RenyiOrder) (n : ℕ) (μ ν : Fin n → ℝ)

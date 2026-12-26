@@ -1,5 +1,6 @@
 import FormalDP.PrivateStatistics.ApproximateDPTV
-import FormalDP.Statistics.Decision.Risk
+import FormalDP.Statistics.Decision.QuadraticRisk
+import FormalDP.Statistics.Decision.Minimax
 import Mathlib.Topology.Instances.NNReal.Lemmas
 
 /-! Finite-sample TV-modulus bounds for private estimation of metric-valued targets. -/
@@ -84,8 +85,8 @@ variable [MeasurableSpace T] [BorelSpace T]
 replace-one privacy. An arbitrary measurable readout can be postprocessed into such a release. -/
 def approxDPMetricMinimaxRisk (P : Θ → Measure X) (target : Θ → T)
     (n : ℕ) (ε δ : ℝ) : ℝ≥0∞ :=
-  ⨅ M : {M : Mechanism X T n // IsApproxDP M ε δ},
-    ⨆ θ, mechanismRisk M.val (iidLaw (P θ) n) (metricSquaredLoss (target θ))
+  Minimax.value (fun (M : {M : Mechanism X T n // IsApproxDP M ε δ}) θ =>
+    mechanismRisk M.val (iidLaw (P θ) n) (metricSquaredLoss (target θ)))
 
 /-- The metric-valued minimax risk also bounds the risk of any private release
 with an arbitrary output space followed by a measurable readout. -/
@@ -94,7 +95,8 @@ theorem approxDPMetricMinimaxRisk_le_readout {Y : Type*} [MeasurableSpace Y]
     (M : Mechanism X Y n) (hM : IsApproxDP M ε δ) (a : Y → T) (ha : Measurable a) :
     approxDPMetricMinimaxRisk P target n ε δ ≤
       ⨆ θ, mechanismRisk M (iidLaw (P θ) n) (metricSquaredLoss (target θ) ∘ a) := by
-  refine iInf_le_of_le ⟨M.postprocess a ha, hM.postprocess M a ha⟩ ?_
+  unfold approxDPMetricMinimaxRisk
+  refine (Minimax.value_le _ ⟨M.postprocess a ha, hM.postprocess M a ha⟩).trans ?_
   apply iSup_mono
   intro θ
   exact le_of_eq (mechanismRisk_postprocess M a ha (iidLaw (P θ) n) _
@@ -107,7 +109,7 @@ theorem approxDPMetricMinimaxRisk_ge_tvModulus (P : Θ → Measure X)
     {ε δ : ℝ} (hε : 0 ≤ ε) (hδ : 0 ≤ δ) (_hδlt : δ < 1) :
     (3 / 32 : ℝ≥0∞) * (functionalTVModulus P target (functionalTVRadius n ε δ)) ^ 2 ≤
       approxDPMetricMinimaxRisk P target n ε δ := by
-  apply le_iInf
+  rw [approxDPMetricMinimaxRisk, Minimax.le_value_iff]
   intro M
   simp only [functionalTVModulus, ENNReal.iSup_pow_of_ne_zero (by decide : 2 ≠ 0),
     ENNReal.mul_iSup]

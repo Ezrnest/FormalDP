@@ -22,7 +22,7 @@
 
 从定理 III.4 可以直接进入主证明。固定一个多轮协议与完整公开转录，先证明各站点在给定转录下的后验分解，再把投影得分写成逐站信息之和。可测分配在选取估计量之前确定，保留奇异信息矩阵和零预算。定理 III.5 给出同一优化问题的精确对偶。
 
-隐私单位是站内一条记录。每轮可同时发言，允许反复使用数据、保留私有状态和公开决定停止。各站点的私有随机化须满足条件独立。[极小极大风险等式](FormalDP/PrivateStatistics/PublicMinimax.lean#L154) 将应用接回原始协议，包括可数路径和变长记录。[纯 DP 推论](FormalDP/PrivateStatistics/PureFederation.lean#L79) 取 ρᵢ = εᵢ²/2。
+隐私单位是站内一条记录。每轮可同时发言，允许反复使用数据、保留私有状态和公开决定停止。各站点的私有随机化须满足条件独立。[极小极大风险等式](FormalDP/PrivateStatistics/PublicMinimax.lean#L154) 将应用接回原始协议，包括可数路径和变长记录。[纯 DP 推论](FormalDP/PrivateStatistics/PureFederation.lean#L80) 取 ρᵢ = εᵢ²/2。
 
 编号和页码按随附 PDF。较早的 arXiv 版本使用不同题名和编号。表中声明均在 `FormalDP` 命名空间内。
 
@@ -31,11 +31,11 @@
 
 | 论文位置 | 结论 | Lean 入口 |
 |---|---|---|
-| [定义 II.1，第 4 页](papers/van-trees/FedVanTrees_main.pdf#page=4) | 固定辅助输入的样本级 zCDP | [`isAuxiliaryZCDP_iff`](FormalDP/PrivateStatistics/AuxiliaryPrivacy.lean#L40) |
-| [定义 II.2，第 5 页](papers/van-trees/FedVanTrees_main.pdf#page=5) | 完整公开转录的样本级隐私 | [`isRecordPrivate_iff_auxiliary`](FormalDP/PrivateStatistics/AuxiliaryPrivacy.lean#L100)<br>[`IndexedProtocol.direct_transcript`](FormalDP/PrivateStatistics/DirectTranscript.lean#L66) |
-| [例 II.1，第 5 页](papers/van-trees/FedVanTrees_main.pdf#page=5) | 各站按顺序发言一次 | [`IndexedProtocol.one_pass_zcdp`](FormalDP/Papers/FederatedVanTrees/Protocol/IndexedExamples.lean#L185) |
-| [例 II.2，第 6 页](papers/van-trees/FedVanTrees_main.pdf#page=6) | 逐轮隐私合成 | [`IndexedProtocol.roundwise_zcdp`](FormalDP/Papers/FederatedVanTrees/Protocol/IndexedExamples.lean#L146) |
-| [例 II.3，第 6 页](papers/van-trees/FedVanTrees_main.pdf#page=6) | 有序发言与自适应调度 | [`IndexedProtocol.ordered_zcdp`](FormalDP/Papers/FederatedVanTrees/Protocol/IndexedExamples.lean#L162)<br>[`IndexedProtocol.adaptive_ordered_zcdp`](FormalDP/Papers/FederatedVanTrees/Protocol/IndexedSchedule.lean#L148) |
+| [定义 II.1，第 4 页](papers/van-trees/FedVanTrees_main.pdf#page=4) | 固定辅助输入的样本级 zCDP | [`isAuxiliaryZCDP_iff`](FormalDP/Privacy/AuxiliaryPrivacy.lean#L28) |
+| [定义 II.2，第 5 页](papers/van-trees/FedVanTrees_main.pdf#page=5) | 完整公开转录的样本级隐私 | [`isRecordPrivate_iff_auxiliary`](FormalDP/Privacy/AuxiliaryPrivacy.lean#L82)<br>[`IndexedProtocol.direct_transcript`](FormalDP/PrivateStatistics/DirectTranscript.lean#L66) |
+| [例 II.1，第 5 页](papers/van-trees/FedVanTrees_main.pdf#page=5) | 各站按顺序发言一次 | [`IndexedProtocol.one_pass_zcdp`](FormalDP/Papers/FederatedVanTrees/Protocol/IndexedExamples.lean#L183) |
+| [例 II.2，第 6 页](papers/van-trees/FedVanTrees_main.pdf#page=6) | 逐轮隐私合成 | [`IndexedProtocol.roundwise_zcdp`](FormalDP/Papers/FederatedVanTrees/Protocol/IndexedExamples.lean#L144) |
+| [例 II.3，第 6 页](papers/van-trees/FedVanTrees_main.pdf#page=6) | 有序发言与自适应调度 | [`IndexedProtocol.ordered_zcdp`](FormalDP/Papers/FederatedVanTrees/Protocol/IndexedExamples.lean#L160)<br>[`IndexedProtocol.adaptive_ordered_zcdp`](FormalDP/Papers/FederatedVanTrees/Protocol/IndexedSchedule.lean#L146) |
 
 </details>
 
@@ -43,8 +43,8 @@
 |---|---|---|
 | [命题 III.1，第 6 页](papers/van-trees/FedVanTrees_main.pdf#page=6) | 同分布记录的逐点信息迹收缩 | [`IndexedProtocol.iid_likelihood`](FormalDP/Papers/FederatedVanTrees/Likelihood/IidRecords.lean#L140)<br>[`IndexedProtocol.likelihood_trace_contraction`](FormalDP/Papers/FederatedVanTrees/Likelihood/LikelihoodTrace.lean#L115) |
 | [定理 III.2，第 7 页](papers/van-trees/FedVanTrees_main.pdf#page=7) | 由信息迹预算的先验平均推出风险下界 | [`IndexedProtocol.likelihood_trace_van_trees`](FormalDP/Papers/FederatedVanTrees/Likelihood/LikelihoodTrace.lean#L142)<br>[`DominatedFamily.iid_minimax`](FormalDP/Papers/FederatedVanTrees/Likelihood/DirectTrace.lean#L69) |
-| [定理 III.3，第 7 页](papers/van-trees/FedVanTrees_main.pdf#page=7) | 逐站信息收缩与奇异矩阵的白化 | [`IndexedProtocol.likelihood_contraction`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L230) |
-| [定理 III.4，第 8 页](papers/van-trees/FedVanTrees_main.pdf#page=8) | 可测矩阵分配下的风险界 | [`IndexedProtocol.likelihood_matrix_van_trees`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L252)<br>[`RecordSample.matrix_minimax`](FormalDP/Papers/FederatedVanTrees/Records/RecordMinimax.lean#L50) |
+| [定理 III.3，第 7 页](papers/van-trees/FedVanTrees_main.pdf#page=7) | 逐站信息收缩与奇异矩阵的白化 | [`IndexedProtocol.likelihood_contraction`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L225) |
+| [定理 III.4，第 8 页](papers/van-trees/FedVanTrees_main.pdf#page=8) | 可测矩阵分配下的风险界 | [`IndexedProtocol.likelihood_matrix_van_trees`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L247)<br>[`RecordSample.matrix_minimax`](FormalDP/Papers/FederatedVanTrees/Records/RecordMinimax.lean#L50) |
 | [定理 III.5，第 8 页](papers/van-trees/FedVanTrees_main.pdf#page=8) | 精确对偶与最优值的达到 | [`RecordSample.matrix_value`](FormalDP/Papers/FederatedVanTrees/Records/RecordDesign.lean#L205)<br>[`RecordSample.exact_matrix_dual`](FormalDP/Papers/FederatedVanTrees/Records/RecordDesign.lean#L117) |
 | [推论 III.6，第 9 页](papers/van-trees/FedVanTrees_main.pdf#page=9) | 有重特征值时的最优谱分配 | [`RecordSample.matrix_water_filling`](FormalDP/Papers/FederatedVanTrees/Records/RecordDesign.lean#L183)<br>[`RecordSample.optimal_spectral_iff`](FormalDP/Papers/FederatedVanTrees/Records/RecordDesign.lean#L154) |
 | [推论 III.7，第 11 页](papers/van-trees/FedVanTrees_main.pdf#page=11) | 均衡覆盖下的目标坐标风险 | [`RecordSample.balancedTarget`](FormalDP/Papers/FederatedVanTrees/Records/RecordCoverage.lean#L226)<br>[`RecordSample.balancedTarget_rate`](FormalDP/Papers/FederatedVanTrees/Records/RecordCoverage.lean#L242) |
@@ -74,15 +74,15 @@
 
 | 论文位置 | 结论 | Lean 入口 |
 |---|---|---|
-| [假设 1，第 17 页](papers/van-trees/FedVanTrees_main.pdf#page=17) | 原始得分与观测似然的正则性 | [`RecordSample.Likelihood.AssumptionOne.raw_identities`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L53)<br>[`RecordSample.Regularity.assumptionOne`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L199) |
+| [假设 1，第 17 页](papers/van-trees/FedVanTrees_main.pdf#page=17) | 原始得分与观测似然的正则性 | [`RecordSample.Likelihood.AssumptionOne.raw_identities`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L53)<br>[`RecordSample.Regularity.assumptionOne`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L194) |
 | [引理 A.1，第 18 页](papers/van-trees/FedVanTrees_main.pdf#page=18) | 单站同分布观测的信息迹 | [`singleClient_likelihood_trace`](FormalDP/Papers/FederatedVanTrees/Information/DominatedClient.lean#L51) |
 | [引理 A.2，第 18 页](papers/van-trees/FedVanTrees_main.pdf#page=18) | 单站独立异分布观测的矩阵界 | [`singleClient_dominated_matrix`](FormalDP/Papers/FederatedVanTrees/Information/DominatedClient.lean#L85) |
 | [引理 A.3，第 19 页](papers/van-trees/FedVanTrees_main.pdf#page=19) | 含私有状态的后验乘积分解 | [`IndexedProtocol.conditional_observation`](FormalDP/Probability/IndexedObservation.lean#L136)<br>[`IndexedProtocol.stopped_private_posterior`](FormalDP/Probability/StoppedPrivateState.lean#L116) |
 | [推论 A.4，第 21 页](papers/van-trees/FedVanTrees_main.pdf#page=21) | 得分分解与交叉项消失 | [`IndexedProtocol.pointwise_decomposition`](FormalDP/Papers/FederatedVanTrees/Likelihood/PublicLikelihood.lean#L138) |
 | [引理 A.5，第 21 页](papers/van-trees/FedVanTrees_main.pdf#page=21) | 转录的逐站信息迹收缩 | [`IndexedProtocol.likelihood_trace_contraction`](FormalDP/Papers/FederatedVanTrees/Likelihood/LikelihoodTrace.lean#L115) |
-| [定理 B.1，第 24 页](papers/van-trees/FedVanTrees_main.pdf#page=24) | 矩阵 van Trees 不等式与恒等目标 | [`RecordSample.Likelihood.AssumptionOne.error_matrix`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L173)<br>[`RecordSample.Likelihood.AssumptionOne.contrasts`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L185)<br>[`RecordSample.Likelihood.AssumptionOne.identity_risk`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L150) |
-| [定理 B.2，第 25 页](papers/van-trees/FedVanTrees_main.pdf#page=25) | 可微目标与矩形对偶 | [`IndexedProtocol.likelihood_functional_van_trees`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L277) |
-| [推论 B.3，第 25 页](papers/van-trees/FedVanTrees_main.pdf#page=25) | 标量目标与逐站权重截断 | [`IndexedProtocol.likelihood_scalar_van_trees`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L299) |
+| [定理 B.1，第 24 页](papers/van-trees/FedVanTrees_main.pdf#page=24) | 矩阵 van Trees 不等式与恒等目标 | [`RecordSample.Likelihood.AssumptionOne.error_matrix`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L168)<br>[`RecordSample.Likelihood.AssumptionOne.contrasts`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L180)<br>[`RecordSample.Likelihood.AssumptionOne.identity_risk`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L150) |
+| [定理 B.2，第 25 页](papers/van-trees/FedVanTrees_main.pdf#page=25) | 可微目标与矩形对偶 | [`IndexedProtocol.likelihood_functional_van_trees`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L272) |
+| [推论 B.3，第 25 页](papers/van-trees/FedVanTrees_main.pdf#page=25) | 标量目标与逐站权重截断 | [`IndexedProtocol.likelihood_scalar_van_trees`](FormalDP/Papers/FederatedVanTrees/Likelihood/AssumptionOne.lean#L294) |
 | [推论 C.1，第 26 页](papers/van-trees/FedVanTrees_main.pdf#page=26) | 有任意多个无关站点的正交子空间预测 | [`FeatureRecords.targetJoint_projection_lower`](FormalDP/Papers/FederatedVanTrees/Regression/FeatureRates.lean#L428)<br>[`FeatureRecords.targetJoint_lower`](FormalDP/Papers/FederatedVanTrees/Regression/FeatureRates.lean#L349) |
 
 </details>
@@ -96,7 +96,7 @@ lake exe cache get
 python3 scripts/check_formalization.py --lean-only
 ```
 
-检查器会执行 `lake build`，核对工具链、依赖版本、模块边界、证明占位符和定理覆盖，并通过 Lean 的 `#print axioms` 重新生成传递公理报告。允许的基础公理为 `propext`、`Classical.choice`、`Quot.sound`。此检查无需论文 TeX 源码。论文与 Lean 陈述的对应关系须另行核对。
+检查器会执行 `lake build`，核对工具链、依赖版本、模块边界、证明占位符和定理覆盖，并通过 Lean 的 `#print axioms` 重新生成传递公理报告。[编译环境检查](scripts/CheckEnvironment.lean)核对实际库内导入与源码依赖图，并检查私有定理和自动生成定理的公理依赖。允许的基础公理为 `propext`、`Classical.choice`、`Quot.sound`。此检查无需论文 TeX 源码。论文与 Lean 陈述的对应关系须另行核对。
 
 只需构建库和公理审计目标时，可以执行 `lake build`。构建后可运行 `python3 scripts/build_proof_graph.py --serve`，访问[本地证明依赖图](http://127.0.0.1:8765)。在 Papers 中按论文标签查找结果，在 Theorems 中查看声明、证明依赖和源文件。
 
@@ -104,7 +104,7 @@ python3 scripts/check_formalization.py --lean-only
 
 ## 使用与引用
 
-在使用相同 [Lean 工具链](lean-toolchain) 的项目中，将 FormalDP 公开仓的完整提交号写入 `lakefile.toml`。以下示例选用适配 Lean 4.37.1 的版本。
+在使用相同 [Lean 工具链](lean-toolchain) 的项目中，将 FormalDP 公开仓的完整提交号写入 `lakefile.toml`。以下示例锁定了适配 Lean 4.37.1 的较早版本，可运行下方的隐私预算示例。要使用本页介绍的全部模块，请将 `rev` 换成 FormalDP 0.2.0 发行版的完整公开提交号。
 
 ```toml
 [[require]]
@@ -129,7 +129,41 @@ example {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
   h.mono hε hδ
 ```
 
-高斯测度、zCDP 和 GDP 的用法见[下游项目示例](tests/Downstream.lean)。
+### 从 0.1.0 迁移
+
+以下模块保留原文件名。导入时请更新 `FormalDP` 下的路径。
+
+| 模块 | 原路径前缀 | 新路径前缀 |
+|---|---|---|
+| `AuxiliaryPrivacy`、`ClientPrivacy` | `PrivateStatistics` | `Privacy` |
+| `MatrixClient`、`SingleClient` | `Papers.FederatedVanTrees.Information` | `PrivateStatistics` |
+| `Barycentric`、`Information` | `Papers.PreciseEfficiency.Contraction.PrivacyDominated` | `PrivateStatistics.Diameter` |
+| `FisherBounds`、`Region` | `Papers.PreciseEfficiency.Geometry.Diameter` | `Statistics.Diameter` |
+
+将 `mechanismRisk_sub_le_probabilityTV` 换成 [`mechanismRisk_sub_le_probabilityTV_of_laws`](FormalDP/Statistics/Decision/Risk.lean)，直接传入两个概率律。损失取值于 $[0,B]$ 时，风险差上界从全变差的 $2B$ 倍改进为 $B$ 倍。
+
+### 选择接口
+
+[下游项目示例](tests/Downstream.lean)给出 0.2.0 公开接口的调用方式。
+
+| 问题 | 入口 |
+|---|---|
+| 比较两个决策问题 | [`Minimax.compare` 和 `Minimax.compareOn`](FormalDP/Statistics/Decision/Minimax.lean) 允许两边的候选类和参数空间不同。候选变换须在参数给定之前确定，见[边界示例](tests/FocusedMinimax.lean)。 |
+| 用有约束的估计量逼近无约束风险 | [`Minimax.compareOn_add`](FormalDP/Statistics/Decision/MinimaxApproximation.lean) 传递统一误差。`iInf_eq_of_approx` 和 `tendsto_of_iInf` 分别处理预算下确界和预算趋于无穷时的极限。 |
+| 从先验得到下界 | [`Minimax.le_valueOn_of_bayes`](FormalDP/Statistics/Decision/MinimaxBayes.lean) 接受定义在辅助空间上的先验及其参数映射。序列形式只要求从某个样本量开始满足支持条件。 |
+| 全局约束下的平方损失 | [`constrainedMinimaxRisk_embedding_le`](FormalDP/PrivateStatistics/Risk/ConstrainedMinimax.lean) 按逐记录映射和可测读出传递子模型下界，两个实验可以采用各自的可行性条件。 |
+| 核的输入有自定义邻接关系 | [`IsZCDPKernel`](FormalDP/Privacy/KernelZCDP.lean) 支持预处理和后处理。[关系隐私](FormalDP/Privacy/RelationZCDP.lean)另给出独立随机补全和隐私转换。 |
+| 单条记录或整站替换 | 可单独导入[记录隐私](FormalDP/Privacy/RecordPrivacy.lean)或[客户隐私](FormalDP/Privacy/ClientPrivacy.lean)，无需加载转录和后验理论。 |
+| 自适应发布 | [有限轮合成](FormalDP/Privacy/Composition.lean)允许在各轮实际前缀律下几乎处处验证预算。[路径合成](FormalDP/Privacy/PathwiseComposition.lean)还允许费用依赖历史。 |
+| 条件 Rényi 界 | [联合发布和混合](FormalDP/Privacy/RenyiComposition.lean)适用于任意可测空间，只需要单向比较。 |
+| 两个输入律的耦合距离随机 | [`RelationPrivacy.klDiv_path_coupling`](FormalDP/Privacy/PathKL.lean) 用预算乘以路径长度的二阶矩控制输出 KL。 |
+| 两个等概率目标的平方损失 | 目标距离为 $d$、单向 KL 不超过 $c$ 时，[`BinaryTesting.paired_squared_dist`](FormalDP/Statistics/Decision/BinaryTesting.lean) 给出平均风险下界 $d^2 e^{-c}/4$。 |
+| 路径长度 $m$ 随机时的平方风险 | [`IsZCDPKernel.paired_squared_path`](FormalDP/PrivateStatistics/CoupledRisk.lean) 对耦合输入的 $e^{-\rho m^2}$ 积分，无需路径长度有有限二阶矩。 |
+| 交互式联邦估计 | [`federatedMinimaxRisk_testing_exp`](FormalDP/PrivateStatistics/FederatedTesting.lean) 的两点下界在零预算时达到[立方体风险](FormalDP/Papers/FederatedVanTrees/Regression/GaussianRates.lean)的精确值。 |
+| 每对相邻输入只改变少量坐标 | [`SparseGaussian.private_release`](FormalDP/Privacy/SparseGaussian.lean) 允许各坐标的敏感度不同或为零。[并行合成](FormalDP/Privacy/ParallelZCDP.lean)还覆盖独立发布和互不重叠的分批状态更新。 |
+| 单站 Fisher 信息 | 可独立于联邦协议使用[记录比较](FormalDP/PrivateStatistics/SingleClient.lean)和[矩阵与标量收缩](FormalDP/PrivateStatistics/MatrixClient.lean)。 |
+| 单站独立同分布记录 | 导入 [`FormalDP.PrivateStatistics.Diameter.VanTrees`](FormalDP/PrivateStatistics/Diameter/VanTrees.lean)。`DominatedFamily.private_iid_trace` 逐参数取抽样界、算子范数界和直径界的最小值，再按先验积分。有模型专属的 Γ 上界时用 `RegularExperiment.private_iid_trace_of_envelope`。 |
+| 单站独立记录 | 导入 [`FormalDP.PrivateStatistics.SingleSiteVanTrees`](FormalDP/PrivateStatistics/SingleSiteVanTrees.lean)。记录空间各异时用 `DominatedSite.private_trace`，共用一个空间时用 `private_trace_mechanism`。两者均允许一般可测输入和输出。[似然与矩阵结论](FormalDP/Papers/FederatedVanTrees/Likelihood/SingleSite.lean)保留原转录。 |
 
 库使用 `FormalDP` 命名空间。分析、线性代数、概率、统计、隐私和私有统计六个主题库可单独导入。[总入口](FormalDP.lean)也包含有限样本结果。各部分的依赖关系见[架构说明](notes/architecture.md)。
 

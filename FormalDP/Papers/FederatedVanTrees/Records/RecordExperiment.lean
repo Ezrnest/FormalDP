@@ -1,4 +1,5 @@
 import FormalDP.Statistics.DensityModels.FisherDifferentiation
+import FormalDP.Statistics.DensityModels.SiteExperiment
 import FormalDP.Statistics.Scores.TestLikelihood
 import FormalDP.Statistics.Scores.TestProducts
 import FormalDP.Papers.FederatedVanTrees.Records.RecordLikelihood
@@ -28,66 +29,30 @@ local notation "Alloc" => E p → ι → Matrix (Fin p) (Fin p) ℝ
 open Filter Topology
 variable (h : F.HasFiniteInformation) (hΘ : MeasurableSet Θ) (hne : (interior Θ).Nonempty)
 
-def single (i : ι) (j : Fin (n i)) : RegularExperiment (interior Θ) (D i j) :=
-  (((F i).record (h i) j).compactModel hΘ).experiment hne
-
-def siteExperiment (i : ι) : RegularExperiment (interior Θ) (∀ j, D i j) :=
-  RegularExperiment.independent (F.single h hΘ hne i)
-
 variable {θ : E p} (hθ : θ ∈ interior Θ)
 include hθ
-
-theorem siteExperiment_law (i : ι) : (F.siteExperiment h hΘ hne i).law θ = F.law θ i := by
-  apply congrArg Measure.pi
-  funext j
-  let M := (F i).record (h i) j
-  exact ((M.compactModel hΘ).experiment_law hne hθ).trans
-    (M.compactModel_law hΘ (interior_subset hθ))
-
-theorem siteExperiment_score (i : ι) :
-    ((F.siteExperiment h hΘ hne i).score θ).toFun =ᵐ[F.law θ i] (F i).gradientSum θ := by
-  letI (j : Fin (n i)) : IsProbabilityMeasure ((F i).recordLaw θ j) :=
-    (F i).probability j θ (interior_subset hθ)
-  have he (j : Fin (n i)) : ((F.single h hΘ hne i j).score θ).toFun =ᵐ[(F i).recordLaw θ j]
-      (F i).recordGradient θ j := by
-    let M := (F i).record (h i) j
-    have hu := (M.compactModel hΘ).experiment_score hne hθ
-    rw [M.compactModel_law hΘ (interior_subset hθ)] at hu
-    exact hu.trans (M.compactModel_score hΘ hθ)
-  have ha (j) := (Measure.quasiMeasurePreserving_eval ((F i).recordLaw θ) j).ae_eq (he j)
-  filter_upwards [ae_all_iff.mpr ha] with x hx
-  change (∑ j, ((F.single h hΘ hne i j).score θ).toFun (x j)) =
-    ∑ j, (F i).recordGradient θ j (x j)
-  exact Finset.sum_congr rfl fun j _ => hx j
-
-theorem siteExperiment_information (i : ι) :
-    fisherInformation ((F.siteExperiment h hΘ hne i).score θ) = (F i).information θ := by
-  rw [siteExperiment, RegularExperiment.independent_fisher, (F i).information_eq_sum (h i) hΘ hθ]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  let M := (F i).record (h i) j
-  exact ((M.compactModel hΘ).experiment_fisher hne hθ).trans (M.compactModel_fisher hΘ hθ)
 
 variable [Fintype ι] {V : Type*} [MeasurableSpace V]
     (K : Kernel (RecordData D) V) [IsMarkovKernel K]
 
 def experiment : RegularExperiment (interior Θ) (RecordData D) :=
-  RegularExperiment.independent (F.siteExperiment h hΘ hne)
+  RegularExperiment.independent (fun i => (F i).experiment (h i) hΘ hne)
 
 theorem experiment_law : (F.experiment h hΘ hne).law θ = Measure.pi (F.law θ) :=
-  congrArg Measure.pi (funext (F.siteExperiment_law h hΘ hne hθ))
+  congrArg Measure.pi (funext fun i => (F i).experiment_law (h i) hΘ hne hθ)
 
 theorem experiment_score :
     ((F.experiment h hΘ hne).score θ).toFun =ᵐ[Measure.pi (F.law θ)] F.fullGradient θ := by
-  letI : ∀ i, IsProbabilityMeasure (F.law θ i) := F.probability (interior_subset hθ)
-  have ha (i : ι) := (Measure.quasiMeasurePreserving_eval (F.law θ) i).ae_eq
-    (F.siteExperiment_score h hΘ hne hθ i)
+  have : ∀ i, IsProbabilityMeasure (F.law θ i) := F.probability (interior_subset hθ)
+  have ha (i : ι) := (Measure.quasiMeasurePreserving_eval (F.law θ) i).ae_eq_comp
+    ((F i).experiment_score (h i) hΘ hne hθ)
   filter_upwards [ae_all_iff.mpr ha] with x hx
   exact Finset.sum_congr rfl fun i _ => hx i
 
 theorem experiment_information :
     fisherInformation ((F.experiment h hΘ hne).score θ) = ∑ i, (F i).information θ := by
   rw [experiment, RegularExperiment.independent_fisher]
-  exact Finset.sum_congr rfl fun i _ => F.siteExperiment_information h hΘ hne hθ i
+  exact Finset.sum_congr rfl fun i _ => (F i).experiment_information (h i) hΘ hne hθ
 
 def LocallyBoundedInformation (θ : E p) : Prop :=
   ∀ a : E p, ∃ B : ℝ, ∀ᶠ t in 𝓝 θ, ⟪a, (∑ i, (F i).information t) a⟫ ≤ B
@@ -123,16 +88,11 @@ def RecordTestsAt (θ : E p) : Prop :=
 
 omit [Fintype ι] in
 theorem single_testScore (ht : F.RecordTestsAt θ) (i : ι) (j : Fin (n i)) :
-    HasTestScoreAt (F.single h hΘ hne i j).law θ ((F.single h hΘ hne i j).score θ) := by
-  let M := (F i).record (h i) j
-  let R := F.single h hΘ hne i j
+    HasTestScoreAt ((F i).recordExperiment (h i) hΘ hne j).law θ (((F i).recordExperiment (h i) hΘ hne j).score θ) := by
+  let R := (F i).recordExperiment (h i) hΘ hne j
   have he (t : E p) (hu : t ∈ interior Θ) : R.law t = (F i).recordLaw t j :=
-    ((M.compactModel hΘ).experiment_law hne hu).trans
-      (M.compactModel_law hΘ (interior_subset hu))
-  have hs : (R.score θ).toFun =ᵐ[(F i).recordLaw θ j] (F i).recordGradient θ j := by
-    have hu := (M.compactModel hΘ).experiment_score hne hθ
-    rw [M.compactModel_law hΘ (interior_subset hθ)] at hu
-    exact hu.trans (M.compactModel_score hΘ hθ)
+    (F i).recordExperiment_law (h i) hΘ hne hu j
+  have hs := (F i).recordExperiment_score (h i) hΘ hne hθ j
   intro f hf C hC a
   let v := (R.score θ).toFun
   have hi : (∫ x, f x * ⟪v x, a⟫ ∂R.law θ) =
@@ -147,10 +107,10 @@ theorem single_testScore (ht : F.RecordTestsAt θ) (i : ι) (j : Fin (n i)) :
 
 theorem hasTestScore_of_records (ht : F.RecordTestsAt θ) :
     HasTestScoreAt (F.experiment h hΘ hne).law θ ((F.experiment h hΘ hne).score θ) :=
-  HasTestScoreAt.independent (fun i => (F.siteExperiment h hΘ hne i).law)
-    (fun i => (F.siteExperiment h hΘ hne i).score θ) fun i =>
-    HasTestScoreAt.independent (fun j => (F.single h hΘ hne i j).law)
-      (fun j => (F.single h hΘ hne i j).score θ) (F.single_testScore h hΘ hne hθ ht i)
+  HasTestScoreAt.independent (fun i => ((F i).experiment (h i) hΘ hne).law)
+    (fun i => ((F i).experiment (h i) hΘ hne).score θ) fun i =>
+    HasTestScoreAt.independent (fun j => ((F i).recordExperiment (h i) hΘ hne j).law)
+      (fun j => ((F i).recordExperiment (h i) hΘ hne j).score θ) (F.single_testScore h hΘ hne hθ ht i)
 
 variable [∀ i j, StandardBorelSpace (D i j)]
 
@@ -174,11 +134,11 @@ theorem projection_of_tests
   have hp := hs.kernel_log_projection K ν q hl' hd'
   generalize hu : ((F.experiment h hΘ hne).score θ).toFun = u at hp
   rw [F.experiment_law h hΘ hne hθ, ← hu] at hp
-  letI := F.data_probability (interior_subset hθ)
+  have := F.data_probability (interior_subset hθ)
   have hm : MeasurePreserving Prod.fst (Measure.pi (F.law θ) ⊗ₘ K) (Measure.pi (F.law θ)) :=
     ⟨measurable_fst, Measure.fst_compProd _ _⟩
   exact (F.hasProjection_iff K (interior_subset hθ) _).mpr
-    (hp.trans (condExp_congr_ae (hm.quasiMeasurePreserving.ae_eq (F.experiment_score h hΘ hne hθ))))
+    (hp.trans (condExp_congr_ae (hm.quasiMeasurePreserving.ae_eq_comp (F.experiment_score h hΘ hne hθ))))
 
 include h hΘ in
 /-- Derive the score projection using a local raw information bound.

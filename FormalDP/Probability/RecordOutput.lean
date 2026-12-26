@@ -1,4 +1,4 @@
-import FormalDP.Probability.Kernels
+import FormalDP.Probability.IndependentRecords
 import FormalDP.Probability.IID
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 
@@ -16,11 +16,11 @@ variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {n : ℕ}
 
 /-- The release law with a distinguished record and a background dataset. -/
 def fixedRecordKernel (M : Mechanism X Y n) (i : Fin n) : Kernel (X × Dataset X n) Y :=
-  M.kernel.comap (fun z => Function.update z.2 i z.1) (measurable_fixedRecord i)
+  recordContextKernel M.kernel i
 
 instance fixedRecordKernel_isMarkov (M : Mechanism X Y n) (i : Fin n) :
     IsMarkovKernel (fixedRecordKernel M i) := inferInstanceAs
-      (IsMarkovKernel (M.kernel.comap _ _))
+      (IsMarkovKernel (recordContextKernel M.kernel i))
 
 /-- A genuine measurable output kernel after averaging the background law. -/
 def fixedRecordOutput (M : Mechanism X Y n) (i : Fin n) (π : Measure (Dataset X n)) : Kernel X Y :=
@@ -35,12 +35,8 @@ instance fixedRecordOutput_isMarkov (M : Mechanism X Y n) (i : Fin n)
 original mechanism output under iid data. No output countability assumption is needed. -/
 theorem fixedRecordOutput_mixture (M : Mechanism X Y n) (P : Measure X)
     [IsProbabilityMeasure P] (i : Fin n) :
-    fixedRecordOutput M i (iidLaw P n) ∘ₘ P = M.kernel ∘ₘ iidLaw P n := by
-  change averagedKernel (fixedRecordKernel M i) (iidLaw P n) ∘ₘ P = _
-  rw [averagedKernel_comp]
-  ext B hB
-  rw [Measure.bind_apply hB (Kernel.aemeasurable _), Measure.bind_apply hB M.kernel.aemeasurable]
-  exact lintegral_iidLaw_refresh P i (fun S => M.kernel S B) (M.kernel.measurable_coe hB)
+    fixedRecordOutput M i (iidLaw P n) ∘ₘ P = M.kernel ∘ₘ iidLaw P n :=
+  independentRecord_mixture (fun _ : Fin n => P) M.kernel i
 
 end FormalDP
 end
@@ -63,30 +59,8 @@ This identity does not require privacy or countable generation of the output spa
 theorem fixedRecordOutput_joint (M : Mechanism X Y n) (P : Measure X)
     [IsProbabilityMeasure P] (i : Fin n) :
     (iidLaw P n ⊗ₘ M.kernel).map (fun z => (z.1 i, z.2)) =
-      P ⊗ₘ fixedRecordOutput M i (iidLaw P n) := by
-  ext B hB
-  let g : Dataset X n → ENNReal := fun S => M.kernel S ((fun y => (S i, y)) ⁻¹' B)
-  have hg : Measurable g := M.kernel.measurable_kernel_prodMk_left
-    ((measurable_record_output i) hB)
-  calc
-    _ = ∫⁻ S, g S ∂iidLaw P n := by
-      rw [Measure.map_apply (measurable_record_output i) hB,
-        Measure.compProd_apply ((measurable_record_output i) hB)]
-      rfl
-    _ = ∫⁻ z, g (Function.update z.2 i z.1) ∂(P.prod (iidLaw P n)) :=
-      (lintegral_iidLaw_refresh P i g hg).symm
-    _ = ∫⁻ x, ∫⁻ S, g (Function.update S i x) ∂iidLaw P n ∂P :=
-      lintegral_prod _ (hg.comp (measurable_fixedRecord i)).aemeasurable
-    _ = _ := by
-      rw [Measure.compProd_apply hB]
-      apply lintegral_congr
-      intro x
-      rw [fixedRecordOutput, averagedKernel_apply,
-        Measure.bind_apply (measurable_prodMk_left hB) (Kernel.aemeasurable _)]
-      apply lintegral_congr
-      intro S
-      simp only [g, Function.update_self]
-      rfl
+      P ⊗ₘ fixedRecordOutput M i (iidLaw P n) :=
+  (measurePreserving_independentRecord (fun _ : Fin n => P) M.kernel i).map_eq
 
 /-- Nonnegative joint expectations can be evaluated through the fixed-record family. -/
 theorem lintegral_fixedRecordOutput_joint (M : Mechanism X Y n) (P : Measure X)

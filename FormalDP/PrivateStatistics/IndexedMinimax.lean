@@ -1,3 +1,4 @@
+import FormalDP.Statistics.Decision.Minimax
 import FormalDP.PrivateStatistics.IndexedFederation
 import FormalDP.PrivateStatistics.StoppedMinimax
 
@@ -60,9 +61,9 @@ theorem federatedMinimaxRisk_le_indexed (hp : P.IsPrivate T ρ)
     (f : Out T → Y) (hf : Measurable f) :
     federatedMinimaxRisk n ρ U μ ψ ≤
       ⨆ θ ∈ U, ∫⁻ g, ENNReal.ofReal (‖f g - ψ θ‖^2)
-        ∂(Measure.pi (μ θ)).bind (P.releaseKernel T) := by
-  refine iInf_le_of_le (P.estimator hp f hf) ?_
-  exact iSup₂_le fun θ hθ => le_iSup₂_of_le θ hθ (P.estimator_risk hp f hf _ _).le
+        ∂(Measure.pi (μ θ)).bind (P.releaseKernel T) :=
+  Minimax.valueOn_le_of_le _ _ (P.estimator hp f hf)
+    (fun _ _ => (P.estimator_risk hp f hf _ _).le)
 
 section
 variable {G M A : Type*} {H : ι → Type*}

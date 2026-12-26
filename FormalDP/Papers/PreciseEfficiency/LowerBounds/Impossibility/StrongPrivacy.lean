@@ -146,14 +146,12 @@ theorem exists_prior_bounded_information (θ₀ : U)
     (M.continuous_densityScore_of_C1 hC1).continuousAt x₀ (by norm_num : (0 : ℝ) < 1)
   obtain ⟨π, hs⟩ := exists_smoothPrior_supported
     (inter_mem (Metric.ball_mem_nhds θ₀.val hδ) (M.open_domain.mem_nhds θ₀.property))
-  refine ⟨π, scoreNormMean (M.score θ₀)^2 + p, by positivity,
+  refine ⟨π, scoreNormMean (M.score θ₀)^2 + 1, by positivity,
     fun θ hθ => (hs hθ).2, ?_⟩
   intro θ hθ J hJ
   have ht : dist θ θ₀ ≤ δ := (show dist θ.val θ₀.val < δ from (hs hθ).1).le
   obtain ⟨L, hL, hJL⟩ := hnear θ ht J hJ
-  have hdiff : ‖J - L‖ ≤ (p : ℝ) :=
-    (opNorm_le_dim_mul_hilbertSchmidtNorm (J - L)).trans
-      (by simpa using mul_le_mul_of_nonneg_left hJL.le (Nat.cast_nonneg p))
+  have hdiff : ‖J - L‖ ≤ 1 := (opNorm_le_hilbertSchmidtNorm (J - L)).trans hJL.le
   have hnorm := norm_add_le (J - L) L
   rw [sub_add_cancel] at hnorm
   exact hnorm.trans (by linarith [diameterInformationRegion_norm_le (M.score θ₀) hL])

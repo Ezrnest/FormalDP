@@ -1,4 +1,5 @@
-import FormalDP.PrivateStatistics.AuxiliaryPrivacy
+import FormalDP.Statistics.Decision.Minimax
+import FormalDP.Privacy.AuxiliaryPrivacy
 import FormalDP.PrivateStatistics.PublicRealization
 import FormalDP.PrivateStatistics.FederatedMinimax
 import FormalDP.Privacy.PureToZCDP
@@ -162,8 +163,9 @@ variable [Nonempty ι] [DecidableEq ι] [MeasurableSpace ι] [MeasurableSingleto
 contains every pure-DP estimator by the conversion above. -/
 def federatedPureMinimaxRisk (n : ι → ℕ) (ε : ι → ℝ)
     (U : Set Θ) (μ : Θ → (i : ι) → Measure (Dataset (X i) (n i))) (ψ : Θ → Y) : ℝ≥0∞ :=
-  ⨅ P : InteractiveEstimator X n (fun i => (ε i)^2 / 2) Y,
-    ⨅ _ : P.protocol.IsPure P.rounds ε, ⨆ θ ∈ U, P.risk (μ θ) (ψ θ)
+  let ρ := fun i => (ε i)^2 / 2
+  Minimax.valueOn (fun (P : {P : InteractiveEstimator X n ρ Y // P.protocol.IsPure P.rounds ε}) θ =>
+    P.val.risk (μ θ) (ψ θ)) U
 
 /-- Every zCDP minimax lower bound at the converted budget is valid
 for pure DP, including zero sample sizes and zero budgets. -/
@@ -171,7 +173,7 @@ theorem federatedMinimaxRisk_le_pure (n : ι → ℕ) (ε : ι → ℝ)
     (U : Set Θ) (μ : Θ → (i : ι) → Measure (Dataset (X i) (n i))) (ψ : Θ → Y) :
     federatedMinimaxRisk n (fun i => (ε i)^2 / 2) U μ ψ ≤
       federatedPureMinimaxRisk n ε U μ ψ :=
-  le_iInf₂ fun P _ => iInf_le _ P
+  Minimax.compareOn_same _ _ Subtype.val (fun _ _ _ => le_rfl)
 
 /-- Inclusion of an arbitrary pure-DP protocol in the infimum. The
 only privacy hypothesis is the event comparison for original outputs. -/
@@ -188,21 +190,17 @@ theorem federatedPureMinimaxRisk_le {T : RoundHorizon} (hε : ∀ i, 0 ≤ ε i)
         ∂(Measure.pi (μ θ)).bind (P.releaseKernel T) := by
   let Q : InteractiveEstimator X n (fun i => (ε i)^2 / 2) Y :=
     { G, M, A, H, protocol := P, rounds := T, privacy := hP.toPrivate hε, read := f, measurable := hf }
-  exact iInf_le_of_le Q (iInf_le_of_le (show Q.protocol.IsPure Q.rounds ε from hP) le_rfl)
+  exact Minimax.valueOn_le_of_le _ _ ⟨Q, hP⟩ (fun _ _ => le_rfl)
 
 theorem federatedPureMinimaxRisk_zero (n : ι → ℕ)
     (U : Set Θ) (μ : Θ → (i : ι) → Measure (Dataset (X i) (n i))) (ψ : Θ → Y) :
     federatedPureMinimaxRisk n 0 U μ ψ = federatedMinimaxRisk n 0 U μ ψ := by
-  have he (r : ι → ℝ) (hr : r = 0) :
-      (⨅ P : InteractiveEstimator X n r Y,
-        ⨅ _ : P.protocol.IsPure P.rounds 0, ⨆ θ ∈ U, P.risk (μ θ) (ψ θ)) =
-        federatedMinimaxRisk n 0 U μ ψ := by
-    subst r
-    unfold federatedMinimaxRisk
-    apply iInf_congr
-    intro P
-    exact iInf_pos (RoundProtocol.isPure_zero_iff.mpr P.privacy)
-  exact he (fun i => ((0 : ι → ℝ) i)^2 / 2) (by ext; simp)
+  apply le_antisymm
+  · unfold federatedPureMinimaxRisk
+    rw [show (fun i => ((0 : ι → ℝ) i)^2 / 2) = 0 by ext; simp]
+    exact Minimax.compareOn_same _ _
+      (fun P => ⟨P, RoundProtocol.isPure_zero_iff.mpr P.privacy⟩) (fun _ _ _ => le_rfl)
+  simpa [Pi.zero_def] using federatedMinimaxRisk_le_pure n 0 U μ ψ
 
 end FormalDP
 end

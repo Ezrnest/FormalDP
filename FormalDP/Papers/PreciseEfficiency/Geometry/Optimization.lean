@@ -1,5 +1,5 @@
 import FormalDP.LinearAlgebra.InverseLoss
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.FisherBounds
+import FormalDP.Statistics.Diameter.FisherBounds
 import FormalDP.Papers.PreciseEfficiency.Geometry.Unified.Region
 import FormalDP.Papers.PreciseEfficiency.Geometry.Stability.RegionContinuity
 import FormalDP.Papers.PreciseEfficiency.Geometry.Unified.Representation

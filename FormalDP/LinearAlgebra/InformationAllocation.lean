@@ -1,4 +1,5 @@
 import FormalDP.LinearAlgebra.GeneralizedInverse
+import FormalDP.LinearAlgebra.Operators
 
 /-!
 # Allocations supported on the range of a positive semidefinite matrix
@@ -189,6 +190,36 @@ theorem informationAllocation_existsUnique_iff (hJ : J.PosSemidef) (c : ℝ) :
   rintro C ⟨hc,hc',_,he'⟩
   exact (informationAllocation_unique hJ hc hc' he').symm.trans
     (informationAllocation_unique hJ hb hp he)
+
+local notation "Mat" => Matrix (Fin p) (Fin p) ℝ
+
+/-- The smaller of the raw trace and the weighted operator norm. -/
+def clientTraceCap (J : Mat) (t : ℝ) :=
+  min (t * ‖(operatorMatrix p).symm J‖) J.trace
+
+theorem raw_opNorm_bound (hJ : J.PosSemidef) :
+    (‖(operatorMatrix p).symm J‖ • (1 : Mat) - J).PosSemidef := by
+  let L := (operatorMatrix p).symm J
+  have he : operatorMatrix p L = J := (operatorMatrix p).apply_symm_apply _
+  have hL : PositiveSemidefinite L := (operatorMatrix_posSemidef_iff L).mp (he.symm ▸ hJ)
+  have h := (loewnerLE_iff_matrix _ _).mp (loewnerLE_add_id_of_norm_sub_le 0 L (by simp)
+    hL.1 (show ‖L - 0‖ ≤ ‖L‖ by simp))
+  rw [zero_add, map_smul, he,
+    show operatorMatrix p (ContinuousLinearMap.id ℝ (E p)) = 1 from LinearMap.toMatrix_id _] at h
+  exact h
+
+/-- The range inverse controls the trace even when the raw matrix is singular. -/
+theorem clientTraceCap_bound {t : ℝ} (hJ : J.PosSemidef)
+    (hA : A.PosSemidef) (hu : (J - A).PosSemidef)
+    (ht : Matrix.trace (rangeInverse hJ.isHermitian * A) ≤ t) :
+    A.trace ≤ clientTraceCap J t := by
+  refine le_min ?_ (by simpa only [Matrix.trace_sub, sub_nonneg] using hu.trace_nonneg)
+  obtain ⟨B,hB,_,hb,he⟩ := (informationAllocation_iff hJ t).mp ⟨hA,hu,ht⟩
+  have h := trace_mul_mono_right hB (raw_opNorm_bound hJ)
+  rw [Matrix.mul_smul, Matrix.mul_one, Matrix.trace_smul, smul_eq_mul] at h
+  rw [← he, Matrix.trace_mul_cycle, CFC.sqrt_mul_sqrt_self _ hJ.nonneg, Matrix.trace_mul_comm,
+    mul_comm t]
+  exact h.trans (mul_le_mul_of_nonneg_left hb (norm_nonneg _))
 
 end FormalDP
 end

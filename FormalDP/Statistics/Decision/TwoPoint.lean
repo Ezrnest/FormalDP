@@ -1,4 +1,4 @@
-import FormalDP.Statistics.Decision.Risk
+import FormalDP.Probability.Kernels
 
 /-!
 # Two-point risk bounds from partial agreement

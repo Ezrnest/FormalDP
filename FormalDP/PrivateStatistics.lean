@@ -1,3 +1,6 @@
+import FormalDP.PrivateStatistics.Diameter.Barycentric
+import FormalDP.PrivateStatistics.Diameter.Information
+import FormalDP.PrivateStatistics.Diameter.VanTrees
 import FormalDP.PrivateStatistics.ExperimentReduction
 import FormalDP.PrivateStatistics.DPExperimentReduction
 import FormalDP.PrivateStatistics.DPExperimentTV
@@ -135,11 +138,14 @@ import FormalDP.PrivateStatistics.PublicMinimax
 import FormalDP.PrivateStatistics.PublicRealization
 import FormalDP.PrivateStatistics.TerminalPrivacy
 import FormalDP.PrivateStatistics.RecordDomination
-import FormalDP.PrivateStatistics.AuxiliaryPrivacy
+import FormalDP.PrivateStatistics.SingleClient
+import FormalDP.PrivateStatistics.MatrixClient
+import FormalDP.PrivateStatistics.SingleSiteVanTrees
 import FormalDP.PrivateStatistics.FederatedOverlap
-import FormalDP.PrivateStatistics.ClientPrivacy
 import FormalDP.PrivateStatistics.FederatedCoupling
 import FormalDP.PrivateStatistics.Mechanisms.ClippedAverage
 import FormalDP.PrivateStatistics.Mechanisms.RegressionAverage
 import FormalDP.PrivateStatistics.Mechanisms.SplitAverage
 import FormalDP.PrivateStatistics.Mechanisms.BlockAverage
+import FormalDP.PrivateStatistics.RecordTesting
+import FormalDP.PrivateStatistics.CoupledRisk

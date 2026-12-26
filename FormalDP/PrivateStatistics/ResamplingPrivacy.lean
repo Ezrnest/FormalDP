@@ -1,7 +1,7 @@
 import FormalDP.Probability.UniformPMF
 import FormalDP.PrivateStatistics.ReplicatedRelease
 import FormalDP.Privacy.ApproximateDPReconstruction
-import FormalDP.Statistics.Decision.Risk
+import FormalDP.Statistics.Decision.QuadraticRisk
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-! Two directed group comparisons against a common resampling law. -/
@@ -44,7 +44,7 @@ private theorem replacementCell_mix (Q : Measure X) [IsProbabilityMeasure Q]
   classical
   ext A hA
   rw [Measure.bind_apply hA (Kernel.aemeasurable _), lintegral_fintype, Fintype.sum_bool]
-  simp only [smul_eq_mul, Measure.add_apply, Measure.smul_apply]
+  simp only [smul_eq_mul, add_apply, smul_apply]
   change Measure.dirac u A * bernoulliMeasure true false p {true} +
       Q A * bernoulliMeasure true false p {false} = _
   rw [bernoulliMeasure_apply_of_notMem_of_mem _ (measurableSet_singleton false) (by simp) (by simp),
@@ -62,7 +62,7 @@ private theorem replacementCell_dataset (Q : Measure X) [IsProbabilityMeasure Q]
     cases h : mask i
     · simp [f, h, replacementCell]
     · simp [f, h, replacementCell, Measure.map_const]
-  haveI (i : Fin n) : IsProbabilityMeasure (Q.map (f i)) := (Measure.isProbabilityMeasure_map_iff (hf i).aemeasurable).mpr inferInstance
+  have (i : Fin n) : IsProbabilityMeasure (Q.map (f i)) := (Measure.isProbabilityMeasure_map_iff (hf i).aemeasurable).mpr inferInstance
   change Measure.pi (fun i : Fin n => replacementCell Q u (mask i)) =
     (Measure.pi (fun _ : Fin n => Q)).map (fun S i => f i (S i))
   rw [Measure.pi_map_pi (fun i => (hf i).aemeasurable)]
@@ -191,7 +191,7 @@ private theorem uniformLabel_split {m : ℕ} [NeZero m] (j : Fin m) (hm : 2 ≤ 
     sub_nonneg.mpr (inv_le_one_of_one_le₀ hm'.le)
   have hcard : ((Finset.univ : Finset (Fin m)).erase j).card = m - 1 := by
     rw [Finset.card_erase_of_mem (Finset.mem_univ j), Finset.card_univ, Fintype.card_fin]
-  simp only [Measure.add_apply, Measure.smul_apply, smul_eq_mul]
+  simp only [add_apply, smul_apply, smul_eq_mul]
   rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _), uniformOfFintype_apply,
     Fintype.card_fin, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _), Measure.dirac_apply']
   · by_cases haj : a = j
@@ -206,7 +206,7 @@ private theorem uniformLabel_split {m : ℕ} [NeZero m] (j : Fin m) (hm : 2 ≤ 
         unfold retainedLabels
         simp [uniformOfFinset_apply, Finset.mem_erase, haj]
       rw [he, hcard]
-      simp only [Set.indicator_apply, Set.mem_singleton_iff, Ne.symm haj, if_false, mul_zero, zero_add]
+      simp only [Set.indicator_apply, Set.mem_singleton_iff, Ne.symm haj, ite_false, mul_zero, zero_add]
       have hc : (0 : ℝ) < ((m - 1 : ℕ) : ℝ) := by exact_mod_cast (show 0 < m - 1 by omega)
       rw [← ENNReal.ofReal_natCast (m - 1), ← ENNReal.ofReal_inv_of_pos hc,
         ← ENNReal.ofReal_mul hq, Nat.cast_sub (show 1 ≤ m by omega), Nat.cast_one]
@@ -229,7 +229,7 @@ theorem replicatedAveragedMechanism_isApproxDP {m : ℕ} [NeZero m] (hm : 2 ≤ 
   intro S T hST B hB
   obtain ⟨j, _, hother⟩ := hST
   let Q := (retainedLabels j hm).toMeasure.map S
-  haveI : IsProbabilityMeasure Q := (Measure.isProbabilityMeasure_map_iff (measurable_of_finite _).aemeasurable).mpr inferInstance
+  have : IsProbabilityMeasure Q := (Measure.isProbabilityMeasure_map_iff (measurable_of_finite _).aemeasurable).mpr inferInstance
   let p : Icc (0 : ℝ) 1 :=
     ⟨(m : ℝ)⁻¹, by positivity, inv_le_one_of_one_le₀ (by exact_mod_cast (show 1 ≤ m by omega))⟩
   have hsplit (U : Dataset X m) (hU : ∀ i, i ≠ j → U i = S i) :

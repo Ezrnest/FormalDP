@@ -4,7 +4,7 @@ title: "FormalDP — Statistical Theory of Differential Privacy in Lean 4"
 message: "Please cite this software and the paper corresponding to the result you use. Include the Git revision for reproducibility."
 authors:
   - name: FormalDP contributors
-version: 0.1.0
+version: 0.2.0
 license: Apache-2.0
 keywords:
   - differential privacy

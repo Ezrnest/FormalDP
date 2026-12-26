@@ -155,6 +155,18 @@ theorem cube_testing :
     show (2 * ‖corner p a‖)^2 / 4 = ‖corner p a‖^2 by ring,he] at ht
   exact ht
 
+/-- The direct two-corner bound applies to all sampling laws and agrees
+with the exact minimax value when every active site has budget zero. -/
+theorem cube_testing_exp :
+    ENNReal.ofReal (p * a^2 * Real.exp (-((∑ i, n i * Real.sqrt (ρ i))^2))) ≤
+      federatedMinimaxRisk n ρ (cube p a) μ id := by
+  obtain ⟨hx,he⟩ := corner_mem ha p
+  have ht := federatedMinimaxRisk_testing_exp (μ := μ) n id hρ hx (neg_mem hx)
+  simp only [id_eq,sub_neg_eq_add,← two_smul ℝ (corner p a),norm_smul,
+    Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 2),
+    show (2 * ‖corner p a‖)^2 / 4 = ‖corner p a‖^2 by ring,he] at ht
+  exact ht
+
 /-- Exact minimax risk of the cube when every client has zero budget or
 no records. A constant readout works even when p or the radius is zero. -/
 theorem cube_zero (hz : ∀ i, n i = 0 ∨ ρ i = 0) :

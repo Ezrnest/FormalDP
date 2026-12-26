@@ -1,3 +1,4 @@
+import FormalDP.Statistics.Decision.Minimax
 import FormalDP.PrivateStatistics.StoppedFederation
 import FormalDP.PrivateStatistics.FederatedMinimax
 
@@ -68,9 +69,9 @@ theorem federatedMinimaxRisk_le_stopped [BorelSpace Y] [SecondCountableTopology 
     (f : Record → Y) (hf : Measurable f) :
     federatedMinimaxRisk n ρ U μ ψ ≤
       ⨆ θ ∈ U, ∫⁻ g, ENNReal.ofReal (‖f g - ψ θ‖^2)
-        ∂(Measure.pi (μ θ)).bind (P.stoppedKernel S) := by
-  refine iInf_le_of_le (P.stoppedEstimator S h hp f hf) ?_
-  exact iSup₂_le fun θ hθ => le_iSup₂_of_le θ hθ (P.stoppedEstimator_risk S h hp f hf _ _).le
+        ∂(Measure.pi (μ θ)).bind (P.stoppedKernel S) :=
+  Minimax.valueOn_le_of_le _ _ (P.stoppedEstimator S h hp f hf)
+    (fun _ _ => (P.stoppedEstimator_risk S h hp f hf _ _).le)
 
 end FormalDP
 end

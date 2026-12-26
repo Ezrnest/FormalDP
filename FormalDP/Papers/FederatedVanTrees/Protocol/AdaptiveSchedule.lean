@@ -74,21 +74,16 @@ theorem adaptive_zcdp (T : ℕ)
   have hz : P.LocalBudgets 0 (fun _ _ => 0) := fun _ h => (Nat.not_lt_zero _ h).elim
   have hbase : renyiDivergence a (P.stateLaw x 0) (P.stateLaw y 0) ≤ (0 : ℝ) := by
     simpa using P.stateLaw_budget 0 _ hz i x y hi hxy a
-  have hrev : P.stateLaw y 0 ≪ P.stateLaw x 0 :=
-    ((renyiDivergence_le_iff_ac_integral a _ _ _).mp
-      (P.stateLaw_budget 0 _ hz i y x hi.symm (fun j hj => (hxy j hj).symm) a)).1
   refine (renyiDivergence_map_le a (P.stateLaw x T) (P.stateLaw y T) _ measurable_fst).trans ?_
   have hb := renyiDivergence_pathwise_le a T (P.stateLaw x) (P.stateLaw y)
     (P.step x) (P.step y) (fun t _ => by rw [stateLaw]) (fun t _ => by rw [stateLaw])
-    0 ((a : ℝ) * ρ i) hbase hrev (fun t s => (a : ℝ) * spent cost i t s.1)
+    0 ((a : ℝ) * ρ i) hbase (fun t s => (a : ℝ) * spent cost i t s.1)
     (fun t s => (a : ℝ) * cost t i s.1) (fun s => by simp [spent])
   rw [zero_add] at hb
   refine hb ?_ ?_
   · intro t ht
     filter_upwards [ae_of_ae_map measurable_fst.aemeasurable (h t ht i x)] with s hs
-    have hback := P.step_divergence_le t i y x s _ hi.symm (fun j hj => (hxy j hj).symm) hs a
-    refine ⟨((renyiDivergence_le_iff_ac_integral a _ _ _).mp hback).1,
-      P.step_divergence_le t i x y s _ hi hxy hs a, ?_⟩
+    refine ⟨P.step_divergence_le t i x y s _ hi hxy hs a, ?_⟩
     have hh : ∀ᵐ g ∂(P.step x t s).map (fun z => previous z.1), g = s.1 := by
       rw [P.step_previous]
       simp

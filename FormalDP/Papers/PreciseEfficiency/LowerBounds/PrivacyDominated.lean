@@ -1,5 +1,5 @@
 import FormalDP.Papers.PreciseEfficiency.Setup.Scales
-import FormalDP.Papers.PreciseEfficiency.Contraction.PrivacyDominated.Information
+import FormalDP.PrivateStatistics.Diameter.Information
 import FormalDP.Papers.PreciseEfficiency.Setup.Priors
 import FormalDP.Papers.PreciseEfficiency.LowerBounds.Information.Average
 import FormalDP.PrivateStatistics.Risk.Minimax

@@ -2,7 +2,7 @@ import FormalDP.Papers.PreciseEfficiency.Contraction.Transition.PriorGram
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import FormalDP.Statistics.Experiments.Counts
 import FormalDP.Papers.PreciseEfficiency.Reductions.FiniteAlphabet.Configuration
-import FormalDP.Papers.PreciseEfficiency.Contraction.PrivacyDominated.Barycentric
+import FormalDP.PrivateStatistics.Diameter.Barycentric
 import Mathlib.Analysis.Convex.Combination
 
 /-!

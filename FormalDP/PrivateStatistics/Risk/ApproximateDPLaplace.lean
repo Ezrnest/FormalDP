@@ -1,5 +1,5 @@
 import FormalDP.Privacy.ApproximateDPLaplace
-import FormalDP.Statistics.Decision.Risk
+import FormalDP.Statistics.Decision.QuadraticRisk
 
 /-!
 # PrivateStatistics / Risk / ApproximateDPLaplace

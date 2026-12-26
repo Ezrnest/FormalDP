@@ -1,4 +1,6 @@
-import FormalDP.PrivateStatistics.AuxiliaryPrivacy
+import FormalDP.Privacy.RecordPrivacy
+import FormalDP.Privacy.RenyiProduct
+import FormalDP.Privacy.RenyiComposition
 import FormalDP.Probability.IndexedKernels
 
 /-!
@@ -119,8 +121,7 @@ def LocalBudgets (T : ℕ) (b : ℕ → ι → ℝ) : Prop :=
   ∀ t, t < T → ∀ i (x : Data), ∀ᵐ g ∂P.publicAt x t, IsSampleZCDP (P.message t i g) (b t i)
 
 /-- Roundwise composition, retaining even the dummy private states and
-the entire server record. Reverse absolute continuity follows by applying
-the previous prefix bound to the reversed adjacent pair. -/
+the entire server record. Only the forward comparison is needed. -/
 theorem stateLaw_budget (T : ℕ) (b : ℕ → ι → ℝ) (h : P.LocalBudgets T b) (i : ι)
     (x y : Data) (hi : RecordAdjacent (x i) (y i)) (hxy : ∀ j, j ≠ i → x j = y j)
     (a : RenyiOrder) :
@@ -131,12 +132,9 @@ theorem stateLaw_budget (T : ℕ) (b : ℕ → ι → ℝ) (h : P.LocalBudgets T
   | succ t ih =>
     have h' : P.LocalBudgets t b :=
       fun r hr => h r (Nat.lt_succ_of_lt hr)
-    have hQP : P.stateLaw y t ≪ P.stateLaw x t :=
-      ((renyiDivergence_le_iff_ac_integral a _ _ _).mp
-        (ih h' y x hi.symm (fun j hj => (hxy j hj).symm))).1
     rw [stateLaw, stateLaw, ← funext (P.stepKernel_apply x t), ← funext (P.stepKernel_apply y t),
       Finset.sum_range_succ, mul_add]
-    refine renyiDivergence_bind_adaptive_ae_le a _ _ hQP _ _ _ _ (ih h' x y hi hxy) ?_
+    refine renyiDivergence_bind_adaptive_ae_le a _ _ _ _ _ _ (ih h' x y hi hxy) ?_
     filter_upwards [ae_of_ae_map measurable_fst.aemeasurable (h t (Nat.lt_succ_self t) i x)]
       with s hs
     exact P.step_divergence_le t i x y s _ hi hxy hs a

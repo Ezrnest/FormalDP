@@ -2,7 +2,7 @@ import FormalDP.Papers.PreciseEfficiency.Geometry.Stability.RegionContinuity
 import FormalDP.Papers.PreciseEfficiency.Geometry.Unified.Representation
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import FormalDP.Statistics.DensityModels.TotalVariation
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.Region
+import FormalDP.Statistics.Diameter.Region
 import Mathlib.Analysis.Asymptotics.Lemmas
 import FormalDP.Statistics.MomentMaps
 import FormalDP.Papers.PreciseEfficiency.Geometry.Optimization

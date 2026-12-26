@@ -949,16 +949,12 @@ Every project theorem is audited here; the quality script verifies coverage. -/
 #print axioms FormalDP.isZCDP_adaptiveMechanism
 #print axioms FormalDP.isZCDP_iff_moment
 #print axioms FormalDP.kernel_likelihood_moment
-#print axioms FormalDP.kernel_withDensity_rnDeriv_eq
 #print axioms FormalDP.renyiDivergence_adaptive_le
 #print axioms FormalDP.renyiDivergence_le_iff_ac_integral
 #print axioms FormalDP.renyiDivergence_le_iff_moment
 #print axioms FormalDP.renyiMoment_adaptive_le
-#print axioms FormalDP.rnDeriv_adaptive_joint
-#print axioms FormalDP.rnDeriv_joint_same_base
 
 #print axioms FormalDP.runAdaptive_isZCDP
-#print axioms FormalDP.runAdaptive_isZCDP_standardBorel
 #print axioms FormalDP.runAdaptive_postprocess_isZCDP
 #print axioms FormalDP.runAdaptive_succ_apply
 #print axioms FormalDP.runAdaptive_zero_apply
@@ -1509,7 +1505,11 @@ Every project theorem is audited here; the quality script verifies coverage. -/
 
 #print axioms FormalDP.fixedRecordDensityL2_diameter_le_all
 #print axioms FormalDP.fixedRecordDensityL2_norm_sub_sq_le_all
-#print axioms FormalDP.fixedRecordDensityL2_norm_sub_sq_le_coarse
+#print axioms FormalDP.IsProductZCDP.recordContext_renyi
+#print axioms FormalDP.IsProductZCDP.averagedRecord_renyi
+#print axioms FormalDP.likelihoodRatio_pair_energy_le
+#print axioms FormalDP.densityDiameterBound_le
+#print axioms FormalDP.fixedRecordDensityL2_pair_bound
 
 #print axioms FormalDP.directional_projection_lowerBound
 #print axioms FormalDP.l2_projection_inequality
@@ -1733,7 +1733,7 @@ Every project theorem is audited here; the quality script verifies coverage. -/
 #print axioms FormalDP.mem_of_tendsto_eventually_hilbertSchmidt_matching
 #print axioms FormalDP.mem_of_tendsto_hilbertSchmidt_matching
 #print axioms FormalDP.norm_basis_image_le_hilbertSchmidtNorm
-#print axioms FormalDP.opNorm_le_dim_mul_hilbertSchmidtNorm
+#print axioms FormalDP.opNorm_le_hilbertSchmidtNorm
 #print axioms FormalDP.operatorMatrix_integral_apply
 
 -- Exact privacy normalization and extended Bayes-risk liminf.
@@ -2313,7 +2313,6 @@ Every project theorem is audited here; the quality script verifies coverage. -/
 
 #print axioms FormalDP.renyiMoment_map_likelihood
 #print axioms FormalDP.renyiDivergence_map_likelihood
-#print axioms FormalDP.renyiDivergence_mixture_le_countable
 #print axioms FormalDP.kernelScore_fisher_of_recover
 #print axioms FormalDP.privateFisher_sub_norm_le_countable
 
@@ -2413,7 +2412,6 @@ Every project theorem is audited here; the quality script verifies coverage. -/
 #print axioms FormalDP.DQMDensityModel.iid_probabilityTV_uniform_tendsto_of_sameTangent
 #print axioms FormalDP.abs_integral_sub_le_probabilityTV
 #print axioms FormalDP.mechanismRisk_le_bound
-#print axioms FormalDP.mechanismRisk_sub_le_probabilityTV
 #print axioms FormalDP.DQMDensityModel.iid_mechanismRisk_eventually_close_of_commonCenter
 #print axioms FormalDP.DQMDensityModel.iid_mechanismRisk_eventually_close_of_sameTangent
 
@@ -13675,9 +13673,6 @@ Every project theorem is audited here; the quality script verifies coverage. -/
 #print axioms FormalDP.RecordSample.projection_of_record_tests
 #print axioms FormalDP.RecordSample.projection_of_tests
 #print axioms FormalDP.RecordSample.single_testScore
-#print axioms FormalDP.RecordSample.siteExperiment_information
-#print axioms FormalDP.RecordSample.siteExperiment_law
-#print axioms FormalDP.RecordSample.siteExperiment_score
 
 /-! The literal log likelihood version of matrix contraction and the functional van Trees inequality. -/
 #print axioms FormalDP.RecordSample.Likelihood.ae_projection
@@ -13698,7 +13693,6 @@ Every project theorem is audited here; the quality script verifies coverage. -/
 #print axioms FormalDP.RecordSample.likelihood_regular_of_dominated
 
 /-! Adaptive composition on arbitrary measurable spaces. -/
-#print axioms FormalDP.renyiDivergence_joint_ae_le
 
 /-! Auxiliary inputs, independent public seeds and the sitewise form of transcript privacy. -/
 #print axioms FormalDP.IsAuxiliaryZCDP.average
@@ -15057,3 +15051,186 @@ Every project theorem is audited here; the quality script verifies coverage. -/
 #print axioms FormalDP.SubgaussianCurves.independent_general
 -- van Trees (34), p. 16, eq:app-functional-independent-homogeneous-rate
 #print axioms FormalDP.SubgaussianCurves.independent_homogeneous
+
+-- Relation privacy, KL contraction and testing
+#print axioms FormalDP.KernelKL.measurable_kernelKL
+#print axioms FormalDP.KernelKL.klDiv_common_input
+#print axioms FormalDP.KernelKL.klDiv_bind_le
+#print axioms FormalDP.KernelKL.channelInfo_eq
+#print axioms FormalDP.KernelKL.klDiv_marginal_le
+#print axioms FormalDP.KernelKL.channelInfo_le_pair
+#print axioms FormalDP.KernelKL.channelInfo_le_const
+#print axioms FormalDP.KernelKL.channelInfo_le_independent
+#print axioms FormalDP.KernelKL.klDiv_coupled_le
+#print axioms FormalDP.BinaryTesting.testingError_le
+#print axioms FormalDP.BinaryTesting.probabilityTV_eq_sup
+#print axioms FormalDP.BinaryTesting.testingError_eq_one_sub_tv
+#print axioms FormalDP.BinaryTesting.testingError_of_hahn
+#print axioms FormalDP.BinaryTesting.testingError_eq_one_sub_half_tvDist
+#print axioms FormalDP.BinaryTesting.separated_squared_sum
+#print axioms FormalDP.BinaryTesting.bretagnolleHuber_event
+#print axioms FormalDP.BinaryTesting.bretagnolleHuber
+#print axioms FormalDP.BinaryTesting.twoPoint_squared_sum
+#print axioms FormalDP.BinaryTesting.twoPoint_squared
+#print axioms FormalDP.BinaryTesting.paired_squared
+#print axioms FormalDP.BinaryTesting.paired_squared_dist
+#print axioms FormalDP.BinaryTesting.paired_squared_direct
+#print axioms FormalDP.isZCDPKernel_iff
+#print axioms FormalDP.IsZCDPKernel.mono
+#print axioms FormalDP.IsZCDPKernel.comap
+#print axioms FormalDP.IsZCDPKernel.postprocess
+#print axioms FormalDP.IsZCDPKernel.postprocessKernel
+#print axioms FormalDP.IsZCDPKernel.average
+#print axioms FormalDP.IsZCDPKernel.complete
+#print axioms FormalDP.averagedKernel_comap_law
+#print axioms FormalDP.IsZCDPKernel.zero_eq
+#print axioms FormalDP.IsApproxDPKernel.toZCDP_of_zero_defect
+#print axioms FormalDP.zcdp_event_ratio
+#print axioms FormalDP.IsZCDPKernel.toApproxDP
+#print axioms FormalDP.IsZCDP.toApproxDP
+#print axioms FormalDP.klDiv_le_of_renyi_bound
+#print axioms FormalDP.klDiv_le_of_zcdp
+#print axioms FormalDP.IsZCDPKernel.klDiv_le
+#print axioms FormalDP.IsZCDPKernel.testing_lower
+#print axioms FormalDP.klDiv_bind_le_of_uniform_zcdp
+#print axioms FormalDP.IsZCDP.testing_lower_exp
+#print axioms FormalDP.testingMass_lt_exp
+#print axioms FormalDP.RelationPrivacy.AdjPath.distance_le
+#print axioms FormalDP.RelationPrivacy.pathDistance_self
+#print axioms FormalDP.RelationPrivacy.pathDistance_finite
+#print axioms FormalDP.RelationPrivacy.path_renyi_le
+#print axioms FormalDP.RelationPrivacy.path_kl_le
+#print axioms FormalDP.RelationPrivacy.klDiv_path_coupling
+#print axioms FormalDP.RelationPrivacy.klDiv_path_bounded
+#print axioms FormalDP.IsZCDPKernel.channelInfo_le_of_path_bound
+#print axioms FormalDP.isSampleZCDP_iff_kernel
+#print axioms FormalDP.IsSampleZCDP.postprocess
+#print axioms FormalDP.IsSampleZCDP.toApproxDP
+#print axioms FormalDP.IsRecordPrivate.testing_lower_exp
+
+-- Parallel composition and sparse Gaussian releases
+#print axioms FormalDP.renyiMoment_fintype
+#print axioms FormalDP.renyiDivergence_fintype_le
+#print axioms FormalDP.independentReleases_apply
+#print axioms FormalDP.independentReleases_marginal
+#print axioms FormalDP.IsZCDPKernel.product_of_support
+#print axioms FormalDP.IsZCDPKernel.parallel
+#print axioms FormalDP.PrivateChain.run_cons
+#print axioms FormalDP.PrivateChain.run_congr
+#print axioms FormalDP.PrivateChain.run_private
+#print axioms FormalDP.SparseGaussian.sparseVariance_val
+#print axioms FormalDP.SparseGaussian.sparseVariance_cost
+#print axioms FormalDP.SparseGaussian.sparseGaussian_bound
+#print axioms FormalDP.SparseGaussian.gaussianProduct_map
+#print axioms FormalDP.SparseGaussian.gaussianProduct_measurable
+#print axioms FormalDP.SparseGaussian.release_apply
+#print axioms FormalDP.SparseGaussian.private_release
+
+-- Single-site risk and likelihood of finite mixtures
+#print axioms FormalDP.FiniteMixture.mixture_law
+#print axioms FormalDP.FiniteMixture.reference
+#print axioms FormalDP.FiniteMixture.dominated
+#print axioms FormalDP.FiniteMixture.density_coe
+#print axioms FormalDP.FiniteMixture.density_sum
+#print axioms FormalDP.FiniteMixture.density_measurable
+#print axioms FormalDP.FiniteMixture.density_law
+#print axioms FormalDP.FiniteMixture.density_ae_pos
+#print axioms FormalDP.FiniteMixture.density_pos
+#print axioms FormalDP.FiniteMixture.density_gradient
+#print axioms FormalDP.FiniteMixture.density_gradient_sum
+#print axioms FormalDP.FiniteMixture.score_projection
+#print axioms FormalDP.DominatedSite.recordSiteKernel_private
+#print axioms FormalDP.DominatedSite.recordSiteKernel_law
+#print axioms FormalDP.DominatedSite.recordSite_budget
+
+/-! Direct single-site contraction and scalar van Trees for independent records. -/
+#print axioms FormalDP.DominatedSite.recordExperiment_law
+#print axioms FormalDP.DominatedSite.recordExperiment_score
+#print axioms FormalDP.DominatedSite.experiment_law
+#print axioms FormalDP.DominatedSite.experiment_score
+#print axioms FormalDP.DominatedSite.experiment_information
+#print axioms FormalDP.singleClient_trace_zcdp_information
+#print axioms FormalDP.averageFisherMatrix_trace
+#print axioms FormalDP.BayesScoreIdentity.channel_trace_bound
+#print axioms FormalDP.DominatedSite.record_loss_top
+#print axioms FormalDP.DominatedSite.record_risk_aemeasurable
+#print axioms FormalDP.DominatedSite.record_bayes_loss_top
+#print axioms FormalDP.readout_loss
+#print axioms FormalDP.RegularExperiment.integrable_norm_iff_trace
+#print axioms FormalDP.DominatedFamily.fisher_integrable_iff_trace
+#print axioms FormalDP.DominatedSite.fisher_integrable_iff_trace
+#print axioms FormalDP.RegularExperiment.readout_trace_bound
+#print axioms FormalDP.privateFisher_trace_le_iidTraceCap
+#print axioms FormalDP.privateFisher_trace_le_five_eighths
+#print axioms FormalDP.RegularExperiment.private_iid_trace_of_envelope
+#print axioms FormalDP.DominatedFamily.private_iid_trace
+#print axioms FormalDP.DominatedSite.private_trace_cap_integrable
+#print axioms FormalDP.DominatedSite.private_trace_denominator_pos
+#print axioms FormalDP.DominatedSite.private_trace
+#print axioms FormalDP.DominatedSite.private_trace_mechanism
+#print axioms FormalDP.CompactPrior.cosine_trace
+
+/-! Single-site likelihoods and allocation on the original output space. -/
+#print axioms FormalDP.DominatedSite.recordSite_joint
+#print axioms FormalDP.DominatedSite.recordSite_projection
+#print axioms FormalDP.DominatedSite.recordSite_regular
+#print axioms FormalDP.DominatedSite.recordLikelihood_assumptionOne
+#print axioms FormalDP.DominatedSite.finiteLikelihood_assumptionOne
+#print axioms FormalDP.DominatedSite.private_trace_of_likelihood
+#print axioms FormalDP.DominatedSite.trace_inverse_cauchy
+#print axioms FormalDP.DominatedSite.allocation_trace_bounds
+#print axioms FormalDP.DominatedSite.record_matrix_allocation
+#print axioms FormalDP.DominatedSite.private_trace_matrix
+
+-- Ordered pairs, record privacy and history-dependent composition
+#print axioms FormalDP.IsZCDPKernel.absolutelyContinuous
+#print axioms FormalDP.IsZCDPKernel.comap_of_eq_or
+#print axioms FormalDP.isRecordPrivate_iff_kernel
+#print axioms FormalDP.adaptiveKernel_apply
+#print axioms FormalDP.IsZCDPKernel.adaptive
+#print axioms FormalDP.IsZCDPKernel.adaptive_ae
+#print axioms FormalDP.renyiDivergence_mixture_ae_le
+#print axioms FormalDP.isZCDP_adaptiveMechanism_ae
+#print axioms FormalDP.runAdaptive_isZCDP_ae
+
+-- Direct two-point bounds under couplings and federated protocols
+#print axioms FormalDP.BinaryTesting.coupled_squared_dist
+#print axioms FormalDP.IsZCDPKernel.paired_squared_path
+#print axioms FormalDP.IsRecordPrivate.klDiv_bind_le
+#print axioms FormalDP.IsRecordPrivate.paired_squared_coupling
+#print axioms FormalDP.InteractiveEstimator.risk_pair_exp
+#print axioms FormalDP.federatedMinimaxRisk_testing_exp
+#print axioms FormalDP.FedGaussian.cube_testing_exp
+#print axioms FormalDP.dim_sq_div_trace_le_trace_inv
+
+-- Minimax comparisons, mapped experiments and prior bounds
+#print axioms FormalDP.AtMostOneChange.mapRecords
+#print axioms FormalDP.Minimax.bayes_le_iSup
+#print axioms FormalDP.Minimax.compare
+#print axioms FormalDP.Minimax.compareOn
+#print axioms FormalDP.Minimax.compareOn_same
+#print axioms FormalDP.Minimax.compare_same
+#print axioms FormalDP.Minimax.le_liminf_iff_sequences
+#print axioms FormalDP.Minimax.le_liminf_of_bayes_sequences
+#print axioms FormalDP.Minimax.le_mul_value_add
+#print axioms FormalDP.Minimax.le_valueOn_of_bayes
+#print axioms FormalDP.Minimax.le_valueOn_of_fixed
+#print axioms FormalDP.Minimax.le_value_iff
+#print axioms FormalDP.Minimax.mul_compare
+#print axioms FormalDP.Minimax.valueOn_eq
+#print axioms FormalDP.Minimax.valueOn_le
+#print axioms FormalDP.Minimax.valueOn_le_of_le
+#print axioms FormalDP.Minimax.valueOn_mono_set
+#print axioms FormalDP.Minimax.value_le
+#print axioms FormalDP.approxDPMinimaxRisk_le_privateMinimaxRisk
+#print axioms FormalDP.constrainedMinimaxRisk_embedding_le
+#print axioms FormalDP.constrainedMinimaxRisk_image_reparam
+#print axioms FormalDP.gdpMinimaxRisk_antitone_budget
+#print axioms FormalDP.gdpMinimaxRisk_embedding_le
+#print axioms FormalDP.gdpMinimaxRisk_eq_readout_inf
+#print axioms FormalDP.privateMinimaxRisk_le_pureDPMinimaxRisk
+#print axioms FormalDP.scalarScaledLocationMinimaxRisk_eq_inv_mul
+#print axioms FormalDP.Minimax.compareOn_add
+#print axioms FormalDP.Minimax.compare_affine
+#print axioms FormalDP.Minimax.iInf_eq_of_approx
+#print axioms FormalDP.Minimax.tendsto_of_iInf

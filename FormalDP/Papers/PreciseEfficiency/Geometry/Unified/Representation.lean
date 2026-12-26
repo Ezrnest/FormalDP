@@ -1,7 +1,7 @@
 import FormalDP.Papers.PreciseEfficiency.Geometry.Unified.Region
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.FisherBounds
+import FormalDP.Statistics.Diameter.FisherBounds
 import FormalDP.LinearAlgebra.Variational
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.Region
+import FormalDP.Statistics.Diameter.Region
 
 /-!
 # Papers / PreciseEfficiency / Geometry / Unified / Representation

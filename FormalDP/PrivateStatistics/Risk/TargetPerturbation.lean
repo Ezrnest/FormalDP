@@ -1,3 +1,4 @@
+import FormalDP.Statistics.Decision.MinimaxApproximation
 import FormalDP.PrivateStatistics.Risk.Minimax
 import FormalDP.Analysis.Asymptotics
 
@@ -63,15 +64,9 @@ theorem privateMinimaxRisk_target_perturbation {Θ : Type*} (P : Θ → Measure 
     privateMinimaxRisk P t n ρ W T ≤ ENNReal.ofReal (1+ε)*privateMinimaxRisk P s n ρ W T +
       ENNReal.ofReal ((1+ε⁻¹)*δ^2) := by
   have ha : ENNReal.ofReal (1+ε) ≠ 0 := ne_of_gt (ENNReal.ofReal_pos.mpr (by linarith))
-  conv_rhs => rw [privateMinimaxRisk, ENNReal.mul_iInf_of_ne ha ENNReal.ofReal_ne_top, ENNReal.iInf_add]
-  apply le_iInf
-  intro K
-  apply (privateMinimaxRisk_le P t K.val K.property W T).trans
-  apply iSup_le
-  intro θ
-  haveI := hP θ.val θ.property
-  exact (quadraticRisk_target_perturbation K.val (iidLaw (P θ.val) n) hW hδ hε (hst θ.val θ.property)).trans
-    (add_le_add (mul_le_mul_right (le_worstCaseQuadraticRisk P s K.val W T θ.val θ.property) _) le_rfl)
+  refine Minimax.compare_affine _ _ ha ENNReal.ofReal_ne_top id fun K θ => ⟨θ, ?_⟩
+  have := hP θ.val θ.property
+  exact quadraticRisk_target_perturbation K.val (iidLaw (P θ.val) n) hW hδ hε (hst θ.val θ.property)
 
 /-- The target comparison on the natural squared-error scale. -/
 theorem privateMinimaxRisk_target_perturbation_scaled {Θ : Type*} (P : Θ → Measure X)

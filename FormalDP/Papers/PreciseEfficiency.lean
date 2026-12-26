@@ -6,8 +6,6 @@ import FormalDP.Papers.PreciseEfficiency.Applications.Categorical.ThreeLossOptim
 import FormalDP.Papers.PreciseEfficiency.Applications.Categorical.Efficiency
 import FormalDP.Papers.PreciseEfficiency.Contraction.FinitePartition.Contraction
 import FormalDP.Papers.PreciseEfficiency.Contraction.FinitePartition.Approximation
-import FormalDP.Papers.PreciseEfficiency.Contraction.PrivacyDominated.Information
-import FormalDP.Papers.PreciseEfficiency.Contraction.PrivacyDominated.Barycentric
 import FormalDP.Papers.PreciseEfficiency.Contraction.PrivacyDominated.DQM
 import FormalDP.Papers.PreciseEfficiency.Contraction.Transition.GaussianRepresentation
 import FormalDP.Papers.PreciseEfficiency.Contraction.Transition.Information
@@ -40,8 +38,6 @@ import FormalDP.Papers.PreciseEfficiency.Efficiency.DP.ProjectiveEndpoints
 import FormalDP.Papers.PreciseEfficiency.Setup.CompactRisk
 import FormalDP.Papers.PreciseEfficiency.Efficiency.Local
 import FormalDP.Papers.PreciseEfficiency.Geometry.Convexity
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.FisherBounds
-import FormalDP.Papers.PreciseEfficiency.Geometry.Diameter.Region
 import FormalDP.Papers.PreciseEfficiency.Geometry.Directional
 import FormalDP.Papers.PreciseEfficiency.Geometry.MatrixInformation
 import FormalDP.Papers.PreciseEfficiency.Geometry.Optimization

@@ -1,4 +1,6 @@
-import FormalDP.PrivateStatistics.ClientPrivacy
+import FormalDP.Privacy.RenyiKL
+import FormalDP.Statistics.Decision.BinaryTesting
+import FormalDP.Privacy.ClientPrivacy
 import FormalDP.Privacy.GroupComparison
 import FormalDP.PrivateStatistics.FederatedMinimax
 import FormalDP.Statistics.Decision.SignCube
@@ -42,6 +44,22 @@ theorem IsRecordPrivate.divergence (h : IsRecordPrivate K ρ) (hρ : ∀ i, 0 �
       _ = _ := by simp
   simpa only [replacementCost,he,mul_comm (Real.sqrt _)] using
     h.group hρ x y S (by intro i j hj; simpa [S] using hj) a
+
+/-- Coupled risk with the actual budget-weighted record mismatches.
+There is no independence condition on either input law. -/
+theorem IsRecordPrivate.paired_squared_coupling (h : IsRecordPrivate K ρ) (hρ : ∀ i, 0 ≤ ρ i)
+    {μ ν : Measure (RecordData D)} {γ : Measure (RecordData D × RecordData D)}
+    (h₁ : γ.fst = μ) (h₂ : γ.snd = ν)
+    {T : Type*} [PseudoMetricSpace T] [MeasurableSpace T] [OpensMeasurableSpace T]
+    (g : W → T) (hg : Measurable g) (a b : T) :
+    ENNReal.ofReal (dist a b ^ 2 / 4) *
+      (∫⁻ z, ENNReal.ofReal (Real.exp (-(replacementCost ρ z.1 z.2)^2)) ∂γ) ≤
+    (1 / 2 : ℝ≥0∞) * ((∫⁻ y, ENNReal.ofReal (dist (g y) a ^ 2) ∂μ.bind K) +
+      ∫⁻ y, ENNReal.ofReal (dist (g y) b ^ 2) ∂ν.bind K) := by
+  refine BinaryTesting.coupled_squared_dist (K := K) (L := K) h₁ h₂
+    (fun z => (replacementCost ρ z.1 z.2)^2) ?_ g hg a b
+  exact Filter.Eventually.of_forall fun z =>
+    ⟨sq_nonneg _, klDiv_le_of_zcdp (sq_nonneg _) (h.divergence hρ z.1 z.2)⟩
 
 theorem IsRecordPrivate.event (h : IsRecordPrivate K ρ) (hρ : ∀ i, 0 ≤ ρ i)
     {μ ν : Measure (RecordData D)} {b t : ℝ}
